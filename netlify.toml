@@ -1,0 +1,6 @@
+# O jogo e estatico: nao ha nada para compilar. A pasta das funcoes liga os jogadores uns aos outros.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"

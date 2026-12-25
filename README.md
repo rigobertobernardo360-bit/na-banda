@@ -9,4 +9,8 @@ Abra `index.html` num servidor web, ou publique esta pasta com o GitHub Pages. N
 - `gente/`: pessoas 3D da biblioteca Microsoft Rocketbox (licença MIT, em `gente/LICENCA-Rocketbox.md`), reduzidas para telemóvel
 - `icone.png` e `manifest.webmanifest`: ícone para o ecrã do telemóvel
 
-Nesta versão o progresso fica guardado no aparelho de cada jogador.
+- `netlify/functions/banda.mjs`: servidor que mostra quem está online e leva as conversas e chamadas (Netlify Functions e Blobs)
+
+O progresso fica guardado no aparelho de cada jogador. As conversas entre pessoas só funcionam com o jogo publicado no Netlify. O servidor guarda o nome no jogo, o bairro, o aspecto, os pontos da semana e as datas de visita; as mensagens privadas ficam poucos minutos. Quem apagar o perfil no jogo apaga também estes dados.
+
+As empresas e os empregos do jogo são inventados.
