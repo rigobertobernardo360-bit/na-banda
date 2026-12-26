@@ -86,23 +86,23 @@ export async function trata(st, b, agora = Date.now()) {
   return resp(sai);
 }
 
-// Guarda tudo em memoria e escreve no disco com calma: as posicoes na rua so de 30 em 30 segundos.
+// Guarda tudo em memoria; as posicoes na rua nao precisam de ir para o disco.
 export class Banda extends DurableObject {
   constructor(ctx, env) {
-    super(ctx, env); this.m = new Map(); this.v = 0; this.sujo = new Set();
+    super(ctx, env); this.m = new Map(); this.v = 0;
     ctx.blockConcurrencyWhile(async () => { for (const k of ['estado', 'livro', 'placar']) { const t = await ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)) } });
     this.st = {
       getWithMetadata: async k => this.m.has(k) ? { data: this.m.get(k), etag: '1' } : null,
       get: async k => this.m.get(k) ?? null,
-      setJSON: async (k, d) => { this.m.set(k, d); this.sujo.add(k); if (await ctx.storage.getAlarm() == null) await ctx.storage.setAlarm(Date.now() + 30e3); return { modified: true } },
+      setJSON: async (k, d) => { this.m.set(k, d); const a = this.marca(k, d); if (a != this.gr.get(k)) { this.gr.set(k, a); await ctx.storage.put(k, JSON.stringify(d)) } return { modified: true } },
     };
+    this.gr = new Map();
   }
-  async alarm() { const l = [...this.sujo]; this.sujo.clear(); for (const k of l) await this.ctx.storage.put(k, JSON.stringify(this.m.get(k))) }
+  // o livro e o placar gravam-se sempre; no estado, so quando muda uma conversa, uma queixa ou uma expulsao
+  marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length].join('|') }
   async fetch(req) {
     try {
-      const b = JSON.parse(await req.text()), r = await trata(this.st, b);
-      if (b.apaga || (Array.isArray(b.e) && b.e.some(m => /^(queixa|expulsa|perdoa)$/.test(m?.k)))) await this.alarm();
-      return r;
+      return await trata(this.st, JSON.parse(await req.text()));
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
 }
