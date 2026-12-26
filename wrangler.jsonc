@@ -1,0 +1,10 @@
+{
+  // O jogo e o servidor das conversas, na Cloudflare
+  "name": "na-banda",
+  "main": "nuvem/servidor.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "." },
+  "durable_objects": { "bindings": [{ "name": "BANDA", "class_name": "Banda" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Banda"] }]
+}
