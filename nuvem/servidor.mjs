@@ -37,13 +37,13 @@ export function aplica(E, id, b, chefe, agora) {
   const p = b.p || {}, a = E.on[id];
   if (b.sair) { if (a) { delete E.on[id]; mudou = true } return { mudou, erros } }
   let n = txt(p.n, 16); if (!n || PROIB.test(n) || (!chefe && RESERV.test(n))) n = 'Jogador';
-  const q = { n, b: BAIRROS.includes(p.b) ? p.b : '', x: num(p.x, 0, 3500), y: num(p.y, 0, 3500), a: +(Number(p.a) || 0).toFixed(2), pa: /^(ao|ca|br|fr|us)$/.test(p.pa) ? p.pa : 'ao', mo: num(p.mo, 0, 3), at: txt(p.at, 8), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#1673d1', pp: /^[a-z]{1,3}\d?$/.test(p.pp) ? p.pp : 'eu', em: txt(p.em, 30), wp: num(p.wp, 0, 1e6), wk: txt(p.wk, 10) };
+  const q = { n, b: BAIRROS.includes(p.b) ? p.b : '', x: num(p.x, 0, 3500), y: num(p.y, 0, 3500), a: +(Number(p.a) || 0).toFixed(2), pa: /^(ao|ca|br|fr|us)$/.test(p.pa) ? p.pa : 'ao', mo: num(p.mo, 0, 3), at: txt(p.at, 8), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#1673d1', pp: /^[a-z]{1,3}\d?$/.test(p.pp) ? p.pp : 'eu', em: txt(p.em, 30), wp: num(p.wp, 0, 1e6), wk: txt(p.wk, 10), tp: num(p.tp, 0, 1e9) };
   if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 60); if (s && !PROIB.test(s)) q.say = { s, t: +p.say.t } }
   if (chefe) q.ch = 1; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
-  const igual = a && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv;
+  const igual = a && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
-  const eu = E.on[id];
+  const eu = E.on[id], mp = !a || a.tp != q.tp;
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
@@ -67,7 +67,7 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'convite') z.x = txt(m.x, 8);
     E.ms.push(z); if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true;
   }
-  return { mudou, erros, ca, n: eu.n, b: eu.b, pp: eu.pp };
+  return { mudou, mp, erros, ca, n: eu.n, b: eu.b, pp: eu.pp };
 }
 
 const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE = { type: 'json', consistency: 'strong' };
@@ -91,6 +91,32 @@ async function recolhe(st, id, cu, chefe, agora) {
   }
   return out.sort((a, b) => a.i - b.i).slice(0, 60).map(({ t, ...m }) => ({ ...m, h: agora - t }));
 }
+// guerra das terras: os pontos somam sempre. t = total de cada terra, h = os de hoje, l = pessoas (c = ultimo valor que o telefone disse)
+const terra = b => b == 'Lubango' ? 'Huíla' : BAIRROS.includes(b) ? b : '';
+function pontos0(V) { const o = { t: {}, h: { d: '', t: {} }, l: {} }; for (const [i, z] of Object.entries(V?.l || {})) { const b = terra(z.b); if (!b) continue; o.l[i] = { n: z.n, b, wp: z.wp, c: z.wp }; o.t[b] = (o.t[b] || 0) + z.wp } return o }
+async function soma(st, id, p, agora) {
+  const V = await st.get('pontos', LE) ? null : await st.get('placar', LE);
+  const { d } = await muda(st, 'pontos', D => {
+    const w = num(p.tp, 0, 1e9), b = terra(p.b), h = dia(agora), z = D.l[id], g = z ? Math.min(1e5, Math.max(0, w - z.c)) : Math.min(1e5, w); if (!b || !z && !w) return false;
+    const n = txt(p.n, 16); if (z && z.c == w && z.b == b && z.n == n) return false;
+    D.l[id] = { n, b, wp: (z?.wp || 0) + g, c: w }; if (D.h.d != h) D.h = { d: h, t: {} };
+    if (g) { D.t[b] = (D.t[b] || 0) + g; D.h.t[b] = (D.h.t[b] || 0) + g }
+    const ks = Object.keys(D.l); if (ks.length > 3000) ks.sort((x, y) => D.l[x].wp - D.l[y].wp).slice(0, 300).forEach(k => delete D.l[k]); return true
+  }, () => pontos0(V)); return d;
+}
+// o que mais se joga: por dia e desde sempre, [segundos, vezes, jogadores]. Sem nomes.
+async function regista(st, id, f) {
+  if (/^[a-z]{2,8}$/.test(f.pf)) await muda(st, 'livro', L => !L[id] || L[id].pf == f.pf ? false : (L[id].pf = f.pf, true), () => ({}));
+  const A = (Array.isArray(f.at) ? f.at : []).slice(0, 40).filter(q => Array.isArray(q) && /^[a-z0-9]{2,12}$/.test(q[0])); if (!A.length) return;
+  await muda(st, 'ativ', D => { const h = dia(f.agora), d = D.d[h] ??= {};
+    for (const [k, s, n, j, t] of A) { if (!D.t[k] && Object.keys(D.t).length >= 90) continue; const q = [num(s, 0, 14400), num(n, 0, 500)]; for (const [o, m] of [[d, j], [D.t, t]]) { const a = o[k] ??= [0, 0, 0]; a[0] += q[0]; a[1] += q[1]; a[2] += m ? 1 : 0 } }
+    for (const k of Object.keys(D.d).sort().slice(0, -30)) delete D.d[k]; return true }, () => ({ d: {}, t: {} }));
+}
+function ativos(D, agora) {
+  const ord = o => Object.entries(o || {}).map(([k, a]) => [k, ...a]).sort((x, y) => y[1] - x[1]).slice(0, 40), s = {};
+  for (let i = 0; i < 7; i++) for (const [k, a] of Object.entries(D?.d?.[dia(agora - i * DIA)] || {})) { const z = s[k] ??= [0, 0, 0]; a.forEach((v, j) => z[j] += v) }
+  return { h: ord(D?.d?.[dia(agora)]), s: ord(s), t: ord(D?.t) };
+}
 function conta(L, D, agora) { // numeros para o gestor
   const v = Object.values(L), h = dia(agora), b = {}, n = {}; for (const z of v) { { const t = z.b == 'Lubango' ? 'Huíla' : z.b; b[t] = (b[t] || 0) + 1 } const d = dia(z.p0); n[d] = (n[d] || 0) + 1 }
   return { t: v.length, n0: n[h] || 0, a0: v.filter(z => dia(z.p1) == h).length, a7: v.filter(z => agora - z.p1 < 7 * DIA).length, v: v.length ? Math.round(v.filter(z => z.v > 1).length / v.length * 100) : 0, p0: D?.d?.[h] || 0, pm: D?.pm || 0, dias: Array.from({ length: 7 }, (_, i) => { const d = dia(agora - (6 - i) * DIA); return [d, n[d] || 0] }), b: Object.entries(b).sort((x, y) => y[1] - x[1]) };
@@ -102,11 +128,11 @@ export async function trata(st, b, agora = Date.now()) {
   let novo = false;
   const vazio = () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 });
   if (b.s) { // primeira ligacao desta sessao: anota no livro de entradas
-    await muda(st, 'livro', L => { const z = L[id]; novo = !z || agora - z.p0 < 12 * 3600e3; L[id] = { n: txt(b.p?.n, 16), b: txt(b.p?.b, 24), pp: txt(b.p?.pp, 3), p0: z?.p0 || agora, p1: agora, v: (z?.v || 0) + 1 }; const ks = Object.keys(L); if (ks.length > 3000) ks.sort((x, y) => L[x].p1 - L[y].p1).slice(0, 300).forEach(k => delete L[k]); return true }, () => ({}));
+    await muda(st, 'livro', L => { const z = L[id]; novo = !z || agora - z.p0 < 12 * 3600e3; L[id] = { ...(z?.pf ? { pf: z.pf } : {}), n: txt(b.p?.n, 16), b: txt(b.p?.b, 24), pp: txt(b.p?.pp, 3), p0: z?.p0 || agora, p1: agora, v: (z?.v || 0) + 1 }; const ks = Object.keys(L); if (ks.length > 3000) ks.sort((x, y) => L[x].p1 - L[y].p1).slice(0, 300).forEach(k => delete L[k]); return true }, () => ({}));
   }
   if (b.apaga) { // o jogador apagou o perfil: tira tudo
     await muda(st, 'livro', L => L[id] ? delete L[id] : false, () => ({}));
-    await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} }));
+    await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null));
     await muda(st, 'caixa', X => X.d[id] ? delete X.d[id] : false, () => ({ seq: 0, d: {} })); await muda(st, 'c:' + id, C => { C.l = []; return true }, () => ({ l: [] }));
     await muda(st, 'estado', E => { delete E.on[id]; E.ge = E.ge.filter(z => z.id != id); E.ms = E.ms.filter(m => m.de != id && m.para != id); return true }, vazio);
     return resp({ id, apagado: 1 });
@@ -116,13 +142,16 @@ export async function trata(st, b, agora = Date.now()) {
   if (r.ban) return resp({ id, ban: 1 });
   if (r.ca?.length) await entrega(st, id, r, chefe, agora);
   { const n = Object.keys(E.on).length, h = dia(agora), D = await st.get('stat', LE); if (n > (D?.d?.[h] || 0)) await muda(st, 'stat', D => { D.d[h] = Math.max(D.d[h] || 0, n); D.pm = Math.max(D.pm || 0, n); for (const k of Object.keys(D.d).sort().slice(0, -30)) delete D.d[k]; return true }, () => ({ d: {}, pm: 0 })) }
+  if (b.f && typeof b.f == 'object') await regista(st, id, { ...b.f, agora });
+  const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = temP && (b.s || b.r || r.mp) ? await soma(st, id, b.p, agora) : null;
   const u = Number(b.u) || 0, sai = { id, ch: chefe ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
-  for (const k in E.on) if (k != id) { const { r: _, lc, wk, ...v } = E.on[k]; sai.on.push({ id: k, ...v }) }
+  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, ...v } = E.on[k]; sai.on.push({ id: k, ...v }) }
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (r.cheio) sai.cheio = 1;
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
   if (b.s || b.r) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
-  if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); sai.q = E.q; sai.bans = E.ban }
+  if (PT && (b.s || b.r)) { sai.wk = 'sempre'; sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PT.l).map(([i, { c, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
+  if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); sai.est.at = ativos(await st.get('ativ', LE), agora); { const c = {}; for (const z of Object.values(L)) if (z.pf) c[z.pf] = (c[z.pf] || 0) + 1; sai.est.pf = Object.entries(c).sort((x, y) => y[1] - x[1]) } sai.q = E.q; sai.bans = E.ban }
   return resp(sai);
 }
 
@@ -130,7 +159,7 @@ export async function trata(st, b, agora = Date.now()) {
 export class Banda extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env); this.m = new Map(); this.v = 0;
-    ctx.blockConcurrencyWhile(async () => { for (const k of ['estado', 'livro', 'placar', 'caixa', 'stat']) { const t = await ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)) } });
+    ctx.blockConcurrencyWhile(async () => { for (const k of ['estado', 'livro', 'placar', 'caixa', 'stat', 'pontos', 'ativ']) { const t = await ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)) } });
     this.st = {
       getWithMetadata: async k => await this.traz(k) ? { data: this.m.get(k), etag: '1' } : null,
       get: async k => { await this.traz(k); return this.m.get(k) ?? null },
