@@ -30,7 +30,7 @@ export async function muda(st, k, f, vazio) {
 }
 
 export function aplica(E, id, b, chefe, agora) {
-  let mudou = false; const erros = [];
+  let mudou = false; const erros = [], ca = [];
   for (const k in E.on) if (agora - E.on[k].t > VIVO) { delete E.on[k]; mudou = true }
   const ms = E.ms.filter(m => agora - m.t < MSG); if (ms.length != E.ms.length) { E.ms = ms; mudou = true }
   if (E.ban.includes(id) && !chefe) return { mudou, ban: true, erros };
@@ -42,16 +42,19 @@ export function aplica(E, id, b, chefe, agora) {
   if (chefe) q.ch = 1; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
   const igual = a && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv;
-  if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [] }; mudou = true }
+  if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
   const eu = E.on[id];
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
-    const x = txt(m.x, 140); if (x && PROIB.test(x)) { erros.push('proibido'); continue }
+    const x = txt(m.x, m.k == 'carta' ? 300 : 140); if (x && PROIB.test(x)) { erros.push('proibido'); continue }
     if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0 }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
     if (m.k == 'queixa') { const pa = txt(m.para, 16); E.q.push({ de: id, dn: eu.n, id: pa, n: txt(m.n, 16), s: x, t: agora }); E.q = E.q.slice(-40); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
     if (chefe && m.k == 'perdoa') { E.ban = E.ban.filter(z => z != m.para); mudou = true; continue }
+    if (m.k == 'carta') { // mensagem sem ligar: fica na caixa de quem recebe ate ser lida
+      if (!x || (eu.lc || []).includes(c)) continue; eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
+    }
     if (chefe && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
       const o = prenda(m.o), pa = txt(m.para, 16), L = pa == 'todos' ? Object.keys(E.on).filter(z => z != id) : E.on[pa] && pa != id ? [pa] : []; if (!o) continue; if (!L.length) { erros.push('offline'); continue }
       for (const z of L) E.ms.push({ i: ++E.seq, c, de: id, para: z, k: 'prenda', x: '', n: eu.n, b: eu.b, t: agora, ch: 1, o });
@@ -64,7 +67,33 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'convite') z.x = txt(m.x, 8);
     E.ms.push(z); if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true;
   }
-  return { mudou, erros };
+  return { mudou, erros, ca, n: eu.n, b: eu.b, pp: eu.pp };
+}
+
+const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE = { type: 'json', consistency: 'strong' };
+// caixa: de quem ha cartas por entregar. As cartas apagam-se quando chegam, ou ao fim de 14 dias.
+async function entrega(st, de, r, chefe, agora) {
+  const L = await st.get('livro', LE) || {};
+  for (const m of r.ca) {
+    if (m.pa == de || m.pa != 'gestor' && !L[m.pa]) { r.erros.push('offline'); continue }
+    let i = 0, cheia = false; const velhas = [];
+    await muda(st, 'caixa', X => { X.seq = i = Math.max(X.seq + 1, agora); X.d[m.pa] = agora; for (const k in X.d) if (agora - X.d[k] > 14 * DIA) { velhas.push(k); delete X.d[k] } return true }, () => ({ seq: 0, d: {} }));
+    for (const k of velhas) await muda(st, 'c:' + k, C => { C.l = []; return true }, () => ({ l: [] }));
+    await muda(st, 'c:' + m.pa, C => { if (C.l.length >= (m.pa == 'gestor' ? 400 : 100) || !chefe && C.l.filter(z => z.de == de).length >= 20) { cheia = true; return false } C.l.push({ i, de, n: r.n, b: r.b, pp: r.pp, x: m.x, t: agora, ...(chefe ? { ch: 1 } : {}) }); return true }, () => ({ l: [] }));
+    if (cheia) r.erros.push('cheia');
+  }
+}
+async function recolhe(st, id, cu, chefe, agora) {
+  const X = await st.get('caixa', LE), out = []; if (!X) return out;
+  for (const k of chefe ? [id, 'gestor'] : [id]) if (X.d[k]) {
+    const { d: C } = await muda(st, 'c:' + k, C => { const n = C.l.length; C.l = C.l.filter(z => z.i > cu); return C.l.length != n }, () => ({ l: [] }));
+    if (C?.l.length) out.push(...C.l); else await muda(st, 'caixa', X => X.d[k] ? delete X.d[k] : false, () => ({ seq: 0, d: {} }));
+  }
+  return out.sort((a, b) => a.i - b.i).slice(0, 60).map(({ t, ...m }) => ({ ...m, h: agora - t }));
+}
+function conta(L, D, agora) { // numeros para o gestor
+  const v = Object.values(L), h = dia(agora), b = {}, n = {}; for (const z of v) { b[z.b] = (b[z.b] || 0) + 1; const d = dia(z.p0); n[d] = (n[d] || 0) + 1 }
+  return { t: v.length, n0: n[h] || 0, a0: v.filter(z => dia(z.p1) == h).length, a7: v.filter(z => agora - z.p1 < 7 * DIA).length, v: v.length ? Math.round(v.filter(z => z.v > 1).length / v.length * 100) : 0, p0: D?.d?.[h] || 0, pm: D?.pm || 0, dias: Array.from({ length: 7 }, (_, i) => { const d = dia(agora - (6 - i) * DIA); return [d, n[d] || 0] }), b: Object.entries(b).sort((x, y) => y[1] - x[1]) };
 }
 
 export async function trata(st, b, agora = Date.now()) {
@@ -78,18 +107,22 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.apaga) { // o jogador apagou o perfil: tira tudo
     await muda(st, 'livro', L => L[id] ? delete L[id] : false, () => ({}));
     await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} }));
+    await muda(st, 'caixa', X => X.d[id] ? delete X.d[id] : false, () => ({ seq: 0, d: {} })); await muda(st, 'c:' + id, C => { C.l = []; return true }, () => ({ l: [] }));
     await muda(st, 'estado', E => { delete E.on[id]; E.ge = E.ge.filter(z => z.id != id); E.ms = E.ms.filter(m => m.de != id && m.para != id); return true }, vazio);
     return resp({ id, apagado: 1 });
   }
   let r = {}; const { d: E, ok } = await muda(st, 'estado', E => { r = aplica(E, id, { ...b, novo }, chefe, agora); return r.mudou }, vazio);
   if (!ok) return resp({ id, tenta: 1 });
   if (r.ban) return resp({ id, ban: 1 });
+  if (r.ca?.length) await entrega(st, id, r, chefe, agora);
+  { const n = Object.keys(E.on).length, h = dia(agora), D = await st.get('stat', LE); if (n > (D?.d?.[h] || 0)) await muda(st, 'stat', D => { D.d[h] = Math.max(D.d[h] || 0, n); D.pm = Math.max(D.pm || 0, n); for (const k of Object.keys(D.d).sort().slice(0, -30)) delete D.d[k]; return true }, () => ({ d: {}, pm: 0 })) }
   const u = Number(b.u) || 0, sai = { id, ch: chefe ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
-  for (const k in E.on) if (k != id) { const { r: _, wk, ...v } = E.on[k]; sai.on.push({ id: k, ...v }) }
+  for (const k in E.on) if (k != id) { const { r: _, lc, wk, ...v } = E.on[k]; sai.on.push({ id: k, ...v }) }
+  if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (r.cheio) sai.cheio = 1;
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
   if (b.s || b.r) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
-  if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.q = E.q; sai.bans = E.ban }
+  if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); sai.q = E.q; sai.bans = E.ban }
   return resp(sai);
 }
 
@@ -97,14 +130,16 @@ export async function trata(st, b, agora = Date.now()) {
 export class Banda extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env); this.m = new Map(); this.v = 0;
-    ctx.blockConcurrencyWhile(async () => { for (const k of ['estado', 'livro', 'placar']) { const t = await ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)) } });
+    ctx.blockConcurrencyWhile(async () => { for (const k of ['estado', 'livro', 'placar', 'caixa', 'stat']) { const t = await ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)) } });
     this.st = {
-      getWithMetadata: async k => this.m.has(k) ? { data: this.m.get(k), etag: '1' } : null,
-      get: async k => this.m.get(k) ?? null,
-      setJSON: async (k, d) => { this.m.set(k, d); const a = this.marca(k, d); if (a != this.gr.get(k)) { this.gr.set(k, a); await ctx.storage.put(k, JSON.stringify(d)) } return { modified: true } },
+      getWithMetadata: async k => await this.traz(k) ? { data: this.m.get(k), etag: '1' } : null,
+      get: async k => { await this.traz(k); return this.m.get(k) ?? null },
+      setJSON: async (k, d) => { if (k.startsWith('c:')) { if (d.l.length) await ctx.storage.put(k, JSON.stringify(d)); else await ctx.storage.delete(k); this.m.delete(k); return { modified: true } } this.m.set(k, d); const a = this.marca(k, d); if (a != this.gr.get(k)) { this.gr.set(k, a); await ctx.storage.put(k, JSON.stringify(d)) } return { modified: true } },
     };
     this.gr = new Map();
   }
+  // as caixas de mensagens so vem do disco quando sao precisas
+  async traz(k) { if (k.startsWith('c:')) { const t = await this.ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)); else this.m.delete(k) } return this.m.has(k) }
   // o livro e o placar gravam-se sempre; no estado, so quando muda uma conversa, uma queixa ou uma expulsao
   marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length].join('|') }
   async fetch(req) {
