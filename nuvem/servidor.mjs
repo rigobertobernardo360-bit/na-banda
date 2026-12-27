@@ -6,6 +6,8 @@ const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122'
 const BAIRROS = ['Cazenga','Viana','Sambizanga','Maianga','Rangel','Kilamba','Cacuaco','Bengo','Benguela','Bié','Cabinda','Cuando','Cuanza Norte','Cuanza Sul','Cubango','Cunene','Huambo','Huíla','Icolo e Bengo','Luanda','Lunda Norte','Lunda Sul','Malanje','Moxico','Moxico Leste','Namibe','Uíge','Zaire','Lubango'];
 const VIVO = 60e3, MSG = 180e3, MAX_ON = 120;
 const sha = s => createHash('sha256').update(s).digest('hex');
+// cada um pode dar o seu numero nas conversas; links nunca. PROIB fica so para os nomes
+const LIGA = /https?:|www\.|\.(com|net|org)\b/i;
 const PROIB = /(\d[\s.\-_()]*){7,}|https?:|www\.|\.(com|net|org|ao|me)\b/i;
 const RESERV = /na\s*banda|gestor|admin|moderador|netlify/i;
 const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, n);
@@ -38,7 +40,7 @@ export function aplica(E, id, b, chefe, agora) {
   if (b.sair) { if (a) { delete E.on[id]; mudou = true } return { mudou, erros } }
   let n = txt(p.n, 16); if (!n || PROIB.test(n) || (!chefe && RESERV.test(n))) n = 'Jogador';
   const q = { n, b: BAIRROS.includes(p.b) ? p.b : '', x: num(p.x, 0, 3500), y: num(p.y, 0, 3500), a: +(Number(p.a) || 0).toFixed(2), pa: /^(ao|ca|br|fr|us)$/.test(p.pa) ? p.pa : 'ao', mo: num(p.mo, 0, 3), at: txt(p.at, 8), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#1673d1', pp: /^[a-z]{1,3}\d?$/.test(p.pp) ? p.pp : 'eu', em: txt(p.em, 30), wp: num(p.wp, 0, 1e6), wk: txt(p.wk, 10), tp: num(p.tp, 0, 1e9) };
-  if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 60); if (s && !PROIB.test(s)) q.say = { s, t: +p.say.t } }
+  if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 60); if (s && !LIGA.test(s)) q.say = { s, t: +p.say.t } }
   if (chefe) q.ch = 1; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
   const igual = a && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv;
@@ -47,7 +49,7 @@ export function aplica(E, id, b, chefe, agora) {
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
-    const x = txt(m.x, m.k == 'carta' ? 300 : 140); if (x && PROIB.test(x)) { erros.push('proibido'); continue }
+    const x = txt(m.x, m.k == 'carta' ? 300 : 140); if (x && LIGA.test(x)) { erros.push('proibido'); continue }
     if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0 }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
     if (m.k == 'queixa') { const pa = txt(m.para, 16); E.q.push({ de: id, dn: eu.n, id: pa, n: txt(m.n, 16), s: x, t: agora }); E.q = E.q.slice(-40); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
