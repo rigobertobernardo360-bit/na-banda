@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { createHash } from 'node:crypto';
 
 const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122';
-const BAIRROS = ['Cazenga','Viana','Sambizanga','Maianga','Rangel','Kilamba','Cacuaco','Benguela','Huambo','Lubango'];
+const BAIRROS = ['Cazenga','Viana','Sambizanga','Maianga','Rangel','Kilamba','Cacuaco','Bengo','Benguela','Bié','Cabinda','Cuando','Cuanza Norte','Cuanza Sul','Cubango','Cunene','Huambo','Huíla','Icolo e Bengo','Luanda','Lunda Norte','Lunda Sul','Malanje','Moxico','Moxico Leste','Namibe','Uíge','Zaire','Lubango'];
 const VIVO = 60e3, MSG = 180e3, MAX_ON = 120;
 const sha = s => createHash('sha256').update(s).digest('hex');
 const PROIB = /(\d[\s.\-_()]*){7,}|https?:|www\.|\.(com|net|org|ao|me)\b/i;
@@ -92,7 +92,7 @@ async function recolhe(st, id, cu, chefe, agora) {
   return out.sort((a, b) => a.i - b.i).slice(0, 60).map(({ t, ...m }) => ({ ...m, h: agora - t }));
 }
 function conta(L, D, agora) { // numeros para o gestor
-  const v = Object.values(L), h = dia(agora), b = {}, n = {}; for (const z of v) { b[z.b] = (b[z.b] || 0) + 1; const d = dia(z.p0); n[d] = (n[d] || 0) + 1 }
+  const v = Object.values(L), h = dia(agora), b = {}, n = {}; for (const z of v) { { const t = z.b == 'Lubango' ? 'Huíla' : z.b; b[t] = (b[t] || 0) + 1 } const d = dia(z.p0); n[d] = (n[d] || 0) + 1 }
   return { t: v.length, n0: n[h] || 0, a0: v.filter(z => dia(z.p1) == h).length, a7: v.filter(z => agora - z.p1 < 7 * DIA).length, v: v.length ? Math.round(v.filter(z => z.v > 1).length / v.length * 100) : 0, p0: D?.d?.[h] || 0, pm: D?.pm || 0, dias: Array.from({ length: 7 }, (_, i) => { const d = dia(agora - (6 - i) * DIA); return [d, n[d] || 0] }), b: Object.entries(b).sort((x, y) => y[1] - x[1]) };
 }
 
