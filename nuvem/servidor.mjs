@@ -12,7 +12,9 @@ const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a
 const num = (v, a, b) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : a };
 const cab = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST,OPTIONS', 'cache-control': 'no-store', 'content-type': 'application/json' };
 const resp = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: cab });
-const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite']);
+const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi']);
+// o que o gestor pode dar, sem ligar
+const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : ['en', 'cad', 'cid'].includes(o.t) ? { t: o.t } : null };
 
 // le, muda e grava; se alguem gravou no meio, tenta outra vez
 export async function muda(st, k, f, vazio) {
@@ -44,12 +46,17 @@ export function aplica(E, id, b, chefe, agora) {
   const eu = E.on[id];
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
-    eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= 30) { erros.push('calma'); break }
+    eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
     const x = txt(m.x, 140); if (x && PROIB.test(x)) { erros.push('proibido'); continue }
     if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0 }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
     if (m.k == 'queixa') { const pa = txt(m.para, 16); E.q.push({ de: id, dn: eu.n, id: pa, n: txt(m.n, 16), s: x, t: agora }); E.q = E.q.slice(-40); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
     if (chefe && m.k == 'perdoa') { E.ban = E.ban.filter(z => z != m.para); mudou = true; continue }
+    if (chefe && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
+      const o = prenda(m.o), pa = txt(m.para, 16), L = pa == 'todos' ? Object.keys(E.on).filter(z => z != id) : E.on[pa] && pa != id ? [pa] : []; if (!o) continue; if (!L.length) { erros.push('offline'); continue }
+      for (const z of L) E.ms.push({ i: ++E.seq, c, de: id, para: z, k: 'prenda', x: '', n: eu.n, b: eu.b, t: agora, ch: 1, o });
+      if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true; continue
+    }
     if (!TIPOS.has(m.k) && !(chefe && m.k == 'oferta')) continue;
     const pa = txt(m.para, 16); if (!E.on[pa] || pa == id) { erros.push('offline'); continue }
     const z = { i: ++E.seq, c, de: id, para: pa, k: m.k, x, n: eu.n, b: eu.b, t: agora }; if (chefe) z.ch = 1;
