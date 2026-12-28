@@ -4,3 +4,7 @@
 /sons/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=604800
+/versao.txt
+  Cache-Control: no-store
+/
+  Cache-Control: no-cache
