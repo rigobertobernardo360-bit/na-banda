@@ -32,7 +32,7 @@ export async function muda(st, k, f, vazio) {
 }
 
 export function aplica(E, id, b, chefe, agora) {
-  let mudou = false; const erros = [], ca = [];
+  let mudou = false; const erros = [], ca = [], ex = [];
   for (const k in E.on) if (agora - E.on[k].t > VIVO) { delete E.on[k]; mudou = true }
   const ms = E.ms.filter(m => agora - m.t < MSG); if (ms.length != E.ms.length) { E.ms = ms; mudou = true }
   if (E.ban.includes(id) && !chefe) return { mudou, ban: true, erros };
@@ -57,6 +57,7 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'carta') { // mensagem sem ligar: fica na caixa de quem recebe ate ser lida
       if (!x || (eu.lc || []).includes(c)) continue; eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
     }
+    if (m.k == 'lida' || m.k == 'estado' || chefe && m.k == 'apagaest') { ex.push({ k: m.k, pa: txt(m.para, 16), x: x.slice(0, 120), cr: num(m.cr, 0, 7) }); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
       const o = prenda(m.o), pa = txt(m.para, 16), L = pa == 'todos' ? Object.keys(E.on).filter(z => z != id) : E.on[pa] && pa != id ? [pa] : []; if (!o) continue; if (!L.length) { erros.push('offline'); continue }
       for (const z of L) E.ms.push({ i: ++E.seq, c, de: id, para: z, k: 'prenda', x: '', n: eu.n, b: eu.b, t: agora, ch: 1, o });
@@ -69,7 +70,7 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'convite') z.x = txt(m.x, 8);
     E.ms.push(z); if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true;
   }
-  return { mudou, mp, ms1, erros, ca, n: eu.n, b: eu.b, pp: eu.pp };
+  return { mudou, mp, ms1, erros, ca, ex, n: eu.n, b: eu.b, pp: eu.pp };
 }
 
 const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE = { type: 'json', consistency: 'strong' };
@@ -77,7 +78,7 @@ const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE 
 async function entrega(st, de, r, chefe, agora) {
   const L = await st.get('livro', LE) || {};
   for (const m of r.ca) {
-    if (m.pa == de || m.pa != 'gestor' && !L[m.pa]) { r.erros.push('offline'); continue }
+    if (m.pa == de || m.pa != 'gestor' && !L[m.pa]) { r.erros.push('sumiu'); continue }
     let i = 0, cheia = false; const velhas = [];
     await muda(st, 'caixa', X => { X.seq = i = Math.max(X.seq + 1, agora); X.d[m.pa] = agora; for (const k in X.d) if (agora - X.d[k] > 14 * DIA) { velhas.push(k); delete X.d[k] } return true }, () => ({ seq: 0, d: {} }));
     for (const k of velhas) await muda(st, 'c:' + k, C => { C.l = []; return true }, () => ({ l: [] }));
@@ -92,6 +93,19 @@ async function recolhe(st, id, cu, chefe, agora) {
     if (C?.l.length) out.push(...C.l); else await muda(st, 'caixa', X => X.d[k] ? delete X.d[k] : false, () => ({ seq: 0, d: {} }));
   }
   return out.sort((a, b) => a.i - b.i).slice(0, 60).map(({ t, ...m }) => ({ ...m, h: agora - t }));
+}
+// Zap da Banda: 'rec' = estados escritos (24 horas); 'lid' = quando cada um leu as mensagens de quem
+async function zap(st, id, r, chefe, agora) {
+  for (const m of r.ex) {
+    if (m.k == 'lida') { if (!/^[0-9a-f]{12}$/.test(m.pa) || m.pa == id) continue; await muda(st, 'lid', D => { const o = D[m.pa] ??= {}; o[chefe ? 'gestor' : id] = agora; const k = Object.keys(o); if (k.length > 60) k.sort((a, b) => o[a] - o[b]).slice(0, k.length - 60).forEach(z => delete o[z]); if (Object.keys(D).length > 3000) for (const z in D) if (Object.values(D[z]).every(t => agora - t > 14 * DIA)) delete D[z]; return true }, () => ({})) }
+    else await muda(st, 'rec', D => { for (const z in D) if (agora - D[z].t > DIA) delete D[z]; const q = m.k == 'apagaest' ? m.pa : id; if (m.k == 'estado' && m.x) D[q] = { x: m.x, cr: m.cr, t: agora }; else delete D[q]; return true }, () => ({}));
+  }
+}
+// a lista de contactos: quem ja jogou, do mais recente para o mais antigo. So nome, terra, cara e dia; o gestor nao aparece
+async function gente(st, id, ban, agora) {
+  const L = await st.get('livro', LE) || {}, te = (await st.get('assa', LE))?.te || {}, R = await st.get('rec', LE) || {}, fora = i => te[i] || ban.includes(i);
+  return { gt: Object.entries(L).filter(([i]) => i != id && !fora(i)).sort((x, y) => y[1].p1 - x[1].p1).slice(0, 250).map(([i, z]) => [i, !z.n || PROIB.test(z.n) || RESERV.test(z.n) ? 'Jogador' : z.n, BAIRROS.includes(z.b) ? z.b : '', /^[a-z]{1,3}\d?$/.test(z.pp) ? z.pp : 'eu', Math.round((Date.parse(dia(agora)) - Date.parse(dia(z.p1))) / DIA)]),
+    rec: Object.fromEntries(Object.entries(R).filter(([i, z]) => agora - z.t < DIA && !ban.includes(i)).map(([i, z]) => [i, [z.x, z.cr, agora - z.t]])) };
 }
 // guerra das terras: os pontos somam sempre. t = total de cada terra, h = os de hoje, l = pessoas (c = ultimo valor que o telefone disse)
 const terra = b => b == 'Lubango' ? 'Huíla' : BAIRROS.includes(b) ? b : '';
@@ -154,6 +168,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'livro', L => L[id] ? delete L[id] : false, () => ({}));
     await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null));
     await muda(st, 'assa', D => { let m = false; for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
+    await muda(st, 'rec', D => D[id] ? delete D[id] : false, () => ({})); await muda(st, 'lid', D => D[id] ? delete D[id] : false, () => ({}));
     await muda(st, 'caixa', X => X.d[id] ? delete X.d[id] : false, () => ({ seq: 0, d: {} })); await muda(st, 'c:' + id, C => { C.l = []; return true }, () => ({ l: [] }));
     await muda(st, 'estado', E => { delete E.on[id]; E.ge = E.ge.filter(z => z.id != id); E.ms = E.ms.filter(m => m.de != id && m.para != id); return true }, vazio);
     return resp({ id, apagado: 1 });
@@ -162,6 +177,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!ok) return resp({ id, tenta: 1 });
   if (r.ban) return resp({ id, ban: 1 });
   if (r.ca?.length) await entrega(st, id, r, chefe, agora);
+  if (r.ex?.length) await zap(st, id, r, chefe, agora);
   { const n = Object.keys(E.on).length, h = dia(agora), D = await st.get('stat', LE); if (n > (D?.d?.[h] || 0)) await muda(st, 'stat', D => { D.d[h] = Math.max(D.d[h] || 0, n); D.pm = Math.max(D.pm || 0, n); for (const k of Object.keys(D.d).sort().slice(0, -30)) delete D.d[k]; return true }, () => ({ d: {}, pm: 0 })) }
   if (b.f && typeof b.f == 'object') await regista(st, id, { ...b.f, agora });
   const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = temP && (b.s || b.r || r.mp) ? await soma(st, id, { ...b.p, n: r.n || 'Jogador' }, agora) : null;
@@ -169,6 +185,8 @@ export async function trata(st, b, agora = Date.now()) {
   for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, ...v } = E.on[k]; sai.on.push({ id: k, ...v }) }
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (r.cheio) sai.cheio = 1;
+  if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
+  if (b.g || b.dm) sai.ld = (await st.get('lid', LE))?.[id] || {};
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
   if (b.s || b.r) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
