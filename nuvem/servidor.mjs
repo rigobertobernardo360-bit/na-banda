@@ -110,8 +110,16 @@ async function soma(st, id, p, agora) {
 // assassinos em serie: em cada numero, quem ja o descobriu, por ordem de chegada
 async function descobre(st, id, r, sc, agora) {
   const { d } = await muda(st, 'assa', D => {
-    let m = false; for (let i = 0; i < sc; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = true }
+    if (D.te?.[id]) return false; let m = false; for (let i = 0; i < sc; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = true }
     return m }, () => ({ l: [] })); return d;
+}
+// o gestor so testa: nunca entra na lista de quem descobriu, e o que la estava em nome dele sai
+async function testa(st, id) {
+  const a = await st.get('assa', LE); if (a?.te?.[id]) return a;
+  const { d } = await muda(st, 'assa', D => {
+    if (D.te?.[id]) return false; (D.te ??= {})[id] = 1;
+    for (const z of D.l) if (z.i?.[id]) { delete z.i[id]; z.t = Math.max(0, z.t - 1); z.l = z.l.filter(w => w[0] != id) }
+    while (D.l.length && !D.l.at(-1).t) D.l.pop(); return true }, () => ({ l: [] })); return d;
 }
 // a estrela de cada terra: quem mais pontos lhe deu
 function estrelas(l) { const o = {}; for (const [i, z] of Object.entries(l)) { const g = z.g ?? z.wp; if (g > 0 && g > (o[z.b]?.[2] || 0)) o[z.b] = [i, z.n, g] } return o }
@@ -164,7 +172,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
   if (b.s || b.r) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
-    const K = r.ms1 ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora) : await st.get('assa', LE), l = K?.l || [];
+    let K = chefe ? await testa(st, id) : r.ms1 ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora) : await st.get('assa', LE), l = K?.l || [];
     if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); sai.dn = Object.fromEntries([...new Set(sai.ds)].filter(Boolean).map(q => [q, l.filter(z => z.i?.[q] || z.l.some(w => w[0] == q)).length])); { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
   }
   if (PT && (b.s || b.r)) { sai.wk = 'sempre'; sai.top = estrelas(PT.l); sai.mg = PT.l[id] ? PT.l[id].g ?? PT.l[id].wp : 0; Object.assign(sai, selos(PT.l)); { const h = dia(agora); sai.nh = Object.values(await st.get('livro', LE) || {}).filter(z => dia(z.p1) == h).length } sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PT.l).map(([i, { c, g, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
