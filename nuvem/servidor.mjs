@@ -57,7 +57,7 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'carta') { // mensagem sem ligar: fica na caixa de quem recebe ate ser lida
       if (!x || (eu.lc || []).includes(c)) continue; eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
     }
-    if (m.k == 'lida' || m.k == 'estado' || chefe && m.k == 'apagaest') { ex.push({ k: m.k, pa: txt(m.para, 16), x: x.slice(0, 120), cr: num(m.cr, 0, 7) }); eu.r.push(agora); mudou = true; continue }
+    if (m.k == 'lida' || m.k == 'estado' || chefe && (m.k == 'apagaest' || m.k == 'ordvid' && /^-?[a-z]{3,12}(,-?[a-z]{3,12}){0,19}$/.test(x))) { ex.push({ k: m.k, pa: txt(m.para, 16), x: x.slice(0, m.k == 'ordvid' ? 140 : 120), cr: num(m.cr, 0, 7) }); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
       const o = prenda(m.o), pa = txt(m.para, 16), L = pa == 'todos' ? Object.keys(E.on).filter(z => z != id) : E.on[pa] && pa != id ? [pa] : []; if (!o) continue; if (!L.length) { erros.push('offline'); continue }
       for (const z of L) E.ms.push({ i: ++E.seq, c, de: id, para: z, k: 'prenda', x: '', n: eu.n, b: eu.b, t: agora, ch: 1, o });
@@ -98,13 +98,14 @@ async function recolhe(st, id, cu, chefe, agora) {
 async function zap(st, id, r, chefe, agora) {
   for (const m of r.ex) {
     if (m.k == 'lida') { if (!/^[0-9a-f]{12}$/.test(m.pa) || m.pa == id) continue; await muda(st, 'lid', D => { const o = D[m.pa] ??= {}; o[chefe ? 'gestor' : id] = agora; const k = Object.keys(o); if (k.length > 60) k.sort((a, b) => o[a] - o[b]).slice(0, k.length - 60).forEach(z => delete o[z]); if (Object.keys(D).length > 3000) for (const z in D) if (Object.values(D[z]).every(t => agora - t > 14 * DIA)) delete D[z]; return true }, () => ({})) }
+    else if (m.k == 'ordvid') await muda(st, 'vids', D => { D.o = m.x.split(','); return true }, () => ({}));
     else await muda(st, 'rec', D => { for (const z in D) if (agora - D[z].t > DIA) delete D[z]; const q = m.k == 'apagaest' ? m.pa : id; if (m.k == 'estado' && m.x) D[q] = { x: m.x, cr: m.cr, t: agora }; else delete D[q]; return true }, () => ({}));
   }
 }
 // a lista de contactos: quem ja jogou, do mais recente para o mais antigo. So nome, terra, cara e dia; o gestor nao aparece
 async function gente(st, id, ban, agora) {
   const L = await st.get('livro', LE) || {}, te = (await st.get('assa', LE))?.te || {}, R = await st.get('rec', LE) || {}, fora = i => te[i] || ban.includes(i);
-  return { gt: Object.entries(L).filter(([i]) => i != id && !fora(i)).sort((x, y) => y[1].p1 - x[1].p1).slice(0, 250).map(([i, z]) => [i, !z.n || PROIB.test(z.n) || RESERV.test(z.n) ? 'Jogador' : z.n, BAIRROS.includes(z.b) ? z.b : '', /^[a-z]{1,3}\d?$/.test(z.pp) ? z.pp : 'eu', Math.round((Date.parse(dia(agora)) - Date.parse(dia(z.p1))) / DIA)]),
+  return { vo: (await st.get('vids', LE))?.o || [], gt: Object.entries(L).filter(([i]) => i != id && !fora(i)).sort((x, y) => y[1].p1 - x[1].p1).slice(0, 250).map(([i, z]) => [i, !z.n || PROIB.test(z.n) || RESERV.test(z.n) ? 'Jogador' : z.n, BAIRROS.includes(z.b) ? z.b : '', /^[a-z]{1,3}\d?$/.test(z.pp) ? z.pp : 'eu', Math.round((Date.parse(dia(agora)) - Date.parse(dia(z.p1))) / DIA)]),
     rec: Object.fromEntries(Object.entries(R).filter(([i, z]) => agora - z.t < DIA && !ban.includes(i)).map(([i, z]) => [i, [z.x, z.cr, agora - z.t, te[i] ? 1 : 0]])) };
 }
 // guerra das terras: os pontos somam sempre. t = total de cada terra, h = os de hoje, l = pessoas (c = ultimo valor que o telefone disse)
