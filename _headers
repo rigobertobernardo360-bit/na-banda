@@ -4,6 +4,9 @@
 /sons/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=604800
+/videos/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=2592000
 /versao.txt
   Cache-Control: no-store
 /

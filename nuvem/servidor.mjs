@@ -105,7 +105,7 @@ async function zap(st, id, r, chefe, agora) {
 async function gente(st, id, ban, agora) {
   const L = await st.get('livro', LE) || {}, te = (await st.get('assa', LE))?.te || {}, R = await st.get('rec', LE) || {}, fora = i => te[i] || ban.includes(i);
   return { gt: Object.entries(L).filter(([i]) => i != id && !fora(i)).sort((x, y) => y[1].p1 - x[1].p1).slice(0, 250).map(([i, z]) => [i, !z.n || PROIB.test(z.n) || RESERV.test(z.n) ? 'Jogador' : z.n, BAIRROS.includes(z.b) ? z.b : '', /^[a-z]{1,3}\d?$/.test(z.pp) ? z.pp : 'eu', Math.round((Date.parse(dia(agora)) - Date.parse(dia(z.p1))) / DIA)]),
-    rec: Object.fromEntries(Object.entries(R).filter(([i, z]) => agora - z.t < DIA && !ban.includes(i)).map(([i, z]) => [i, [z.x, z.cr, agora - z.t]])) };
+    rec: Object.fromEntries(Object.entries(R).filter(([i, z]) => agora - z.t < DIA && !ban.includes(i)).map(([i, z]) => [i, [z.x, z.cr, agora - z.t, te[i] ? 1 : 0]])) };
 }
 // guerra das terras: os pontos somam sempre. t = total de cada terra, h = os de hoje, l = pessoas (c = ultimo valor que o telefone disse)
 const terra = b => b == 'Lubango' ? 'Huíla' : BAIRROS.includes(b) ? b : '';
