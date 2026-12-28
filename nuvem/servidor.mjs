@@ -123,16 +123,26 @@ async function soma(st, id, p, agora) {
 }
 // o que mais se joga: por dia e desde sempre, [segundos, vezes, jogadores]. Sem nomes.
 // assassinos em serie: em cada numero, quem ja o descobriu, por ordem de chegada
-async function descobre(st, id, r, sc, agora) {
+async function descobre(st, id, r, sc, agora, sf) {
   const { d } = await muda(st, 'assa', D => {
     if (D.te?.[id]) return false; let m = false; for (let i = 0; i < sc; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = true }
+    // quantas vitimas houve antes de cada prisao: [soma, casos medidos]
+    if (m) { const c = num(sf?.[1], 0, sc), z = (D.s ??= {})[id] ??= {}; z.t = agora; z.n = r.n || 'Jogador'; z.b = r.b || ''; if (c) { z.c = c; z.v = num(sf?.[0], c, c * 6) } }
     return m }, () => ({ l: [] })); return d;
+}
+// melhores detetives: mais assassinos apanhados; no empate, quem precisou de menos vitimas; so depois a ordem de chegada
+export function melhores(D, ban = []) {
+  const o = {};
+  for (const z of D?.l || []) for (const w of z.l) if (w[0] && z.i?.[w[0]] && !D.te?.[w[0]] && !ban.includes(w[0])) { const q = o[w[0]] ??= { k: 0, t: 0 }; if (w[3] >= q.t) Object.assign(q, { t: w[3], n: w[1], b: w[2] }) }
+  for (const [i, z] of Object.entries(D?.s || {})) if (!D.te?.[i] && !ban.includes(i)) { const q = o[i] ??= { k: 0, t: 0 }; Object.assign(q, { t: Math.max(q.t, z.t), n: z.n, b: z.b, m: z.c ? z.v / z.c : 0 }) }
+  for (const i in o) o[i].k = (D.l || []).filter(z => z.i?.[i]).length;
+  return Object.entries(o).filter(([, q]) => q.k).sort(([, x], [, y]) => y.k - x.k || (x.m || 5) - (y.m || 5) || x.t - y.t).slice(0, 50).map(([i, q]) => [i, PROIB.test(q.n) ? 'Jogador' : q.n, q.b, q.k, q.m ? +q.m.toFixed(1) : 0]);
 }
 // o gestor so testa: nunca entra na lista de quem descobriu, e o que la estava em nome dele sai
 async function testa(st, id) {
   const a = await st.get('assa', LE); if (a?.te?.[id]) return a;
   const { d } = await muda(st, 'assa', D => {
-    if (D.te?.[id]) return false; (D.te ??= {})[id] = 1;
+    if (D.te?.[id]) return false; (D.te ??= {})[id] = 1; if (D.s) delete D.s[id];
     for (const z of D.l) if (z.i?.[id]) { delete z.i[id]; z.t = Math.max(0, z.t - 1); z.l = z.l.filter(w => w[0] != id) }
     while (D.l.length && !D.l.at(-1).t) D.l.pop(); return true }, () => ({ l: [] })); return d;
 }
@@ -168,7 +178,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.apaga) { // o jogador apagou o perfil: tira tudo
     await muda(st, 'livro', L => L[id] ? delete L[id] : false, () => ({}));
     await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null));
-    await muda(st, 'assa', D => { let m = false; for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
+    await muda(st, 'assa', D => { let m = false; if (D.s?.[id]) { delete D.s[id]; m = true } for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
     await muda(st, 'rec', D => D[id] ? delete D[id] : false, () => ({})); await muda(st, 'lid', D => D[id] ? delete D[id] : false, () => ({}));
     await muda(st, 'caixa', X => X.d[id] ? delete X.d[id] : false, () => ({ seq: 0, d: {} })); await muda(st, 'c:' + id, C => { C.l = []; return true }, () => ({ l: [] }));
     await muda(st, 'estado', E => { delete E.on[id]; E.ge = E.ge.filter(z => z.id != id); E.ms = E.ms.filter(m => m.de != id && m.para != id); return true }, vazio);
@@ -191,8 +201,8 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
   if (b.s || b.r) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
-    let K = chefe ? await testa(st, id) : r.ms1 ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora) : await st.get('assa', LE), l = K?.l || [];
-    if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); sai.dn = Object.fromEntries([...new Set(sai.ds)].filter(Boolean).map(q => [q, l.filter(z => z.i?.[q] || z.l.some(w => w[0] == q)).length])); { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
+    let K = chefe ? await testa(st, id) : r.ms1 ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = K?.l || [];
+    if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); { const M = melhores(K, E.ban); sai.dn = Object.fromEntries(M.map(q => [q[0], q[3]])); sai.pd = M.slice(0, 3).map(q => q[0]); if (b.s || b.r) sai.md = M } { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
   }
   if (PT && (b.s || b.r)) { sai.wk = 'sempre'; sai.top = estrelas(PT.l); sai.mg = PT.l[id] ? PT.l[id].g ?? PT.l[id].wp : 0; Object.assign(sai, selos(PT.l)); { const h = dia(agora); sai.nh = Object.values(await st.get('livro', LE) || {}).filter(z => dia(z.p1) == h).length } sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PT.l).map(([i, { c, g, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
   if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); sai.est.at = ativos(await st.get('ativ', LE), agora); { const c = {}; for (const z of Object.values(L)) if (z.pf) c[z.pf] = (c[z.pf] || 0) + 1; sai.est.pf = Object.entries(c).sort((x, y) => y[1] - x[1]) } sai.q = E.q; sai.bans = E.ban }
