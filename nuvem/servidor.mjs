@@ -47,6 +47,7 @@ export function aplica(E, id, b, chefe, agora) {
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
   const igual = a && a.tr == q.tr && a.rx == q.rx && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
+  if (animaR(E, !a && !chefe ? q.n : '', !a, agora)) mudou = true;
   const eu = E.on[id], mp = !a || a.tp != q.tp, ms1 = q.sc > (a?.sc || 0);
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
@@ -74,6 +75,17 @@ export function aplica(E, id, b, chefe, agora) {
     E.ms.push(z); if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true;
   }
   return { mudou, mp, ms1, erros, ca, ex, jt, n: eu.n, b: eu.b, pp: eu.pp };
+}
+
+// o Na Banda (a conta do jogo) anima os comentarios da rua: da as boas-vindas a quem entra e uma dica ao fim de 3 minutos sem ninguem escrever
+const OLAS = ['Mekié {n}! A banda já estava a perguntar por si.', 'Olha quem chegou: {n}! Escondam o kumbu, pessoal.', '{n} entrou. Agora sim, a festa pode começar!', 'Mekié pessoal, como estão? {n} já está na rua.', 'Bem-vindos à banda! {n}, o candongueiro já ia sem si.', '{n} chegou! Quem é que paga a gasosa?', 'Tudo fixe, {n}? Cuidado com o Gatuno, ele hoje acordou cedo.', 'Atenção, atenção: {n} pisou a rua. Os buracos que se cuidem!', 'Boas, {n}! A Avó disse para comer antes de sair.', '{n} na área! Quem deve dinheiro pode começar a correr.', 'Mekié {n}, trouxe pão ou veio só ver o mambo?', 'Chegou {n}! O Kota Neto já está a preparar uma história comprida.', '{n}, entre, entre! Só não pise a banca da zungueira.', 'Como estão, família? {n} acabou de chegar e já quer mandar.'],
+  DICAS = ['Isto está mais calado que o vizinho que nos deve dinheiro. Escrevam alguma coisa!', 'Dica: toque no nome de alguém, à direita, e corra até lá.', 'Dica: a caixa-surpresa não espera por ninguém. Vejam o 🎁 à direita e corram!', 'Dica: toque em Comentar e escolha um emoji. O seu boneco também dança!', 'Quem ficar calado paga o almoço. Eu já falei.', 'Dica: no botão Visão, pode ver a rua de longe, de perto ou de cima.', 'Dica: no botão Ir, escolhe o sítio e vai logo para lá. Nem precisa de candongueiro.', 'De que terra é a malta que está aqui? Escrevam!', 'Dica: dinheiro no bolso, o Gatuno leva. Guardem no banco!', 'Quem já apanhou o Capuchinho Vermelho? Contem lá, mas baixinho.', 'Dica: chegue perto de um jogador e diga olá. Ninguém morde. Quase ninguém.', 'Vi um buraco na estrada tão grande que já tem número de porta.', 'Dica: joguem juntos! Toque em Jogar com, e escolham boleia, corrida ou missão.', 'Funge ou arroz? Respondam com cuidado, a Avó está a ler.', 'Dica: ajude quem tem 🙋🏾 na rua. Ganha dinheiro e um obrigado.', 'O Kota Neto ia ligar, mas eu disse-lhe que estavam ocupados. De nada.', 'Dica: o jogo está bom? Convide um amigo e tragam mais gente para a rua.', 'Quem é que hoje manda aqui na rua? Escrevam o nome!', 'Dica: há um desafio novo todos os dias, no Menu. Quem é que bate o melhor tempo?', 'Semba, kizomba ou kuduro? Vale um passo de dança de cada um.'];
+export function animaR(E, nome, entrou, agora) {
+  const B = E.bot ??= { o: 0, d: 0 }, u = E.ge.at(-1)?.t || 0, m = E.ge.filter(z => z.id == 'banda').at(-1)?.t || 0; let s = '';
+  if (entrou && agora - m > 9e4) { const n = nome && !PROIB.test(nome) && !RESERV.test(nome) && !LIGA.test(nome) ? nome : 'malta'; s = OLAS[B.o++ % OLAS.length].replace('{n}', n); s = s[0].toUpperCase() + s.slice(1) }
+  else if (!entrou && u && agora - u > 18e4) s = DICAS[B.d++ % DICAS.length];
+  if (!s) return false;
+  E.ge.push({ id: 'banda', c: 'b' + agora, n: 'Na Banda', b: '', s, t: Math.max(agora, u + 1), ch: 1 }); const v = E.ge.filter(z => z.id == 'banda'); if (v.length > 5) E.ge = E.ge.filter(z => z != v[0]); E.ge = E.ge.slice(-50); return true;
 }
 
 const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE = { type: 'json', consistency: 'strong' };
