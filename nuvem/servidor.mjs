@@ -14,7 +14,7 @@ const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a
 const num = (v, a, b) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : a };
 const cab = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST,OPTIONS', 'cache-control': 'no-store', 'content-type': 'application/json' };
 const resp = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: cab });
-const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi']);
+const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi', 'jg']);
 // o que o gestor pode dar, sem ligar
 const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : ['en', 'cad', 'cid'].includes(o.t) ? { t: o.t } : null };
 
@@ -41,9 +41,10 @@ export function aplica(E, id, b, chefe, agora) {
   let n = txt(p.n, 16); if (!n || PROIB.test(n) || (!chefe && RESERV.test(n))) n = 'Jogador';
   const q = { n, b: BAIRROS.includes(p.b) ? p.b : '', x: num(p.x, 0, 3500), y: num(p.y, 0, 3500), a: +(Number(p.a) || 0).toFixed(2), pa: /^(ao|ca|br|fr|us)$/.test(p.pa) ? p.pa : 'ao', mo: num(p.mo, 0, 3), at: txt(p.at, 8), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#1673d1', pp: /^[a-z]{1,3}\d?$/.test(p.pp) ? p.pp : 'eu', em: txt(p.em, 30), wp: num(p.wp, 0, 1e6), wk: txt(p.wk, 10), tp: num(p.tp, 0, 1e9), sc: num(p.sc, 0, 99) };
   if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 60); if (s && !LIGA.test(s)) q.say = { s, t: +p.say.t } }
+  if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (chefe) q.ch = 1; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
-  const igual = a && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv;
+  const igual = a && a.tr == q.tr && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
   const eu = E.on[id], mp = !a || a.tp != q.tp, ms1 = q.sc > (a?.sc || 0);
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
@@ -170,12 +171,23 @@ function conta(L, D, agora) { // numeros para o gestor
 export async function trata(st, b, agora = Date.now()) {
   if (typeof b?.k != 'string' || !/^[0-9a-f]{32}$/.test(b.k)) return resp({ erro: 'chave' }, 400);
   const id = sha('jog:' + b.k).slice(0, 12), chefe = typeof b.ad == 'string' && sha('na-banda:' + b.ad.trim().toUpperCase()) == CHEFE;
-  let novo = false;
+  let novo = false, fresco = false;
   const vazio = () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 });
   if (b.s) { // primeira ligacao desta sessao: anota no livro de entradas
-    await muda(st, 'livro', L => { const z = L[id]; novo = !z || agora - z.p0 < 12 * 3600e3; L[id] = { ...(z?.pf ? { pf: z.pf } : {}), n: txt(b.p?.n, 16), b: txt(b.p?.b, 24), pp: txt(b.p?.pp, 3), p0: z?.p0 || agora, p1: agora, v: (z?.v || 0) + 1 }; const ks = Object.keys(L); if (ks.length > 3000) ks.sort((x, y) => L[x].p1 - L[y].p1).slice(0, 300).forEach(k => delete L[k]); return true }, () => ({}));
+    await muda(st, 'livro', L => { const z = L[id]; fresco = !z; novo = !z || agora - z.p0 < 12 * 3600e3; L[id] = { ...(z?.pf ? { pf: z.pf } : {}), ...(z?.rf ? { rf: z.rf } : {}), n: txt(b.p?.n, 16), b: txt(b.p?.b, 24), pp: txt(b.p?.pp, 3), p0: z?.p0 || agora, p1: agora, v: (z?.v || 0) + 1 }; const ks = Object.keys(L); if (ks.length > 3000) ks.sort((x, y) => L[x].p1 - L[y].p1).slice(0, 300).forEach(k => delete L[k]); return true }, () => ({}));
+  }
+  // convites: quem entrou pelo link de um amigo. So conta quem nunca jogou, e depois de dois minutos no jogo
+  let cvR = 0; const cv = typeof b.cv == 'string' && /^[0-9a-f]{12}$/.test(b.cv) && b.cv != id ? b.cv : '';
+  if (cv) {
+    if (fresco) await muda(st, 'livro', L => L[id] && L[cv] && !L[id].rf ? (L[id].rf = cv, true) : false, () => ({}));
+    const eu = (await st.get('livro', LE))?.[id];
+    if (eu?.rf != cv) cvR = 'nao'; else if (agora - eu.p0 >= 12e4 && !b.sair) {
+      await muda(st, 'cv:' + cv, C => { if (C.l.some(q => q[0] == id)) return false; if (C.l.length >= 200 || C.l.filter(q => agora - q[2] < DIA).length >= 20) { C.x = (C.x || 0) + 1; return true } C.l.push([id, txt(b.p?.n, 16), agora]); return true }, () => ({ l: [] })); cvR = 'ok';
+    }
   }
   if (b.apaga) { // o jogador apagou o perfil: tira tudo
+    const rf = (await st.get('livro', LE))?.[id]?.rf; if (rf) await muda(st, 'cv:' + rf, C => { const q = C.l.find(q => q[0] == id); if (q) q[1] = 'Jogador'; return !!q }, () => ({ l: [] }));
+    await muda(st, 'cv:' + id, C => C.l.length ? (C.l = [], true) : false, () => ({ l: [] }));
     await muda(st, 'livro', L => L[id] ? delete L[id] : false, () => ({}));
     await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null));
     await muda(st, 'assa', D => { let m = false; if (D.s?.[id]) { delete D.s[id]; m = true } for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
@@ -195,6 +207,7 @@ export async function trata(st, b, agora = Date.now()) {
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: chefe ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
   for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, ...v } = E.on[k]; sai.on.push({ id: k, ...v }) }
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
+  if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
   if (r.cheio) sai.cheio = 1;
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
   if (b.g || b.dm) sai.ld = (await st.get('lid', LE))?.[id] || {};
@@ -219,10 +232,10 @@ export class Banda extends DurableObject {
       get: async k => { await this.traz(k); return this.m.get(k) ?? null },
       setJSON: async (k, d) => { if (k.startsWith('c:')) { if (d.l.length) await ctx.storage.put(k, JSON.stringify(d)); else await ctx.storage.delete(k); this.m.delete(k); return { modified: true } } this.m.set(k, d); const a = this.marca(k, d); if (a != this.gr.get(k)) { this.gr.set(k, a); await ctx.storage.put(k, JSON.stringify(d)) } return { modified: true } },
     };
-    this.gr = new Map();
+    this.gr = new Map(); this.vi = new Set();
   }
   // as caixas de mensagens so vem do disco quando sao precisas
-  async traz(k) { if (k.startsWith('c:')) { const t = await this.ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)); else this.m.delete(k) } return this.m.has(k) }
+  async traz(k) { if (k.startsWith('c:')) { const t = await this.ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)); else this.m.delete(k) } else if (!this.m.has(k) && !this.vi.has(k)) { this.vi.add(k); const t = await this.ctx.storage.get(k); if (t && !this.m.has(k)) this.m.set(k, JSON.parse(t)) } return this.m.has(k) }
   // o livro e o placar gravam-se sempre; no estado, so quando muda uma conversa, uma queixa ou uma expulsao
   marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length].join('|') }
   async fetch(req) {
