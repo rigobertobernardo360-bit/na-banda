@@ -40,7 +40,7 @@ export function aplica(E, id, b, chefe, agora) {
   if (b.sair) { if (a) { delete E.on[id]; mudou = true } return { mudou, erros } }
   let n = txt(p.n, 16); if (!n || PROIB.test(n) || (!chefe && RESERV.test(n))) n = 'Jogador';
   const q = { n, b: BAIRROS.includes(p.b) ? p.b : '', x: num(p.x, 0, 3500), y: num(p.y, 0, 3500), a: +(Number(p.a) || 0).toFixed(2), pa: /^(ao|ca|br|fr|us)$/.test(p.pa) ? p.pa : 'ao', mo: num(p.mo, 0, 3), at: txt(p.at, 8), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#1673d1', pp: /^[a-z]{1,3}\d?$/.test(p.pp) ? p.pp : 'eu', em: txt(p.em, 30), wp: num(p.wp, 0, 1e6), wk: txt(p.wk, 10), tp: num(p.tp, 0, 1e9), sc: num(p.sc, 0, 99) };
-  if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 60); if (s && !LIGA.test(s)) q.say = { s, t: +p.say.t } }
+  if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 100); if (s && !LIGA.test(s)) q.say = { s, t: +p.say.t } }
   if (/^[a-z]{3,6},\d{1,14}$/.test(p.rx)) q.rx = p.rx; // danca, aceno, riso...
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (chefe) q.ch = 1; if (a?.nv || b.novo) q.nv = 1;
