@@ -227,6 +227,9 @@ async function ricos(st, id, b, r, chefe, ban, agora) {
   return { l: L.slice(0, 3).map(([i, q]) => [i, ...q.slice(0, 4)]), eu: i + 1, n: L.length, m: L.filter(q => q[1][3] >= 1e6).length };
 }
 export async function trata(st, b, agora = Date.now()) {
+  // falhas tecnicas dos telemoveis (sem nomes nem identificacao), para se poderem corrigir
+  if (b?.falhas) return resp({ falhas: Object.entries((await st.get('falhas', { type: 'json', consistency: 'strong' }))?.l || {}).map(([m, v]) => ({ m, ...v })).sort((x, y) => y.t - x.t) });
+  if (b?.err) { const l = (x, n) => String(x || '').replace(/https?:\S+/g, '').replace(/[^\p{L}\d .,:;()_'=<>\-/]/gu, '').slice(0, n), m = l(b.err, 160); if (m.length > 3) await muda(st, 'falhas', D => { const q = D.l[m] ??= { n: 0 }; q.n++; q.t = agora; q.a = l(b.a, 90); const k = Object.keys(D.l); if (k.length > 60) k.sort((x, y) => D.l[x].t - D.l[y].t).slice(0, 10).forEach(z => delete D.l[z]); return true }, () => ({ l: {} })); return resp({ ok: 1 }) }
   if (typeof b?.k != 'string' || !/^[0-9a-f]{32}$/.test(b.k)) return resp({ erro: 'chave' }, 400);
   const id = sha('jog:' + b.k).slice(0, 12), chefe = typeof b.ad == 'string' && sha('na-banda:' + b.ad.trim().toUpperCase()) == CHEFE;
   const tn = chefe && !!b.tn, vis = chefe && !tn; // modo teste do dono: os outros veem um jogador normal, e nada conta para tabelas
@@ -268,7 +271,7 @@ export async function trata(st, b, agora = Date.now()) {
   const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = tn ? await st.get('pontos', LE) : temP && (b.s || b.r || r.mp) ? await soma(st, id, { ...b.p, n: r.n || 'Jogador' }, agora) : null;
   if (r.jt?.length) await soma2(st, r.jt, agora);
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: vis ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
-  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, ...v } = E.on[k]; if (chefe) v.fz = fz || ''; sai.on.push({ id: k, ...v }) }
+  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, ...v } = E.on[k]; v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, chefe, E.ban, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, chefe, agora);
@@ -317,8 +320,9 @@ export default {
   async fetch(req, env) {
     if (new URL(req.url).pathname != '/api/banda') return new Response('Nao existe', { status: 404 });
     if (req.method == 'OPTIONS') return new Response(null, { status: 204, headers: cab });
-    if (req.method != 'POST') return resp({ banda: 'viva' });
-    const t = await req.text(); if (t.length > 6000) return resp({ erro: 'grande' }, 413);
+    const ver = req.method != 'POST';
+    if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
+    const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > 6000) return resp({ erro: 'grande' }, 413);
     try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/', { method: 'POST', body: t }) }
     catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
