@@ -255,6 +255,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
   if (b.g || b.dm) sai.ld = (await st.get('lid', LE))?.[id] || {};
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
+  else if (Number.isFinite(b.gv)) { const l = E.ge.slice(-12).filter(m => m.t > b.gv).map(({ c, ...m }) => m); if (l.length) sai.gv = l }
   if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
     let K = chefe ? await testa(st, id) : r.ms1 ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = K?.l || [];
