@@ -16,7 +16,7 @@ const cab = { 'access-control-allow-origin': '*', 'access-control-allow-headers'
 const resp = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: cab });
 const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi', 'jg']);
 // o que o gestor pode dar, sem ligar
-const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : ['en', 'cad', 'cid'].includes(o.t) ? { t: o.t } : null };
+const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : o.t == 'hab' && /^(ouro|ent|per|bol|iman|moed)$/.test(o.q) ? { t: 'hab', q: o.q } : ['en', 'cad', 'cid'].includes(o.t) ? { t: o.t } : null };
 
 // le, muda e grava; se alguem gravou no meio, tenta outra vez
 export async function muda(st, k, f, vazio) {
@@ -43,22 +43,22 @@ export function aplica(E, id, b, chefe, agora) {
   if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 100); if (s && !LIGA.test(s)) q.say = { s, t: +p.say.t } }
   if (/^[a-z]{3,6},\d{1,14}$/.test(p.rx)) q.rx = p.rx; // danca, aceno, riso...
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
-  if (chefe) q.ch = 1; if (a?.nv || b.novo) q.nv = 1;
+  if (chefe) q.ch = 1; else if (/^o?e?$/.test(p.hb) && p.hb) q.hb = p.hb; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
-  const igual = a && a.tr == q.tr && a.rx == q.rx && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch;
+  const igual = a && a.tr == q.tr && a.rx == q.rx && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
-  if (animaR(E, !a && !chefe ? q.n : '', !a, agora)) mudou = true;
+  if (animaR(E, !a && !chefe ? q.n : '', !a, agora, !a && q.hb?.includes('e') ? id : '')) mudou = true;
   const eu = E.on[id], mp = !a || a.tp != q.tp, ms1 = q.sc > (a?.sc || 0);
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
     const x = txt(m.x, m.k == 'carta' ? 300 : 140); if (x && LIGA.test(x)) { erros.push('proibido'); continue }
-    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0 }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
+    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0, ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
     if (m.k == 'queixa') { const pa = txt(m.para, 16); E.q.push({ de: id, dn: eu.n, id: pa, n: txt(m.n, 16), s: x, t: agora }); E.q = E.q.slice(-40); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
     if (chefe && m.k == 'perdoa') { E.ban = E.ban.filter(z => z != m.para); mudou = true; continue }
     if (m.k == 'carta') { // mensagem sem ligar: fica na caixa de quem recebe ate ser lida
-      if (!x || (eu.lc || []).includes(c)) continue; if (/^PRD#/.test(x)) continue; { const z = /^DIN#(.*)$/.exec(x); if (z && !(/^\d{4,7}#\w{1,12}$/.test(z[1]) && parseInt(z[1]) <= 1e6 && parseInt(z[1]) >= 1e3)) continue } eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
+      if (!x || (eu.lc || []).includes(c)) continue; if (/^PRD#/.test(x) || /^HA[BR]#/.test(x)) continue; { const z = /^DIN#(.*)$/.exec(x); if (z && !(/^\d{4,7}#\w{1,12}$/.test(z[1]) && parseInt(z[1]) <= 1e6 && parseInt(z[1]) >= 1e3)) continue } eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
     }
     if (m.k == 'lida' || m.k == 'estado' || chefe && (m.k == 'apagaest' || m.k == 'ordvid' && /^-?[a-z]{3,12}(,-?[a-z]{3,12}){0,19}$/.test(x))) { ex.push({ k: m.k, pa: txt(m.para, 16), x: x.slice(0, m.k == 'ordvid' ? 140 : 120), cr: num(m.cr, 0, 7) }); eu.r.push(agora); mudou = true; continue }
     if (b.dono && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
@@ -80,12 +80,15 @@ export function aplica(E, id, b, chefe, agora) {
 // o Na Banda (a conta do jogo) anima os comentarios da rua: da as boas-vindas a quem entra e uma dica ao fim de 3 minutos sem ninguem escrever
 const OLAS = ['Mekié {n}! A banda já estava a perguntar por si.', 'Olha quem chegou: {n}! Escondam o kumbu, pessoal.', '{n} entrou. Agora sim, a festa pode começar!', 'Mekié pessoal, como estão? {n} já está na rua.', 'Bem-vindos à banda! {n}, o candongueiro já ia sem si.', '{n} chegou! Quem é que paga a gasosa?', 'Tudo fixe, {n}? Cuidado com o Gatuno, ele hoje acordou cedo.', 'Atenção, atenção: {n} pisou a rua. Os buracos que se cuidem!', 'Boas, {n}! A Avó disse para comer antes de sair.', '{n} na área! Quem deve dinheiro pode começar a correr.', 'Mekié {n}, trouxe pão ou veio só ver o mambo?', 'Chegou {n}! O Kota Neto já está a preparar uma história comprida.', '{n}, entre, entre! Só não pise a banca da zungueira.', 'Como estão, família? {n} acabou de chegar e já quer mandar.'],
   DICAS = ['Isto está mais calado que o vizinho que nos deve dinheiro. Escrevam alguma coisa!', 'Dica: toque no nome de alguém, à direita, e corra até lá.', 'Dica: a caixa-surpresa não espera por ninguém. Vejam o 🎁 à direita e corram!', 'Dica: toque em Comentar e escolha um emoji. O seu boneco também dança!', 'Quem ficar calado paga o almoço. Eu já falei.', 'Dica: no botão Visão, pode ver a rua de longe, de perto ou de cima.', 'Dica: no botão Ir, escolhe o sítio e vai logo para lá. Nem precisa de candongueiro.', 'De que terra é a malta que está aqui? Escrevam!', 'Dica: dinheiro no bolso, o Gatuno leva. Guardem no banco!', 'Quem já apanhou o Capuchinho Vermelho? Contem lá, mas baixinho.', 'Dica: chegue perto de um jogador e diga olá. Ninguém morde. Quase ninguém.', 'Vi um buraco na estrada tão grande que já tem número de porta.', 'Dica: joguem juntos! Toque em Jogar com, e escolham boleia, corrida ou missão.', 'Funge ou arroz? Respondam com cuidado, a Avó está a ler.', 'Dica: ajude quem tem 🙋🏾 na rua. Ganha dinheiro e um obrigado.', 'O Kota Neto ia ligar, mas eu disse-lhe que estavam ocupados. De nada.', 'Dica: o jogo está bom? Convide um amigo e tragam mais gente para a rua.', 'Quem é que hoje manda aqui na rua? Escrevam o nome!', 'Dica: há um desafio novo todos os dias, no Menu. Quem é que bate o melhor tempo?', 'Semba, kizomba ou kuduro? Vale um passo de dança de cada um.'];
-export function animaR(E, nome, entrou, agora) {
-  const B = E.bot ??= { o: 0, d: 0 }, u = E.ge.at(-1)?.t || 0, m = E.ge.filter(z => z.id == 'banda').at(-1)?.t || 0; let s = '';
-  if (entrou && agora - m > 9e4) { const n = nome && !PROIB.test(nome) && !RESERV.test(nome) && !LIGA.test(nome) ? nome : 'malta'; s = OLAS[B.o++ % OLAS.length].replace('{n}', n == 'malta' ? n : '@' + n); s = s[0].toUpperCase() + s.slice(1) }
+const ALAS = ['Abram alas! {n} acaba de chegar à banda!', 'Parem tudo! {n} entrou na rua. Palmas, pessoal!', 'Tapete vermelho na rua! Chegou {n}!', 'Atenção banda: {n} está entre nós. Que entrada!'];
+export function animaR(E, nome, entrou, agora, vip) {
+  const B = E.bot ??= { o: 0, d: 0 }, u = E.ge.at(-1)?.t || 0, m = E.ge.filter(z => z.id == 'banda').at(-1)?.t || 0; let s = '', g = 0;
+  const V = B.v ??= {}; for (const k in V) if (agora - V[k] > 6e5) delete V[k];
+  if (vip && !V[vip] && nome && !PROIB.test(nome) && !RESERV.test(nome) && !LIGA.test(nome)) { V[vip] = agora; g = 1; s = ALAS[B.o++ % ALAS.length].replace('{n}', '@' + nome) }
+  else if (entrou && agora - m > 9e4) { const n = nome && !PROIB.test(nome) && !RESERV.test(nome) && !LIGA.test(nome) ? nome : 'malta'; s = OLAS[B.o++ % OLAS.length].replace('{n}', n == 'malta' ? n : '@' + n); s = s[0].toUpperCase() + s.slice(1) }
   else if (!entrou && u && agora - u > 18e4) s = DICAS[B.d++ % DICAS.length];
   if (!s) return false;
-  E.ge.push({ id: 'banda', c: 'b' + agora, n: 'Na Banda', b: '', s, t: Math.max(agora, u + 1), ch: 1 }); const v = E.ge.filter(z => z.id == 'banda'); if (v.length > 5) E.ge = E.ge.filter(z => z != v[0]); E.ge = E.ge.slice(-50); return true;
+  E.ge.push({ id: 'banda', c: 'b' + agora, n: 'Na Banda', b: '', s, t: Math.max(agora, u + 1), ch: 1, ...(g ? { g: 1 } : {}) }); const v = E.ge.filter(z => z.id == 'banda'); if (v.length > 5) E.ge = E.ge.filter(z => z != v[0]); E.ge = E.ge.slice(-50); return true;
 }
 
 const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE = { type: 'json', consistency: 'strong' };
@@ -208,6 +211,13 @@ async function surpresa(st, id, b, r, chefe, agora) {
   const { d: D } = await muda(st, 'surp', D => { const m = D.s != s; if (m) { D.s = s; D.l = [] } if (vale && D.l.length < 300 && !D.l.some(q => q[0] == id)) { D.l.push([id, r.n]); novo = 1 } return m && D.l.length > 0 || !!novo }, () => ({ s: 0, l: [] }));
   if (novo) await soma2(st, ['x'], agora); const l = D?.s == s ? D.l : []; return [s, l.length, l[0]?.[1] || '', l.findIndex(q => q[0] == id) + 1];
 }
+// QUEM JOGA MAIS: minutos por dia, em media, nos ultimos 7 dias. O dono do jogo nunca entra
+async function horas(st, id, b, r, chefe, ban, agora) {
+  const h = dia(agora), lim = dia(agora - 6 * DIA), soma = q => Object.entries(q.d).reduce((a, [k, v]) => k >= lim ? a + v : a, 0);
+  const { d: D } = await muda(st, 'horas', D => { D.i ??= agora; const a = D.l[id]; if (!b.hj || chefe || a && agora - a.u < 9e4) return false; const d = {}; for (const k in a?.d || {}) if (k >= lim) d[k] = a.d[k]; d[h] = Math.min(1440, (d[h] || 0) + 2); D.l[id] = { n: r.n, b: r.b, pp: r.pp, u: agora, d }; const ks = Object.keys(D.l); if (ks.length > 3000) ks.sort((x, y) => D.l[x].u - D.l[y].u).slice(0, 300).forEach(k => delete D.l[k]); return true }, () => ({ l: {} }));
+  const nd = Math.min(7, Math.floor((agora - (D?.i || agora)) / DIA) + 1), L = Object.entries(D?.l || {}).filter(([i]) => !ban.includes(i)).map(([i, q]) => [i, q.n, q.b, q.pp, soma(q)]).filter(q => q[4] >= 60).sort((x, y) => y[4] - x[4]);
+  return { l: L.slice(0, 3).map(q => [...q.slice(0, 4), Math.round(q[4] / nd)]), eu: L.findIndex(q => q[0] == id) + 1 };
+}
 // OS MILIONARIOS: os tres mais ricos do jogo. O dono do jogo nunca entra
 async function ricos(st, id, b, r, chefe, ban, agora) {
   const v = Math.floor(Number(b.p?.rq)), vale = !chefe && Number.isFinite(v) && v >= 0 && v <= 1e12;
@@ -237,7 +247,7 @@ export async function trata(st, b, agora = Date.now()) {
     const rf = (await st.get('livro', LE))?.[id]?.rf; if (rf) await muda(st, 'cv:' + rf, C => { const q = C.l.find(q => q[0] == id); if (q) q[1] = 'Jogador'; return !!q }, () => ({ l: [] }));
     await muda(st, 'cv:' + id, C => C.l.length ? (C.l = [], true) : false, () => ({ l: [] }));
     await muda(st, 'livro', L => L[id] ? delete L[id] : false, () => ({}));
-    await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null));
+    await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null)); await muda(st, 'horas', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} }));
     await muda(st, 'assa', D => { let m = false; if (D.s?.[id]) { delete D.s[id]; m = true } for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
     await muda(st, 'rec', D => D[id] ? delete D[id] : false, () => ({})); await muda(st, 'lid', D => D[id] ? delete D[id] : false, () => ({}));
     await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} }));
@@ -262,6 +272,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, chefe, E.ban, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, chefe, agora);
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, chefe, E.ban, agora);
+  if (!b.sair && !r.cheio && (b.s || b.r || b.hj)) sai.hr = await horas(st, id, b, r, chefe, E.ban, agora);
   if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
   if (r.cheio) sai.cheio = 1;
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
