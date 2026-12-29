@@ -58,11 +58,11 @@ export function aplica(E, id, b, chefe, agora) {
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
     if (chefe && m.k == 'perdoa') { E.ban = E.ban.filter(z => z != m.para); mudou = true; continue }
     if (m.k == 'carta') { // mensagem sem ligar: fica na caixa de quem recebe ate ser lida
-      if (!x || (eu.lc || []).includes(c)) continue; eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
+      if (!x || (eu.lc || []).includes(c)) continue; if (/^PRD#/.test(x)) continue; { const z = /^DIN#(.*)$/.exec(x); if (z && !(/^\d{4,7}#\w{1,12}$/.test(z[1]) && parseInt(z[1]) <= 1e6 && parseInt(z[1]) >= 1e3)) continue } eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
     }
     if (m.k == 'lida' || m.k == 'estado' || chefe && (m.k == 'apagaest' || m.k == 'ordvid' && /^-?[a-z]{3,12}(,-?[a-z]{3,12}){0,19}$/.test(x))) { ex.push({ k: m.k, pa: txt(m.para, 16), x: x.slice(0, m.k == 'ordvid' ? 140 : 120), cr: num(m.cr, 0, 7) }); eu.r.push(agora); mudou = true; continue }
-    if (chefe && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
-      const o = prenda(m.o), pa = txt(m.para, 16), L = pa == 'todos' ? Object.keys(E.on).filter(z => z != id) : E.on[pa] && pa != id ? [pa] : []; if (!o) continue; if (!L.length) { erros.push('offline'); continue }
+    if (b.dono && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
+      const o = prenda(m.o), pa = txt(m.para, 16), L = pa == 'todos' ? Object.keys(E.on).filter(z => z != id) : E.on[pa] && pa != id ? [pa] : []; if (!o) continue; if (!L.length) { if (pa == 'todos' || pa == id || !/^[0-9a-f]{12}$/.test(pa) || (eu.lc || []).includes(c)) { erros.push('offline'); continue } eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa, x: 'PRD#' + JSON.stringify(o), c, g: 1 }); eu.r.push(agora); mudou = true; continue }
       for (const z of L) E.ms.push({ i: ++E.seq, c, de: id, para: z, k: 'prenda', x: '', n: eu.n, b: eu.b, t: agora, ch: 1, o });
       if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true; continue
     }
@@ -97,7 +97,7 @@ async function entrega(st, de, r, chefe, agora) {
     let i = 0, cheia = false; const velhas = [];
     await muda(st, 'caixa', X => { X.seq = i = Math.max(X.seq + 1, agora); X.d[m.pa] = agora; for (const k in X.d) if (agora - X.d[k] > 14 * DIA) { velhas.push(k); delete X.d[k] } return true }, () => ({ seq: 0, d: {} }));
     for (const k of velhas) await muda(st, 'c:' + k, C => { C.l = []; return true }, () => ({ l: [] }));
-    await muda(st, 'c:' + m.pa, C => { if (C.l.length >= (m.pa == 'gestor' ? 400 : 100) || !chefe && C.l.filter(z => z.de == de).length >= 20) { cheia = true; return false } C.l.push({ i, de, n: r.n, b: r.b, pp: r.pp, x: m.x, t: agora, ...(chefe ? { ch: 1 } : {}) }); return true }, () => ({ l: [] }));
+    await muda(st, 'c:' + m.pa, C => { if (C.l.length >= (m.pa == 'gestor' ? 400 : 100) || !chefe && C.l.filter(z => z.de == de).length >= 20) { cheia = true; return false } C.l.push({ i, de, n: r.n, b: r.b, pp: r.pp, x: m.x, t: agora, ...(chefe || m.g ? { ch: 1 } : {}) }); return true }, () => ({ l: [] }));
     if (cheia) r.erros.push('cheia');
   }
 }
@@ -247,7 +247,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'estado', E => { delete E.on[id]; E.ge = E.ge.filter(z => z.id != id); E.ms = E.ms.filter(m => m.de != id && m.para != id); return true }, vazio);
     return resp({ id, apagado: 1 });
   }
-  let r = {}; const { d: E, ok } = await muda(st, 'estado', E => { r = aplica(E, id, { ...b, novo }, vis, agora); return r.mudou }, vazio);
+  let r = {}; const { d: E, ok } = await muda(st, 'estado', E => { r = aplica(E, id, { ...b, novo, dono: chefe }, vis, agora); return r.mudou }, vazio);
   if (!ok) return resp({ id, tenta: 1 });
   if (r.ban) return resp({ id, ban: 1 });
   if (r.ca?.length) await entrega(st, id, r, vis, agora);
