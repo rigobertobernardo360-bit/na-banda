@@ -49,7 +49,7 @@ export function aplica(E, id, b, chefe, agora) {
   if (/^[a-z]{2,9}$/.test(p.fz)) q.fz = p.fz; // o que esta a fazer: so o dono do jogo recebe
   if (/^([0-9a-f]{12}|gestor)$/.test(p.ty)) q.ty = p.ty; // a escrever a quem: so essa pessoa o sabe
   if (p.bg === 1) q.bg = 1; if (p.nu === 1) q.nu = 1; // vendeu a roupa: anda de fralda
-  if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e13) } // disse que esta livre para namorar; o dinheiro so ve quem tambem disse
+  if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e300) } // disse que esta livre para namorar; o dinheiro so ve quem tambem disse
   if (chefe) q.ch = 1; else if (/^o?e?$/.test(p.hb) && p.hb) q.hb = p.hb; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
   const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.ty == q.ty && a.nq == q.nq && a.nu == q.nu && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
@@ -293,7 +293,7 @@ async function horas(st, id, b, r, chefe, ban, agora) {
 }
 // OS MILIONARIOS: os tres mais ricos do jogo. O dono do jogo nunca entra
 async function ricos(st, id, b, r, chefe, ban, agora) {
-  const v = Math.floor(Number(b.p?.rq)), vale = !chefe && Number.isFinite(v) && v >= 0 && v <= 1e12;
+  const v = Math.floor(Number(b.p?.rq)), vale = !chefe && Number.isFinite(v) && v >= 0 && v <= 1e300; // sem limite: o dinheiro pode crescer a vontade
   const { d: D } = await muda(st, 'ricos', D => { const a = D.l[id]; if (chefe) return a && !b.tn ? delete D.l[id] : false; if (!vale || a && a[3] == v && a[0] == r.n && a[1] == r.b && a[2] == r.pp && agora - a[4] < DIA) return false; D.l[id] = [r.n, r.b, r.pp, v, agora]; const k = Object.keys(D.l); if (k.length > 3000) k.sort((x, y) => D.l[x][3] - D.l[y][3]).slice(0, 300).forEach(z => z != id && delete D.l[z]); return true }, () => ({ l: {} }));
   const L = Object.entries(D?.l || {}).filter(([i, q]) => !ban.includes(i) && agora - q[4] < 30 * DIA).sort((x, y) => y[1][3] - x[1][3]), i = L.findIndex(q => q[0] == id);
   return { l: L.slice(0, 3).map(([i, q]) => [i, ...q.slice(0, 4)]), eu: i + 1, n: L.length, m: L.filter(q => q[1][3] >= 1e6).length };
