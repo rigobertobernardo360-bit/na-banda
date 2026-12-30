@@ -633,7 +633,8 @@ export default {
     const ver = req.method != 'POST';
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
     const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > (t.startsWith('{"cp":') ? 51e4 : 14000)) return resp({ erro: 'grande' }, 413);
-    try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/', { method: 'POST', body: t }) }
+    const cop = /^\{"c[pr]":"([0-9a-f])/.exec(t); // as copias dos jogos vivem a parte da rua
+    try { return await env.BANDA.get(env.BANDA.idFromName(cop ? 'copias-' + cop[1] : 'luanda')).fetch('https://banda/', { method: 'POST', body: t }) }
     catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
 };
