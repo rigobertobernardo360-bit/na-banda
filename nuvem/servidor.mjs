@@ -48,10 +48,11 @@ export function aplica(E, id, b, chefe, agora) {
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (/^[a-z]{2,9}$/.test(p.fz)) q.fz = p.fz; // o que esta a fazer: so o dono do jogo recebe
   if (/^([0-9a-f]{12}|gestor)$/.test(p.ty)) q.ty = p.ty; // a escrever a quem: so essa pessoa o sabe
+  if (p.nu === 1) q.nu = 1; // vendeu a roupa: anda de fralda
   if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e13) } // disse que esta livre para namorar; o dinheiro so ve quem tambem disse
   if (chefe) q.ch = 1; else if (/^o?e?$/.test(p.hb) && p.hb) q.hb = p.hb; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
-  const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.ty == q.ty && a.nq == q.nq && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
+  const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.ty == q.ty && a.nq == q.nq && a.nu == q.nu && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
   if (animaR(E, !a && !chefe ? q.n : '', !a, agora, !a && q.hb?.includes('e') ? id : '')) mudou = true;
   const eu = E.on[id], mp = !a || a.tp != q.tp, ms1 = q.sc > (a?.sc || 0);
@@ -303,6 +304,43 @@ async function devolve(st, id, b, chefe, E, LV, agora) {
   await muda(st, 'devol', D => { v = 0; if (D.n[id]) { v = D.n[id][0]; return false } if (D.u[a]) return false; D.u[a] = id; D.n[id] = [v = q[3], a, agora]; return true }, () => ({ n: {}, u: {} }));
   if (v) await muda(st, 'ricos', D => D.l[a] ? delete D.l[a] : false, () => ({ l: {} })); return v;
 }
+// ======== MERCADO: os jogadores vendem uns aos outros casas, carros, negocio e roupa. Quem vende recebe; quem compra leva. Cada venda so acontece uma vez
+const MKT = { casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
+const mkLimpa = (D, agora) => { for (const i in D.l) { const z = D.l[i]; if (z.vd ? agora - z.vd.t > 90 * DIA : agora - z.d > MKD) delete D.l[i]; else if (z.rs && agora - z.rs.t > DIA) { z.of = z.of.filter(o => o.id != z.rs.id); z.rs = 0 } } };
+// o que mudou para esta pessoa: serve de aviso
+const mkSinal = (D, id) => { let s = ''; for (const i in D?.l || {}) { const z = D.l[i]; if (z.vd) { if (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s) s += 'v' + i } else if (z.de == id) s += z.of.filter(o => !o.st).map(o => 'o' + i + o.id.slice(0, 4) + o.v).join(''); else { const o = z.of.find(o => o.id == id); if (o?.st) s += 'r' + i + o.st + (o.cv || '') } } return s ? sha(s).slice(0, 8) : '' };
+const mkVer = (D, id, ban, agora) => ({
+  l: Object.entries(D.l).filter(([, z]) => !z.vd && !ban.includes(z.de) && agora - z.d < MKD).sort((x, y) => y[1].d - x[1].d).slice(0, 300).map(([i, z]) => { const o = z.of.find(o => o.id == id); return { i, de: z.de, n: z.n, b: z.b, pp: z.pp, t: z.t, q: z.q, c: z.c, v: z.v, h: agora - z.d, no: z.of.filter(o => o.st != 2).length, ...(z.rs ? { rs: z.rs.id == id ? 1 : 2, rv: z.rs.id == id || z.de == id ? z.rs.v : 0 } : {}), ...(o ? { mo: { v: o.v, st: o.st, cv: o.cv || 0 } } : {}), ...(z.de == id ? { eu: 1, of: z.of.map(o => ({ id: o.id, n: o.n, pp: o.pp, v: o.v, st: o.st, cv: o.cv || 0 })) } : {}) } }),
+  e: Object.entries(D.l).filter(([, z]) => z.vd && (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s)).map(([i, z]) => ({ i, k: z.vd.id == id ? 'c' : 'v', t: z.t, q: z.q, c: z.c, v: z.vd.v, n: z.vd.id == id ? z.n : z.vd.n })) });
+async function merc(st, id, m, eu, ban, agora) {
+  const a = String(m?.a || ''), i = txt(m?.i, 10), v = num(m?.v, 0, 1e10), nome = !eu?.n || PROIB.test(eu.n) || RESERV.test(eu.n) ? 'Jogador' : eu.n, b = BAIRROS.includes(eu?.b) ? eu.b : '', pp = /^[a-z]{1,3}\d?$/.test(eu?.pp) ? eu.pp : 'eu';
+  let r = 'nao', av = '';
+  if (a == 'lista') r = 'ok'; else await muda(st, 'merc', D => {
+    r = 'nao'; av = ''; mkLimpa(D, agora);
+    if (a == 'por') {
+      const t = txt(m.t, 5), q = String(m.q ?? '').slice(0, 20); if (!MKT[t]?.test(q) || v < 1000) return false; const M = Object.values(D.l).filter(z => z.de == id && !z.vd), j = Object.keys(D.l).find(k => D.l[k].de == id && !D.l[k].vd && D.l[k].t == t && D.l[k].q == q);
+      if (j) { r = 'ja'; return false } if (M.length >= 12 || Object.keys(D.l).length >= 1500) { r = 'cheio'; return false }
+      D.q++; D.l['k' + D.q.toString(36)] = { de: id, n: nome, b, pp, t, q, c: /^m?#[0-9a-f]{6}$/i.test(m.c) ? m.c : '', v, d: agora, of: [], rs: 0 }; r = 'ok'; if (!M.some(z => agora - z.d < 6e5)) av = 'por'; return true;
+    }
+    const z = Object.hasOwn(D.l, i) ? D.l[i] : null; if (!z) { r = 'foi'; return false }
+    if (a == 'ok') { if (!z.vd) return false; if (z.vd.id == id) z.vd.a = 1; else if (z.de == id) z.vd.s = 1; else return false; if (z.vd.a && z.vd.s) delete D.l[i]; r = 'ok'; return true }
+    if (a == 'compra' && z.vd) { r = z.vd.id == id ? 'ok' : 'foi'; return false }
+    if (z.vd) { r = 'foi'; return false }
+    if (z.de == id) {
+      if (a == 'tira') { delete D.l[i]; r = 'ok'; return true }
+      if (a == 'preco' && v >= 1000) { z.v = v; r = 'ok'; return true }
+      if (a == 'resp') { const o = z.of.find(o => o.id == txt(m.id, 12)); if (!o) { r = 'foi'; return false } if (m.r == 1) { if (z.rs && z.rs.id != o.id) { r = 'res'; return false } o.st = 1; z.rs = { id: o.id, v: o.v, t: agora } } else if (m.r == 2) { o.st = 2; if (z.rs?.id == o.id) z.rs = 0 } else if (m.r == 3 && v >= 1000) { o.st = 3; o.cv = v } else return false; r = 'ok'; return true }
+      return false;
+    }
+    if (ban.includes(z.de)) { r = 'foi'; return false }
+    if (a == 'oferta' && v >= 1000) { if (z.rs) { r = 'res'; return false } z.of = z.of.filter(o => o.id != id); if (z.of.length >= 25) { r = 'cheio'; return false } z.of.push({ id, n: nome, pp, v, st: 0 }); r = 'ok'; return true }
+    if (a == 'compra') { if (z.rs && z.rs.id != id) { r = 'res'; return false } const o = z.of.find(o => o.id == id), p = z.rs ? z.rs.v : o?.st == 3 ? Math.min(o.cv, z.v) : z.v; if (v != p) { r = 'preco'; return false } z.vd = { id, n: nome, v: p, t: agora, a: 0, s: 0 }; z.of = []; z.rs = 0; r = 'ok'; return true }
+    return false;
+  }, mk0);
+  const D = await st.get('merc', LE) || mk0();
+  if (av) { const n = { casa: 'uma casa', car: 'um carro', lux: 'um carro de luxo', neg: 'o negócio', roupa: 'a roupa do corpo' }[m.t]; await muda(st, 'estado', E => { E.ge.push({ id: 'banda', c: 'm' + agora, n: 'Na Banda', b: '', s: nome + ' pôs ' + n + ' à venda no Mercado. Vejam no Menu!', t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1 }); E.ge = E.ge.slice(-50); return true }, () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 })) }
+  return { id, r, ...mkVer(D, id, ban, agora), sn: mkSinal(D, id) };
+}
 // a pedido do dono: os 100 milhoes que o MB (Kilamba) perdeu do esconderijo. Uma so vez, so para quem ja jogava antes desta hora
 async function mbDeu(st, id, eu, agora) {
   if (agora > Date.UTC(2027, 0, 14) || !eu || eu.p0 > Date.UTC(2026, 11, 30, 11, 40) || !/^mb$/i.test(String(eu.n || '').trim()) || eu.b != 'Kilamba') return;
@@ -321,6 +359,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.s && !tn) { // primeira ligacao desta sessao: anota no livro de entradas
     await muda(st, 'livro', L => { const z = L[id]; fresco = !z; novo = !z || agora - z.p0 < 12 * 3600e3; L[id] = { ...(z?.pf ? { pf: z.pf } : {}), ...(z?.rf ? { rf: z.rf } : {}), n: txt(b.p?.n, 16), b: txt(b.p?.b, 24), pp: txt(b.p?.pp, 3), p0: z?.p0 || agora, p1: agora, v: (z?.v || 0) + 1 }; const ks = Object.keys(L); if (ks.length > 3000) ks.sort((x, y) => L[x].p1 - L[y].p1).slice(0, 300).forEach(k => delete L[k]); return true }, () => ({}));
   }
+  if (b.mc && typeof b.mc == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], e: [], sn: '' }); return resp(await merc(st, id, b.mc, eu, ban, agora)) }
   // convites: quem entrou pelo link de um amigo. So conta quem nunca jogou, e depois de dois minutos no jogo
   let cvR = 0; const cv = typeof b.cv == 'string' && /^[0-9a-f]{12}$/.test(b.cv) && b.cv != id ? b.cv : '';
   if (cv) {
@@ -338,6 +377,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'assa', D => { let m = false; if (D.s?.[id]) { delete D.s[id]; m = true } for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
     await muda(st, 'rec', D => D[id] ? delete D[id] : false, () => ({})); await muda(st, 'lid', D => D[id] ? delete D[id] : false, () => ({}));
     await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} }));
+    await muda(st, 'merc', D => { let m = false; for (const i in D.l) { const z = D.l[i]; if (z.de == id && !z.vd) { delete D.l[i]; m = true } else { if (z.de == id && z.vd) { z.vd.s = 1; z.n = 'Jogador'; m = true } if (z.vd?.id == id) { z.vd.a = 1; z.vd.n = 'Jogador'; m = true } if (z.of.some(o => o.id == id)) { z.of = z.of.filter(o => o.id != id); m = true } if (z.rs?.id == id) z.rs = 0; if (z.vd?.a && z.vd.s) delete D.l[i] } } return m }, mk0);
     await muda(st, 'surp', D => { const q = D.l.find(q => q[0] == id); if (q) q[1] = 'Jogador'; return !!q }, () => ({ s: 0, l: [] }));
     await muda(st, 'desa', D => { const a = D.ant?.l.find(q => q[0] == id); if (a) { a[0] = ''; a[1] = 'Jogador'; a[2] = ''; a[3] = 'eu' } if (D.gi == id) D.g = D.gi = ''; return D.l[id] ? delete D.l[id] : !!a }, d0);
     const gA = [], gF = []; await muda(st, 'grp', D => { let m = false; for (const k in D) if (D[k].m.includes(id)) { m = true; gA.push(k); D[k].m = D[k].m.filter(q => q != id); if (D[k].e) delete D[k].e[id]; if (!D[k].m.length) { delete D[k]; gF.push(k) } else if (D[k].d == id) D[k].d = D[k].m[0] } return m }, () => ({}));
@@ -364,6 +404,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
+  if (!b.sair) { const D = await st.get('merc', LE), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n }
   if (!b.sair && !chefe && !E.ban.includes(id)) await mbDeu(st, id, LV[id], agora);
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
