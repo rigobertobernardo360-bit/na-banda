@@ -44,7 +44,7 @@ export function aplica(E, id, b, chefe, agora) {
   if (/^[a-z]{3,6},\d{1,14}$/.test(p.rx)) q.rx = p.rx; // danca, aceno, riso...
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (/^[a-z]{2,9}$/.test(p.fz)) q.fz = p.fz; // o que esta a fazer: so o dono do jogo recebe
-  if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e13) } // quer namorar (so ve quem tambem quer)
+  if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e13) } // disse que esta livre para namorar; o dinheiro so ve quem tambem disse
   if (chefe) q.ch = 1; else if (/^o?e?$/.test(p.hb) && p.hb) q.hb = p.hb; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
   const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.nq == q.nq && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
@@ -170,7 +170,7 @@ async function testa(st, id) {
 // a estrela de cada terra: quem mais pontos lhe deu
 function estrelas(l) { const o = {}; for (const [i, z] of Object.entries(l)) { const g = z.g ?? z.wp; if (g > 0 && g > (o[z.b]?.[2] || 0)) o[z.b] = [i, z.n, g] } return o }
 // o selo azul: quem tem pelo menos 3 vezes a media de pontos (minimo 300), no maximo 40 pessoas. av = media, vm = pontos precisos
-export function selos(l) { const L = Object.entries(l).filter(([, z]) => z.wp > 0).sort((x, y) => y[1].wp - x[1].wp), av = L.length ? Math.round(L.reduce((s, [, z]) => s + z.wp, 0) / L.length) : 0, vm = Math.max(300, Math.min(av * 3, L.length >= 10 ? L[9][1].wp : 1 / 0), L[39]?.[1].wp || 0); // 3 vezes a media, ou os 10 com mais pontos return { vf: L.length < 5 ? [] : L.filter(([, z]) => z.wp >= vm).slice(0, 40).map(([i]) => i), av, vm } }
+export function selos(l) { const L = Object.entries(l).filter(([, z]) => z.wp > 0).sort((x, y) => y[1].wp - x[1].wp), av = L.length ? Math.round(L.reduce((s, [, z]) => s + z.wp, 0) / L.length) : 0, vm = Math.max(300, Math.min(av * 3, L.length >= 10 ? L[9][1].wp : 1 / 0), L[39]?.[1].wp || 0); /* 3 vezes a media, ou os 10 com mais pontos */ return { vf: L.length < 5 ? [] : L.filter(([, z]) => z.wp >= vm).slice(0, 40).map(([i]) => i), av, vm } }
 async function regista(st, id, f) {
   if (/^[a-z]{2,8}$/.test(f.pf)) await muda(st, 'livro', L => !L[id] || L[id].pf == f.pf ? false : (L[id].pf = f.pf, true), () => ({}));
   const A = (Array.isArray(f.at) ? f.at : []).slice(0, 40).filter(q => Array.isArray(q) && /^[a-z0-9]{2,12}$/.test(q[0])); if (!A.length) return;
@@ -273,9 +273,8 @@ export async function trata(st, b, agora = Date.now()) {
   const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = tn ? await st.get('pontos', LE) : temP && (b.s || b.r || r.mp) ? await soma(st, id, { ...b.p, n: r.n || 'Jogador' }, agora) : null;
   if (r.jt?.length) await soma2(st, r.jt, agora);
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: vis ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
-  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ...v } = E.on[k]; if (nq && E.on[id]?.nq) { v.nq = 1; v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
+  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ...v } = E.on[k]; if (nq) { v.nq = 1; if (E.on[id]?.nq) v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
   if (E.sv?.length) sai.sv = E.sv; // selos entregues pelo dono
-  sai.qm = Object.entries(E.on).filter(([k, q]) => k != id && q.nq && q.pp?.[0] == 'm').length; // meninas que querem namorar (so o numero)
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, chefe, E.ban, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, chefe, agora);
