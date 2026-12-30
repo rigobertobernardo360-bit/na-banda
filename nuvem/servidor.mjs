@@ -48,7 +48,7 @@ export function aplica(E, id, b, chefe, agora) {
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (/^[a-z]{2,9}$/.test(p.fz)) q.fz = p.fz; // o que esta a fazer: so o dono do jogo recebe
   if (/^([0-9a-f]{12}|gestor)$/.test(p.ty)) q.ty = p.ty; // a escrever a quem: so essa pessoa o sabe
-  if (p.nu === 1) q.nu = 1; // vendeu a roupa: anda de fralda
+  if (p.bg === 1) q.bg = 1; if (p.nu === 1) q.nu = 1; // vendeu a roupa: anda de fralda
   if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e13) } // disse que esta livre para namorar; o dinheiro so ve quem tambem disse
   if (chefe) q.ch = 1; else if (/^o?e?$/.test(p.hb) && p.hb) q.hb = p.hb; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
@@ -62,7 +62,7 @@ export function aplica(E, id, b, chefe, agora) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
     const x = txt(m.x, m.k == 'carta' ? 700 : 140); if (x && !b.dono && LIGA.test(x)) { erros.push('proibido'); continue }
-    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0, ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
+    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0, ...(E.on[id]?.pa && E.on[id].pa != 'ao' ? { pa: E.on[id].pa } : {}), ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
     if (m.k == 'queixa') { const pa = txt(m.para, 16); E.q.push({ de: id, dn: eu.n, id: pa, n: txt(m.n, 16), s: x, t: agora }); E.q = E.q.slice(-40); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
     if (chefe && m.k == 'perdoa') { E.ban = E.ban.filter(z => z != m.para); mudou = true; continue }
@@ -314,9 +314,9 @@ async function devolve(st, id, b, chefe, E, LV, agora) {
 const MKT = { casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, hab: /^(ouro|ent|per|bol|iman|moed)$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
 const mkLimpa = (D, agora) => { for (const i in D.l) { const z = D.l[i]; if (z.vd ? agora - z.vd.t > 90 * DIA : agora - z.d > MKD) delete D.l[i]; else if (z.rs && agora - z.rs.t > DIA) { z.of = z.of.filter(o => o.id != z.rs.id); z.rs = 0 } } };
 // o que mudou para esta pessoa: serve de aviso
-const mkSinal = (D, id) => { let s = ''; for (const i in D?.l || {}) { const z = D.l[i]; if (z.vd) { if (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s) s += 'v' + i } else if (z.de == id) s += z.of.filter(o => !o.st).map(o => 'o' + i + o.id.slice(0, 4) + o.v).join(''); else { const o = z.of.find(o => o.id == id); if (o?.st) s += 'r' + i + o.st + (o.cv || '') } } return s ? sha(s).slice(0, 8) : '' };
-const mkVer = (D, id, ban, agora) => ({
-  l: Object.entries(D.l).filter(([, z]) => !z.vd && !ban.includes(z.de) && agora - z.d < MKD).sort((x, y) => y[1].d - x[1].d).slice(0, 300).map(([i, z]) => { const o = z.of.find(o => o.id == id); return { i, de: z.de, n: z.n, b: z.b, pp: z.pp, t: z.t, q: z.q, c: z.c, v: z.v, h: agora - z.d, no: z.of.filter(o => o.st != 2).length, ...(z.rs ? { rs: z.rs.id == id ? 1 : 2, rv: z.rs.id == id || z.de == id ? z.rs.v : 0 } : {}), ...(o ? { mo: { v: o.v, st: o.st, cv: o.cv || 0 } } : {}), ...(z.de == id ? { eu: 1, of: z.of.map(o => ({ id: o.id, n: o.n, pp: o.pp, v: o.v, st: o.st, cv: o.cv || 0 })) } : {}) } }),
+const mkSinal = (D, id) => { let s = ''; for (const i in D?.l || {}) { const z = D.l[i]; if (z.vd) { if (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s) s += 'v' + i } else if (z.de == id) s += z.of.filter(o => !o.st).map(o => 'o' + i + o.id.slice(0, 4) + o.v).join('') + (z.cm?.some(c => c.id != id) ? 'c' + z.cm.findLast(c => c.id != id).t : ''); else { const o = z.of.find(o => o.id == id); if (o?.st) s += 'r' + i + o.st + (o.cv || ''); if (z.cm?.some(c => c.id == id)) { const c = z.cm.findLast(c => c.id == z.de); if (c) s += 'c' + c.t } } } return s ? sha(s).slice(0, 8) : '' };
+const mkVer = (D, id, ban, agora, qi) => ({
+  l: Object.entries(D.l).filter(([, z]) => !z.vd && !ban.includes(z.de) && agora - z.d < MKD).sort((x, y) => y[1].d - x[1].d).slice(0, 300).map(([i, z]) => { const o = z.of.find(o => o.id == id); return { i, de: z.de, n: z.n, b: z.b, pp: z.pp, t: z.t, q: z.q, c: z.c, v: z.v, h: agora - z.d, no: z.of.filter(o => o.st != 2).length, ...(z.cm?.length ? { nc: z.cm.length } : {}), ...(z.cm?.length && (z.de == id || i == qi || z.cm.some(c => c.id == id)) ? { cm: z.cm.filter(c => !ban.includes(c.id)) } : {}), ...(z.rs ? { rs: z.rs.id == id ? 1 : 2, rv: z.rs.id == id || z.de == id ? z.rs.v : 0 } : {}), ...(o ? { mo: { v: o.v, st: o.st, cv: o.cv || 0 } } : {}), ...(z.de == id ? { eu: 1, of: z.of.map(o => ({ id: o.id, n: o.n, pp: o.pp, v: o.v, st: o.st, cv: o.cv || 0 })) } : {}) } }),
   e: Object.entries(D.l).filter(([, z]) => z.vd && (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s)).map(([i, z]) => ({ i, k: z.vd.id == id ? 'c' : 'v', t: z.t, q: z.q, c: z.c, v: z.vd.v, n: z.vd.id == id ? z.n : z.vd.n })) });
 async function merc(st, id, m, eu, ban, agora) {
   const a = String(m?.a || ''), i = txt(m?.i, 10), v = num(m?.v, 0, 1e10), nome = !eu?.n || PROIB.test(eu.n) || RESERV.test(eu.n) ? 'Jogador' : eu.n, b = BAIRROS.includes(eu?.b) ? eu.b : '', pp = /^[a-z]{1,3}\d?$/.test(eu?.pp) ? eu.pp : 'eu';
@@ -332,6 +332,11 @@ async function merc(st, id, m, eu, ban, agora) {
     if (a == 'ok') { if (!z.vd) return false; if (z.vd.id == id) z.vd.a = 1; else if (z.de == id) z.vd.s = 1; else return false; if (z.vd.a && z.vd.s) delete D.l[i]; r = 'ok'; return true }
     if (a == 'compra' && z.vd) { r = z.vd.id == id ? 'ok' : 'foi'; return false }
     if (z.vd) { r = 'foi'; return false }
+    if (a == 'coment') { // perguntas e comentarios no anuncio, a vista de todos
+      const s = txt(m.s, 120).trim(), C = z.cm ??= [], M = C.filter(c => c.id == id); if (!s || LIGA.test(s) || ban.includes(z.de)) return false; if (M.length && agora - M.at(-1).t < 4e3 || M.length >= 15) { r = 'calma'; return false }
+      C.push({ id, n: nome, pp, s, t: agora }); z.cm = C.slice(-40); r = 'ok'; return true;
+    }
+    if (a == 'descom') { const c = (z.cm || []).find(c => c.id == txt(m.id, 12) && c.t == +m.t); if (!c || z.de != id && c.id != id) return false; z.cm = z.cm.filter(q => q != c); r = 'ok'; return true }
     if (z.de == id) {
       if (a == 'tira') { delete D.l[i]; r = 'ok'; return true }
       if (a == 'preco' && v >= 1000) { z.v = v; r = 'ok'; return true }
@@ -345,7 +350,7 @@ async function merc(st, id, m, eu, ban, agora) {
   }, mk0);
   const D = await st.get('merc', LE) || mk0();
   if (av) { const n = { casa: 'uma casa', car: 'um carro', lux: 'um carro de luxo', neg: 'o negócio', roupa: 'a roupa do corpo', hab: 'uma habilidade' }[m.t]; await muda(st, 'estado', E => { E.ge.push({ id: 'banda', c: 'm' + agora, n: 'Na Banda', b: '', s: nome + ' pôs ' + n + ' à venda no Mercado. Vejam no Menu!', t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1 }); E.ge = E.ge.slice(-50); return true }, () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 })) }
-  return { id, r, ...mkVer(D, id, ban, agora), sn: mkSinal(D, id) };
+  return { id, r, ...mkVer(D, id, ban, agora, i), sn: mkSinal(D, id) };
 }
 // ENCOMENDAS: lojas de tecnologia pedem produtos la fora; quem la esta compra e envia. c = custo de um, la
 const IMT = { tel: 6e4, pc: 25e4, tv: 18e4, jogo: 2e5, som: 4e4, drone: 15e4 }, IMP = ['br', 'us', 'fr', 'ca'], im0 = () => ({ l: {} });
