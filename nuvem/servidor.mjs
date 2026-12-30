@@ -48,11 +48,11 @@ export function aplica(E, id, b, chefe, agora) {
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (/^[a-z]{2,9}$/.test(p.fz)) q.fz = p.fz; // o que esta a fazer: so o dono do jogo recebe
   if (/^([0-9a-f]{12}|gestor)$/.test(p.ty)) q.ty = p.ty; // a escrever a quem: so essa pessoa o sabe
-  if (p.bg === 1) q.bg = 1; if (p.nu === 1) q.nu = 1; // vendeu a roupa: anda de fralda
+  if (p.bg === 1) q.bg = 1; if (p.nu === 1) q.nu = 1; if (/^[0-9a-g]{14}$/.test(p.vs)) q.vs = p.vs; // vendeu a roupa: anda de fralda
   if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e300) } // disse que esta livre para namorar; o dinheiro so ve quem tambem disse
   if (chefe) q.ch = 1; else if (/^o?e?$/.test(p.hb) && p.hb) q.hb = p.hb; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
-  const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.ty == q.ty && a.nq == q.nq && a.nu == q.nu && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
+  const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.ty == q.ty && a.nq == q.nq && a.nu == q.nu && a.vs == q.vs && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
   if (animaR(E, !a && !chefe ? q.n : '', !a, agora, !a && q.hb?.includes('e') ? id : '')) mudou = true;
   // lugar cheio: quem acaba de chegar vai para o proximo com espaco
