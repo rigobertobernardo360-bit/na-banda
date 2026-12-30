@@ -416,6 +416,12 @@ async function anexo(o, buf) {
   const t = [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join(''); await S.put({ ['axd:' + t]: d, ['axm:' + t]: { de: id, pa, e, t: agora } }); I.push([t, agora, d.length, id]);
   let tot = I.reduce((a, z) => a + z[2], 0); while (I.length > 1 && (agora - I[0][1] > 30 * 864e5 || tot > 6e8 || I.length > 4000)) { const z = I.shift(); tot -= z[2]; await S.delete(['axd:' + z[0], 'axm:' + z[0]]) } await S.put('axi', I); return resp({ t });
 }
+// O jogo antigo ficou no lado http deste endereco. Esta pagina, em http, le-o no proprio telemovel e leva-o para o lado https. Nada passa pelo servidor.
+const RECP = `<!DOCTYPE html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Na Banda</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#1a43a8;color:#fff;font:700 20px sans-serif;text-align:center"><p>A recuperar o seu jogo...</p><script>
+(function(){var S=localStorage,o={},i,k,t='';try{for(i=0;i<S.length;i++){k=S.key(i);if(k.indexOf('banda')==0&&k!='bandaMg'&&k!='bandaAnt')o[k]=S.getItem(k)}
+if(o.banda)for(;;){t=encodeURIComponent(JSON.stringify(o));if(t.length<18e5)break;var g=Object.keys(o).filter(function(k){return k!='banda'&&k!='bandaK'}).sort(function(a,b){return o[b].length-o[a].length})[0];if(!g)break;delete o[g]}}catch(e){}
+location.replace('https://'+location.host+'/'+(t?'#trz='+t:'#trz0'))})()</script></body></html>`;
+const recupera = u => { const c = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }; if (u.protocol == 'https:') return new Response(null, { status: 307, headers: { ...c, 'strict-transport-security': 'max-age=0', location: 'http://' + u.host + '/recupera' } }); return new Response(RECP, { headers: { ...c, 'content-type': 'text/html; charset=utf-8' } }) };
 // Guarda tudo em memoria; as posicoes na rua nao precisam de ir para o disco.
 export class Banda extends DurableObject {
   constructor(ctx, env) {
@@ -443,7 +449,8 @@ export class Banda extends DurableObject {
 
 export default {
   async fetch(req, env) {
-    if (new URL(req.url).pathname != '/api/banda') return new Response('Nao existe', { status: 404 });
+    const ur = new URL(req.url); if (ur.pathname == '/recupera') return recupera(ur);
+    if (ur.pathname != '/api/banda') return new Response('Nao existe', { status: 404 });
     if (req.method == 'OPTIONS') return new Response(null, { status: 204, headers: cab });
     if (req.headers.get('Upgrade') == 'websocket') { const o = req.headers.get('Origin') || ''; if (!/^https?:\/\/((www\.)?jogonabanda\.com|[a-z0-9.-]+\.(workers\.dev|github\.io|netlify\.app)|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/.test(o)) return new Response('Nao', { status: 403 }); return env.BANDA.get(env.BANDA.idFromName('luanda')).fetch(req) }
     if (req.method == 'POST' && req.url.endsWith('?anexo')) { if (+req.headers.get('content-length') > 16e5) return resp({ erro: 'grande' }, 413); const b = await req.arrayBuffer(); if (b.byteLength > 16e5) return resp({ erro: 'grande' }, 413); try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/?anexo', { method: 'POST', body: b }) } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) } }
