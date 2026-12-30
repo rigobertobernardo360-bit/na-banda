@@ -345,6 +345,27 @@ async function merc(st, id, m, eu, ban, agora) {
   if (av) { const n = { casa: 'uma casa', car: 'um carro', lux: 'um carro de luxo', neg: 'o negócio', roupa: 'a roupa do corpo' }[m.t]; await muda(st, 'estado', E => { E.ge.push({ id: 'banda', c: 'm' + agora, n: 'Na Banda', b: '', s: nome + ' pôs ' + n + ' à venda no Mercado. Vejam no Menu!', t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1 }); E.ge = E.ge.slice(-50); return true }, () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 })) }
   return { id, r, ...mkVer(D, id, ban, agora), sn: mkSinal(D, id) };
 }
+// ENCOMENDAS: lojas de tecnologia pedem produtos la fora; quem la esta compra e envia. c = custo de um, la
+const IMT = { tel: 6e4, pc: 25e4, tv: 18e4, jogo: 2e5, som: 4e4, drone: 15e4 }, IMP = ['br', 'us', 'fr', 'ca'], im0 = () => ({ l: {} });
+const imLimpa = (D, agora) => { for (const i in D.l) { const z = D.l[i]; if (z.ac ? agora - z.ac.t > 60 * DIA : agora - z.d > 7 * DIA) delete D.l[i] } };
+const imVer = (D, id, pa, ban) => { const l = [], me = [], e = []; for (const i in D.l) { const z = D.l[i], b = { i, n: z.n, b: z.b, pp: z.pp, de: z.de, l: z.l, t: z.t, q: z.q, v: z.v, pa: z.pa }; if (z.ac) { if (z.de == id && !z.ac.a) e.push({ ...b, k: 'dono', v: z.ac.v, qm: z.ac.n }); if (z.ac.id == id && !z.ac.s) e.push({ ...b, k: 'envia', v: z.ac.v }) } else if (z.de == id) me.push({ ...b, of: z.of }); else if (z.pa == pa && !ban.includes(z.de)) { const o = z.of.find(o => o.id == id); l.push({ ...b, ...(o ? { mo: o.v } : {}) }) } } return { me, e, l: l.sort((x, y) => y.v - x.v).slice(0, 40) } };
+const imSinal = (D, id, pa) => { let s = ''; for (const i in D?.l || {}) { const z = D.l[i]; if (z.ac) { if (z.de == id && !z.ac.a || z.ac.id == id && !z.ac.s) s += 'a' + i } else if (z.de == id) s += z.of.map(o => 'o' + i + o.id.slice(0, 4) + o.v).join(''); else if (z.pa == pa) s += 'n' + i } return s ? sha(s).slice(0, 8) : '' };
+async function impo(st, id, m, eu, ban, pa, agora) {
+  const a = String(m?.a || ''), i = txt(m?.i, 12), v = num(m?.v, 0, 1e10), mau = x => PROIB.test(x) || RESERV.test(x), nome = !eu?.n || mau(eu.n) ? 'Jogador' : eu.n, b = BAIRROS.includes(eu?.b) ? eu.b : '', pp = /^[a-z]{1,3}\d?$/.test(eu?.pp) ? eu.pp : 'eu'; let r = 'nao';
+  if (a == 'lista') r = 'ok'; else await muda(st, 'imp', D => {
+    r = 'nao'; imLimpa(D, agora); const z = Object.hasOwn(D.l, i) ? D.l[i] : null;
+    if (a == 'por') { const t = txt(m.t, 5), q = num(m.q, 1, 50), lj = txt(m.l, 20); if (z) { r = z.de == id ? 'ok' : 'nao'; return false } if (!/^[a-z0-9]{8,12}$/.test(i) || !Object.hasOwn(IMT, t) || !IMP.includes(m.pa)) return false; const c = IMT[t] * q; if (v < c * 1.05 || v > c * 3) { r = 'preco'; return false } const M = Object.values(D.l).filter(z => z.de == id && !z.ac); if (M.length >= 5 || Object.keys(D.l).length >= 800) { r = 'cheio'; return false } D.l[i] = { de: id, n: nome, b, pp, l: !lj || mau(lj) ? 'Loja de tecnologia' : lj, t, q, v, pa: m.pa, d: agora, of: [], ac: 0 }; r = 'ok'; return true }
+    if (!z) { r = 'foi'; return false }
+    if (a == 'ok') { if (!z.ac) return false; if (z.de == id) z.ac.a = 1; else if (z.ac.id == id) z.ac.s = 1; else return false; if (z.ac.a && z.ac.s) delete D.l[i]; r = 'ok'; return true }
+    if (z.ac) { r = z.ac.id == id ? 'ok' : 'foi'; return false }
+    if (z.de == id) { if (a == 'tira') { delete D.l[i]; r = 'ok'; return true } const o = z.of.find(o => o.id == txt(m.id, 12)); if (!o) { r = 'foi'; return false } if (a == 'sim') { if (v != o.v) { r = 'preco'; return false } z.ac = { id: o.id, n: o.n, v: o.v, t: agora, a: 0, s: 0 }; z.of = []; r = 'ok'; return true } if (a == 'nao') { z.of = z.of.filter(q => q != o); r = 'ok'; return true } return false }
+    if (ban.includes(z.de)) { r = 'foi'; return false } if (z.pa != pa) { r = 'longe'; return false }
+    if (a == 'aceita') { if (v != z.v) { r = 'preco'; return false } z.ac = { id, n: nome, v: z.v, t: agora, a: 0, s: 0 }; z.of = []; r = 'ok'; return true }
+    if (a == 'sobe') { if (v <= z.v || v > IMT[z.t] * z.q * 3) { r = 'preco'; return false } z.of = z.of.filter(o => o.id != id); if (z.of.length >= 20) { r = 'cheio'; return false } z.of.push({ id, n: nome, pp, v }); r = 'ok'; return true }
+    return false
+  }, im0);
+  const D = await st.get('imp', LE) || im0(); return { id, r, ...imVer(D, id, pa, ban), si: imSinal(D, id, pa) };
+}
 // a pedido do dono: os 100 milhoes que o MB (Kilamba) perdeu do esconderijo. Uma so vez, so para quem ja jogava antes desta hora
 async function mbDeu(st, id, eu, agora) {
   if (agora > Date.UTC(2027, 0, 14) || !eu || eu.p0 > Date.UTC(2026, 11, 30, 11, 40) || !/^mb$/i.test(String(eu.n || '').trim()) || eu.b != 'Kilamba') return;
@@ -363,6 +384,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.s && !tn) { // primeira ligacao desta sessao: anota no livro de entradas
     await muda(st, 'livro', L => { const z = L[id]; fresco = !z; novo = !z || agora - z.p0 < 12 * 3600e3; L[id] = { ...(z?.pf ? { pf: z.pf } : {}), ...(z?.rf ? { rf: z.rf } : {}), n: txt(b.p?.n, 16), b: txt(b.p?.b, 24), pp: txt(b.p?.pp, 3), p0: z?.p0 || agora, p1: agora, v: (z?.v || 0) + 1 }; const ks = Object.keys(L); if (ks.length > 3000) ks.sort((x, y) => L[x].p1 - L[y].p1).slice(0, 300).forEach(k => delete L[k]); return true }, () => ({}));
   }
+  if (b.ip && typeof b.ip == 'object') { const eu = (await st.get('livro', LE))?.[id], E = await st.get('estado', LE), ban = E?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], me: [], e: [], si: '' }); return resp(await impo(st, id, b.ip, eu, ban, E?.on?.[id]?.pa || 'ao', agora)) }
   if (b.mc && typeof b.mc == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], e: [], sn: '' }); return resp(await merc(st, id, b.mc, eu, ban, agora)) }
   // convites: quem entrou pelo link de um amigo. So conta quem nunca jogou, e depois de dois minutos no jogo
   let cvR = 0; const cv = typeof b.cv == 'string' && /^[0-9a-f]{12}$/.test(b.cv) && b.cv != id ? b.cv : '';
@@ -409,7 +431,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
-  if (!b.sair) { const D = await st.get('merc', LE), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n }
+  if (!b.sair) { const D = await st.get('merc', LE), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si }
   if (!b.sair && !chefe && !E.ban.includes(id)) await mbDeu(st, id, LV[id], agora);
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
