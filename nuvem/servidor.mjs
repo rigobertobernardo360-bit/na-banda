@@ -123,7 +123,7 @@ async function recolhe(st, id, cu, chefe, agora) {
 // Zap da Banda: 'rec' = estados escritos (24 horas); 'lid' = quando cada um leu as mensagens de quem
 async function zap(st, id, r, chefe, agora) {
   for (const m of r.ex) {
-    if (m.k == 'lida') { if (!/^[0-9a-f]{12}$/.test(m.pa) || m.pa == id) continue; await muda(st, 'lid', D => { const o = D[m.pa] ??= {}; o[chefe ? 'gestor' : id] = agora; const k = Object.keys(o); if (k.length > 60) k.sort((a, b) => o[a] - o[b]).slice(0, k.length - 60).forEach(z => delete o[z]); if (Object.keys(D).length > 3000) for (const z in D) if (Object.values(D[z]).every(t => agora - t > 14 * DIA)) delete D[z]; return true }, () => ({})) }
+    if (m.k == 'lida') { if (!/^([0-9a-f]{12}|gestor)$/.test(m.pa) || m.pa == id || chefe && m.pa == 'gestor') continue; await muda(st, 'lid', D => { const o = D[m.pa] ??= {}; o[chefe ? 'gestor' : id] = agora; const k = Object.keys(o); const mx = m.pa == 'gestor' ? 800 : 60; if (k.length > mx) k.sort((a, b) => o[a] - o[b]).slice(0, k.length - mx).forEach(z => delete o[z]); if (Object.keys(D).length > 3000) for (const z in D) if (Object.values(D[z]).every(t => agora - t > 14 * DIA)) delete D[z]; return true }, () => ({})) }
     else if (m.k == 'ordvid') await muda(st, 'vids', D => { D.o = m.x.split(','); return true }, () => ({}));
     else await muda(st, 'rec', D => { for (const z in D) if (agora - D[z].t > DIA) delete D[z]; const q = m.k == 'apagaest' ? m.pa : id; if (m.k == 'estado' && m.x) D[q] = { x: m.x, cr: m.cr, t: agora }; else delete D[q]; return true }, () => ({}));
   }
@@ -289,7 +289,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
   if (r.cheio) sai.cheio = 1;
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
-  if (b.g || b.dm) sai.ld = (await st.get('lid', LE))?.[id] || {};
+  if (b.g || b.dm) { const D = await st.get('lid', LE) || {}; sai.ld = { ...D[id] }; if (chefe) for (const k in D.gestor || {}) sai.ld[k] = Math.max(sai.ld[k] || 0, D.gestor[k]) } // quem le o dono do jogo le-o em 'Dicas da Banda'
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
   else if (Number.isFinite(b.gv)) { const l = E.ge.slice(-50).filter(m => m.t > b.gv).map(({ c, ...m }) => m); if (l.length) sai.gv = l }
   if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
