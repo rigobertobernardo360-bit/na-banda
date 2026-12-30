@@ -179,7 +179,7 @@ async function zap(st, id, r, chefe, agora) {
 // a lista de contactos: quem ja jogou, do mais recente para o mais antigo. So nome, terra, cara e dia; o gestor nao aparece
 async function gente(st, id, ban, agora) {
   const L = await st.get('livro', LE) || {}, te = (await st.get('assa', LE))?.te || {}, R = await st.get('rec', LE) || {}, fora = i => te[i] || ban.includes(i);
-  return { vo: (await st.get('vids', LE))?.o || [], gt: Object.entries(L).filter(([i]) => i != id && !fora(i)).sort((x, y) => y[1].p1 - x[1].p1).slice(0, 250).map(([i, z]) => [i, !z.n || PROIB.test(z.n) || RESERV.test(z.n) ? 'Jogador' : z.n, BAIRROS.includes(z.b) ? z.b : '', /^[a-z]{1,3}\d?$/.test(z.pp) ? z.pp : 'eu', Math.round((Date.parse(dia(agora)) - Date.parse(dia(z.p1))) / DIA)]),
+  return { vo: (await st.get('vids', LE))?.o || [], gt: Object.entries(L).filter(([i]) => i != id && !fora(i)).sort((x, y) => y[1].p1 - x[1].p1).slice(0, 600).map(([i, z]) => [i, !z.n || PROIB.test(z.n) || RESERV.test(z.n) ? 'Jogador' : z.n, BAIRROS.includes(z.b) ? z.b : '', /^[a-z]{1,3}\d?$/.test(z.pp) ? z.pp : 'eu', Math.round((Date.parse(dia(agora)) - Date.parse(dia(z.p1))) / DIA)]),
     rec: Object.fromEntries(Object.entries(R).filter(([i, z]) => agora - z.t < DIA && !ban.includes(i)).map(([i, z]) => [i, [z.x, z.cr, agora - z.t, te[i] ? 1 : 0]])) };
 }
 // guerra das terras: os pontos somam sempre. t = total de cada terra, h = os de hoje, l = pessoas (c = ultimo valor que o telefone disse)
@@ -238,11 +238,13 @@ async function regista(st, id, f) {
   if (/^[a-z]{2,8}$/.test(f.pf)) await muda(st, 'livro', L => !L[id] || L[id].pf == f.pf ? false : (L[id].pf = f.pf, true), () => ({}));
   const A = (Array.isArray(f.at) ? f.at : []).slice(0, 40).filter(q => Array.isArray(q) && /^[a-z0-9]{2,12}$/.test(q[0])); if (!A.length) return;
   await muda(st, 'ativ', D => { const h = dia(f.agora), d = D.d[h] ??= {};
-    for (const [k, s, n, j, t] of A) { if (!D.t[k] && Object.keys(D.t).length >= 90) continue; const q = [num(s, 0, 14400), num(n, 0, 500)]; for (const [o, m] of [[d, j], [D.t, t]]) { const a = o[k] ??= [0, 0, 0]; a[0] += q[0]; a[1] += q[1]; a[2] += m ? 1 : 0 } }
+    for (const [k, s, n, j, t] of A) { if (!D.t[k] && Object.keys(D.t).length >= 140) continue; const q = [num(s, 0, 14400), num(n, 0, 500)]; for (const [o, m] of [[d, j], [D.t, t]]) { const a = o[k] ??= [0, 0, 0]; a[0] += q[0]; a[1] += q[1]; a[2] += m ? 1 : 0 } }
     for (const k of Object.keys(D.d).sort().slice(0, -30)) delete D.d[k]; return true }, () => ({ d: {}, t: {} }));
 }
+// para onde mais viajam: paises, Cidade Nova e viagens de carro
+function idas(D, agora) { const ord = o => Object.entries(o || {}).filter(([k]) => /^vg/.test(k)).map(([k, a]) => [k, ...a]).sort((x, y) => y[2] - x[2]), s = {}; for (let i = 0; i < 7; i++) for (const [k, a] of Object.entries(D?.d?.[dia(agora - i * DIA)] || {})) { const z = s[k] ??= [0, 0, 0]; a.forEach((v, j) => z[j] += v) } return { h: ord(D?.d?.[dia(agora)]), s: ord(s), t: ord(D?.t) } }
 function ativos(D, agora) {
-  const ord = o => Object.entries(o || {}).map(([k, a]) => [k, ...a]).sort((x, y) => y[1] - x[1]).slice(0, 40), s = {};
+  const ord = o => Object.entries(o || {}).filter(([k]) => !/^vg/.test(k)).map(([k, a]) => [k, ...a]).sort((x, y) => y[1] - x[1]).slice(0, 40), s = {};
   for (let i = 0; i < 7; i++) for (const [k, a] of Object.entries(D?.d?.[dia(agora - i * DIA)] || {})) { const z = s[k] ??= [0, 0, 0]; a.forEach((v, j) => z[j] += v) }
   return { h: ord(D?.d?.[dia(agora)]), s: ord(s), t: ord(D?.t) };
 }
@@ -426,7 +428,7 @@ export async function trata(st, b, agora = Date.now()) {
     if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); { const M = melhores(K, banL); sai.dn = Object.fromEntries(M.map(q => [q[0], q[3]])); sai.pd = M.slice(0, 3).map(q => q[0]); if (b.s || b.r) sai.md = M } { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
   }
   if (PT && (b.s || b.r)) { const PV = Object.fromEntries(Object.entries(PT.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n))); sai.wk = 'sempre'; sai.top = estrelas(PV); sai.mg = PT.l[id] ? PT.l[id].g ?? PT.l[id].wp : 0; Object.assign(sai, selos(PV)); { const h = dia(agora); sai.nh = Object.values(await st.get('livro', LE) || {}).filter(z => dia(z.p1) == h).length } sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PV).map(([i, { c, g, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
-  if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); sai.est.at = ativos(await st.get('ativ', LE), agora); { const J = (await st.get('junto', LE))?.d || {}, s = {}; for (let i = 0; i < 7; i++) for (const [k, n] of Object.entries(J[dia(agora - i * DIA)] || {})) s[k] = (s[k] || 0) + n; sai.est.jt = { h: J[dia(agora)] || {}, s } } { const c = {}; for (const z of Object.values(L)) if (z.pf) c[z.pf] = (c[z.pf] || 0) + 1; sai.est.pf = Object.entries(c).sort((x, y) => y[1] - x[1]) } sai.q = E.q; sai.bans = E.ban }
+  if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); { const AV = await st.get('ativ', LE); sai.est.at = ativos(AV, agora); sai.est.vg = idas(AV, agora) } { const J = (await st.get('junto', LE))?.d || {}, s = {}; for (let i = 0; i < 7; i++) for (const [k, n] of Object.entries(J[dia(agora - i * DIA)] || {})) s[k] = (s[k] || 0) + n; sai.est.jt = { h: J[dia(agora)] || {}, s } } { const c = {}; for (const z of Object.values(L)) if (z.pf) c[z.pf] = (c[z.pf] || 0) + 1; sai.est.pf = Object.entries(c).sort((x, y) => y[1] - x[1]) } sai.q = E.q; sai.bans = E.ban }
   return resp(sai);
 }
 
