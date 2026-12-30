@@ -511,7 +511,7 @@ export async function trata(st, b, agora = Date.now()) {
 }
 
 // Chamadas de voz: o som passa por aqui, de uns para os outros, e nao fica guardado em lado nenhum.
-const MAXV = 15;
+const MAXV = 15, PARES = new Map(); // jogar juntos: um mostra o jogo, o outro ajuda. So passa se os dois se escolheram
 class Voz {
   constructor(est) { this.est = est }
   ha(s, d) { const t = JSON.stringify(d); for (const w of s.w.values()) try { w.ws.send(t) } catch { } }
@@ -520,17 +520,31 @@ class Voz {
   liga(ws) {
     const c = { ws, id: '', s: null, i: 0, n: '', mu: 0, q: 0, tq: 0 }; try { ws.binaryType = 'arraybuffer' } catch { } ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
     ws.addEventListener('message', e => { try { typeof e.data == 'string' ? this.texto(c, e.data) : this.som(c, e.data) } catch (x) { console.error(x) } });
-    const fim = () => { clearTimeout(t0); this.sai(c, 0) }; ws.addEventListener('close', fim); ws.addEventListener('error', fim);
+    const fim = () => { clearTimeout(t0); c.par ? this.parSai(c) : this.sai(c, 0) }; ws.addEventListener('close', fim); ws.addEventListener('error', fim);
   }
+  par(c, d, E, nao) {
+    const com = String(d.com || '').slice(0, 16), h = d.h ? 0 : 1, k = h ? com + '>' + c.id : c.id + '>' + com; if (!E.on[com] || com == c.id) return nao('fora');
+    let p = PARES.get(k); if (!p) { if (PARES.size >= 40) return nao('cheia'); PARES.set(k, p = { k, w: [null, null], s: null }) }
+    const v = p.w[h]; if (v) { v.par = null; try { v.ws.close() } catch { } } p.w[h] = c; c.par = p; c.h = h;
+    if (p.w[0] && p.w[1]) { if (!p.s || !SALAS.has(p.s.s)) p.s = salaN(p.w[0].id, p.w[1].id, 1, Date.now()); for (const w of p.w) try { w.ws.send(JSON.stringify({ t: 'par', s: p.s?.s || '' })) } catch { } } else c.ws.send('{"t":"espera"}');
+  }
+  parPassa(c, x) {
+    const n = typeof x == 'string' ? x.length : x.byteLength || 0; if (n > (typeof x == 'string' ? 600 : 2e5)) return; const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 50) return;
+    const o = c.par.w[1 - c.h]; if (o) try { o.ws.send(typeof x == 'string' ? '~' + x : x) } catch { }
+  }
+  parSai(c) { const p = c.par; c.par = null; if (p.w[c.h] !== c) return; p.w[c.h] = null; const o = p.w[1 - c.h]; if (o) try { o.ws.send('{"t":"foi"}') } catch { } else PARES.delete(p.k) }
   som(c, b) {
+    if (c.par) return this.parPassa(c, b);
     const s = c.s; if (!(b instanceof ArrayBuffer) || !s || s.w.get(c.id) !== c || b.byteLength > 900 || b.byteLength < 8) return;
     const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 16) return;
     const o = new Uint8Array(b.byteLength + 1); o[0] = c.i; o.set(new Uint8Array(b), 1); for (const w of s.w.values()) if (w !== c) try { w.ws.send(o.buffer) } catch { }
   }
   texto(c, t) {
+    if (c.par) return this.parPassa(c, t);
     if (t.length > 300) return c.ws.close(); const d = JSON.parse(t), s = c.s, E = this.est(), nao = m => { c.ws.send(JSON.stringify({ t: 'nao', m })); c.ws.close() };
     if (!c.id) {
       if (typeof d.k != 'string' || !/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); c.id = sha('jog:' + d.k).slice(0, 12); const eu = E?.on[c.id]; if (!eu || E.ban.includes(c.id)) return nao('fora'); c.n = eu.ch ? 'Na Banda' : eu.n;
+      if (d.aj) return this.par(c, d.aj, E, nao);
       if (d.nova) { const a = Date.now(); if (a - (LIGS.get('rua' + c.id) || 0) < 1e4) return nao('calma'); LIGS.set('rua' + c.id, a); const z = salaN(c.id, '', 0, a); if (!z) return nao('cheia'); z.ab = c.id; return this.entra(c, z) } // chamada da rua: entra quem quiser
       const S = typeof d.s == 'string' ? SALAS.get(d.s) : [...SALAS.values()].filter(z => z.g.has(c.id)).at(-1); if (!S) return nao('sala');
       if (S.g.has(c.id)) return this.entra(c, S); if (S.pv) return nao('privada'); if (!S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
