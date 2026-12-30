@@ -16,7 +16,7 @@ const cab = { 'access-control-allow-origin': '*', 'access-control-allow-headers'
 const resp = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: cab });
 const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi', 'jg']);
 // o que o gestor pode dar, sem ligar
-const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : o.t == 'hab' && /^(ouro|ent|per|bol|iman|moed)$/.test(o.q) ? { t: 'hab', q: o.q } : ['en', 'cad', 'cid'].includes(o.t) ? { t: o.t } : null };
+const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : o.t == 'hab' && /^(ouro|ent|per|bol|iman|moed)$/.test(o.q) ? { t: 'hab', q: o.q } : ['en', 'cad', 'cid', 'selo'].includes(o.t) ? { t: o.t } : null };
 
 // le, muda e grava; se alguem gravou no meio, tenta outra vez
 export async function muda(st, k, f, vazio) {
@@ -64,6 +64,7 @@ export function aplica(E, id, b, chefe, agora) {
     }
     if (m.k == 'lida' || m.k == 'estado' || chefe && (m.k == 'apagaest' || m.k == 'ordvid' && /^-?[a-z]{3,12}(,-?[a-z]{3,12}){0,19}$/.test(x))) { ex.push({ k: m.k, pa: txt(m.para, 16), x: x.slice(0, m.k == 'ordvid' ? 140 : 120), cr: num(m.cr, 0, 7) }); eu.r.push(agora); mudou = true; continue }
     if (b.dono && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
+      if (m.o?.t == 'selo') { const w = txt(m.para, 16); if (!/^[0-9a-f]{12}$/.test(w)) continue; const era = (E.sv || []).includes(w); E.sv = (E.sv || []).filter(z => z != w); if (m.o.x) { mudou = true; continue } E.sv = [...E.sv, w].slice(-60); mudou = true; if (era) continue }
       const o = prenda(m.o), pa = txt(m.para, 16), L = pa == 'todos' ? Object.keys(E.on).filter(z => z != id) : E.on[pa] && pa != id ? [pa] : []; if (!o) continue; if (!L.length) { if (pa == 'todos' || pa == id || !/^[0-9a-f]{12}$/.test(pa) || (eu.lc || []).includes(c)) { erros.push('offline'); continue } eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa, x: 'PRD#' + JSON.stringify(o), c, g: 1 }); eu.r.push(agora); mudou = true; continue }
       for (const z of L) E.ms.push({ i: ++E.seq, c, de: id, para: z, k: 'prenda', x: '', n: eu.n, b: eu.b, t: agora, ch: 1, o });
       if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true; continue
@@ -169,7 +170,7 @@ async function testa(st, id) {
 // a estrela de cada terra: quem mais pontos lhe deu
 function estrelas(l) { const o = {}; for (const [i, z] of Object.entries(l)) { const g = z.g ?? z.wp; if (g > 0 && g > (o[z.b]?.[2] || 0)) o[z.b] = [i, z.n, g] } return o }
 // o selo azul: quem tem pelo menos 3 vezes a media de pontos (minimo 300), no maximo 40 pessoas. av = media, vm = pontos precisos
-export function selos(l) { const L = Object.entries(l).filter(([, z]) => z.wp > 0).sort((x, y) => y[1].wp - x[1].wp), av = L.length ? Math.round(L.reduce((s, [, z]) => s + z.wp, 0) / L.length) : 0, vm = Math.max(300, av * 3, L[39]?.[1].wp || 0); return { vf: L.length < 5 ? [] : L.filter(([, z]) => z.wp >= vm).slice(0, 40).map(([i]) => i), av, vm } }
+export function selos(l) { const L = Object.entries(l).filter(([, z]) => z.wp > 0).sort((x, y) => y[1].wp - x[1].wp), av = L.length ? Math.round(L.reduce((s, [, z]) => s + z.wp, 0) / L.length) : 0, vm = Math.max(300, Math.min(av * 3, L.length >= 10 ? L[9][1].wp : 1 / 0), L[39]?.[1].wp || 0); // 3 vezes a media, ou os 10 com mais pontos return { vf: L.length < 5 ? [] : L.filter(([, z]) => z.wp >= vm).slice(0, 40).map(([i]) => i), av, vm } }
 async function regista(st, id, f) {
   if (/^[a-z]{2,8}$/.test(f.pf)) await muda(st, 'livro', L => !L[id] || L[id].pf == f.pf ? false : (L[id].pf = f.pf, true), () => ({}));
   const A = (Array.isArray(f.at) ? f.at : []).slice(0, 40).filter(q => Array.isArray(q) && /^[a-z0-9]{2,12}$/.test(q[0])); if (!A.length) return;
@@ -273,6 +274,8 @@ export async function trata(st, b, agora = Date.now()) {
   if (r.jt?.length) await soma2(st, r.jt, agora);
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: vis ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
   for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ...v } = E.on[k]; if (nq && E.on[id]?.nq) { v.nq = 1; v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
+  if (E.sv?.length) sai.sv = E.sv; // selos entregues pelo dono
+  sai.qm = Object.entries(E.on).filter(([k, q]) => k != id && q.nq && q.pp?.[0] == 'm').length; // meninas que querem namorar (so o numero)
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, chefe, E.ban, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, chefe, agora);
@@ -309,7 +312,7 @@ export class Banda extends DurableObject {
   // as caixas de mensagens so vem do disco quando sao precisas
   async traz(k) { if (k.startsWith('c:')) { const t = await this.ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)); else this.m.delete(k) } else if (!this.m.has(k) && !this.vi.has(k)) { this.vi.add(k); const t = await this.ctx.storage.get(k); if (t && !this.m.has(k)) this.m.set(k, JSON.parse(t)) } return this.m.has(k) }
   // o livro e o placar gravam-se sempre; no estado, so quando muda uma conversa, uma queixa ou uma expulsao
-  marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length].join('|') }
+  marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length, (d.sv || []).join()].join('|') }
   async fetch(req) {
     try {
       return await trata(this.st, JSON.parse(await req.text()));
