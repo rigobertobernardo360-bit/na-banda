@@ -418,7 +418,7 @@ async function anexo(o, buf) {
 }
 // O jogo antigo ficou no lado http deste endereco. Esta pagina, em http, le-o no proprio telemovel e leva-o para o lado https. Nada passa pelo servidor.
 const RECP = `<!DOCTYPE html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Na Banda</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#1a43a8;color:#fff;font:700 20px sans-serif;text-align:center"><p>A recuperar o seu jogo...</p><script>
-(function(){var S=localStorage,o={},i,k,t='';try{for(i=0;i<S.length;i++){k=S.key(i);if(k.indexOf('banda')==0&&k!='bandaMg'&&k!='bandaAnt')o[k]=S.getItem(k)}
+(function(){var S=localStorage,o={},i,k,t='';try{for(i=0;i<S.length;i++){k=S.key(i);if(k.indexOf('banda')==0&&k!='bandaMg'&&k!='bandaAnt'&&k!='bandaMi')o[k]=S.getItem(k)}
 if(o.banda)for(;;){t=encodeURIComponent(JSON.stringify(o));if(t.length<18e5)break;var g=Object.keys(o).filter(function(k){return k!='banda'&&k!='bandaK'}).sort(function(a,b){return o[b].length-o[a].length})[0];if(!g)break;delete o[g]}}catch(e){}
 location.replace('https://'+location.host+'/'+(t?'#trz='+t:'#trz0'))})()</script></body></html>`;
 const recupera = u => { const c = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }; if (u.protocol == 'https:') return new Response(null, { status: 307, headers: { ...c, 'strict-transport-security': 'max-age=0', location: 'http://' + u.host + '/recupera' } }); return new Response(RECP, { headers: { ...c, 'content-type': 'text/html; charset=utf-8' } }) };
