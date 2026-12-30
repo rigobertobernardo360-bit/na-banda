@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122';
 const BAIRROS = ['Cazenga','Viana','Sambizanga','Maianga','Rangel','Kilamba','Cacuaco','Bengo','Benguela','Bié','Cabinda','Cuando','Cuanza Norte','Cuanza Sul','Cubango','Cunene','Huambo','Huíla','Icolo e Bengo','Luanda','Lunda Norte','Lunda Sul','Malanje','Moxico','Moxico Leste','Namibe','Uíge','Zaire','Lubango'];
-const VIVO = 60e3, MSG = 180e3, MAX_ON = 120;
+const VIVO = 60e3, MSG = 180e3, MAX_ON = 600, LOT = 60, LOTP = ['br', 'us', 'fr', 'ca'], VEZ = 130; // LOT: a partir daqui, quem chega de novo a Luanda surge noutro pais; VEZ: acima disto cada um so recebe quem esta perto
 const sha = s => createHash('sha256').update(s).digest('hex');
 // cada um pode dar o seu numero nas conversas; links nunca. PROIB fica so para os nomes
 const LIGA = { r: /https?:|www\.|\.(com|net|org)\b/i, test: s => LIGA.r.test(String(s).replace(/(?<![\w.@-])(https?:\/\/)?(www\.)?jogonabanda\.com(?![\w.@:-]*[\w@])(\/[\w\-?=&#]*)?/gi, '')) }; // o endereco do jogo passa
@@ -55,6 +55,8 @@ export function aplica(E, id, b, chefe, agora) {
   const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.ty == q.ty && a.nq == q.nq && a.nu == q.nu && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
   if (animaR(E, !a && !chefe ? q.n : '', !a, agora, !a && q.hb?.includes('e') ? id : '')) mudou = true;
+  // lugar cheio: quem acaba de chegar vai para o proximo com espaco
+  let ir = ''; const nl = k => Object.values(E.on).reduce((s, z) => s + (z.pa == k ? 1 : 0), 0); if (!a && b.s && !chefe && q.pa == 'ao' && nl('ao') > LOT) ir = LOTP.find(k => nl(k) < LOT) || ''; const ao = nl('ao') < LOT - 8 ? 1 : 0;
   const eu = E.on[id], mp = !a || a.tp != q.tp, ms1 = q.sc > (a?.sc || 0);
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
@@ -88,7 +90,7 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'atende' && agora - (LIGS.get(pa + id) || 0) < 60e3) { LIGS.delete(pa + id); salaN(pa, id, chefe || E.on[pa].ch ? 1 : 0, agora) }
     E.ms.push(z); if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true;
   }
-  return { mudou, mp, ms1, erros, ca, ex, jt, n: eu.n, b: eu.b, pp: eu.pp };
+  return { ir, ao, mudou, mp, ms1, erros, ca, ex, jt, n: eu.n, b: eu.b, pp: eu.pp };
 }
 
 // o Na Banda (a conta do jogo) anima os comentarios da rua: da as boas-vindas a quem entra e uma dica ao fim de 3 minutos sem ninguem escrever
@@ -398,7 +400,8 @@ export async function trata(st, b, agora = Date.now()) {
   const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = tn ? await st.get('pontos', LE) : temP && (b.s || b.r || r.mp) ? await soma(st, id, { ...b.p, n: r.n || 'Jogador' }, agora) : null;
   if (r.jt?.length) await soma2(st, r.jt, agora);
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: vis ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
-  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ty, ...v } = E.on[k]; if (ty == id || ty == 'gestor' && chefe) v.ty = 1; if (nq) { v.nq = 1; if (E.on[id]?.nq) v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
+  const TD = Object.keys(E.on), eu9 = E.on[id]; if (r.ir) sai.ir = r.ir; if (r.ao) sai.ao = 1; let VE = null; if (TD.length > VEZ) { sai.nt = TD.length; const L = TD.filter(k => k != id), d = k => { const z = E.on[k]; return z.pa != (eu9?.pa || 'ao') ? 1e9 : Math.hypot(z.x - (eu9?.x || 0), z.y - (eu9?.y || 0)) }, falo = new Set([...SALAS.values()].filter(z => z.w.has(id) || !z.pv && z.w.size).flatMap(z => [...z.w.keys()]).slice(0, 40)), de = new Set(E.ms.filter(m => m.para == id || m.de == id).map(m => m.para == id ? m.de : m.para)); const P9 = L.filter(k => d(k) < 1e9).map(k => [d(k), k]).sort((x, y) => x[0] - y[0]).slice(0, 70).map(z => z[1]); VE = new Set([...P9, ...L.filter(k => E.on[k].ch || falo.has(k) || de.has(k)), ...L.sort().slice(0, 50)]) }
+  for (const k in E.on) if (k != id && (!VE || VE.has(k))) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ty, ...v } = E.on[k]; if (ty == id || ty == 'gestor' && chefe) v.ty = 1; if (nq) { v.nq = 1; if (E.on[id]?.nq) v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
   { const V = [...SALAS.values()].filter(z => !z.pv && z.w.size > (z.ab ? 0 : 1)).map(z => [z.s, [...z.w.keys()], z.ab || 0, z.ab ? Math.round((agora - z.n) / 1000) : 0]); if (V.length) sai.vz = V } // quem esta numa chamada aberta
   if (E.sv?.length) sai.sv = E.sv; // selos entregues pelo dono
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
@@ -428,12 +431,12 @@ export async function trata(st, b, agora = Date.now()) {
 }
 
 // Chamadas de voz: o som passa por aqui, de uns para os outros, e nao fica guardado em lado nenhum.
-const MAXV = 8;
+const MAXV = 15;
 class Voz {
   constructor(est) { this.est = est }
   ha(s, d) { const t = JSON.stringify(d); for (const w of s.w.values()) try { w.ws.send(t) } catch { } }
   lista(s) { return [...s.w].map(([id, w]) => [w.i, id, w.n, w.mu]) }
-  sala(s) { this.ha(s, { t: 'sala', s: s.s, l: this.lista(s), pv: s.pv ? 1 : 0 }) }
+  sala(s) { this.ha(s, { t: 'sala', s: s.s, l: this.lista(s), pv: s.pv ? 1 : 0, mx: MAXV }) }
   liga(ws) {
     const c = { ws, id: '', s: null, i: 0, n: '', mu: 0, q: 0, tq: 0 }; try { ws.binaryType = 'arraybuffer' } catch { } ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
     ws.addEventListener('message', e => { try { typeof e.data == 'string' ? this.texto(c, e.data) : this.som(c, e.data) } catch (x) { console.error(x) } });
@@ -450,12 +453,12 @@ class Voz {
       if (typeof d.k != 'string' || !/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); c.id = sha('jog:' + d.k).slice(0, 12); const eu = E?.on[c.id]; if (!eu || E.ban.includes(c.id)) return nao('fora'); c.n = eu.ch ? 'Na Banda' : eu.n;
       if (d.nova) { const a = Date.now(); if (a - (LIGS.get('rua' + c.id) || 0) < 1e4) return nao('calma'); LIGS.set('rua' + c.id, a); const z = salaN(c.id, '', 0, a); if (!z) return nao('cheia'); z.ab = c.id; return this.entra(c, z) } // chamada da rua: entra quem quiser
       const S = typeof d.s == 'string' ? SALAS.get(d.s) : [...SALAS.values()].filter(z => z.g.has(c.id)).at(-1); if (!S) return nao('sala');
-      if (S.g.has(c.id)) return this.entra(c, S); if (S.pv || !S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
+      if (S.g.has(c.id)) return this.entra(c, S); if (S.pv) return nao('privada'); if (!S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
       S.p.get(c.id)?.ws.close(); S.p.set(c.id, c); c.p = S; setTimeout(() => { if (S.p.get(c.id) === c) { S.p.delete(c.id); nao('resposta') } }, 30000); c.ws.send('{"t":"espera"}'); return this.ha(S, { t: 'quer', id: c.id, n: c.n });
     }
     if (d.t == 'mic' && s) { const v = d.v ? 1 : 0; if (c.mu !== v) { c.mu = v; this.sala(s) } return }
     if (d.t == 'sai') { this.sai(c, 1); return c.ws.close() } if (!s) return;
-    const q = s.p.get(d.id); if (d.t == 'sim' && q && s.w.size < MAXV) { s.p.delete(d.id); s.g.add(d.id); this.entra(q, s) } else if (d.t == 'nao' && q) { s.p.delete(d.id); q.ws.send('{"t":"nao","m":"resposta"}'); q.ws.close() } else if (d.t == 'pv') { s.pv = d.v ? 1 : 0; this.sala(s) }
+    const q = s.p.get(d.id); if (d.t == 'sim' && q && s.w.size < MAXV) { s.p.delete(d.id); s.g.add(d.id); this.entra(q, s) } else if (d.t == 'nao' && q) { s.p.delete(d.id); q.ws.send('{"t":"nao","m":"resposta"}'); q.ws.close() } else if (d.t == 'pv') { s.pv = d.v ? 1 : 0; if (s.pv) for (const [k, z] of s.p) { s.p.delete(k); try { z.ws.send('{"t":"nao","m":"privada"}'); z.ws.close() } catch { } } this.sala(s) }
   }
   entra(c, s) { const v = s.w.get(c.id); if (v) { v.s = null; try { v.ws.close() } catch { } } c.s = s; c.p = null; c.i = s.i = (s.i % 250) + 1; s.w.set(c.id, c); s.t = Date.now(); c.ws.send(JSON.stringify({ t: 'dentro', s: s.s, i: c.i })); this.sala(s) }
   sai(c, quer) {
