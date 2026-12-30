@@ -291,6 +291,18 @@ async function ricos(st, id, b, r, chefe, ban, agora) {
   const L = Object.entries(D?.l || {}).filter(([i, q]) => !ban.includes(i) && agora - q[4] < 30 * DIA).sort((x, y) => y[1][3] - x[1][3]), i = L.findIndex(q => q[0] == id);
   return { l: L.slice(0, 3).map(([i, q]) => [i, ...q.slice(0, 4)]), eu: i + 1, n: L.length, m: L.filter(q => q[1][3] >= 1e6).length };
 }
+// DEVOLVER: a 30/12/2026 o site passou a https e alguns telemoveis comecaram um jogo novo. O dinheiro que o jogo antigo tinha volta sozinho, uma vez
+const DV0 = Date.UTC(2026, 11, 30, 9, 45), DV1 = Date.UTC(2026, 11, 30, 11, 50), DV2 = Date.UTC(2027, 0, 1, 12);
+async function devolve(st, id, b, chefe, E, LV, agora) {
+  if (b.p?.dvo || agora > DV2 || agora < DV0) return 0; const eu = LV[id], lim = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const T = await st.get('devol', LE); if (T?.n[id]) return T.n[id][0];
+  if (chefe) { if (T?.c) return 0; await muda(st, 'devol', D => { if (D.c) return false; D.c = id; D.n[id] = [2e9, '', agora]; return true }, () => ({ n: {}, u: {} })); return 2e9 }
+  if (!eu || eu.p0 < DV0 || !lim(eu.n)) return 0; const R = (await st.get('ricos', LE))?.l || {};
+  const L = Object.entries(R).filter(([i, q]) => i != id && !T?.u[i] && !E.on[i] && LV[i] && LV[i].p0 < DV0 && LV[i].p1 <= eu.p0 + 6e5 && LV[i].p1 < DV1 && lim(q[0]) == lim(eu.n) && (eu.p0 < DV1 ? q[1] == eu.b || q[2] == eu.pp : q[1] == eu.b && q[2] == eu.pp) && q[3] >= 1000).sort((x, y) => y[1][3] - x[1][3]);
+  if (!L.length) return 0; const [a, q] = L[0]; let v = 0;
+  await muda(st, 'devol', D => { v = 0; if (D.n[id]) { v = D.n[id][0]; return false } if (D.u[a]) return false; D.u[a] = id; D.n[id] = [v = q[3], a, agora]; return true }, () => ({ n: {}, u: {} }));
+  if (v) await muda(st, 'ricos', D => D.l[a] ? delete D.l[a] : false, () => ({ l: {} })); return v;
+}
 export async function trata(st, b, agora = Date.now()) {
   // falhas tecnicas dos telemoveis (sem nomes nem identificacao), para se poderem corrigir
   if (b?.falhas) return resp({ falhas: Object.entries((await st.get('falhas', { type: 'json', consistency: 'strong' }))?.l || {}).map(([m, v]) => ({ m, ...v })).sort((x, y) => y.t - x.t) });
@@ -346,6 +358,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
+  if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
   if (!b.sair && !r.cheio && (b.s || b.r || b.hj)) sai.hr = await horas(st, id, b, r, fl, banL, agora);
   if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
