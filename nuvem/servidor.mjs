@@ -19,7 +19,7 @@ export const SALAS = new Map(), LIGS = new Map();
 const salaN = (a, b, pv, agora) => { for (const [k, z] of SALAS) if (!z.w.size && agora - z.t > 60e3 || !z.ab && b && z.g.has(a) && z.g.has(b)) SALAS.delete(k); if (SALAS.size > 60) return null; const s = sha(a + b + agora + Math.random()).slice(0, 10); SALAS.set(s, { s, g: new Set([a, b].filter(Boolean)), w: new Map(), p: new Map(), i: 0, pv, t: agora, n: agora }); return SALAS.get(s) };
 const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi', 'jg']);
 // o que o gestor pode dar, sem ligar
-const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : o.t == 'hab' && /^(ouro|ent|per|bol|iman|moed)$/.test(o.q) ? { t: 'hab', q: o.q } : ['en', 'cad', 'cid', 'selo'].includes(o.t) ? { t: o.t } : null };
+const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : o.t == 'hab' && /^(ouro|ent|per|bol|iman|moed|imu|pulo|voar|lobo|falcao|tigre)$/.test(o.q) ? { t: 'hab', q: o.q } : ['en', 'cad', 'cid', 'selo'].includes(o.t) ? { t: o.t } : null };
 
 // le, muda e grava; se alguem gravou no meio, tenta outra vez
 export async function muda(st, k, f, vazio) {
@@ -328,7 +328,7 @@ async function devolve(st, id, b, chefe, E, LV, agora) {
   if (v) await muda(st, 'ricos', D => D.l[a] ? delete D.l[a] : false, () => ({ l: {} })); return v;
 }
 // ======== MERCADO: os jogadores vendem uns aos outros casas, carros, negocio e roupa. Quem vende recebe; quem compra leva. Cada venda so acontece uma vez
-const MKT = { casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, hab: /^(ouro|ent|per|bol|iman|moed)$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
+const MKT = { casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, hab: /^(ouro|ent|per|bol|iman|moed|imu|pulo|voar|lobo|falcao|tigre)$/, aco: /^[1-8]-(5|10|20)$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
 const mkLimpa = (D, agora) => { for (const i in D.l) { const z = D.l[i]; if (z.vd ? agora - z.vd.t > 90 * DIA : agora - z.d > MKD) delete D.l[i]; else if (z.rs && agora - z.rs.t > DIA) { z.of = z.of.filter(o => o.id != z.rs.id); z.rs = 0 } } };
 // o que mudou para esta pessoa: serve de aviso
 const mkSinal = (D, id) => { let s = ''; for (const i in D?.l || {}) { const z = D.l[i]; if (z.vd) { if (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s) s += 'v' + i } else if (z.de == id) s += z.of.filter(o => !o.st).map(o => 'o' + i + o.id.slice(0, 4) + o.v).join('') + (z.cm?.some(c => c.id != id) ? 'c' + z.cm.findLast(c => c.id != id).t : ''); else { const o = z.of.find(o => o.id == id); if (o?.st) s += 'r' + i + o.st + (o.cv || ''); if (z.cm?.some(c => c.id == id)) { const c = z.cm.findLast(c => c.id == z.de); if (c) s += 'c' + c.t } } } return s ? sha(s).slice(0, 8) : '' };
@@ -366,7 +366,7 @@ async function merc(st, id, m, eu, ban, agora) {
     return false;
   }, mk0);
   const D = await st.get('merc', LE) || mk0();
-  if (av) { const n = { casa: 'uma casa', car: 'um carro', lux: 'um carro de luxo', neg: 'o negócio', roupa: 'a roupa do corpo', hab: 'uma habilidade' }[m.t]; await muda(st, 'estado', E => { E.ge.push({ id: 'banda', c: 'm' + agora, n: 'Na Banda', b: '', s: nome + ' pôs ' + n + ' à venda no Mercado. Vejam no Menu!', t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1 }); E.ge = E.ge.slice(-50); return true }, () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 })) }
+  if (av) { const n = { casa: 'uma casa', car: 'um carro', lux: 'um carro de luxo', neg: 'o negócio', aco: 'ações da sua empresa', roupa: 'a roupa do corpo', hab: 'uma habilidade' }[m.t]; await muda(st, 'estado', E => { E.ge.push({ id: 'banda', c: 'm' + agora, n: 'Na Banda', b: '', s: nome + ' pôs ' + n + ' à venda no Mercado. Vejam no Menu!', t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1 }); E.ge = E.ge.slice(-50); return true }, () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 })) }
   return { id, r, ...mkVer(D, id, ban, agora, i), sn: mkSinal(D, id) };
 }
 // FLAY PODCAST: sextas as 20h (hora de Luanda). As pessoas inscrevem-se, o dono escolhe quem vai e da os premios (ate 100 milhoes a cada um)
