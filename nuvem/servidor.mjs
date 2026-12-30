@@ -243,6 +243,9 @@ function ativos(D, agora) {
   for (let i = 0; i < 7; i++) for (const [k, a] of Object.entries(D?.d?.[dia(agora - i * DIA)] || {})) { const z = s[k] ??= [0, 0, 0]; a.forEach((v, j) => z[j] += v) }
   return { h: ord(D?.d?.[dia(agora)]), s: ord(s), t: ord(D?.t) };
 }
+// a ordem dos botoes do Kota Jojo: o que as pessoas mais fizeram nos ultimos 7 dias, e cada pedido feito a ele vale 3 minutos. So vai a ordem, sem numeros
+const OPC = { det: ['det'], nova: ['nova'], msg: ['chat'], cond: ['conduz'], obra: ['obra', 'eng'], pres: ['polit', 'lsede', 'lpalac'], pm: ['pm'], taxi: ['taxi'], prof: ['prof'], amb: ['amb'], neg: [], emi: ['lemb', 'laero', 'lporto'], trab: ['lemp', 'garcom', 'seg', 'mina', 'pesca', 'coz', 'voo', 'pm', 'prof', 'amb', 'taxi', 'moto'] };
+export function pedidos(D, agora) { const s = {}; for (let i = 0; i < 7; i++) { const d = D?.d?.[dia(agora - i * DIA)] || {}; for (const k in OPC) s[k] = (s[k] || 0) + OPC[k].reduce((n, q) => n + (d[q]?.[0] || 0), 0) + (d['jj' + k]?.[1] || 0) * 180 } return Object.keys(OPC).sort((x, y) => s[y] - s[x]) }
 function conta(L, D, agora) { // numeros para o gestor
   const v = Object.values(L), h = dia(agora), b = {}, n = {}; for (const z of v) { { const t = z.b == 'Lubango' ? 'Huíla' : z.b; b[t] = (b[t] || 0) + 1 } const d = dia(z.p0); n[d] = (n[d] || 0) + 1 }
   return { t: v.length, n0: n[h] || 0, a0: v.filter(z => dia(z.p1) == h).length, a7: v.filter(z => agora - z.p1 < 7 * DIA).length, v: v.length ? Math.round(v.filter(z => z.v > 1).length / v.length * 100) : 0, p0: D?.d?.[h] || 0, pm: D?.pm || 0, dias: Array.from({ length: 7 }, (_, i) => { const d = dia(agora - (6 - i) * DIA); return [d, n[d] || 0] }), b: Object.entries(b).sort((x, y) => y[1] - x[1]) };
@@ -348,6 +351,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
   if (r.cheio) sai.cheio = 1;
   if (!b.sair && (b.s || b.r || b.dm || b.dir || r.gr)) { const l = await meusG(st, id), v = sha('gr:' + JSON.stringify(l)).slice(0, 10); if (b.gh != v) { sai.grs = l; sai.gh = v } }
+  if (!b.sair && (b.s || b.r)) sai.op = pedidos(await st.get('ativ', LE), agora);
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
   if (b.g || b.dm) { const D = await st.get('lid', LE) || {}; sai.ld = { ...D[id] }; if (chefe) for (const k in D.gestor || {}) sai.ld[k] = Math.max(sai.ld[k] || 0, D.gestor[k]) } // quem le o dono do jogo le-o em 'Dicas da Banda'
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
