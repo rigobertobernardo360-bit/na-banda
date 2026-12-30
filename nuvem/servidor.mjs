@@ -14,6 +14,9 @@ const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a
 const num = (v, a, b) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : a };
 const cab = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST,OPTIONS', 'cache-control': 'no-store', 'content-type': 'application/json' };
 const resp = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: cab });
+// salas de voz: nascem quando alguem atende; vivem so em memoria
+export const SALAS = new Map(), LIGS = new Map();
+const salaN = (a, b, pv, agora) => { for (const [k, z] of SALAS) if (!z.w.size && agora - z.t > 60e3 || !z.ab && b && z.g.has(a) && z.g.has(b)) SALAS.delete(k); if (SALAS.size > 60) return null; const s = sha(a + b + agora + Math.random()).slice(0, 10); SALAS.set(s, { s, g: new Set([a, b].filter(Boolean)), w: new Map(), p: new Map(), i: 0, pv, t: agora, n: agora }); return SALAS.get(s) };
 const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi', 'jg']);
 // o que o gestor pode dar, sem ligar
 const prenda = o => { o = o || {}; return o.t == 'din' ? { t: 'din', v: num(o.v, 1000, 1e9) } : o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : (o.t == 'car' || o.t == 'casa') && /^[a-z]{2,8}$/.test(o.q) ? { t: o.t, q: o.q } : o.t == 'hab' && /^(ouro|ent|per|bol|iman|moed)$/.test(o.q) ? { t: 'hab', q: o.q } : ['en', 'cad', 'cid', 'selo'].includes(o.t) ? { t: o.t } : null };
@@ -75,6 +78,8 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'oferta') { const o = m.o || {}; z.o = o.t == 'emp' ? { t: 'emp', i: num(o.i, 0, 20) } : { t: 'din', v: num(o.v, 1000, 100000) } }
     if (m.k == 'jg' && /^a\|[bqcm]/.test(x)) jt.push({ b: 'b', q: 'b', c: 'c', m: 'm' }[x[2]]);
     if (m.k == 'convite') z.x = txt(m.x, 8);
+    if (m.k == 'liga') { LIGS.set(id + pa, agora); if (LIGS.size > 300) for (const [k, t] of LIGS) if (agora - t > 60e3) LIGS.delete(k) }
+    if (m.k == 'atende' && agora - (LIGS.get(pa + id) || 0) < 60e3) { LIGS.delete(pa + id); salaN(pa, id, chefe || E.on[pa].ch ? 1 : 0, agora) }
     E.ms.push(z); if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true;
   }
   return { mudou, mp, ms1, erros, ca, ex, jt, n: eu.n, b: eu.b, pp: eu.pp };
@@ -274,6 +279,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (r.jt?.length) await soma2(st, r.jt, agora);
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: vis ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
   for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ...v } = E.on[k]; if (nq) { v.nq = 1; if (E.on[id]?.nq) v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
+  { const V = [...SALAS.values()].filter(z => !z.pv && z.w.size > (z.ab ? 0 : 1)).map(z => [z.s, [...z.w.keys()], z.ab || 0, z.ab ? Math.round((agora - z.n) / 1000) : 0]); if (V.length) sai.vz = V } // quem esta numa chamada aberta
   if (E.sv?.length) sai.sv = E.sv; // selos entregues pelo dono
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, chefe, E.ban, agora);
@@ -296,6 +302,41 @@ export async function trata(st, b, agora = Date.now()) {
   return resp(sai);
 }
 
+// Chamadas de voz: o som passa por aqui, de uns para os outros, e nao fica guardado em lado nenhum.
+const MAXV = 8;
+class Voz {
+  constructor(est) { this.est = est }
+  ha(s, d) { const t = JSON.stringify(d); for (const w of s.w.values()) try { w.ws.send(t) } catch { } }
+  lista(s) { return [...s.w].map(([id, w]) => [w.i, id, w.n]) }
+  sala(s) { this.ha(s, { t: 'sala', s: s.s, l: this.lista(s), pv: s.pv ? 1 : 0 }) }
+  liga(ws) {
+    const c = { ws, id: '', s: null, i: 0, n: '', q: 0, tq: 0 }; try { ws.binaryType = 'arraybuffer' } catch { } ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
+    ws.addEventListener('message', e => { try { typeof e.data == 'string' ? this.texto(c, e.data) : this.som(c, e.data) } catch (x) { console.error(x) } });
+    const fim = () => { clearTimeout(t0); this.sai(c, 0) }; ws.addEventListener('close', fim); ws.addEventListener('error', fim);
+  }
+  som(c, b) {
+    const s = c.s; if (!(b instanceof ArrayBuffer) || !s || s.w.get(c.id) !== c || b.byteLength > 900 || b.byteLength < 8) return;
+    const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 16) return;
+    const o = new Uint8Array(b.byteLength + 1); o[0] = c.i; o.set(new Uint8Array(b), 1); for (const w of s.w.values()) if (w !== c) try { w.ws.send(o.buffer) } catch { }
+  }
+  texto(c, t) {
+    if (t.length > 300) return c.ws.close(); const d = JSON.parse(t), s = c.s, E = this.est(), nao = m => { c.ws.send(JSON.stringify({ t: 'nao', m })); c.ws.close() };
+    if (!c.id) {
+      if (typeof d.k != 'string' || !/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); c.id = sha('jog:' + d.k).slice(0, 12); const eu = E?.on[c.id]; if (!eu || E.ban.includes(c.id)) return nao('fora'); c.n = eu.ch ? 'Na Banda' : eu.n;
+      if (d.nova) { const a = Date.now(); if (a - (LIGS.get('rua' + c.id) || 0) < 45e3) return nao('calma'); LIGS.set('rua' + c.id, a); const z = salaN(c.id, '', 0, a); if (!z) return nao('cheia'); z.ab = c.id; return this.entra(c, z) } // chamada da rua: entra quem quiser
+      const S = typeof d.s == 'string' ? SALAS.get(d.s) : [...SALAS.values()].filter(z => z.g.has(c.id)).at(-1); if (!S) return nao('sala');
+      if (S.g.has(c.id)) return this.entra(c, S); if (S.pv || !S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
+      S.p.get(c.id)?.ws.close(); S.p.set(c.id, c); c.p = S; setTimeout(() => { if (S.p.get(c.id) === c) { S.p.delete(c.id); nao('resposta') } }, 30000); c.ws.send('{"t":"espera"}'); return this.ha(S, { t: 'quer', id: c.id, n: c.n });
+    }
+    if (d.t == 'sai') { this.sai(c, 1); return c.ws.close() } if (!s) return;
+    const q = s.p.get(d.id); if (d.t == 'sim' && q && s.w.size < MAXV) { s.p.delete(d.id); s.g.add(d.id); this.entra(q, s) } else if (d.t == 'nao' && q) { s.p.delete(d.id); q.ws.send('{"t":"nao","m":"resposta"}'); q.ws.close() } else if (d.t == 'pv') { s.pv = d.v ? 1 : 0; this.sala(s) }
+  }
+  entra(c, s) { const v = s.w.get(c.id); if (v) { v.s = null; try { v.ws.close() } catch { } } c.s = s; c.p = null; c.i = s.i = (s.i % 250) + 1; s.w.set(c.id, c); s.t = Date.now(); c.ws.send(JSON.stringify({ t: 'dentro', s: s.s, i: c.i })); this.sala(s) }
+  sai(c, quer) {
+    if (c.p?.p.get(c.id) === c) c.p.p.delete(c.id); const s = c.s; if (!s || s.w.get(c.id) !== c) return; s.w.delete(c.id); c.s = null; if (quer) s.g.delete(c.id);
+    this.ha(s, { t: 'saiu', i: c.i, id: c.id, n: c.n, q: quer ? 1 : 0 }); this.sala(s); if (!s.w.size) setTimeout(() => { if (!s.w.size) SALAS.delete(s.s) }, 20000);
+  }
+}
 // Guarda tudo em memoria; as posicoes na rua nao precisam de ir para o disco.
 export class Banda extends DurableObject {
   constructor(ctx, env) {
@@ -313,6 +354,7 @@ export class Banda extends DurableObject {
   // o livro e o placar gravam-se sempre; no estado, so quando muda uma conversa, uma queixa ou uma expulsao
   marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length, (d.sv || []).join()].join('|') }
   async fetch(req) {
+    if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
     try {
       return await trata(this.st, JSON.parse(await req.text()));
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
@@ -323,6 +365,7 @@ export default {
   async fetch(req, env) {
     if (new URL(req.url).pathname != '/api/banda') return new Response('Nao existe', { status: 404 });
     if (req.method == 'OPTIONS') return new Response(null, { status: 204, headers: cab });
+    if (req.headers.get('Upgrade') == 'websocket') { const o = req.headers.get('Origin') || ''; if (!/^https?:\/\/((www\.)?jogonabanda\.com|[a-z0-9.-]+\.(workers\.dev|github\.io|netlify\.app)|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/.test(o)) return new Response('Nao', { status: 403 }); return env.BANDA.get(env.BANDA.idFromName('luanda')).fetch(req) }
     const ver = req.method != 'POST';
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
     const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > 6000) return resp({ erro: 'grande' }, 413);
