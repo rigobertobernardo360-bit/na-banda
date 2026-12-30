@@ -1,3 +1,5 @@
+/*
+  Strict-Transport-Security: max-age=31536000
 /gente/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=604800
