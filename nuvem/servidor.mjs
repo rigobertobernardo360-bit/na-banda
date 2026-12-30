@@ -303,6 +303,12 @@ async function devolve(st, id, b, chefe, E, LV, agora) {
   await muda(st, 'devol', D => { v = 0; if (D.n[id]) { v = D.n[id][0]; return false } if (D.u[a]) return false; D.u[a] = id; D.n[id] = [v = q[3], a, agora]; return true }, () => ({ n: {}, u: {} }));
   if (v) await muda(st, 'ricos', D => D.l[a] ? delete D.l[a] : false, () => ({ l: {} })); return v;
 }
+// a pedido do dono: os 100 milhoes que o MB (Kilamba) perdeu do esconderijo. Uma so vez, so para quem ja jogava antes desta hora
+async function mbDeu(st, id, eu, agora) {
+  if (agora > Date.UTC(2027, 0, 14) || !eu || eu.p0 > Date.UTC(2026, 11, 30, 11, 40) || !/^mb$/i.test(String(eu.n || '').trim()) || eu.b != 'Kilamba') return;
+  let vai = false; await muda(st, 'devol', D => { vai = !D.mb; if (!vai) return false; D.mb = [id, agora]; return true }, () => ({ n: {}, u: {} }));
+  if (vai) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: [{ pa: id, x: 'PRD#' + JSON.stringify({ t: 'din', v: 1e8 }), c: 'mb1', g: 1 }] }, true, agora);
+}
 export async function trata(st, b, agora = Date.now()) {
   // falhas tecnicas dos telemoveis (sem nomes nem identificacao), para se poderem corrigir
   if (b?.falhas) return resp({ falhas: Object.entries((await st.get('falhas', { type: 'json', consistency: 'strong' }))?.l || {}).map(([m, v]) => ({ m, ...v })).sort((x, y) => y.t - x.t) });
@@ -358,6 +364,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
+  if (!b.sair && !chefe && !E.ban.includes(id)) await mbDeu(st, id, LV[id], agora);
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
   if (!b.sair && !r.cheio && (b.s || b.r || b.hj)) sai.hr = await horas(st, id, b, r, fl, banL, agora);
