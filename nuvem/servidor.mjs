@@ -570,6 +570,7 @@ class Voz {
     }
     if (d.t == 'mic' && s) { const v = d.v ? 1 : 0; if (c.mu !== v) { c.mu = v; this.sala(s) } return }
     if (d.t == 'sai') { this.sai(c, 1); return c.ws.close() } if (!s) return;
+    if (d.t == 'conv') { if (typeof d.id == 'string' && E?.on[d.id] && !E.ban.includes(d.id) && s.w.size < MAXV && s.g.size < 80) s.g.add(d.id); return } // quem esta na chamada pode chamar mais pessoas
     const q = s.p.get(d.id); if (d.t == 'sim' && q && s.w.size < MAXV) { s.p.delete(d.id); s.g.add(d.id); this.entra(q, s) } else if (d.t == 'nao' && q) { s.p.delete(d.id); q.ws.send('{"t":"nao","m":"resposta"}'); q.ws.close() } else if (d.t == 'pv') { s.pv = d.v ? 1 : 0; if (s.pv) for (const [k, z] of s.p) { s.p.delete(k); try { z.ws.send('{"t":"nao","m":"privada"}'); z.ws.close() } catch { } } this.sala(s) }
   }
   entra(c, s) { const v = s.w.get(c.id); if (v) { v.s = null; try { v.ws.close() } catch { } } c.s = s; c.p = null; c.i = s.i = (s.i % 250) + 1; s.w.set(c.id, c); s.t = Date.now(); c.ws.send(JSON.stringify({ t: 'dentro', s: s.s, i: c.i })); this.sala(s) }
