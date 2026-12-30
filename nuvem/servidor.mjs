@@ -47,10 +47,11 @@ export function aplica(E, id, b, chefe, agora) {
   if (/^[a-z]{3,6},\d{1,14}$/.test(p.rx)) q.rx = p.rx; // danca, aceno, riso...
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (/^[a-z]{2,9}$/.test(p.fz)) q.fz = p.fz; // o que esta a fazer: so o dono do jogo recebe
+  if (/^([0-9a-f]{12}|gestor)$/.test(p.ty)) q.ty = p.ty; // a escrever a quem: so essa pessoa o sabe
   if (p.nq === 1 && !chefe) { q.nq = 1; q.mk = num(p.mk, 0, 1e13) } // disse que esta livre para namorar; o dinheiro so ve quem tambem disse
   if (chefe) q.ch = 1; else if (/^o?e?$/.test(p.hb) && p.hb) q.hb = p.hb; if (a?.nv || b.novo) q.nv = 1;
   if (!a && Object.keys(E.on).length >= MAX_ON) return { mudou, cheio: true, erros };
-  const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.nq == q.nq && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
+  const igual = a && a.tr == q.tr && a.rx == q.rx && a.fz == q.fz && a.ty == q.ty && a.nq == q.nq && !(q.nq && agora - a.t > 9e3 && a.mk != q.mk) && ['n', 'b', 'at', 'pa', 'mo', 'c', 'pp', 'em', 'wp', 'tp', 'sc'].every(k => a[k] == q[k]) && Math.hypot(a.x - q.x, a.y - q.y) < 6 && a.say?.t == q.say?.t && !!a.nv == !!q.nv && !!a.ch == !!q.ch && a.hb == q.hb;
   if (!igual || agora - a.t > 22e3) { E.on[id] = { ...q, t: agora, r: a?.r || [], lc: a?.lc || [] }; mudou = true }
   if (animaR(E, !a && !chefe ? q.n : '', !a, agora, !a && q.hb?.includes('e') ? id : '')) mudou = true;
   const eu = E.on[id], mp = !a || a.tp != q.tp, ms1 = q.sc > (a?.sc || 0);
@@ -278,7 +279,7 @@ export async function trata(st, b, agora = Date.now()) {
   const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = tn ? await st.get('pontos', LE) : temP && (b.s || b.r || r.mp) ? await soma(st, id, { ...b.p, n: r.n || 'Jogador' }, agora) : null;
   if (r.jt?.length) await soma2(st, r.jt, agora);
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: vis ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
-  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ...v } = E.on[k]; if (nq) { v.nq = 1; if (E.on[id]?.nq) v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
+  for (const k in E.on) if (k != id) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ty, ...v } = E.on[k]; if (ty == id || ty == 'gestor' && chefe) v.ty = 1; if (nq) { v.nq = 1; if (E.on[id]?.nq) v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
   { const V = [...SALAS.values()].filter(z => !z.pv && z.w.size > (z.ab ? 0 : 1)).map(z => [z.s, [...z.w.keys()], z.ab || 0, z.ab ? Math.round((agora - z.n) / 1000) : 0]); if (V.length) sai.vz = V } // quem esta numa chamada aberta
   if (E.sv?.length) sai.sv = E.sv; // selos entregues pelo dono
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
@@ -338,11 +339,12 @@ class Voz {
   }
 }
 // Fotos e ficheiros das mensagens: so quem enviou e quem recebe os pode abrir. Apagam-se ao fim de 30 dias.
-const AXT = { jpg: 'image/jpeg', pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt: 'text/plain', csv: 'text/csv', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', mp4: 'video/mp4', webm: 'video/webm', '3gp': 'video/3gpp' };
+const AXT = { jpg: 'image/jpeg', pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt: 'text/plain', csv: 'text/csv', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', mp4: 'video/mp4', webm: 'video/webm', '3gp': 'video/3gpp', voz: 'audio/webm' };
 async function anexo(o, buf) {
   const u = new Uint8Array(buf), n = u.indexOf(10); if (n < 2 || n > 600) return resp({ erro: 'mal' }, 400);
   const c = JSON.parse(new TextDecoder().decode(u.subarray(0, n))), S = o.ctx.storage, agora = Date.now(); if (typeof c.k != 'string' || !/^[0-9a-f]{32}$/.test(c.k)) return resp({ erro: 'chave' }, 400);
   const id = sha('jog:' + c.k).slice(0, 12), chefe = typeof c.ad == 'string' && sha('na-banda:' + c.ad.trim().toUpperCase()) == CHEFE, L = await o.st.get('livro') || {}, E = await o.st.get('estado') || {}; if (!chefe && !L[id] || E.ban?.includes(id)) return resp({ erro: 'fora' }, 403);
+  if (c.del) { const m = /^[0-9a-f]{20}$/.test(c.del) && await S.get('axm:' + c.del); if (m && m.de == id) await S.delete(['axd:' + c.del, 'axm:' + c.del]); return resp({ ok: 1 }) }
   if (c.ver) { if (!/^[0-9a-f]{20}$/.test(c.ver)) return resp({ erro: 'mal' }, 400); const m = await S.get('axm:' + c.ver); if (!m || m.de != id && m.pa != id && !(m.pa == 'gestor' && chefe)) return resp({ erro: 'nao ha' }, 404); return new Response(await S.get('axd:' + c.ver), { headers: { ...cab, 'content-type': AXT[m.e], 'x-content-type-options': 'nosniff' } }) }
   const d = u.slice(n + 1), pa = String(c.para || ''), e = String(c.e || ''); if (!Object.hasOwn(AXT, e) || pa == id || pa != 'gestor' && !L[pa]) return resp({ erro: 'tipo' }, 400); if (d.length < 10 || d.length > 15e5) return resp({ erro: 'grande' }, 413);
   if (e == 'jpg' && !(d[0] == 255 && d[1] == 216)) return resp({ erro: 'tipo' }, 400);
