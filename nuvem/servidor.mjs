@@ -66,6 +66,10 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'carta') { // mensagem sem ligar: fica na caixa de quem recebe ate ser lida
       if (!x || (eu.lc || []).includes(c)) continue; if (/^PRD#/.test(x) || /^HA[BR]#/.test(x)) continue; { const z = /^DIN#(.*)$/.exec(x); if (z && !(/^\d{4,7}#\w{1,12}$/.test(z[1]) && parseInt(z[1]) <= 1e6 && parseInt(z[1]) >= 1e3)) continue } eu.lc = [...(eu.lc || []), c].slice(-12); ca.push({ pa: txt(m.para, 16), x, c }); eu.r.push(agora); mudou = true; continue
     }
+    if (m.k == 'grupo') { // criar, juntar, mudar o nome ou sair de um grupo
+      if ((eu.lc || []).includes(c)) continue; eu.lc = [...(eu.lc || []), c].slice(-12); const o = m.o || {}, n = txt(o.n, 24).trim(); if (PROIB.test(n) || RESERV.test(n)) { erros.push('nomeg'); continue }
+      ex.push({ k: 'grupo', c, a: txt(o.a, 6), g: txt(o.g, 12), n, m: (Array.isArray(o.m) ? o.m : []).map(z => txt(z, 12)).filter(z => /^[0-9a-f]{12}$/.test(z) && !E.ban.includes(z)).slice(0, 29) }); eu.r.push(agora); mudou = true; continue
+    }
     if (m.k == 'lida' || m.k == 'estado' || chefe && (m.k == 'apagaest' || m.k == 'ordvid' && /^-?[a-z]{3,12}(,-?[a-z]{3,12}){0,19}$/.test(x))) { ex.push({ k: m.k, pa: txt(m.para, 16), x: x.slice(0, m.k == 'ordvid' ? 140 : 120), cr: num(m.cr, 0, 7) }); eu.r.push(agora); mudou = true; continue }
     if (b.dono && m.k == 'prenda') { // para uma pessoa ou para todas as que estao online
       if (m.o?.t == 'selo') { const w = txt(m.para, 16); if (!/^[0-9a-f]{12}$/.test(w)) continue; const era = (E.sv || []).includes(w); E.sv = (E.sv || []).filter(z => z != w); if (m.o.x) { mudou = true; continue } E.sv = [...E.sv, w].slice(-60); mudou = true; if (era) continue }
@@ -104,12 +108,18 @@ const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE 
 // caixa: de quem ha cartas por entregar. As cartas apagam-se quando chegam, ou ao fim de 14 dias.
 async function entrega(st, de, r, chefe, agora) {
   const L = await st.get('livro', LE) || {};
-  for (const m of r.ca) {
+  const fila = []; for (const m of r.ca) {
+    if (!GRP.test(m.pa)) { fila.push(m); continue }
+    const g = (await st.get('grp', LE))?.[m.pa]; if (!g || !g.m.includes(de)) { r.erros.push('sumiu'); continue }
+    if (/^(DIN|DEU|PPT|PPR|ANX|PRD)#/.test(m.x)) continue; // dinheiro e jogos sao so entre duas pessoas
+    for (const q of g.m) if (q != de && L[q]) fila.push({ ...m, pa: q, gr: m.pa, gn: g.n });
+  }
+  for (const m of fila) {
     if (m.pa == de || m.pa != 'gestor' && !L[m.pa]) { r.erros.push('sumiu'); continue }
     let i = 0, cheia = false; const velhas = [];
     await muda(st, 'caixa', X => { X.seq = i = Math.max(X.seq + 1, agora); X.d[m.pa] = agora; for (const k in X.d) if (agora - X.d[k] > 14 * DIA) { velhas.push(k); delete X.d[k] } return true }, () => ({ seq: 0, d: {} }));
     for (const k of velhas) await muda(st, 'c:' + k, C => { C.l = []; return true }, () => ({ l: [] }));
-    await muda(st, 'c:' + m.pa, C => { if (C.l.length >= (m.pa == 'gestor' ? 400 : 100) || !chefe && C.l.filter(z => z.de == de).length >= 20) { cheia = true; return false } C.l.push({ i, de, n: r.n, b: r.b, pp: r.pp, x: m.x, t: agora, ...(chefe || m.g ? { ch: 1 } : {}) }); return true }, () => ({ l: [] }));
+    await muda(st, 'c:' + m.pa, C => { if (C.l.length >= (m.pa == 'gestor' ? 400 : 100) || !chefe && C.l.filter(z => z.de == de && !z.gr == !m.gr).length >= (m.gr ? 40 : 20)) { cheia = !m.gr; return false } C.l.push({ i, de, n: r.n, b: r.b, pp: r.pp, x: m.x, t: agora, ...(m.gr ? { gr: m.gr, gn: m.gn } : chefe || m.g ? { ch: 1 } : {}) }); return true }, () => ({ l: [] }));
     if (cheia) r.erros.push('cheia');
   }
 }
@@ -121,9 +131,32 @@ async function recolhe(st, id, cu, chefe, agora) {
   }
   return out.sort((a, b) => a.i - b.i).slice(0, 60).map(({ t, ...m }) => ({ ...m, h: agora - t }));
 }
+// grupos: 'grp' = { id: { n: nome, d: dono, m: [pessoas], f: [quem saiu], t } }. Quem sai nao volta a ser metido la dentro por outra pessoa
+const GRP = /^g[0-9a-f]{11}$/, GMX = 30;
+async function avisaG(st, g, G, x, id, n, agora) { const r = { ca: [], erros: [] }; await muda(st, 'caixa', X => { X.seq = Math.max(X.seq + 1, agora); r.i = X.seq; for (const q of G.m) X.d[q] = agora; return true }, () => ({ seq: 0, d: {} })); for (const q of G.m) await muda(st, 'c:' + q, C => { if (C.l.length >= 100) return false; C.l.push({ i: r.i, de: id, n, b: '', pp: 'eu', x: 'AVG#' + x, t: agora, gr: g, gn: G.n }); return true }, () => ({ l: [] })) }
+async function grupo(st, id, m, r, agora) {
+  const L = await st.get('livro', LE) || {}, eu = r.n || 'Jogador'; let av = '', gid = m.g;
+  const { d } = await muda(st, 'grp', D => {
+    av = '';
+    if (m.a == 'novo') {
+      gid = 'g' + sha('grp:' + id + m.c).slice(0, 11); if (D[gid] || Object.values(D).filter(g => g.d == id).length >= 10) return false; const l = [...new Set(m.m)].filter(q => q != id && L[q]); if (!m.n || !l.length) return false;
+      if (Object.keys(D).length > 3000) for (const k of Object.keys(D).sort((x, y) => D[x].t - D[y].t).slice(0, 200)) delete D[k];
+      D[gid] = { n: m.n, d: id, m: [id, ...l].slice(0, GMX), f: [], t: agora }; av = eu + ' criou o grupo'; return true
+    }
+    const g = Object.hasOwn(D, gid) && D[gid]; if (!g || !g.m.includes(id)) return false;
+    if (m.a == 'junta') { const l = [...new Set(m.m)].filter(q => L[q] && !g.m.includes(q) && !(g.f || []).includes(q)).slice(0, GMX - g.m.length); if (!l.length) return false; g.m.push(...l); g.t = agora; av = eu + ' juntou ' + l.map(q => PROIB.test(L[q].n) ? 'Jogador' : L[q].n).join(', ').slice(0, 90); return true }
+    if (m.a == 'nome' && g.d == id && m.n) { g.n = m.n; av = 'O grupo chama-se agora ' + m.n; return true }
+    if (m.a == 'tira' && g.d == id) { const q = m.m[0]; if (!q || q == id || !g.m.includes(q)) return false; g.m = g.m.filter(z => z != q); (g.f ??= []).push(q); av = (L[q]?.n || 'Jogador') + ' saiu do grupo'; return true }
+    if (m.a == 'sai') { g.m = g.m.filter(z => z != id); (g.f ??= []).push(id); if (g.f.length > 60) g.f = g.f.slice(-60); if (!g.m.length) delete D[gid]; else { if (g.d == id) g.d = g.m[0]; av = eu + ' saiu do grupo' } return true }
+    return false
+  }, () => ({}));
+  if (av && d?.[gid]) await avisaG(st, gid, d[gid], av, id, eu, agora); r.gr = 1;
+}
+async function meusG(st, id) { const D = await st.get('grp', LE) || {}, L = await st.get('livro', LE) || {}; return Object.entries(D).filter(([, g]) => g.m.includes(id)).slice(0, 40).map(([k, g]) => ({ i: k, n: g.n, d: g.d, m: g.m.map(q => [q, !L[q]?.n || PROIB.test(L[q].n) || RESERV.test(L[q].n) ? 'Jogador' : L[q].n, /^[a-z]{1,3}\d?$/.test(L[q]?.pp) ? L[q].pp : 'eu']) })) }
 // Zap da Banda: 'rec' = estados escritos (24 horas); 'lid' = quando cada um leu as mensagens de quem
 async function zap(st, id, r, chefe, agora) {
   for (const m of r.ex) {
+    if (m.k == 'grupo') { await grupo(st, id, m, r, agora); continue }
     if (m.k == 'lida') { if (!/^([0-9a-f]{12}|gestor)$/.test(m.pa) || m.pa == id || chefe && m.pa == 'gestor') continue; await muda(st, 'lid', D => { const o = D[m.pa] ??= {}; o[chefe ? 'gestor' : id] = agora; const k = Object.keys(o); const mx = m.pa == 'gestor' ? 800 : 60; if (k.length > mx) k.sort((a, b) => o[a] - o[b]).slice(0, k.length - mx).forEach(z => delete o[z]); if (Object.keys(D).length > 3000) for (const z in D) if (Object.values(D[z]).every(t => agora - t > 14 * DIA)) delete D[z]; return true }, () => ({})) }
     else if (m.k == 'ordvid') await muda(st, 'vids', D => { D.o = m.x.split(','); return true }, () => ({}));
     else await muda(st, 'rec', D => { for (const z in D) if (agora - D[z].t > DIA) delete D[z]; const q = m.k == 'apagaest' ? m.pa : id; if (m.k == 'estado' && m.x) D[q] = { x: m.x, cr: m.cr, t: agora }; else delete D[q]; return true }, () => ({}));
@@ -149,10 +182,20 @@ async function soma(st, id, p, agora) {
   }, () => pontos0(V)); return d;
 }
 // o que mais se joga: por dia e desde sempre, [segundos, vezes, jogadores]. Sem nomes.
+// as estrelas que o dono ganhou a testar o jogo saem todas. z = quantos assassinos ja nao contam para essa pessoa
+async function limpaR(st) {
+  const a = await st.get('assa', LE); if (!a || a.lr) return;
+  await muda(st, 'assa', D => {
+    if (D.lr) return false; D.lr = 1; const N = {};
+    for (const z of D.l) for (const w of z.l) if (w[0]) N[w[0]] = w[1]; for (const i in D.s || {}) N[i] = D.s[i].n;
+    for (const i in N) { const k = D.l.filter(z => z.i?.[i]).length; if (!/^rigo$/i.test(String(N[i]).trim()) || k < 9) continue; (D.z ??= {})[i] = D.l.length; if (D.s) delete D.s[i]; for (const z of D.l) if (z.i?.[i]) { delete z.i[i]; z.t = Math.max(0, z.t - 1); z.l = z.l.filter(w => w[0] != i) } }
+    while (D.l.length && !D.l.at(-1).t) D.l.pop(); return true
+  }, () => ({ l: [] }));
+}
 // assassinos em serie: em cada numero, quem ja o descobriu, por ordem de chegada
 async function descobre(st, id, r, sc, agora, sf) {
   const { d } = await muda(st, 'assa', D => {
-    if (D.te?.[id]) return false; let m = false; for (let i = 0; i < sc; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = true }
+    if (D.te?.[id]) return false; let m = false; const za = D.z?.[id] || 0; for (let i = 0; i < sc - za; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = true }
     // quantas vitimas houve antes de cada prisao: [soma, casos medidos]
     if (m) { const c = num(sf?.[1], 0, sc), z = (D.s ??= {})[id] ??= {}; z.t = agora; z.n = r.n || 'Jogador'; z.b = r.b || ''; if (c) { z.c = c; z.v = num(sf?.[0], c, c * 6) } }
     return m }, () => ({ l: [] })); return d;
@@ -209,7 +252,7 @@ async function desafio(st, id, b, r, chefe, ban, agora) {
   const { d: D } = await muda(st, 'desa', D => { let m = viraD(D, h); if (t) { const a = D.l[id]; if (!a || t < a[3]) { const top = ordD(D.l)[0]; D.l[id] = [r.n, r.b, r.pp, t]; if (!top || t < top[4]) { D.g = b.ds.g; D.gi = id } const L = ordD(D.l); if (L.length > 500) delete D.l[L.at(-1)[0]]; m = true } } return m }, d0);
   if (b.ds) await soma2(st, ['z'], agora); if (!D) return null;
   const L = ordD(D.l).filter(q => !ban.includes(q[0])), i = L.findIndex(q => q[0] == id);
-  return { d: D.d, n: L.length, l: L.slice(0, 10), eu: i < 0 ? 0 : [i + 1, L[i][4]], ant: D.ant, ...(b.dz || b.ds ? { g: ban.includes(D.gi) ? '' : D.g } : {}), ...(b.ds ? { ok: t ? 1 : 0 } : {}) };
+  return { d: D.d, n: L.length, l: L.slice(0, 10), eu: i < 0 ? 0 : [i + 1, L[i][4]], ant: D.ant && { ...D.ant, l: D.ant.l.filter(q => !ban.includes(q[0]) && !/^rigo$/i.test(q[1])) }, ...(b.dz || b.ds ? { g: ban.includes(D.gi) ? '' : D.g } : {}), ...(b.ds ? { ok: t ? 1 : 0 } : {}) };
 }
 
 // CAIXA-SURPRESA: de 10 em 10 minutos, no mesmo sitio para todos; o servidor diz quem chegou primeiro
@@ -265,6 +308,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} }));
     await muda(st, 'surp', D => { const q = D.l.find(q => q[0] == id); if (q) q[1] = 'Jogador'; return !!q }, () => ({ s: 0, l: [] }));
     await muda(st, 'desa', D => { const a = D.ant?.l.find(q => q[0] == id); if (a) { a[0] = ''; a[1] = 'Jogador'; a[2] = ''; a[3] = 'eu' } if (D.gi == id) D.g = D.gi = ''; return D.l[id] ? delete D.l[id] : !!a }, d0);
+    await muda(st, 'grp', D => { let m = false; for (const k in D) if (D[k].m.includes(id)) { m = true; D[k].m = D[k].m.filter(q => q != id); if (!D[k].m.length) delete D[k]; else if (D[k].d == id) D[k].d = D[k].m[0] } return m }, () => ({}));
     await muda(st, 'caixa', X => X.d[id] ? delete X.d[id] : false, () => ({ seq: 0, d: {} })); await muda(st, 'c:' + id, C => { C.l = []; return true }, () => ({ l: [] }));
     await muda(st, 'estado', E => { delete E.on[id]; E.ge = E.ge.filter(z => z.id != id); E.ms = E.ms.filter(m => m.de != id && m.para != id); return true }, vazio);
     return resp({ id, apagado: 1 });
@@ -275,6 +319,8 @@ export async function trata(st, b, agora = Date.now()) {
   if (r.ca?.length) await entrega(st, id, r, vis, agora);
   if (r.ex?.length) await zap(st, id, r, vis, agora);
   { const n = Object.keys(E.on).length, h = dia(agora), D = await st.get('stat', LE); if (n > (D?.d?.[h] || 0)) await muda(st, 'stat', D => { D.d[h] = Math.max(D.d[h] || 0, n); D.pm = Math.max(D.pm || 0, n); for (const k of Object.keys(D.d).sort().slice(0, -30)) delete D.d[k]; return true }, () => ({ d: {}, pm: 0 })) }
+  // as contas do dono (Rigo) aparecem online, mas ficam fora de todas as listas
+  await limpaR(st); const RZ = (await st.get('assa', LE))?.z || {}, LV = await st.get('livro', LE) || {}, eRigo = n => /^rigo$/i.test(String(n || '').trim()), fl = chefe || !!RZ[id] || eRigo(r.n), banL = [...E.ban, ...Object.keys(RZ), ...Object.keys(LV).filter(i => eRigo(LV[i].n))];
   if (b.f && typeof b.f == 'object' && !tn) await regista(st, id, { ...b.f, agora });
   const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = tn ? await st.get('pontos', LE) : temP && (b.s || b.r || r.mp) ? await soma(st, id, { ...b.p, n: r.n || 'Jogador' }, agora) : null;
   if (r.jt?.length) await soma2(st, r.jt, agora);
@@ -283,22 +329,23 @@ export async function trata(st, b, agora = Date.now()) {
   { const V = [...SALAS.values()].filter(z => !z.pv && z.w.size > (z.ab ? 0 : 1)).map(z => [z.s, [...z.w.keys()], z.ab || 0, z.ab ? Math.round((agora - z.n) / 1000) : 0]); if (V.length) sai.vz = V } // quem esta numa chamada aberta
   if (E.sv?.length) sai.sv = E.sv; // selos entregues pelo dono
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
-  if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, chefe, E.ban, agora);
-  if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, chefe, agora);
-  if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, chefe, E.ban, agora);
-  if (!b.sair && !r.cheio && (b.s || b.r || b.hj)) sai.hr = await horas(st, id, b, r, chefe, E.ban, agora);
+  if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
+  if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
+  if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
+  if (!b.sair && !r.cheio && (b.s || b.r || b.hj)) sai.hr = await horas(st, id, b, r, fl, banL, agora);
   if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
   if (r.cheio) sai.cheio = 1;
+  if (!b.sair && (b.s || b.r || b.dm || b.dir || r.gr)) sai.grs = await meusG(st, id);
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
   if (b.g || b.dm) { const D = await st.get('lid', LE) || {}; sai.ld = { ...D[id] }; if (chefe) for (const k in D.gestor || {}) sai.ld[k] = Math.max(sai.ld[k] || 0, D.gestor[k]) } // quem le o dono do jogo le-o em 'Dicas da Banda'
   if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
   else if (Number.isFinite(b.gv)) { const l = E.ge.slice(-50).filter(m => m.t > b.gv).map(({ c, ...m }) => m); if (l.length) sai.gv = l }
-  if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
+  if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n)).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
-    let K = chefe ? await testa(st, id) : r.ms1 ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = K?.l || [];
-    if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); { const M = melhores(K, E.ban); sai.dn = Object.fromEntries(M.map(q => [q[0], q[3]])); sai.pd = M.slice(0, 3).map(q => q[0]); if (b.s || b.r) sai.md = M } { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
+    let K = chefe ? await testa(st, id) : r.ms1 && !fl ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = (K?.l || []).map(z => ({ t: z.t, l: z.l.filter(w => !banL.includes(w[0]) && !eRigo(w[1])) }));
+    if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); { const M = melhores(K, banL); sai.dn = Object.fromEntries(M.map(q => [q[0], q[3]])); sai.pd = M.slice(0, 3).map(q => q[0]); if (b.s || b.r) sai.md = M } { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
   }
-  if (PT && (b.s || b.r)) { sai.wk = 'sempre'; sai.top = estrelas(PT.l); sai.mg = PT.l[id] ? PT.l[id].g ?? PT.l[id].wp : 0; Object.assign(sai, selos(PT.l)); { const h = dia(agora); sai.nh = Object.values(await st.get('livro', LE) || {}).filter(z => dia(z.p1) == h).length } sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PT.l).map(([i, { c, g, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
+  if (PT && (b.s || b.r)) { const PV = Object.fromEntries(Object.entries(PT.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n))); sai.wk = 'sempre'; sai.top = estrelas(PV); sai.mg = PT.l[id] ? PT.l[id].g ?? PT.l[id].wp : 0; Object.assign(sai, selos(PV)); { const h = dia(agora); sai.nh = Object.values(await st.get('livro', LE) || {}).filter(z => dia(z.p1) == h).length } sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PV).map(([i, { c, g, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
   if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); sai.est.at = ativos(await st.get('ativ', LE), agora); { const J = (await st.get('junto', LE))?.d || {}, s = {}; for (let i = 0; i < 7; i++) for (const [k, n] of Object.entries(J[dia(agora - i * DIA)] || {})) s[k] = (s[k] || 0) + n; sai.est.jt = { h: J[dia(agora)] || {}, s } } { const c = {}; for (const z of Object.values(L)) if (z.pf) c[z.pf] = (c[z.pf] || 0) + 1; sai.est.pf = Object.entries(c).sort((x, y) => y[1] - x[1]) } sai.q = E.q; sai.bans = E.ban }
   return resp(sai);
 }
