@@ -7,7 +7,7 @@ const BAIRROS = ['Cazenga','Viana','Sambizanga','Maianga','Rangel','Kilamba','Ca
 const VIVO = 60e3, MSG = 180e3, MAX_ON = 120;
 const sha = s => createHash('sha256').update(s).digest('hex');
 // cada um pode dar o seu numero nas conversas; links nunca. PROIB fica so para os nomes
-const LIGA = /https?:|www\.|\.(com|net|org)\b/i;
+const LIGA = { r: /https?:|www\.|\.(com|net|org)\b/i, test: s => LIGA.r.test(String(s).replace(/(?<![\w.@-])(https?:\/\/)?(www\.)?jogonabanda\.com(?![\w.@:-]*[\w@])(\/[\w\-?=&#]*)?/gi, '')) }; // o endereco do jogo passa
 const PROIB = /(\d[\s.\-_()]*){7,}|https?:|www\.|\.(com|net|org|ao|me)\b/i;
 const RESERV = /na\s*banda|gestor|admin|moderador|netlify/i;
 const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, n);
@@ -43,7 +43,7 @@ export function aplica(E, id, b, chefe, agora) {
   if (b.sair) { if (a) { delete E.on[id]; mudou = true } return { mudou, erros } }
   let n = txt(p.n, 16); if (!n || PROIB.test(n) || (!chefe && RESERV.test(n))) n = 'Jogador';
   const q = { n, b: BAIRROS.includes(p.b) ? p.b : '', x: num(p.x, -1200, 4700), y: num(p.y, -1500, 4700), a: +(Number(p.a) || 0).toFixed(2), pa: /^(ao|ca|br|fr|us)$/.test(p.pa) ? p.pa : 'ao', mo: num(p.mo, 0, 3), at: txt(p.at, 8), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#1673d1', pp: /^[a-z]{1,3}\d?$/.test(p.pp) ? p.pp : 'eu', em: txt(p.em, 30), wp: num(p.wp, 0, 1e6), wk: txt(p.wk, 10), tp: num(p.tp, 0, 1e9), sc: num(p.sc, 0, 99) };
-  if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 100); if (s && !LIGA.test(s)) q.say = { s, t: +p.say.t } }
+  if (p.say && Number.isFinite(+p.say.t)) { const s = txt(p.say.s, 100); if (s && (chefe || !LIGA.test(s))) q.say = { s, t: +p.say.t } }
   if (/^[a-z]{3,6},\d{1,14}$/.test(p.rx)) q.rx = p.rx; // danca, aceno, riso...
   if (typeof p.tr == 'string' && p.tr.length < 700 && /^[\d,;-]+$/.test(p.tr)) q.tr = p.tr; // o caminho do carro, para quem vai de boleia
   if (/^[a-z]{2,9}$/.test(p.fz)) q.fz = p.fz; // o que esta a fazer: so o dono do jogo recebe
@@ -58,7 +58,7 @@ export function aplica(E, id, b, chefe, agora) {
   for (const m of (Array.isArray(b.e) ? b.e : []).slice(0, 6)) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
-    const x = txt(m.x, m.k == 'carta' ? 300 : 140); if (x && LIGA.test(x)) { erros.push('proibido'); continue }
+    const x = txt(m.x, m.k == 'carta' ? 700 : 140); if (x && !b.dono && LIGA.test(x)) { erros.push('proibido'); continue }
     if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0, ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); E.ge = E.ge.slice(-50); eu.r.push(agora); mudou = true } continue }
     if (m.k == 'queixa') { const pa = txt(m.para, 16); E.q.push({ de: id, dn: eu.n, id: pa, n: txt(m.n, 16), s: x, t: agora }); E.q = E.q.slice(-40); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
@@ -469,7 +469,7 @@ export default {
     if (req.method == 'POST' && req.url.endsWith('?anexo')) { if (+req.headers.get('content-length') > 16e5) return resp({ erro: 'grande' }, 413); const b = await req.arrayBuffer(); if (b.byteLength > 16e5) return resp({ erro: 'grande' }, 413); try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/?anexo', { method: 'POST', body: b }) } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) } }
     const ver = req.method != 'POST';
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
-    const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > 6000) return resp({ erro: 'grande' }, 413);
+    const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > 14000) return resp({ erro: 'grande' }, 413);
     try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/', { method: 'POST', body: t }) }
     catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
