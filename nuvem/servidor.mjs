@@ -308,10 +308,10 @@ const MAXV = 8;
 class Voz {
   constructor(est) { this.est = est }
   ha(s, d) { const t = JSON.stringify(d); for (const w of s.w.values()) try { w.ws.send(t) } catch { } }
-  lista(s) { return [...s.w].map(([id, w]) => [w.i, id, w.n]) }
+  lista(s) { return [...s.w].map(([id, w]) => [w.i, id, w.n, w.mu]) }
   sala(s) { this.ha(s, { t: 'sala', s: s.s, l: this.lista(s), pv: s.pv ? 1 : 0 }) }
   liga(ws) {
-    const c = { ws, id: '', s: null, i: 0, n: '', q: 0, tq: 0 }; try { ws.binaryType = 'arraybuffer' } catch { } ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
+    const c = { ws, id: '', s: null, i: 0, n: '', mu: 0, q: 0, tq: 0 }; try { ws.binaryType = 'arraybuffer' } catch { } ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
     ws.addEventListener('message', e => { try { typeof e.data == 'string' ? this.texto(c, e.data) : this.som(c, e.data) } catch (x) { console.error(x) } });
     const fim = () => { clearTimeout(t0); this.sai(c, 0) }; ws.addEventListener('close', fim); ws.addEventListener('error', fim);
   }
@@ -329,6 +329,7 @@ class Voz {
       if (S.g.has(c.id)) return this.entra(c, S); if (S.pv || !S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
       S.p.get(c.id)?.ws.close(); S.p.set(c.id, c); c.p = S; setTimeout(() => { if (S.p.get(c.id) === c) { S.p.delete(c.id); nao('resposta') } }, 30000); c.ws.send('{"t":"espera"}'); return this.ha(S, { t: 'quer', id: c.id, n: c.n });
     }
+    if (d.t == 'mic' && s) { const v = d.v ? 1 : 0; if (c.mu !== v) { c.mu = v; this.sala(s) } return }
     if (d.t == 'sai') { this.sai(c, 1); return c.ws.close() } if (!s) return;
     const q = s.p.get(d.id); if (d.t == 'sim' && q && s.w.size < MAXV) { s.p.delete(d.id); s.g.add(d.id); this.entra(q, s) } else if (d.t == 'nao' && q) { s.p.delete(d.id); q.ws.send('{"t":"nao","m":"resposta"}'); q.ws.close() } else if (d.t == 'pv') { s.pv = d.v ? 1 : 0; this.sala(s) }
   }
