@@ -323,7 +323,7 @@ class Voz {
     if (t.length > 300) return c.ws.close(); const d = JSON.parse(t), s = c.s, E = this.est(), nao = m => { c.ws.send(JSON.stringify({ t: 'nao', m })); c.ws.close() };
     if (!c.id) {
       if (typeof d.k != 'string' || !/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); c.id = sha('jog:' + d.k).slice(0, 12); const eu = E?.on[c.id]; if (!eu || E.ban.includes(c.id)) return nao('fora'); c.n = eu.ch ? 'Na Banda' : eu.n;
-      if (d.nova) { const a = Date.now(); if (a - (LIGS.get('rua' + c.id) || 0) < 45e3) return nao('calma'); LIGS.set('rua' + c.id, a); const z = salaN(c.id, '', 0, a); if (!z) return nao('cheia'); z.ab = c.id; return this.entra(c, z) } // chamada da rua: entra quem quiser
+      if (d.nova) { const a = Date.now(); if (a - (LIGS.get('rua' + c.id) || 0) < 1e4) return nao('calma'); LIGS.set('rua' + c.id, a); const z = salaN(c.id, '', 0, a); if (!z) return nao('cheia'); z.ab = c.id; return this.entra(c, z) } // chamada da rua: entra quem quiser
       const S = typeof d.s == 'string' ? SALAS.get(d.s) : [...SALAS.values()].filter(z => z.g.has(c.id)).at(-1); if (!S) return nao('sala');
       if (S.g.has(c.id)) return this.entra(c, S); if (S.pv || !S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
       S.p.get(c.id)?.ws.close(); S.p.set(c.id, c); c.p = S; setTimeout(() => { if (S.p.get(c.id) === c) { S.p.delete(c.id); nao('resposta') } }, 30000); c.ws.send('{"t":"espera"}'); return this.ha(S, { t: 'quer', id: c.id, n: c.n });
@@ -336,6 +336,19 @@ class Voz {
     if (c.p?.p.get(c.id) === c) c.p.p.delete(c.id); const s = c.s; if (!s || s.w.get(c.id) !== c) return; s.w.delete(c.id); c.s = null; if (quer) s.g.delete(c.id);
     this.ha(s, { t: 'saiu', i: c.i, id: c.id, n: c.n, q: quer ? 1 : 0 }); this.sala(s); if (!s.w.size) setTimeout(() => { if (!s.w.size) SALAS.delete(s.s) }, 20000);
   }
+}
+// Fotos e ficheiros das mensagens: so quem enviou e quem recebe os pode abrir. Apagam-se ao fim de 30 dias.
+const AXT = { jpg: 'image/jpeg', pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt: 'text/plain', csv: 'text/csv', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', mp4: 'video/mp4', webm: 'video/webm', '3gp': 'video/3gpp' };
+async function anexo(o, buf) {
+  const u = new Uint8Array(buf), n = u.indexOf(10); if (n < 2 || n > 600) return resp({ erro: 'mal' }, 400);
+  const c = JSON.parse(new TextDecoder().decode(u.subarray(0, n))), S = o.ctx.storage, agora = Date.now(); if (typeof c.k != 'string' || !/^[0-9a-f]{32}$/.test(c.k)) return resp({ erro: 'chave' }, 400);
+  const id = sha('jog:' + c.k).slice(0, 12), chefe = typeof c.ad == 'string' && sha('na-banda:' + c.ad.trim().toUpperCase()) == CHEFE, L = await o.st.get('livro') || {}, E = await o.st.get('estado') || {}; if (!chefe && !L[id] || E.ban?.includes(id)) return resp({ erro: 'fora' }, 403);
+  if (c.ver) { if (!/^[0-9a-f]{20}$/.test(c.ver)) return resp({ erro: 'mal' }, 400); const m = await S.get('axm:' + c.ver); if (!m || m.de != id && m.pa != id && !(m.pa == 'gestor' && chefe)) return resp({ erro: 'nao ha' }, 404); return new Response(await S.get('axd:' + c.ver), { headers: { ...cab, 'content-type': AXT[m.e], 'x-content-type-options': 'nosniff' } }) }
+  const d = u.slice(n + 1), pa = String(c.para || ''), e = String(c.e || ''); if (!Object.hasOwn(AXT, e) || pa == id || pa != 'gestor' && !L[pa]) return resp({ erro: 'tipo' }, 400); if (d.length < 10 || d.length > 15e5) return resp({ erro: 'grande' }, 413);
+  if (e == 'jpg' && !(d[0] == 255 && d[1] == 216)) return resp({ erro: 'tipo' }, 400);
+  const I = await S.get('axi') || [], meus = I.filter(z => z[3] == id && agora - z[1] < 864e5); if (meus.length >= 60) return resp({ erro: 'muitos' }, 429);
+  const t = [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join(''); await S.put({ ['axd:' + t]: d, ['axm:' + t]: { de: id, pa, e, t: agora } }); I.push([t, agora, d.length, id]);
+  let tot = I.reduce((a, z) => a + z[2], 0); while (I.length > 1 && (agora - I[0][1] > 30 * 864e5 || tot > 6e8 || I.length > 4000)) { const z = I.shift(); tot -= z[2]; await S.delete(['axd:' + z[0], 'axm:' + z[0]]) } await S.put('axi', I); return resp({ t });
 }
 // Guarda tudo em memoria; as posicoes na rua nao precisam de ir para o disco.
 export class Banda extends DurableObject {
@@ -356,6 +369,7 @@ export class Banda extends DurableObject {
   async fetch(req) {
     if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
     try {
+      if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
       return await trata(this.st, JSON.parse(await req.text()));
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
@@ -366,6 +380,7 @@ export default {
     if (new URL(req.url).pathname != '/api/banda') return new Response('Nao existe', { status: 404 });
     if (req.method == 'OPTIONS') return new Response(null, { status: 204, headers: cab });
     if (req.headers.get('Upgrade') == 'websocket') { const o = req.headers.get('Origin') || ''; if (!/^https?:\/\/((www\.)?jogonabanda\.com|[a-z0-9.-]+\.(workers\.dev|github\.io|netlify\.app)|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/.test(o)) return new Response('Nao', { status: 403 }); return env.BANDA.get(env.BANDA.idFromName('luanda')).fetch(req) }
+    if (req.method == 'POST' && req.url.endsWith('?anexo')) { if (+req.headers.get('content-length') > 16e5) return resp({ erro: 'grande' }, 413); const b = await req.arrayBuffer(); if (b.byteLength > 16e5) return resp({ erro: 'grande' }, 413); try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/?anexo', { method: 'POST', body: b }) } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) } }
     const ver = req.method != 'POST';
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
     const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > 6000) return resp({ erro: 'grande' }, 413);
