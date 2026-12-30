@@ -440,6 +440,10 @@ export async function trata(st, b, agora = Date.now()) {
   // falhas tecnicas dos telemoveis (sem nomes nem identificacao), para se poderem corrigir
   if (b?.falhas) return resp({ falhas: Object.entries((await st.get('falhas', { type: 'json', consistency: 'strong' }))?.l || {}).map(([m, v]) => ({ m, ...v })).sort((x, y) => y.t - x.t) });
   if (b?.err) { const l = (x, n) => String(x || '').replace(/https?:\S+/g, '').replace(/[^\p{L}\d .,:;()_'=<>\-/]/gu, '').slice(0, n), m = l(b.err, 160); if (m.length > 3) await muda(st, 'falhas', D => { const q = D.l[m] ??= { n: 0 }; q.n++; q.t = agora; q.a = l(b.a, 90); const k = Object.keys(D.l); if (k.length > 60) k.sort((x, y) => D.l[x].t - D.l[y].t).slice(0, 10).forEach(z => delete D.l[z]); return true }, () => ({ l: {} })); return resp({ ok: 1 }) }
+  // copia do jogo: chega ja fechada com o codigo da pessoa; aqui ninguem a consegue abrir
+  const hx = v => typeof v == 'string' && /^[0-9a-f]{32}$/.test(v);
+  if (hx(b?.cp)) { if (typeof b.d != 'string' || b.d.length < 40 || b.d.length > 5e5 || !/^[A-Za-z0-9+/]+=*$/.test(b.d)) return resp({ r: 'nao' }); await st.setJSON('c:cop' + b.cp, { l: [b.d], t: agora }); return resp({ r: 'ok' }) }
+  if (hx(b?.cr)) return resp({ d: (await st.get('c:cop' + b.cr, { type: 'json', consistency: 'strong' }))?.l?.[0] || '' });
   if (typeof b?.k != 'string' || !/^[0-9a-f]{32}$/.test(b.k)) return resp({ erro: 'chave' }, 400);
   const id = sha('jog:' + b.k).slice(0, 12), chefe = typeof b.ad == 'string' && sha('na-banda:' + b.ad.trim().toUpperCase()) == CHEFE;
   const tn = chefe && !!b.tn, vis = chefe && !tn; // modo teste do dono: os outros veem um jogador normal, e nada conta para tabelas
@@ -628,7 +632,7 @@ export default {
     if (req.method == 'POST' && req.url.endsWith('?anexo')) { if (+req.headers.get('content-length') > 16e5) return resp({ erro: 'grande' }, 413); const b = await req.arrayBuffer(); if (b.byteLength > 16e5) return resp({ erro: 'grande' }, 413); try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/?anexo', { method: 'POST', body: b }) } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) } }
     const ver = req.method != 'POST';
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
-    const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > 14000) return resp({ erro: 'grande' }, 413);
+    const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > (t.startsWith('{"cp":') ? 51e4 : 14000)) return resp({ erro: 'grande' }, 413);
     try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/', { method: 'POST', body: t }) }
     catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
