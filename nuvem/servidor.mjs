@@ -63,7 +63,13 @@ export function aplica(E, id, b, chefe, agora) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
     const x = txt(m.x, m.k == 'carta' ? 700 : 140); if (x && !b.dono && LIGA.test(x)) { erros.push('proibido'); continue }
-    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0, ...(E.on[id]?.pa && E.on[id].pa != 'ao' ? { pa: E.on[id].pa } : {}), ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); E.ge = E.ge.slice(-50); if (chefe && /@todos(?![\p{L}\d])/iu.test(x)) E.td = { s: x, t: agora }; eu.r.push(agora); mudou = true } continue }
+    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: chefe ? 1 : 0, ...(E.on[id]?.pa && E.on[id].pa != 'ao' ? { pa: E.on[id].pa } : {}), ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); E.ge = E.ge.slice(-50); if (chefe && /@todos(?![\p{L}\d])/iu.test(x)) E.td = { s: x, t: agora }; eu.r.push(agora); mudou = true } continue }
+    if (m.k == 'gapaga' || m.k == 'greage') { // eliminar para todos, ou reagir a um comentario
+      const [q, i] = x.split('|'), z = E.ge.find(z => z.id + ':' + z.t == q); if (!z) continue; const t = Math.max(agora, (E.gx?.at(-1)?.t || 0) + 1); let o = { t, q };
+      if (m.k == 'gapaga') { if (z.id != id && !chefe) continue; E.ge = E.ge.filter(w => w != z); o.x = 1 }
+      else { if (!/^[0-5]$/.test(i)) continue; const R = z.re ??= {}, ja = R[i]?.includes(id); for (const k in R) { R[k] = R[k].filter(w => w != id); if (!R[k].length) delete R[k] } if (!ja) R[i] = [...(R[i] || []), id].slice(-400); o.r = Object.fromEntries(Object.entries(R).map(([k, l]) => [k, l.length])) }
+      E.gx = [...(E.gx || []).filter(w => w.q != q && agora - w.t < 36e5), o].slice(-60); eu.r.push(agora); mudou = true; continue
+    }
     if (m.k == 'queixa') { const pa = txt(m.para, 16); E.q.push({ de: id, dn: eu.n, id: pa, n: txt(m.n, 16), s: x, t: agora }); E.q = E.q.slice(-40); eu.r.push(agora); mudou = true; continue }
     if (chefe && m.k == 'expulsa') { const pa = txt(m.para, 16); if (pa && pa != id) { E.ban = [...new Set([...E.ban, pa])].slice(-500); delete E.on[pa]; E.ge = E.ge.filter(z => z.id != pa); mudou = true } continue }
     if (chefe && m.k == 'perdoa') { E.ban = E.ban.filter(z => z != m.para); mudou = true; continue }
@@ -289,6 +295,16 @@ async function horas(st, id, b, r, chefe, ban, agora) {
   const nd = Math.min(7, Math.floor((agora - (D?.i || agora)) / DIA) + 1), L = Object.entries(D?.l || {}).filter(([i]) => !ban.includes(i)).map(([i, q]) => [i, q.n, q.b, q.pp, soma(q)]).filter(q => q[4] >= 60).sort((x, y) => y[4] - x[4]);
   return { l: L.slice(0, 3).map(q => [...q.slice(0, 4), Math.round(q[4] / nd)]), eu: L.findIndex(q => q[0] == id) + 1 };
 }
+const geV = ({ c, re, ...m }) => ({ ...m, ...(re && Object.keys(re).length ? { r: Object.fromEntries(Object.entries(re).map(([k, l]) => [k, l.length])) } : {}) });
+// PRACA DOS GRANDES: a pessoa mais rica e o melhor detetive, com a ficha que o jogo deles envia
+async function estatuas(st, id, b, rc, ban, LV, agora) {
+  const M = melhores(await st.get('assa', LE), ban)[0], R = rc?.l?.[0] || (b.fh ? Object.entries((await st.get('ricos', LE))?.l || {}).filter(([i, q]) => !ban.includes(i) && agora - q[4] < 30 * DIA).sort((x, y) => y[1][3] - x[1][3]).map(([i, q]) => [i, ...q])[0] : null), sou = R?.[0] == id || M?.[0] == id;
+  if (b.fh && typeof b.fh == 'object' && sou) { const f = b.fh, n = (v, m = 1e6) => num(v, 0, m), w = v => { const s = txt(v, 28); return PROIB.test(s) || RESERV.test(s) || LIGA.test(s) ? '' : s }, F = { d: n(f.d), t: n(f.t), e: w(f.e), n: w(f.n), c: n(f.c, 99), a: n(f.a, 99), g: n(f.g), q: n(f.q, 99) }; await muda(st, 'estat', D => { if (JSON.stringify(D.f[id]?.f) == JSON.stringify(F)) return false; D.f[id] = { t: agora, f: F }; const k = Object.keys(D.f); if (k.length > 60) k.sort((x, y) => D.f[x].t - D.f[y].t).slice(0, 20).forEach(z => delete D.f[z]); return true }, () => ({ f: {} })) }
+  if (!R && !M) return null; const D = await st.get('estat', LE), fi = i => ({ ...(D?.f[i]?.f || {}), ...(LV[i] ? { p0: LV[i].p0, v: LV[i].v } : {}) }), s = {};
+  if (R && R[4] >= 1e9) s.r = { id: R[0], n: R[1], b: R[2], pp: R[3], v: R[4], f: fi(R[0]) };
+  if (M) s.d = { id: M[0], n: M[1], b: M[2], k: M[3], m: M[4], pp: LV[M[0]]?.pp || 'h1', f: fi(M[0]) };
+  return s;
+}
 // OS MILIONARIOS: os tres mais ricos do jogo. O dono do jogo nunca entra
 async function ricos(st, id, b, r, chefe, ban, agora) {
   const v = Math.floor(Number(b.p?.rq)), vale = !chefe && Number.isFinite(v) && v >= 0 && v <= 1e300; // sem limite: o dinheiro pode crescer a vontade
@@ -513,8 +529,10 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair && (b.s || b.r)) sai.op = pedidos(await st.get('ativ', LE), agora);
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
   if (b.g || b.dm) { const D = await st.get('lid', LE) || {}; sai.ld = { ...D[id] }; if (chefe) for (const k in D.gestor || {}) sai.ld[k] = Math.max(sai.ld[k] || 0, D.gestor[k]) } // quem le o dono do jogo le-o em 'Dicas da Banda'
-  if (b.g) sai.ge = E.ge.map(({ c, ...m }) => m);
-  else if (Number.isFinite(b.gv)) { const l = E.ge.slice(-50).filter(m => m.t > b.gv).map(({ c, ...m }) => m); if (l.length) sai.gv = l }
+  if (b.g) sai.ge = E.ge.map(geV);
+  else if (Number.isFinite(b.gv)) { const l = E.ge.slice(-50).filter(m => m.t > b.gv).map(geV); if (l.length) sai.gv = l }
+  if (Number.isFinite(b.gx)) { const l = (E.gx || []).filter(z => z.t > b.gx); if (l.length) sai.gx = l }
+  if (!b.sair && !tn && (sai.rc || b.fh)) { const e = await estatuas(st, id, b, sai.rc, banL, LV, agora); if (e) sai.es = e }
   if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n)).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
     let K = chefe ? await testa(st, id) : r.ms1 && !fl ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = (K?.l || []).map(z => ({ t: z.t, l: z.l.filter(w => !banL.includes(w[0]) && !eRigo(w[1])) }));
@@ -587,8 +605,8 @@ async function anexo(o, buf) {
   const c = JSON.parse(new TextDecoder().decode(u.subarray(0, n))), S = o.ctx.storage, agora = Date.now(); if (typeof c.k != 'string' || !/^[0-9a-f]{32}$/.test(c.k)) return resp({ erro: 'chave' }, 400);
   const id = sha('jog:' + c.k).slice(0, 12), chefe = typeof c.ad == 'string' && sha('na-banda:' + c.ad.trim().toUpperCase()) == CHEFE, L = await o.st.get('livro') || {}, E = await o.st.get('estado') || {}; if (!chefe && !L[id] || E.ban?.includes(id)) return resp({ erro: 'fora' }, 403);
   if (c.del) { const m = /^[0-9a-f]{20}$/.test(c.del) && await S.get('axm:' + c.del); if (m && m.de == id) await S.delete(['axd:' + c.del, 'axm:' + c.del]); return resp({ ok: 1 }) }
-  if (c.ver) { if (!/^[0-9a-f]{20}$/.test(c.ver)) return resp({ erro: 'mal' }, 400); const m = await S.get('axm:' + c.ver); if (!m || m.de != id && m.pa != id && !(m.pa == 'gestor' && chefe)) return resp({ erro: 'nao ha' }, 404); return new Response(await S.get('axd:' + c.ver), { headers: { ...cab, 'content-type': AXT[m.e], 'x-content-type-options': 'nosniff' } }) }
-  const d = u.slice(n + 1), pa = String(c.para || ''), e = String(c.e || ''); if (!Object.hasOwn(AXT, e) || pa == id || pa != 'gestor' && !L[pa]) return resp({ erro: 'tipo' }, 400); if (d.length < 10 || d.length > 15e5) return resp({ erro: 'grande' }, 413);
+  if (c.ver) { if (!/^[0-9a-f]{20}$/.test(c.ver)) return resp({ erro: 'mal' }, 400); const m = await S.get('axm:' + c.ver); if (!m || m.de != id && m.pa != id && m.pa != 'rua' && !(m.pa == 'gestor' && chefe)) return resp({ erro: 'nao ha' }, 404); return new Response(await S.get('axd:' + c.ver), { headers: { ...cab, 'content-type': AXT[m.e], 'x-content-type-options': 'nosniff' } }) }
+  const d = u.slice(n + 1), pa = String(c.para || ''), e = String(c.e || ''); if (!Object.hasOwn(AXT, e) || pa == id || pa == 'rua' && !/^(voz|m4a)$/.test(e) || pa != 'gestor' && pa != 'rua' && !L[pa]) return resp({ erro: 'tipo' }, 400); if (d.length < 10 || d.length > 15e5) return resp({ erro: 'grande' }, 413);
   if (e == 'jpg' && !(d[0] == 255 && d[1] == 216)) return resp({ erro: 'tipo' }, 400);
   const I = await S.get('axi') || [], meus = I.filter(z => z[3] == id && agora - z[1] < 864e5); if (meus.length >= 60) return resp({ erro: 'muitos' }, 429);
   const t = [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join(''); await S.put({ ['axd:' + t]: d, ['axm:' + t]: { de: id, pa, e, t: agora } }); I.push([t, agora, d.length, id]);
