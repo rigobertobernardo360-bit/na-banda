@@ -241,6 +241,7 @@ sc.userData={tri:0,alt,CD,PEX,sol,cau,...EXT};return sc};
 const NOVA=C=>{const {H,re,h,kz,toast,beep,P}=C,Q=C.q,PI=Math.PI,TAU=PI*2,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lp=(a,b,t)=>a+(b-a)*t,R=(a,b)=>a+Math.random()*(b-a),D=Math.hypot,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const antes={exp:re.toneMappingExposure,pr:re.getPixelRatio()};re.toneMappingExposure=.95;
 const sc=cidade(H,re,Q),U=sc.userData,{costa,sol}=U,cm=new H.PerspectiveCamera(60,1,.4,6500),V=(x,y,z)=>new H.Vector3(x,y,z);let mar=null,cena=sc,T=0,modo='',S=null,morto=0,pr=Math.min(devicePixelRatio||1,Q>1?2:Q?1.3:1),larg=0,alt=0,quadros=0,soma=0,passoS=0;
+window.nbLed?.(H,sc,U.OB);
 // ---- obras: so aparece o que ja foi construido
 let tem=new Set;const mostra=L=>{tem=L=='tudo'?new Set(['par','met','est','mar','jib','ilh','nuv']):new Set(L);for(const o of sc.children){const k=o.userData.o;if(k&&k!='cen'&&k!='cir')o.visible=tem.has(k)}monta()};
 const GR=new Map(),monta=()=>{GR.clear();for(const o of U.OB){if(o.o&&o.o!='cen'&&o.o!='cir'&&!tem.has(o.o))continue;const r=o.length==4?o[2]:D(o[2],o[3]),n=Math.ceil((r+4)/60),a=Math.floor(o[0]/60),b=Math.floor(o[1]/60);for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const k=(a+i)+','+(b+j);(GR.get(k)||GR.set(k,[]).get(k)).push(o)}}};
