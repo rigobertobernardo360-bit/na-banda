@@ -434,6 +434,20 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
   const A = await st.get('flapoio', LE), ab = txt(m?.o, 12), soc = i => fpSoc(A, i, id, ban, i == ab); const D = await st.get('flay', LE) || fp0(); fpVira(D, agora); const vt = {}; for (const k in D.vt) vt[D.vt[k]] = (vt[D.vt[k]] || 0) + 1;
   return { id, r, ed: D.ed, v: fpVivo(D, agora) ? 1 : 0, eu: D.sel[id] ? 2 : D.l[id] ? 1 : 0, h: D.l[id]?.h || '', n: Object.keys(D.l).length, s: Object.entries(D.sel).filter(([i]) => !ban.includes(i)).map(([i, z]) => ({ id: i, ...z, ...soc(i), vt: vt[i] || 0, pr: D.pr[i] || 0 })), mv: D.vt[id] || '', m: D.m.filter(z => !ban.includes(z.id)), l: Object.entries(D.l).filter(([i]) => !D.sel[i] && !ban.includes(i)).map(q => [...q, soc(q[0])]).sort((x, y) => y[2].ap - x[2].ap || x[1].t - y[1].t).slice(0, chefe ? 500 : 120).map(([i, z, q]) => ({ id: i, ...z, ...q, h: chefe || z.p || i == id ? z.h : '' })) };
 }
+// TV BANDA: anuncios pagos das lojas dos jogadores. Um anuncio por loja; acaba sozinho
+const tv0 = () => ({ l: {} }), tvVivos = (D, ban, agora) => Object.entries(D?.l || {}).filter(([i, z]) => z.a > agora && !ban.includes(i));
+async function tvb(st, id, m, eu, ban, agora) {
+  const a = String(m?.a || ''), i = txt(m?.id, 12); let r = 'nao';
+  if (a == 'poe') await muda(st, 'tvb', D => {
+    r = 'nao'; const s = txt(m.s, 60).trim(), l = txt(m.l, 20).trim(), p = (Array.isArray(m.p) ? m.p : []).slice(0, 3).filter(q => Array.isArray(q) && /^[a-z]{2,5}$/.test(q[0])).map(q => [q[0], num(q[1], 1, 1e9)]), mn = [20, 45, 90].includes(m.m) ? m.m : 20;
+    if (!s || !p.length || LIGA.test(s) || PROIB.test(s)) { r = 'texto'; return false }
+    for (const k in D.l) if (D.l[k].a < agora) delete D.l[k]; if (!D.l[id] && Object.keys(D.l).length >= 80) { r = 'cheio'; return false }
+    const limpo = x => x && !PROIB.test(x) && !RESERV.test(x); D.l[id] = { n: limpo(eu.n) ? eu.n : 'Jogador', l: limpo(l) ? l : 'Loja', pp: /^[a-z]{1,3}\d?$/.test(eu.pp) ? eu.pp : 'eu', s, p, t: agora, a: agora + mn * 6e4, m: mn, v: 0 }; r = 'ok'; return true
+  }, tv0);
+  else if (a == 'viu') { if (i != id) await muda(st, 'tvb', D => { if (!Object.hasOwn(D.l, i)) return false; D.l[i].v++; return true }, tv0); r = 'ok' } else r = 'ok';
+  const D = await st.get('tvb', LE); return { id, r, l: tvVivos(D, ban, agora).sort((x, y) => y[1].m - x[1].m || y[1].t - x[1].t).slice(0, 40).map(([i, z]) => ({ id: i, ...z })) };
+}
+const tvAgora = (D, ban, agora) => { const L = tvVivos(D, ban, agora); if (!L.length) return null; const [i, z] = L[Math.floor(agora / 3e4) % L.length], p = z.p[Math.floor(agora / 3e4 / L.length) % z.p.length]; return [L.length, i, z.l, p[0], p[1], z.s] };
 // ENCOMENDAS: lojas de tecnologia pedem produtos la fora; quem la esta compra e envia. c = custo de um, la
 const IMT = { tel: 6e4, pc: 25e4, tv: 18e4, jogo: 2e5, som: 4e4, drone: 15e4, rh: 3e4, rm: 35e3, ten: 45e3 }, IMP = ['br', 'us', 'fr', 'ca'], im0 = () => ({ l: {} });
 const imLimpa = (D, agora) => { for (const i in D.l) { const z = D.l[i]; if (z.ac ? agora - z.ac.t > 60 * DIA : agora - z.d > 7 * DIA) delete D.l[i] } };
@@ -478,6 +492,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'livro', L => { const z = L[id]; fresco = !z; novo = !z || agora - z.p0 < 12 * 3600e3; L[id] = { ...(z?.pf ? { pf: z.pf } : {}), ...(z?.rf ? { rf: z.rf } : {}), n: txt(b.p?.n, 16), b: txt(b.p?.b, 24), pp: txt(b.p?.pp, 3), p0: z?.p0 || agora, p1: agora, v: (z?.v || 0) + 1 }; const ks = Object.keys(L); if (ks.length > 3000) ks.sort((x, y) => L[x].p1 - L[y].p1).slice(0, 300).forEach(k => delete L[k]); return true }, () => ({}));
   }
   if (b.ip && typeof b.ip == 'object') { const eu = (await st.get('livro', LE))?.[id], E = await st.get('estado', LE), ban = E?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], me: [], e: [], si: '' }); return resp(await impo(st, id, b.ip, eu, ban, E?.on?.[id]?.pa || 'ao', agora)) }
+  if (b.tv && typeof b.tv == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [] }); return resp(await tvb(st, id, b.tv, eu, ban, agora)) }
   if (b.fp && typeof b.fp == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', s: [], m: [] }); return resp(await flay(st, id, b.fp, eu, ban, chefe, agora)) }
   if (b.pb && typeof b.pb == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [] }); return resp(await parab(st, id, b.pb, eu, ban, chefe, agora)) }
   if (b.mc && typeof b.mc == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], e: [], sn: '' }); return resp(await merc(st, id, b.mc, eu, ban, agora)) }
@@ -500,6 +515,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} }));
     await muda(st, 'parab', D => { let m = D.l[id] ? delete D.l[id] : false; for (const k in D.l) { const z = D.l[k]; if (z.p[id]) m = delete z.p[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, pb0);
     await muda(st, 'flapoio', A => { let m = A.l[id] ? delete A.l[id] : false; for (const k in A.l) { const z = A.l[k]; if (z.v[id]) m = delete z.v[id]; if (z.r[id]) m = delete z.r[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, fa0);
+    await muda(st, 'tvb', D => D.l[id] ? delete D.l[id] : false, tv0);
     await muda(st, 'flay', D => { if (!D.l[id] && !D.sel[id]) return false; delete D.l[id]; delete D.sel[id]; D.m = D.m.filter(z => z.id != id); return true }, fp0);
     await muda(st, 'merc', D => { let m = false; for (const i in D.l) { const z = D.l[i]; if (z.de == id && !z.vd) { delete D.l[i]; m = true } else { if (z.de == id && z.vd) { z.vd.s = 1; z.n = 'Jogador'; m = true } if (z.vd?.id == id) { z.vd.a = 1; z.vd.n = 'Jogador'; m = true } if (z.of.some(o => o.id == id)) { z.of = z.of.filter(o => o.id != id); m = true } if (z.rs?.id == id) z.rs = 0; if (z.vd?.a && z.vd.s) delete D.l[i] } } return m }, mk0);
     await muda(st, 'surp', D => { const q = D.l.find(q => q[0] == id); if (q) q[1] = 'Jogador'; return !!q }, () => ({ s: 0, l: [] }));
@@ -532,7 +548,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
-  if (!b.sair) { const D = await st.get('merc', LE), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const bq = globalThis.bandaBet?.(); if (bq) sai.bt = bq; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si; const F = await st.get('flay', LE), fv = fpVivo(F || fp0(), agora) ? 1 : 0; { const T9 = fpT(agora).ed, ok = F?.ed == T9, u = fv && ok ? F.m.filter(z => !banL.includes(z.id)).at(-1) : null; sai.fp = { v: fv, e: ok && F.sel[id] ? 1 : 0, ed: T9, n: Object.keys(F?.l || {}).length, i: F?.l[id] ? 1 : 0, ...(F?.l[id] ? (q => ({ a: q.ap, c: q.nc }))(fpSoc(await st.get('flapoio', LE), id, id, banL)) : {}), ...(u ? { u: { n: u.n, pp: u.pp, s: u.s, k: u.k } } : {}) } } const G9 = (await st.get('parab', LE))?.l[id]; if (G9) sai.pb = Object.keys(G9.p).length + G9.m.filter(z => z.id != id).length }
+  if (!b.sair) { const D = await st.get('merc', LE), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const bq = globalThis.bandaBet?.(); if (bq) sai.bt = bq; const tq = tvAgora(await st.get('tvb', LE), E.ban || [], agora); if (tq) sai.tv = tq; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si; const F = await st.get('flay', LE), fv = fpVivo(F || fp0(), agora) ? 1 : 0; { const T9 = fpT(agora).ed, ok = F?.ed == T9, u = fv && ok ? F.m.filter(z => !banL.includes(z.id)).at(-1) : null; sai.fp = { v: fv, e: ok && F.sel[id] ? 1 : 0, ed: T9, n: Object.keys(F?.l || {}).length, i: F?.l[id] ? 1 : 0, ...(F?.l[id] ? (q => ({ a: q.ap, c: q.nc }))(fpSoc(await st.get('flapoio', LE), id, id, banL)) : {}), ...(u ? { u: { n: u.n, pp: u.pp, s: u.s, k: u.k } } : {}) } } const G9 = (await st.get('parab', LE))?.l[id]; if (G9) sai.pb = Object.keys(G9.p).length + G9.m.filter(z => z.id != id).length }
   if (!b.sair && !chefe && !E.ban.includes(id)) await mbDeu(st, id, LV[id], agora);
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
