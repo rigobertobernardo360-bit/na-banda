@@ -649,8 +649,8 @@ if(o.banda)for(;;){t=encodeURIComponent(JSON.stringify(o));if(t.length<18e5)brea
 location.replace('https://'+location.host+'/'+(t?'#trz='+t:'#trz0'))})()</script></body></html>`;
 const recupera = u => { const c = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }; if (u.protocol == 'https:') return new Response(null, { status: 307, headers: { ...c, 'strict-transport-security': 'max-age=0', location: 'http://' + u.host + '/recupera' } }); return new Response(RECP, { headers: { ...c, 'content-type': 'text/html; charset=utf-8' } }) };
 // BANDA BET: o aviao. So dinheiro do jogo. A mesma ronda para todos; o resultado sai de um segredo sorteado uma vez, e ninguem o pode mudar nem espreitar.
-const BTK = 8e-5, BTE = 5000, BTF = 3500, BTX = 1000, BTM = 1e7, BTP = 1e9, BTC = 97; // subida, contagem, pausa, maximo do voo, maior aposta, maior premio, quanto volta aos jogadores em cada 100
-const btMult = s => Math.max(1, Math.min(BTX, Math.floor(BTC / (1 - parseInt(s.slice(0, 13), 16) / 2 ** 52)) / 100));
+const BTK = 8e-5, BTE = 5000, BTF = 3500, BTX = 1000, BTM = 1e15, BTP = 8e15, BTC = 90, BTV = 97; // subida, contagem, pausa, maximo do voo, maior aposta, maior premio, quanto volta aos jogadores em cada 100, e quanto voltava antes da mudanca
+const btMult = (s, c = BTC) => Math.max(1, Math.min(BTX, Math.floor(c / (1 - parseInt(s.slice(0, 13), 16) / 2 ** 52)) / 100));
 const btEm = ms => ms <= 0 ? 1 : Math.floor(Math.exp(BTK * ms) * 100 + 1e-6) / 100, btQuando = m => Math.log(m) / BTK;
 class Bet {
   constructor(d, est, livro) { this.d = d; this.g = d.ctx.storage; this.est = est; this.livro = livro; this.w = new Set(); this.h = []; this.mo = new Set(); this.R = null; this.pr = null; globalThis.bandaBet = () => new Set([...this.w].filter(c => !c.so).map(c => c.id)).size }
@@ -658,10 +658,10 @@ class Bet {
   async abre() {
     const [cp, A, S, C] = await Promise.all(['bb!cp', 'bb!a', 'bb!s', 'bb!c'].map(k => this.g.get(k))), n = Date.now(); this.S = S || { n: 0, u: 0, a: 0, v: 0, g: 0, d: {} }; this.C = C || { l: [], mu: {} };
     let z = cp; if (!z) { const r = crypto.getRandomValues(new Uint8Array(32)); z = { s: [...r].map(b => b.toString(16).padStart(2, '0')).join(''), n: 1, t: n }; await this.g.put('bb!cp', z) }
-    this.s = z.s; this.An = A && !A.f ? A : null; this.nova(z.n, z.t); if (n - z.t > 36e5 * 12) { const q = this.An ? 60 : 0; while (q && this.R.n <= this.An.n) { this.passaR(this.R.tf); } this.nova(this.R.n + 1000, n) } // parado ha muito: continua daqui
-    this.passa(n);
+    this.s = z.s; this.q = z.q || Infinity; this.An = A && !A.f ? A : null; this.nova(z.n, z.t); if (n - z.t > 36e5 * 12) { const q = this.An ? 60 : 0; while (q && this.R.n <= this.An.n) { this.passaR(this.R.tf); } this.nova(this.R.n + 1000, n) } // parado ha muito: continua daqui
+    this.passa(n); if (this.q == Infinity) { this.q = this.R.n + 1; await this.g.put('bb!cp', { ...z, q: this.q }) } // as rondas ja vistas ficam como estavam; as novas usam as contas novas
   }
-  nova(n, t) { const s = sha(this.s + ':' + n), m = btMult(s), tv = t + BTE, tc = tv + btQuando(m); this.R = { n, t, tv, tc, tf: tc + BTF, m, s, h: sha(s), f: 0, b: new Map() }; if (this.An?.n == n) { for (const b of this.An.l) this.R.b.set(b.c, b); this.An = null } }
+  nova(n, t) { const s = sha(this.s + ':' + n), m = btMult(s, n < this.q ? BTV : BTC), tv = t + BTE, tc = tv + btQuando(m); this.R = { n, t, tv, tc, tf: tc + BTF, m, s, h: sha(s), f: 0, b: new Map() }; if (this.An?.n == n) { for (const b of this.An.l) this.R.b.set(b.c, b); this.An = null } }
   pub() { const R = this.R; return { n: R.n, tv: Math.round(R.tv), a: Date.now(), h: R.h, ...(R.f ? { m: R.m, s: R.s, tf: Math.round(R.tf) } : {}) } }
   manda(d) { const t = JSON.stringify(d); for (const c of this.w) if (!c.so || c.so > 1 && /[nf]/.test(d.t) && d.t.length == 1) try { c.ws.send(t) } catch { } }
   a(id, d) { const t = JSON.stringify(d); for (const c of this.w) if (c.id == id) try { c.ws.send(t) } catch { } }
@@ -677,7 +677,7 @@ class Bet {
       this.h.push({ n: R.n, t: Math.round(R.tv), m: R.m, s: R.s, h: R.h }); if (this.h.length > 300) this.h.shift();
       if (R.n > this.S.n) { this.S.n = R.n; this.dia(R.tv).r++; this.sj = 1 }
       if (R.b.size) this.grava(1);
-      if (R.n % 50 == 0) { const c = this.h.length > 200 ? this.h.at(-200) : this.h[0]; this.g.put('bb!cp', { s: this.s, n: c.n, t: c.t - BTE }); this.guS() }
+      if (R.n % 50 == 0) { const c = this.h.length > 200 ? this.h.at(-200) : this.h[0]; this.g.put('bb!cp', { s: this.s, n: c.n, t: c.t - BTE, q: this.q }); this.guS() }
       this.manda({ t: 'f', R: this.pub() }); if (R.b.size) this.lista(1);
     }
     if (n < R.tf) return false; this.nova(R.n + 1, R.tf); if (n < this.R.tf) { this.manda({ t: 'n', R: this.pub() }) } return true;
@@ -710,12 +710,12 @@ class Bet {
     if (!c.id) {
       if (!/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); await this.pronto(); const id = sha('jog:' + d.k).slice(0, 12), L = (await this.livro())?.[id], ban = this.est()?.ban || []; if (!L || ban.includes(id)) { E({ t: 'nao', r: L ? 'ban' : 'novo' }); return c.ws.close() }
       c.ch = typeof d.ad == 'string' && sha('na-banda:' + d.ad.trim().toUpperCase()) == CHEFE; c.dono = c.ch; c.no = c.ch && !d.tn ? 'Na Banda' : L.n && !PROIB.test(L.n) && !RESERV.test(L.n) ? L.n : 'Jogador'; c.pp = c.ch && !d.tn ? 'logo' : /^[a-z]{1,3}\d?$/.test(L.pp) ? L.pp : 'eu'; c.pv = d.pv ? 1 : 0; c.so = num(d.so, 0, 3); if (c.fora) return; c.id = id; this.w.add(c); this.passa(Date.now());
-      E({ t: 'i', id, R: this.pub(), h: this.h.slice(-40).map(z => [z.n, z.m]), c: c.so ? [] : this.C.l.filter(m => !ban.includes(m.id)), dono: c.dono ? 1 : 0, mx: BTM, px: BTP }); if (!c.so) { E(this.tab()); this.gente() } return;
+      E({ t: 'i', id, R: this.pub(), h: this.h.slice(-40).map(z => [z.n, z.m]), c: c.so ? [] : this.C.l.filter(m => !ban.includes(m.id)), dono: c.dono ? 1 : 0, mx: BTM, px: BTP, q: this.q }); if (!c.so) { E(this.tab()); this.gente() } return;
     }
     const n = Date.now(), t = d.t; this.passa(n); const R = this.R, cc = typeof d.c == 'string' && /^[a-z0-9]{8,14}$/.test(d.c) ? d.c : '', b = R.b.get(cc), meu = b?.id == c.id ? b : null, nao = e => E({ t: 'm', l: [{ c: cc, s: 4, e }] });
     if (t == 'p') { if ('pv' in d) c.pv = d.pv ? 1 : 0; return E({ t: 'p', a: Date.now() }) }
     if (t == 'a') {
-      if (!cc) return; if (meu) return E({ t: 'm', l: [this.ver(meu)] }); const v = num(d.v, 0, 1e15), i = d.i ? 1 : 0, au = d.au ? Math.max(1.01, Math.min(BTX, Math.round(+d.au * 100) / 100)) || 0 : 0;
+      if (!cc) return; if (meu) return E({ t: 'm', l: [this.ver(meu)] }); const v = num(d.v, 0, 1e16), i = d.i ? 1 : 0, au = d.au ? Math.max(1.01, Math.min(BTX, Math.round(+d.au * 100) / 100)) || 0 : 0;
       if (b || this.mo.has(cc)) return nao('foi'); if ((this.C.mu[c.id] | 0) & 2 || (this.est()?.ban || []).includes(c.id)) return nao('susp'); if (v < 100 || v > BTM) return nao('valor'); if (R.f || n >= R.tv || d.n != R.n) return nao('tarde'); for (const q of R.b.values()) if (q.id == c.id && q.i == i) return nao('ja');
       const N = { c: cc, id: c.id, no: c.no, pp: c.pp, v, i, au, n: R.n, s: 0, pv: c.pv, ...(c.ch ? { ch: 1 } : {}) }; R.b.set(cc, N); this.grava(); this.marca(); this.lista(); return E({ t: 'm', l: [this.ver(N)] });
     }
