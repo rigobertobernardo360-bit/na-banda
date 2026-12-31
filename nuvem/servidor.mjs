@@ -532,7 +532,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
-  if (!b.sair) { const D = await st.get('merc', LE), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si; const F = await st.get('flay', LE), fv = fpVivo(F || fp0(), agora) ? 1 : 0; { const T9 = fpT(agora).ed, ok = F?.ed == T9, u = fv && ok ? F.m.filter(z => !banL.includes(z.id)).at(-1) : null; sai.fp = { v: fv, e: ok && F.sel[id] ? 1 : 0, ed: T9, n: Object.keys(F?.l || {}).length, i: F?.l[id] ? 1 : 0, ...(F?.l[id] ? (q => ({ a: q.ap, c: q.nc }))(fpSoc(await st.get('flapoio', LE), id, id, banL)) : {}), ...(u ? { u: { n: u.n, pp: u.pp, s: u.s, k: u.k } } : {}) } } const G9 = (await st.get('parab', LE))?.l[id]; if (G9) sai.pb = Object.keys(G9.p).length + G9.m.filter(z => z.id != id).length }
+  if (!b.sair) { const D = await st.get('merc', LE), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const bq = globalThis.bandaBet?.(); if (bq) sai.bt = bq; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si; const F = await st.get('flay', LE), fv = fpVivo(F || fp0(), agora) ? 1 : 0; { const T9 = fpT(agora).ed, ok = F?.ed == T9, u = fv && ok ? F.m.filter(z => !banL.includes(z.id)).at(-1) : null; sai.fp = { v: fv, e: ok && F.sel[id] ? 1 : 0, ed: T9, n: Object.keys(F?.l || {}).length, i: F?.l[id] ? 1 : 0, ...(F?.l[id] ? (q => ({ a: q.ap, c: q.nc }))(fpSoc(await st.get('flapoio', LE), id, id, banL)) : {}), ...(u ? { u: { n: u.n, pp: u.pp, s: u.s, k: u.k } } : {}) } } const G9 = (await st.get('parab', LE))?.l[id]; if (G9) sai.pb = Object.keys(G9.p).length + G9.m.filter(z => z.id != id).length }
   if (!b.sair && !chefe && !E.ban.includes(id)) await mbDeu(st, id, LV[id], agora);
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
@@ -637,7 +637,7 @@ const BTK = 8e-5, BTE = 5000, BTF = 3500, BTX = 1000, BTM = 1e7, BTP = 1e9, BTC 
 const btMult = s => Math.max(1, Math.min(BTX, Math.floor(BTC / (1 - parseInt(s.slice(0, 13), 16) / 2 ** 52)) / 100));
 const btEm = ms => ms <= 0 ? 1 : Math.floor(Math.exp(BTK * ms) * 100 + 1e-6) / 100, btQuando = m => Math.log(m) / BTK;
 class Bet {
-  constructor(d, est, livro) { this.d = d; this.g = d.ctx.storage; this.est = est; this.livro = livro; this.w = new Set(); this.h = []; this.mo = new Set(); this.R = null; this.pr = null }
+  constructor(d, est, livro) { this.d = d; this.g = d.ctx.storage; this.est = est; this.livro = livro; this.w = new Set(); this.h = []; this.mo = new Set(); this.R = null; this.pr = null; globalThis.bandaBet = () => new Set([...this.w].filter(c => !c.so).map(c => c.id)).size }
   pronto() { return this.pr ??= this.abre() }
   async abre() {
     const [cp, A, S, C] = await Promise.all(['bb!cp', 'bb!a', 'bb!s', 'bb!c'].map(k => this.g.get(k))), n = Date.now(); this.S = S || { n: 0, u: 0, a: 0, v: 0, g: 0, d: {} }; this.C = C || { l: [], mu: {} };
@@ -647,7 +647,7 @@ class Bet {
   }
   nova(n, t) { const s = sha(this.s + ':' + n), m = btMult(s), tv = t + BTE, tc = tv + btQuando(m); this.R = { n, t, tv, tc, tf: tc + BTF, m, s, h: sha(s), f: 0, b: new Map() }; if (this.An?.n == n) { for (const b of this.An.l) this.R.b.set(b.c, b); this.An = null } }
   pub() { const R = this.R; return { n: R.n, tv: Math.round(R.tv), a: Date.now(), h: R.h, ...(R.f ? { m: R.m, s: R.s, tf: Math.round(R.tf) } : {}) } }
-  manda(d) { const t = JSON.stringify(d); for (const c of this.w) if (!c.so) try { c.ws.send(t) } catch { } }
+  manda(d) { const t = JSON.stringify(d); for (const c of this.w) if (!c.so || c.so > 1 && /[nf]/.test(d.t) && d.t.length == 1) try { c.ws.send(t) } catch { } }
   a(id, d) { const t = JSON.stringify(d); for (const c of this.w) if (c.id == id) try { c.ws.send(t) } catch { } }
   dia(t) { const k = dia(t), D = this.S.d; return D[k] ??= { r: 0, a: 0, v: 0, g: 0, j: 0, u: 0 } }
   passa(n) { let i = 0; while (this.passaR(n) && i++ < 2e4); this.marca() }
@@ -693,7 +693,7 @@ class Bet {
     const d = JSON.parse(x), E = o => { try { c.ws.send(JSON.stringify(o)) } catch { } };
     if (!c.id) {
       if (!/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); await this.pronto(); const id = sha('jog:' + d.k).slice(0, 12), L = (await this.livro())?.[id], ban = this.est()?.ban || []; if (!L || ban.includes(id)) { E({ t: 'nao', r: L ? 'ban' : 'novo' }); return c.ws.close() }
-      c.ch = typeof d.ad == 'string' && sha('na-banda:' + d.ad.trim().toUpperCase()) == CHEFE; c.dono = c.ch; c.no = c.ch && !d.tn ? 'Na Banda' : L.n && !PROIB.test(L.n) && !RESERV.test(L.n) ? L.n : 'Jogador'; c.pp = c.ch && !d.tn ? 'logo' : /^[a-z]{1,3}\d?$/.test(L.pp) ? L.pp : 'eu'; c.pv = d.pv ? 1 : 0; c.so = d.so ? 1 : 0; if (c.fora) return; c.id = id; this.w.add(c); this.passa(Date.now());
+      c.ch = typeof d.ad == 'string' && sha('na-banda:' + d.ad.trim().toUpperCase()) == CHEFE; c.dono = c.ch; c.no = c.ch && !d.tn ? 'Na Banda' : L.n && !PROIB.test(L.n) && !RESERV.test(L.n) ? L.n : 'Jogador'; c.pp = c.ch && !d.tn ? 'logo' : /^[a-z]{1,3}\d?$/.test(L.pp) ? L.pp : 'eu'; c.pv = d.pv ? 1 : 0; c.so = num(d.so, 0, 3); if (c.fora) return; c.id = id; this.w.add(c); this.passa(Date.now());
       E({ t: 'i', id, R: this.pub(), h: this.h.slice(-40).map(z => [z.n, z.m]), c: c.so ? [] : this.C.l.filter(m => !ban.includes(m.id)), dono: c.dono ? 1 : 0, mx: BTM, px: BTP }); if (!c.so) { E(this.tab()); this.gente() } return;
     }
     const n = Date.now(), t = d.t; this.passa(n); const R = this.R, cc = typeof d.c == 'string' && /^[a-z0-9]{8,14}$/.test(d.c) ? d.c : '', b = R.b.get(cc), meu = b?.id == c.id ? b : null, nao = e => E({ t: 'm', l: [{ c: cc, s: 4, e }] });
