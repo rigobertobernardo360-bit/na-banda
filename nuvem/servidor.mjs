@@ -15,7 +15,8 @@ const num = (v, a, b) => { v = Number(v); return Number.isFinite(v) ? Math.max(a
 const cab = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST,OPTIONS', 'cache-control': 'no-store', 'content-type': 'application/json' };
 const resp = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: cab });
 // salas de voz: nascem quando alguem atende; vivem so em memoria
-export const SALAS = new Map(), LIGS = new Map();
+export const SALAS = new Map(), LIGS = new Map(), ESP = new Map(), FIOS = new Map(); // ESP: quem ligou e ja esta com a voz pronta; FIOS: linha aberta de cada jogador, para tocar logo
+const toque = id => { try { FIOS.get(id)?.send('{"t":"ja"}') } catch { } }, TOCA = new Set(['liga', 'atende', 'recusa', 'fim', 'msg', 'jg', 'carta']);
 const salaN = (a, b, pv, agora) => { for (const [k, z] of SALAS) if (!z.w.size && agora - z.t > 60e3 || !z.ab && b && z.g.has(a) && z.g.has(b)) SALAS.delete(k); if (SALAS.size > 60) return null; const s = sha(a + b + agora + Math.random()).slice(0, 10); SALAS.set(s, { s, g: new Set([a, b].filter(Boolean)), w: new Map(), p: new Map(), i: 0, pv, t: agora, n: agora }); return SALAS.get(s) };
 const TIPOS = new Set(['liga', 'atende', 'recusa', 'msg', 'fim', 'convite', 'recebi', 'jg']);
 // o que o gestor pode dar, sem ligar
@@ -87,7 +88,7 @@ export function aplica(E, id, b, chefe, agora) {
     if (m.k == 'jg' && /^a\|[bqcm]/.test(x)) jt.push({ b: 'b', q: 'b', c: 'c', m: 'm' }[x[2]]);
     if (m.k == 'convite') z.x = txt(m.x, 8);
     if (m.k == 'liga') { LIGS.set(id + pa, agora); if (LIGS.size > 300) for (const [k, t] of LIGS) if (agora - t > 60e3) LIGS.delete(k) }
-    if (m.k == 'atende' && agora - (LIGS.get(pa + id) || 0) < 60e3) { LIGS.delete(pa + id); salaN(pa, id, chefe || E.on[pa].ch ? 1 : 0, agora) }
+    if (m.k == 'atende' && agora - (LIGS.get(pa + id) || 0) < 60e3) { LIGS.delete(pa + id); if (![...SALAS.values()].some(z => z.w.size && z.g.has(pa) && z.g.has(id))) { const S = salaN(pa, id, chefe || E.on[pa].ch ? 1 : 0, agora), q = ESP.get(pa); if (S && q?.esp == id) q.vai(S) } }
     E.ms.push(z); if (E.ms.length > 400) E.ms = E.ms.slice(-400); eu.r.push(agora); mudou = true;
   }
   return { ir, ao, mudou, mp, ms1, erros, ca, ex, jt, n: eu.n, b: eu.b, pp: eu.pp };
@@ -489,6 +490,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!ok) return resp({ id, tenta: 1 });
   if (r.ban) return resp({ id, ban: 1 });
   if (r.ca?.length) await entrega(st, id, r, vis, agora);
+  if (Array.isArray(b.e)) for (const z of new Set(b.e.slice(0, 8).filter(m => TOCA.has(m?.k) && typeof m.para == 'string').map(m => m.para))) if (z != id) toque(z);
   if (r.ex?.length) await zap(st, id, r, vis, agora);
   { const n = Object.keys(E.on).length, h = dia(agora), D = await st.get('stat', LE); if (n > (D?.d?.[h] || 0)) await muda(st, 'stat', D => { D.d[h] = Math.max(D.d[h] || 0, n); D.pm = Math.max(D.pm || 0, n); for (const k of Object.keys(D.d).sort().slice(0, -30)) delete D.d[k]; return true }, () => ({ d: {}, pm: 0 })) }
   // as contas do dono (Rigo) aparecem online, mas ficam fora de todas as listas
@@ -538,7 +540,7 @@ class Voz {
   liga(ws) {
     const c = { ws, id: '', s: null, i: 0, n: '', mu: 0, q: 0, tq: 0 }; try { ws.binaryType = 'arraybuffer' } catch { } ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
     ws.addEventListener('message', e => { try { typeof e.data == 'string' ? this.texto(c, e.data) : this.som(c, e.data) } catch (x) { console.error(x) } });
-    const fim = () => { clearTimeout(t0); c.par ? this.parSai(c) : this.sai(c, 0) }; ws.addEventListener('close', fim); ws.addEventListener('error', fim);
+    const fim = () => { clearTimeout(t0); if (ESP.get(c.id) === c) ESP.delete(c.id); if (c.fio) { if (FIOS.get(c.id) === ws) FIOS.delete(c.id); return } c.par ? this.parSai(c) : this.sai(c, 0) }; ws.addEventListener('close', fim); ws.addEventListener('error', fim);
   }
   par(c, d, E, nao) {
     const com = String(d.com || '').slice(0, 16), h = d.h ? 0 : 1, k = h ? com + '>' + c.id : c.id + '>' + com; if (!E.on[com] || com == c.id) return nao('fora');
@@ -559,10 +561,14 @@ class Voz {
   }
   texto(c, t) {
     if (c.par) return this.parPassa(c, t);
-    if (t.length > 300) return c.ws.close(); const d = JSON.parse(t), s = c.s, E = this.est(), nao = m => { c.ws.send(JSON.stringify({ t: 'nao', m })); c.ws.close() };
+    if (t.length > 300) return c.ws.close(); const d = JSON.parse(t); if (d.t == 'p' && c.id) return c.ws.send(t); if (c.fio) return; const s = c.s, E = this.est(), nao = m => { c.ws.send(JSON.stringify({ t: 'nao', m })); c.ws.close() };
     if (!c.id) {
       if (typeof d.k != 'string' || !/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); c.id = sha('jog:' + d.k).slice(0, 12); const eu = E?.on[c.id]; if (!eu || E.ban.includes(c.id)) return nao('fora'); c.n = eu.ch ? 'Na Banda' : eu.n;
       if (d.aj) return this.par(c, d.aj, E, nao);
+      if (d.fio) { c.fio = 1; const v = FIOS.get(c.id); FIOS.set(c.id, c.ws); if (v) try { v.close() } catch { } return c.ws.send('{"t":"fio"}') } // linha aberta: avisa logo quando ha chamada ou mensagem
+      const dois = (a, b) => [...SALAS.values()].filter(z => !z.ab && z.g.size == 2 && z.g.has(a) && z.g.has(b) && Date.now() - z.n < 60e3).at(-1);
+      if (d.lg) { const o = String(d.lg).slice(0, 12); if (!E.on[o] || o == c.id) return nao('fora'); const S = dois(c.id, o); if (S?.w.size) return this.entra(c, S); const v = ESP.get(c.id); c.esp = o; c.vai = S => { ESP.delete(c.id); this.entra(c, S) }; ESP.set(c.id, c); if (v) try { v.ws.close() } catch { } setTimeout(() => { if (ESP.get(c.id) === c) c.ws.close() }, 60000); return c.ws.send('{"t":"toca"}') } // quem liga fica ja com a voz pronta
+      if (d.de) { const o = String(d.de).slice(0, 12), q = ESP.get(o); if (q?.esp == c.id) { const S = salaN(o, c.id, eu.ch || E.on[o]?.ch ? 1 : 0, Date.now()); if (!S) return nao('cheia'); q.vai(S); return this.entra(c, S) } } // atendeu: juntam-se no mesmo instante
       if (d.nova) { const a = Date.now(); if (a - (LIGS.get('rua' + c.id) || 0) < 1e4) return nao('calma'); LIGS.set('rua' + c.id, a); const z = salaN(c.id, '', 0, a); if (!z) return nao('cheia'); z.ab = c.id; return this.entra(c, z) } // chamada da rua: entra quem quiser
       const S = typeof d.s == 'string' ? SALAS.get(d.s) : [...SALAS.values()].filter(z => z.g.has(c.id)).at(-1); if (!S) return nao('sala');
       if (S.g.has(c.id)) return this.entra(c, S); if (S.pv) return nao('privada'); if (!S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
@@ -573,7 +579,7 @@ class Voz {
     if (d.t == 'conv') { if (typeof d.id == 'string' && E?.on[d.id] && !E.ban.includes(d.id) && s.w.size < MAXV && s.g.size < 80) s.g.add(d.id); return } // quem esta na chamada pode chamar mais pessoas
     const q = s.p.get(d.id); if (d.t == 'sim' && q && s.w.size < MAXV) { s.p.delete(d.id); s.g.add(d.id); this.entra(q, s) } else if (d.t == 'nao' && q) { s.p.delete(d.id); q.ws.send('{"t":"nao","m":"resposta"}'); q.ws.close() } else if (d.t == 'pv') { s.pv = d.v ? 1 : 0; if (s.pv) for (const [k, z] of s.p) { s.p.delete(k); try { z.ws.send('{"t":"nao","m":"privada"}'); z.ws.close() } catch { } } this.sala(s) }
   }
-  entra(c, s) { const v = s.w.get(c.id); if (v) { v.s = null; try { v.ws.close() } catch { } } c.s = s; c.p = null; c.i = s.i = (s.i % 250) + 1; s.w.set(c.id, c); s.t = Date.now(); c.ws.send(JSON.stringify({ t: 'dentro', s: s.s, i: c.i })); this.sala(s) }
+  entra(c, s) { const v = s.w.get(c.id); if (v) { v.s = null; try { v.ws.close() } catch { } } c.s = s; c.p = null; c.i = s.i = (s.i % 250) + 1; s.w.set(c.id, c); s.t = Date.now(); c.ws.send(JSON.stringify({ t: 'dentro', s: s.s, i: c.i, v: 2 })); this.sala(s) }
   sai(c, quer) {
     if (c.p?.p.get(c.id) === c) c.p.p.delete(c.id); const s = c.s; if (!s || s.w.get(c.id) !== c) return; s.w.delete(c.id); c.s = null; if (quer) s.g.delete(c.id);
     this.ha(s, { t: 'saiu', i: c.i, id: c.id, n: c.n, q: quer ? 1 : 0 }); this.sala(s); if (!s.w.size) setTimeout(() => { if (!s.w.size) SALAS.delete(s.s) }, 20000);
@@ -619,7 +625,9 @@ export class Banda extends DurableObject {
     if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
     try {
       if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
-      return await trata(this.st, JSON.parse(await req.text()));
+      const j = JSON.parse(await req.text()), r = await trata(this.st, j);
+      if (j.falhas) try { this.onde ??= (await (await fetch('https://www.cloudflare.com/cdn-cgi/trace')).text()).match(/colo=(\w+)/)?.[1] || '?'; r.headers.set('x-onde', this.onde) } catch { } // em que cidade esta o servidor, para medir a demora das chamadas
+      return r;
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
 }
