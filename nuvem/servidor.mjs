@@ -101,11 +101,10 @@ const OLAS = ['Mekié {n}! A banda já estava a perguntar por si.', 'Olha quem c
 const varia = (B, k, L) => { const u = B[k] ??= [], n = L.map((_, i) => i).filter(i => !u.includes(i)), i = n[Math.random() * n.length | 0] ?? 0; u.push(i); while (u.length > L.length * .7) u.shift(); return L[i] };
 const ALAS = ['Abram alas! {n} acaba de chegar à banda!', 'Parem tudo! {n} entrou na rua. Palmas, pessoal!', 'Tapete vermelho na rua! Chegou {n}!', 'Atenção banda: {n} está entre nós. Que entrada!', 'Toquem os tambores: {n} chegou!', 'Silêncio... Agora palmas! Chegou {n}!', '{n} entrou e a rua ficou pequena!', 'Luzes, câmara, {n}!'];
 export function animaR(E, nome, entrou, agora, vip) {
-  const B = E.bot ??= { o: 0, d: 0 }, u = E.ge.at(-1)?.t || 0, m = E.ge.filter(z => z.id == 'banda').at(-1)?.t || 0; let s = '', g = 0;
-  const V = B.v ??= {}; for (const k in V) if (agora - V[k] > 36e5) delete V[k]; { const v = E.ge.filter(z => z.id == 'banda'); if (v.some(z => !z.g || agora - z.t > 6e4)) E.ge = E.ge.filter(z => z.id != 'banda' || z.g && agora - z.t < 6e4) }
-  if (vip && !V[vip] && agora - m > 18e4 && nome && !PROIB.test(nome) && !RESERV.test(nome) && !LIGA.test(nome)) { V[vip] = agora; g = 1; s = varia(B, 'ua', ALAS).replace('{n}', '@' + nome) }
-  if (!s) return false;
-  E.ge.push({ id: 'banda', c: 'b' + agora, n: 'Na Banda', b: '', s, t: Math.max(agora, u + 1), ch: 1, ...(g ? { g: 1 } : {}) }); const v = E.ge.filter(z => z.id == 'banda'); if (v.length > 5) E.ge = E.ge.filter(z => z != v[0]); E.ge = E.ge.slice(-50); return true;
+  // a Na Banda não comenta: a rua é só dos jogadores. Só fica a faixa de quem ganhou a entrada em grande
+  const n = E.ge.length, B = E.bot ??= { o: 0, d: 0 }, V = B.v ??= {}; E.ge = E.ge.filter(z => z.id != 'banda' && (z.id != 'entr' || agora - z.t < 6e4)); for (const k in V) if (agora - V[k] > 36e5) delete V[k];
+  if (!vip || V[vip] || E.ge.some(z => z.id == 'entr') || !nome || PROIB.test(nome) || RESERV.test(nome) || LIGA.test(nome)) return E.ge.length != n;
+  V[vip] = agora; E.ge.push({ id: 'entr', c: 'b' + agora, n: '🎺', b: '', s: varia(B, 'ua', ALAS).replace('{n}', '@' + nome), t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1, g: 1 }); E.ge = E.ge.slice(-50); return true;
 }
 
 const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE = { type: 'json', consistency: 'strong' };
@@ -115,7 +114,7 @@ async function entrega(st, de, r, chefe, agora) {
   const fila = []; for (const m of r.ca) {
     if (!GRP.test(m.pa)) { fila.push(m); continue }
     const g = (await st.get('grp', LE))?.[m.pa]; if (!g || !g.m.includes(de)) { r.erros.push('sumiu'); continue }
-    if (/^(DIN|DEU|PPT|PPR|ANX|PRD|EMP|EMS|EMG|EMN|PED)#/.test(m.x)) continue; // dinheiro e jogos sao so entre duas pessoas
+    if (/^(DIN|DEU|PPT|PPR|ANX|PRD|EMP|EMS|EMG|EMN|PED|KT[OANFPW])#/.test(m.x)) continue; // dinheiro e jogos sao so entre duas pessoas
     if (!await poeG(st, m.pa, g, { de, n: r.n, b: r.b, pp: r.pp, x: m.x }, agora)) r.erros.push('calma');
   }
   for (const m of fila) {
@@ -402,7 +401,6 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
     return false;
   }, fp0);
   if (r == 'ok' && carta) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: [{ pa: p, x: carta, c: 'fp' + agora, g: 1 }] }, true, agora);
-  if (r == 'ok' && diz) await muda(st, 'estado', E => { E.ge.push({ id: 'banda', c: 'f' + agora, n: 'Na Banda', b: '', s: diz, t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1 }); E.ge = E.ge.slice(-50); return true }, () => ({ on: {}, ms: [], ge: [], ban: [], q: [], seq: 1 }));
   if (a == 'sai' && r == 'ok') await muda(st, 'flapoio', A => A.l[id] ? delete A.l[id] : false, fa0);
   const A = await st.get('flapoio', LE), ab = txt(m?.o, 12), soc = i => fpSoc(A, i, id, ban, i == ab); const D = await st.get('flay', LE) || fp0(); fpVira(D, agora); const vt = {}; for (const k in D.vt) vt[D.vt[k]] = (vt[D.vt[k]] || 0) + 1;
   return { id, r, ed: D.ed, v: fpVivo(D, agora) ? 1 : 0, eu: D.sel[id] ? 2 : D.l[id] ? 1 : 0, h: D.l[id]?.h || '', n: Object.keys(D.l).length, s: Object.entries(D.sel).filter(([i]) => !ban.includes(i)).map(([i, z]) => ({ id: i, ...z, ...soc(i), vt: vt[i] || 0, pr: D.pr[i] || 0 })), mv: D.vt[id] || '', m: D.m.filter(z => !ban.includes(z.id)), l: Object.entries(D.l).filter(([i]) => !D.sel[i] && !ban.includes(i)).map(q => [...q, soc(q[0])]).sort((x, y) => y[2].ap - x[2].ap || x[1].t - y[1].t).slice(0, chefe ? 500 : 120).map(([i, z, q]) => ({ id: i, ...z, ...q, h: chefe || z.p || i == id ? z.h : '' })) };
