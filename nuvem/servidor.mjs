@@ -297,12 +297,14 @@ async function horas(st, id, b, r, chefe, ban, agora) {
 }
 const geV = ({ c, re, ...m }) => ({ ...m, ...(re && Object.keys(re).length ? { r: Object.fromEntries(Object.entries(re).map(([k, l]) => [k, l.length])) } : {}) });
 // PRACA DOS GRANDES: a pessoa mais rica e o melhor detetive, com a ficha que o jogo deles envia
-async function estatuas(st, id, b, rc, ban, LV, agora) {
-  const M = melhores(await st.get('assa', LE), ban)[0], R = rc?.l?.[0] || (b.fh ? Object.entries((await st.get('ricos', LE))?.l || {}).filter(([i, q]) => !ban.includes(i) && agora - q[4] < 30 * DIA).sort((x, y) => y[1][3] - x[1][3]).map(([i, q]) => [i, ...q])[0] : null), sou = R?.[0] == id || M?.[0] == id;
+async function estatuas(st, id, b, rc, ban, LV, agora, hr) {
+  const M = melhores(await st.get('assa', LE), ban)[0], R = rc?.l?.[0] || (b.fh ? Object.entries((await st.get('ricos', LE))?.l || {}).filter(([i, q]) => !ban.includes(i) && agora - q[4] < 30 * DIA).sort((x, y) => y[1][3] - x[1][3]).map(([i, q]) => [i, ...q])[0] : null), J = hr?.l?.[0], D0 = await st.get('estat', LE), sou = R?.[0] == id || M?.[0] == id || J?.[0] == id || D0?.j == id;
   if (b.fh && typeof b.fh == 'object' && sou) { const f = b.fh, n = (v, m = 1e6) => num(v, 0, m), w = v => { const s = txt(v, 28); return PROIB.test(s) || RESERV.test(s) || LIGA.test(s) ? '' : s }, F = { d: n(f.d), t: n(f.t), e: w(f.e), n: w(f.n), c: n(f.c, 99), a: n(f.a, 99), g: n(f.g), q: n(f.q, 99) }; await muda(st, 'estat', D => { if (JSON.stringify(D.f[id]?.f) == JSON.stringify(F)) return false; D.f[id] = { t: agora, f: F }; const k = Object.keys(D.f); if (k.length > 60) k.sort((x, y) => D.f[x].t - D.f[y].t).slice(0, 20).forEach(z => delete D.f[z]); return true }, () => ({ f: {} })) }
-  if (!R && !M) return null; const D = await st.get('estat', LE), fi = i => ({ ...(D?.f[i]?.f || {}), ...(LV[i] ? { p0: LV[i].p0, v: LV[i].v } : {}) }), s = {};
+  if (J && D0?.j != J[0]) await muda(st, 'estat', D => D.j == J[0] ? false : (D.j = J[0], true), () => ({ f: {} }));
+  if (!R && !M && !J) return null; const D = await st.get('estat', LE), fi = i => ({ ...(D?.f[i]?.f || {}), ...(LV[i] ? { p0: LV[i].p0, v: LV[i].v } : {}) }), s = {};
   if (R && R[4] >= 1e9) s.r = { id: R[0], n: R[1], b: R[2], pp: R[3], v: R[4], f: fi(R[0]) };
   if (M) s.d = { id: M[0], n: M[1], b: M[2], k: M[3], m: M[4], pp: LV[M[0]]?.pp || 'h1', f: fi(M[0]) };
+  if (J) s.j = { id: J[0], n: J[1], b: J[2], pp: J[3], h: J[4], f: fi(J[0]) };
   return s;
 }
 // OS MILIONARIOS: os tres mais ricos do jogo. O dono do jogo nunca entra
@@ -532,7 +534,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.g) sai.ge = E.ge.map(geV);
   else if (Number.isFinite(b.gv)) { const l = E.ge.slice(-50).filter(m => m.t > b.gv).map(geV); if (l.length) sai.gv = l }
   if (Number.isFinite(b.gx)) { const l = (E.gx || []).filter(z => z.t > b.gx); if (l.length) sai.gx = l }
-  if (!b.sair && !tn && (sai.rc || b.fh)) { const e = await estatuas(st, id, b, sai.rc, banL, LV, agora); if (e) sai.es = e }
+  if (!b.sair && !tn && (sai.rc || b.fh)) { const e = await estatuas(st, id, b, sai.rc, banL, LV, agora, sai.hr); if (e) sai.es = e }
   if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n)).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
     let K = chefe ? await testa(st, id) : r.ms1 && !fl ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = (K?.l || []).map(z => ({ t: z.t, l: z.l.filter(w => !banL.includes(w[0]) && !eRigo(w[1])) }));
