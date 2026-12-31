@@ -632,6 +632,90 @@ const RECP = `<!DOCTYPE html><html lang="pt"><meta charset="utf-8"><meta name="v
 if(o.banda)for(;;){t=encodeURIComponent(JSON.stringify(o));if(t.length<18e5)break;var g=Object.keys(o).filter(function(k){return k!='banda'&&k!='bandaK'}).sort(function(a,b){return o[b].length-o[a].length})[0];if(!g)break;delete o[g]}}catch(e){}
 location.replace('https://'+location.host+'/'+(t?'#trz='+t:'#trz0'))})()</script></body></html>`;
 const recupera = u => { const c = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }; if (u.protocol == 'https:') return new Response(null, { status: 307, headers: { ...c, 'strict-transport-security': 'max-age=0', location: 'http://' + u.host + '/recupera' } }); return new Response(RECP, { headers: { ...c, 'content-type': 'text/html; charset=utf-8' } }) };
+// BANDA BET: o aviao. So dinheiro do jogo. A mesma ronda para todos; o resultado sai de um segredo sorteado uma vez, e ninguem o pode mudar nem espreitar.
+const BTK = 8e-5, BTE = 5000, BTF = 3500, BTX = 1000, BTM = 1e7, BTP = 1e9, BTC = 97; // subida, contagem, pausa, maximo do voo, maior aposta, maior premio, quanto volta aos jogadores em cada 100
+const btMult = s => Math.max(1, Math.min(BTX, Math.floor(BTC / (1 - parseInt(s.slice(0, 13), 16) / 2 ** 52)) / 100));
+const btEm = ms => ms <= 0 ? 1 : Math.floor(Math.exp(BTK * ms) * 100 + 1e-6) / 100, btQuando = m => Math.log(m) / BTK;
+class Bet {
+  constructor(d, est, livro) { this.d = d; this.g = d.ctx.storage; this.est = est; this.livro = livro; this.w = new Set(); this.h = []; this.mo = new Set(); this.R = null; this.pr = null }
+  pronto() { return this.pr ??= this.abre() }
+  async abre() {
+    const [cp, A, S, C] = await Promise.all(['bb!cp', 'bb!a', 'bb!s', 'bb!c'].map(k => this.g.get(k))), n = Date.now(); this.S = S || { n: 0, u: 0, a: 0, v: 0, g: 0, d: {} }; this.C = C || { l: [], mu: {} };
+    let z = cp; if (!z) { const r = crypto.getRandomValues(new Uint8Array(32)); z = { s: [...r].map(b => b.toString(16).padStart(2, '0')).join(''), n: 1, t: n }; await this.g.put('bb!cp', z) }
+    this.s = z.s; this.An = A && !A.f ? A : null; this.nova(z.n, z.t); if (n - z.t > 36e5 * 12) { const q = this.An ? 60 : 0; while (q && this.R.n <= this.An.n) { this.passaR(this.R.tf); } this.nova(this.R.n + 1000, n) } // parado ha muito: continua daqui
+    this.passa(n);
+  }
+  nova(n, t) { const s = sha(this.s + ':' + n), m = btMult(s), tv = t + BTE, tc = tv + btQuando(m); this.R = { n, t, tv, tc, tf: tc + BTF, m, s, h: sha(s), f: 0, b: new Map() }; if (this.An?.n == n) { for (const b of this.An.l) this.R.b.set(b.c, b); this.An = null } }
+  pub() { const R = this.R; return { n: R.n, tv: Math.round(R.tv), a: Date.now(), h: R.h, ...(R.f ? { m: R.m, s: R.s, tf: Math.round(R.tf) } : {}) } }
+  manda(d) { const t = JSON.stringify(d); for (const c of this.w) if (!c.so) try { c.ws.send(t) } catch { } }
+  a(id, d) { const t = JSON.stringify(d); for (const c of this.w) if (c.id == id) try { c.ws.send(t) } catch { } }
+  dia(t) { const k = dia(t), D = this.S.d; return D[k] ??= { r: 0, a: 0, v: 0, g: 0, j: 0, u: 0 } }
+  passa(n) { let i = 0; while (this.passaR(n) && i++ < 2e4); this.marca() }
+  // anda um passo ate a hora n; diz se mudou de ronda
+  passaR(n) {
+    const R = this.R; if (R.f && n < R.tf) return false;
+    if (!R.f) {
+      if (n >= R.tv) for (const b of R.b.values()) if (!b.s) { const lim = Math.min(b.au || BTX, Math.floor(BTP * 100 / b.v) / 100, BTX); if (lim <= R.m && n >= R.tv + btQuando(lim)) this.paga(b, lim) }
+      if (n < R.tc) return false;
+      R.f = 1; const p = []; for (const b of R.b.values()) if (!b.s) { b.s = 3; b.g = 0; this.fecha(b, R); p.push(b) } for (const b of p) this.a(b.id, { t: 'm', l: [this.ver(b)] });
+      this.h.push({ n: R.n, t: Math.round(R.tv), m: R.m, s: R.s, h: R.h }); if (this.h.length > 300) this.h.shift();
+      if (R.n > this.S.n) { this.S.n = R.n; this.dia(R.tv).r++; this.sj = 1 }
+      if (R.b.size) this.grava(1);
+      if (R.n % 50 == 0) { const c = this.h.length > 200 ? this.h.at(-200) : this.h[0]; this.g.put('bb!cp', { s: this.s, n: c.n, t: c.t - BTE }); this.guS() }
+      this.manda({ t: 'f', R: this.pub() }); if (R.b.size) this.lista(1);
+    }
+    if (n < R.tf) return false; this.nova(R.n + 1, R.tf); if (n < this.R.tf) { this.manda({ t: 'n', R: this.pub() }) } return true;
+  }
+  marca() {
+    clearTimeout(this.tm); if (!this.w.size) return; const R = this.R, n = Date.now(); let p = R.f ? R.tf : R.tc;
+    if (!R.f) for (const b of R.b.values()) if (!b.s) { const l = Math.min(b.au || BTX, Math.floor(BTP * 100 / b.v) / 100, BTX); if (l <= R.m) p = Math.min(p, R.tv + btQuando(l)) }
+    this.tm = setTimeout(() => this.passa(Date.now()), Math.max(4, p - n + 1));
+  }
+  ver(b) { return { c: b.c, s: b.s || 0, n: b.n, v: b.v, m: b.m || 0, g: b.g || 0, i: b.i, au: b.au } }
+  paga(b, m) { b.s = 2; b.m = m; b.g = Math.min(BTP, Math.round(b.v * m)); this.fecha(b, this.R); this.a(b.id, { t: 'm', l: [this.ver(b)] }); this.grava(); this.lista() }
+  async ficha(id) { this.fi ??= new Map(); let f = this.fi.get(id); if (!f) { f = this.g.get('bb:' + id).then(z => z || { d: 0, nr: 0, na: 0, mx: 0, ap: 0, re: 0, un: 0, h: [] }); this.fi.set(id, f); if (this.fi.size > 400) this.fi.delete(this.fi.keys().next().value) } return f }
+  fecha(b, R) { this.fz = (this.fz || Promise.resolve()).then(async () => {
+    const f = await this.ficha(b.id), a = Date.now(), k = dia(a); if (f.h.some(q => q[0] == b.c)) return; const novo = !f.d; f.d ||= a; f.no = b.no; f.pp = b.pp; f.na++; if (f.un != R.n) { f.nr++; f.un = R.n } f.ap += b.v; f.re += b.g; if (b.s == 2) f.mx = Math.max(f.mx, b.m);
+    f.h.push([b.c, R.n, Math.round(R.tv), b.v, b.s == 2 ? b.m : 0, b.g]); f.h = f.h.slice(-80); if (b.ch) f.ch = 1; else { const S = this.S, D = this.dia(a); if (novo) { S.u++; D.u++ } if (f.ud != k) D.j++; S.a++; S.v += b.v; S.g += b.g; D.a++; D.v += b.v; D.g += b.g; this.guS() } f.ud = k; await this.g.put('bb:' + b.id, f) }).catch(e => console.error('bet', e)) }
+  guS() { if (this.ts) return; this.ts = setTimeout(() => { this.ts = 0; const D = this.S.d; for (const k of Object.keys(D).sort().slice(0, -400)) delete D[k]; this.g.put('bb!s', this.S) }, 5000) }
+  grava(ja) { const f = () => { this.tg = 0; const R = this.R; this.g.put('bb!a', { n: R.n, f: R.f, l: [...R.b.values()] }) }; if (ja) { clearTimeout(this.tg); f() } else this.tg ||= setTimeout(f, 150) }
+  guC() { this.g.put('bb!c', this.C) }
+  tab() { const L = [...this.R.b.values()].filter(b => !b.ch), ban = this.est()?.ban || []; return { t: 'l', n: this.R.n, q: L.length, v: L.reduce((s, b) => s + b.v, 0), l: L.filter(b => !ban.includes(b.id)).sort((x, y) => y.v - x.v).slice(0, 60).map(b => b.pv ? [b.id, b.no, b.pp, b.s || 0, 0, b.m || 0, 0, 1] : [b.id, b.no, b.pp, b.s || 0, b.v, b.m || 0, b.g || 0, 0]) } }
+  lista(ja) { if (ja) { clearTimeout(this.tl); this.tl = 0; return this.manda(this.tab()) } this.tl ||= setTimeout(() => { this.tl = 0; this.manda(this.tab()) }, 250) }
+  quem() { const m = new Map(); for (const c of this.w) if (c.id && !c.so) m.set(c.id, [c.id, c.no, c.pp]); return { t: 'o', q: m.size, l: [...m.values()].slice(0, 200) } }
+  gente() { this.to ||= setTimeout(() => { this.to = 0; this.manda(this.quem()) }, 400) }
+  liga(ws) {
+    const c = { ws, id: '', q: 0, tq: 0, tc: 0 }; ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
+    ws.addEventListener('message', e => { if (typeof e.data != 'string' || e.data.length > 1500) return; const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 15) return; this.texto(c, e.data).catch(x => console.error('bet', x)) });
+    const fim = () => { clearTimeout(t0); c.fora = 1; if (this.w.delete(c)) this.gente() }; ws.addEventListener('close', fim); ws.addEventListener('error', fim);
+  }
+  async texto(c, x) {
+    const d = JSON.parse(x), E = o => { try { c.ws.send(JSON.stringify(o)) } catch { } };
+    if (!c.id) {
+      if (!/^[0-9a-f]{32}$/.test(d.k)) return c.ws.close(); await this.pronto(); const id = sha('jog:' + d.k).slice(0, 12), L = (await this.livro())?.[id], ban = this.est()?.ban || []; if (!L || ban.includes(id)) { E({ t: 'nao', r: L ? 'ban' : 'novo' }); return c.ws.close() }
+      c.ch = typeof d.ad == 'string' && sha('na-banda:' + d.ad.trim().toUpperCase()) == CHEFE; c.dono = c.ch; c.no = c.ch && !d.tn ? 'Na Banda' : L.n && !PROIB.test(L.n) && !RESERV.test(L.n) ? L.n : 'Jogador'; c.pp = c.ch && !d.tn ? 'logo' : /^[a-z]{1,3}\d?$/.test(L.pp) ? L.pp : 'eu'; c.pv = d.pv ? 1 : 0; c.so = d.so ? 1 : 0; if (c.fora) return; c.id = id; this.w.add(c); this.passa(Date.now());
+      E({ t: 'i', id, R: this.pub(), h: this.h.slice(-40).map(z => [z.n, z.m]), c: c.so ? [] : this.C.l.filter(m => !ban.includes(m.id)), dono: c.dono ? 1 : 0, mx: BTM, px: BTP }); if (!c.so) { E(this.tab()); this.gente() } return;
+    }
+    const n = Date.now(), t = d.t; this.passa(n); const R = this.R, cc = typeof d.c == 'string' && /^[a-z0-9]{8,14}$/.test(d.c) ? d.c : '', b = R.b.get(cc), meu = b?.id == c.id ? b : null, nao = e => E({ t: 'm', l: [{ c: cc, s: 4, e }] });
+    if (t == 'p') { if ('pv' in d) c.pv = d.pv ? 1 : 0; return E({ t: 'p', a: Date.now() }) }
+    if (t == 'a') {
+      if (!cc) return; if (meu) return E({ t: 'm', l: [this.ver(meu)] }); const v = num(d.v, 0, 1e15), i = d.i ? 1 : 0, au = d.au ? Math.max(1.01, Math.min(BTX, Math.round(+d.au * 100) / 100)) || 0 : 0;
+      if (b || this.mo.has(cc)) return nao('foi'); if ((this.C.mu[c.id] | 0) & 2 || (this.est()?.ban || []).includes(c.id)) return nao('susp'); if (v < 100 || v > BTM) return nao('valor'); if (R.f || n >= R.tv || d.n != R.n) return nao('tarde'); for (const q of R.b.values()) if (q.id == c.id && q.i == i) return nao('ja');
+      const N = { c: cc, id: c.id, no: c.no, pp: c.pp, v, i, au, n: R.n, s: 0, pv: c.pv, ...(c.ch ? { ch: 1 } : {}) }; R.b.set(cc, N); this.grava(); this.marca(); this.lista(); return E({ t: 'm', l: [this.ver(N)] });
+    }
+    if (t == 'x') { if (!meu) return; if (R.f || n >= R.tv) return E({ t: 'm', l: [this.ver(meu)] }); R.b.delete(cc); this.mo.add(cc); this.grava(); this.lista(); return nao('canc') }
+    if (t == 'r') { if (!meu || meu.s || R.f || n < R.tv) return; this.paga(meu, btEm(n - R.tv)); return this.marca() }
+    if (t == 'e') { // de volta depois de a rede cair: o que aconteceu as minhas apostas
+      await this.fz; const f = await this.ficha(c.id), l = []; for (const k of (Array.isArray(d.l) ? d.l : []).slice(0, 12)) { if (typeof k != 'string') continue; const q = R.b.get(k), z = f.h.find(q => q[0] == k); if (q?.id == c.id) l.push(this.ver(q)); else if (z) l.push({ c: k, n: z[1], v: z[3], s: z[4] ? 2 : 3, m: z[4], g: z[5] }); else { this.mo.add(k); if (this.mo.size > 3000) this.mo.delete(this.mo.values().next().value); l.push({ c: k, s: 4, e: 'rede' }) } } return E({ t: 'm', l });
+    }
+    if (t == 'c') { const s = txt(d.s, 140); if (!s || !c.dono && LIGA.test(s)) return E({ t: 'av', r: 'link' }); if ((this.C.mu[c.id] | 0) & 1) return E({ t: 'av', r: 'mudo' }); if (n - c.tc < 1500) return E({ t: 'av', r: 'calma' }); c.tc = n; const o = this.C.l.find(m => m.c == cc), m = { c: sha(c.id + n).slice(0, 8), id: c.id, no: c.no, pp: c.pp, s, t: n, ...(o ? { re: [o.no, o.s.slice(0, 60)] } : {}) }; this.C.l.push(m); this.C.l = this.C.l.slice(-60); this.guC(); return this.manda({ t: 'c', m }) }
+    if (t == 'd') { const m = this.C.l.find(m => m.c == cc); if (!m || !(c.dono || m.id == c.id)) return; this.C.l = this.C.l.filter(q => q != m); this.guC(); return this.manda({ t: 'cd', c: cc }) }
+    if (t == 'h') { await this.fz; const f = await this.ficha(c.id); return E({ t: 'h', f, r: this.h.slice(-(d.q > 60 ? 300 : 40)), at: R.n, hs: R.h }) }
+    if (!c.dono) return;
+    if (t == 's') { const i = txt(d.id, 12), q = d.q == 2 ? 2 : 1; if (!/^[0-9a-f]{12}$/.test(i)) return; this.C.mu[i] = (this.C.mu[i] | 0) ^ q; if (!this.C.mu[i]) delete this.C.mu[i]; this.guC() }
+    if (t == 'g' || t == 's') { await this.fz; const L = [...await this.g.list({ prefix: 'bb:', limit: 2000 })].map(([k, f]) => ({ id: k.slice(3), n: f.no, pp: f.pp, d: f.d, na: f.na, ap: f.ap, re: f.re, ch: f.ch, mu: this.C.mu[k.slice(3)] | 0 })).filter(z => !z.ch).sort((x, y) => y.ap - x.ap).slice(0, 200); return E({ t: 'g', S: this.S, on: this.quem().q, u: L }) }
+  }
+}
 // Guarda tudo em memoria; as posicoes na rua nao precisam de ir para o disco.
 export class Banda extends DurableObject {
   constructor(ctx, env) {
@@ -649,10 +733,10 @@ export class Banda extends DurableObject {
   // o livro e o placar gravam-se sempre; no estado, so quando muda uma conversa, uma queixa ou uma expulsao
   marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length, (d.sv || []).join()].join('|') }
   async fetch(req) {
-    if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
+    if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); if (req.url.endsWith('?bet')) (this.bet ??= new Bet(this, () => this.m.get('estado'), () => this.st.get('livro'))).liga(b); else (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
     try {
       if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
-      const j = JSON.parse(await req.text()), r = await trata(this.st, j);
+      const j = JSON.parse(await req.text()), r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) await this.ctx.storage.delete('bb:' + sha('jog:' + j.k).slice(0, 12));
       if (j.falhas) try { this.onde ??= (await (await fetch('https://www.cloudflare.com/cdn-cgi/trace')).text()).match(/colo=(\w+)/)?.[1] || '?'; r.headers.set('x-onde', this.onde) } catch { } // em que cidade esta o servidor, para medir a demora das chamadas
       return r;
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
