@@ -40,6 +40,10 @@ def main():
         return print("nada por gerar")
     m = VoxCPM.from_pretrained(f"{RAIZ}/m/vox", load_denoiser=False, optimize=False,
                                device="cpu", local_files_only=True)
+    # a cache original (8192 posições) é lida inteira em cada passo; uma fala usa menos de 400
+    t = m.tts_model
+    for lm in (t.base_lm, t.residual_lm):
+        lm.setup_cache(1, 1024, t.device, next(lm.parameters()).dtype)
     c = mp.get_context("fork"); fila = c.Queue()
     for t in sorted(tarefas, key=lambda t: -len(t["texto"])):
         fila.put(t)

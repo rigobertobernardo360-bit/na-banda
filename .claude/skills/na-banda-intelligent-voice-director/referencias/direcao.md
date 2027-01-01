@@ -31,3 +31,7 @@ Não repetir idade, timbre ou sotaque: isso já vem da voz de referência.
 - Pôr a mesma voz de trovão em todos os vilões. Cada medo é diferente: Cifrão = posse; Amélia = ternura; Rato = tristeza; Sombra = tamanho.
 - Siglas e números: escrever como se dizem e usar `=` para a chave.
 - Frases com quantias variáveis não podem dizer o número: dizer o sentido ("E tu sabes quanto deves").
+
+## Limites medidos do actor
+- **Sussurro**: o narrador e o assassino sussurram mesmo (0 % de voz com `cfg` 2.0; com 3.0 volta a voz, por isso não subir). O Cifrão **não** sussurra: quatro indicações diferentes, todas com mais de 80 % de voz. A Amélia também quase não. Nestes dois, dirigir pela lentidão, pelo volume baixo e pelas pausas, sem contar com ar na voz.
+- **Partes de uma ou duas palavras** ("Fala.", "Minha jovem...") saem muitas vezes trocadas. Juntá-las à frase seguinte sempre que a pausa o permita.

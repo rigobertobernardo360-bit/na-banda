@@ -39,4 +39,4 @@ def impressao(fala, i, ref):
     return hashlib.sha1(json.dumps([p["t"], p["como"], ref], ensure_ascii=False).encode()).hexdigest()[:8]
 
 def toma(fala, i, ref, n):
-    return f"{OBRA}/tomas/{fala['id']}-{i}-{impressao(fala, i, ref)}-{n}.wav"
+    return f"{OBRA}/tomas/{impressao(fala, i, ref)}-{n}.wav"   # partes iguais gravam-se uma só vez

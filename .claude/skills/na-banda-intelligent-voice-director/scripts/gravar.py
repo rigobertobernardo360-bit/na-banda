@@ -12,9 +12,9 @@ for x in falas(sys.argv[1:]):
     for i, p in enumerate(x["partes"]):
         for n in range(1, MAXT + 1):
             s = toma(x, i, v["ref"], n); k = os.path.basename(s)
-            if not os.path.exists(s):
+            if not os.path.exists(s) and s not in {t['saida'] for t in L}:
                 L.append(dict(saida=s, texto=p["t"], estilo=p["como"], ref=ref, semente=100 * n + 7)); break
-            if k not in notas or notas[k]["passa"]: break
+            if not os.path.exists(s) or k not in notas or notas[k]["passa"]: break
 L = L[: int(os.environ.get("NB_MAX", 10**6))]
 print(len(L), "tomas por gravar", flush=True)
 if L:
