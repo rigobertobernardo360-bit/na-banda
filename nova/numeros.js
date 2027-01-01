@@ -10,7 +10,7 @@ function relatorio(d, nome, prof, todas) { // cada frase sai de uma regra; abaix
   const F = [], H = [], A = [], f = (t, p = 0) => F.push([p, t]), hp = (t, r, p = 0) => { H.push([p, t]); if (r) A.push([p, r]) };
   const [, e1, b1] = d.ret[0], r1 = pc(b1, e1);
   if (e1) f(`${b1} de ${e1} pessoas (${r1}%) voltaram noutro dia.`, 9);
-  if (d.rec) f(`${d.rec} pessoas contam como "voltaram a jogar" no quadro antigo, mas só tornaram a abrir o jogo no mesmo dia. O número certo é o de cima.`, 8);
+  if (d.rec) f(`${d.rec} pessoas contam como "voltaram a jogar" no quadro antigo, mas só há registo delas num dia. O número mais certo é o de cima.`, 8);
   if (d.nun[1]) f(`${d.nun[0]} de ${d.nun[1]} nunca mais apareceram depois do primeiro dia.`, 8);
   const S = d.pf.find(q => q[0] == 'sem'), E = d.pf.filter(q => !['sem', 'pres', 'cand'].includes(q[0])).reduce((a, q) => [a[0] + q[2], a[1] + q[3]], [0, 0]);
   if (S && S[2] >= 10 && E[0] >= 10) { const a = pc(S[3], S[2]), b = pc(E[1], E[0]); f(`Voltaram noutro dia ${a}% dos que não têm emprego e ${b}% dos que trabalham ou têm negócio.`, 7); f(`${S[4]} dos ${S[1]} desempregados só abriram o jogo uma vez.`, 7);

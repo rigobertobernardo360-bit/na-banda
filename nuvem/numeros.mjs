@@ -13,26 +13,29 @@ export const nuFala = id => { if (falou.size < 2000) falou.add(id) };
 
 // alguem abriu o jogo e saiu sem criar jogador: conta-se um, sem qualquer identificacao
 let spH = '', spN = 0;
-export async function nuVisita(muda, st, n, agora) { const h = dia(agora); if (spH != h) { spH = h; spN = 0 } if (n > 0 && ++spN > 3000) return; await muda(st, 'nud', D => { const d = hoje(D, h); d.sp = Math.max(0, (d.sp || 0) + (n > 0 ? 1 : -1)); return true }, d0) }
+export async function nuVisita(muda, st, n, agora) { const h = dia(agora); if (spH != h) { spH = h; spN = 0 } if (++spN > 3000) return; await muda(st, 'nud', D => { const d = hoje(D, h); d.sp = Math.max(0, (d.sp || 0) + (n > 0 ? 1 : -1)); return true }, d0) }
 
 export async function nuGuarda(muda, st, id, q, nasceu, agora) {
   const i = cod(q?.i, /^[a-z0-9]{6,10}$/); if (!i) return; const a = num(q.a, 0, 43200), act = cod(q.u), ver = cod(q.v, /^[0-9a-f]{12}$/); let nova = false, ant = 0, ent = '', mor = '', dH = '', at = 0, re = 0, bom = true;
   await muda(st, 'nup', D => {
-    D.t0 ||= agora; const z = D.l[id] ??= { n: nasceu || agora, d: [], t: 0, s: 0, m: {}, h: {}, c: [0, 0] }; z.d ??= [];
-    nova = z.i != i; if (nova) { if (agora - (z.u1 || 0) < 15e3 && z.i) { bom = false; return false } z.i = i; z.a = 0; z.s++; z.dh = dia(agora); z.p = ''; z.q = [0, 0]; mor = cod(q.x) }
-    z.u1 = agora; ant = z.a; const s = Math.max(ant, Math.min(a, ant + 7200)); z.a = s; z.t += s - ant; dH = z.dh; if (z.s == 1) z.f = s; // f: tempo activo na primeira vez
-    if (!z.p && cod(q.p)) ent = z.p = q.p; if (act) z.u = act;
+    D.t0 ||= agora; const z = D.l[id] ??= { n: nasceu || agora, d: [], t: 0, s: 0, m: {}, h: {}, c: [0, 0] };
+    // as ultimas 4 visitas ficam guardadas: dois separadores abertos ou uma recarga nao contam duas vezes
+    z.r ??= []; const r0 = z.r.find(w => w[0] == i); nova = !r0; if (nova) { const h = dia(agora); if (z.nd != h) { z.nd = h; z.nv = 0 } if (++z.nv > 40) { bom = false; return false } z.s++; mor = cod(q.x) }
+    const w = r0 || [i, 0, dia(agora), 0, 0, '', agora]; if (nova) z.r = [...z.r, w].slice(-4);
+    z.u1 = agora; ant = w[1]; const s = Math.max(ant, Math.min(a, ant + 7200, (agora - w[6]) / 1e3 + 900)) | 0; w[1] = s; z.t += s - ant; dH = w[2]; if (z.s == 1) z.f = s; // f: tempo activo na primeira vez
+    if (!w[5] && cod(q.p)) ent = w[5] = q.p; if (act) z.u = act;
     const k = nd(agora) - nd(z.n); if (k >= 0 && k <= 400 && !z.d.includes(k)) { z.d.push(k); z.d = z.d.slice(-40) }
     for (const [p, t] of Object.entries(q.m && typeof q.m == 'object' ? q.m : {})) if (PASSOS.includes(p) && z.m[p] == null) z.m[p] = num(t, 0, 1e7);
     if (falou.delete(id)) { z.m.msg ??= z.t; z.fa = agora }
-    for (const [k, c] of Object.entries(q.h && typeof q.h == 'object' ? q.h : {}).slice(0, 24)) if (cod(k) && Array.isArray(c) && (z.h[k] || Object.keys(z.h).length < 24)) { const o = z.h[k] ??= [0, 0, 0]; o[0] = Math.max(o[0], num(c[0], 0, 30)); o[1] = Math.max(o[1], c[1] ? 1 : 0); o[2] = agora }
-    const c = Array.isArray(q.k) ? q.k : []; at = Math.max(0, num(c[0], 0, 60) - z.q[0]); re = Math.max(0, num(c[1], 0, 60) - z.q[1]); z.q = [z.q[0] + at, z.q[1] + re]; z.c[0] += at; z.c[1] += re;
-    const ks = Object.keys(D.l); if (ks.length > 3000) ks.sort((x, y) => D.l[x].u1 - D.l[y].u1).slice(0, 300).forEach(k => delete D.l[k]);
+    for (const [k, c] of Object.entries(q.h && typeof q.h == 'object' ? q.h : {}).slice(0, 12)) if (cod(k) && Array.isArray(c) && (z.h[k] || Object.keys(z.h).length < 12)) { const o = z.h[k] ??= [0, 0, 0]; o[0] = Math.max(o[0], num(c[0], 0, 30)); o[1] = Math.max(o[1], c[1] ? 1 : 0); o[2] = agora }
+    const c = Array.isArray(q.k) ? q.k : []; at = Math.max(0, num(c[0], 0, 30) - w[3]); re = Math.max(0, num(c[1], 0, 30) - w[4]); w[3] += at; w[4] += re; z.c[0] += at; z.c[1] += re;
+    const ks = Object.keys(D.l); if (ks.length > 2000) ks.sort((x, y) => D.l[x].u1 - D.l[y].u1).slice(0, 200).forEach(k => delete D.l[k]);
     ant = [ant, s]; return true }, p0); if (!bom || !Array.isArray(ant)) return;
   await muda(st, 'nud', D => {
     const d = hoje(D, dH), [o, s] = ant; d.a += s - o; if (nova) { d.s++; d.b[cx(s)]++ } else if (cx(o) != cx(s)) { d.b[cx(o)] = Math.max(0, d.b[cx(o)] - 1); d.b[cx(s)]++ }
     if (ent) mais(d.e, ent); if (mor) mais(d.x, mor); d.at += at; d.re += re;
-    const v = ver && (D.v[ver] ??= { t: agora, s: 0, a: 0, x: 0 }); if (v) { v.a += s - o; if (nova) { v.s++; if (mor) v.x++ } const K = Object.keys(D.v); if (K.length > 60) K.sort((x, y) => D.v[x].t - D.v[y].t).slice(0, 10).forEach(k => delete D.v[k]) }
+    const v = ver && (D.v[ver] ??= { t: agora, s: 0, a: 0, x: 0 }); if (v) { v.a += s - o; if (nova) v.s++; const K = Object.keys(D.v); if (K.length > 60) K.sort((x, y) => D.v[x].s - D.v[y].s || D.v[x].t - D.v[y].t).slice(0, 10).forEach(k => delete D.v[k]) }
+    const vx = cod(q.xv, /^[0-9a-f]{12}$/); if (mor && D.v[vx]) D.v[vx].x++; // a falha conta para a versao em que aconteceu
     const c = num(q.c, 0, 120000), g = cod(q.g, /^(apple|android|pc)[0-2]$/); if (nova && c > 200 && g) { const z = d.dv[g] ??= [0, 0, 0]; z[0]++; z[1] += c; if (c > 15000) z[2]++ }
     return true }, d0);
 }
@@ -41,6 +44,7 @@ export async function nuGuarda(muda, st, id, q, nasceu, agora) {
 const med = l => { l = l.filter(Number.isFinite).sort((a, b) => a - b); return l.length ? l[l.length >> 1] : null };
 export async function nuVer(st, ban, agora, marcas) {
   const LV = Object.entries(await st.get('livro', LE) || {}).filter(([i]) => !ban.includes(i)), P = await st.get('nup', LE) || p0(), D = await st.get('nud', LE) || d0(), H = (await st.get('horas', LE)) || { l: {} }, AT = await st.get('ativ', LE) || { d: {}, t: {} }, PC = await st.get('pico', LE), J = await st.get('junto', LE);
+  for (const q of LV) { const d = P.l[q[0]]?.d; if (d?.length) q[1] = { ...q[1], p1: Math.max(q[1].p1, q[1].p0 + Math.max(...d) * DIA) } } // quem volta sem recarregar a pagina tambem conta
   const hj = nd(agora), dist = z => nd(z.p1) - nd(z.p0), ant = LV.filter(([, z]) => nd(z.p0) < hj), r = { ag: agora, t0: P.t0 || 0, n: LV.length };
   // voltar: conta quem apareceu N ou mais dias depois de chegar. So entra quem ja teve tempo para isso
   const grupo = l => [1, 3, 7, 14, 30].map(n => { const e = l.filter(([, z]) => hj - nd(z.p0) >= n); return [n, e.length, e.filter(([, z]) => dist(z) >= n).length] });
