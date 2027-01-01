@@ -3,6 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { createHash } from 'node:crypto';
 import { importa, imxSinal } from './importa.mjs';
 import { governa, gvVira, gvVer, gvPend, gvTaxa, gvTira, gvDeve, gvRepete, gvGuarda, gvSujo, CARGOS } from '../nova/governo-regras.mjs';
+import { cinema, cineApaga, cinePode } from './cinema.mjs';
 import { imoveis, imvSinal, imvApaga, imvVe, imvQuantos, imvPassa } from './imoveis.mjs';
 import { empresa, emxSinal, emxApaga, emxVe, emxQuantas, emxPassa } from './empresa.mjs';
 import { nuGuarda, nuVisita, nuVer, nuFala, nuApaga } from './numeros.mjs';
@@ -844,6 +845,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.gg && typeof b.gg == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await (async () => { const z = await gangs(st, id, b.gg, eu, ban, chefe, agora); if (z.x?.p && b.gg.a == 'assa' && z.r == 'ok') toque(z.x.p); return z })()) }
   if (b.lj && typeof b.lj == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', i: {}, f: {}, ra: {}, top: [] }); const z = await loja(muda, st, id, b.lj, agora); if (z.r == 'ok' && b.lj.a == 'compra') await imposto(st, 'loj', z.x, agora); return resp(z) }
   if (b.ix && typeof b.ix == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', o: [], a: [], h: [], cs: {}, d: null }); const z = await importa(muda, st, id, b.ix, agora); if (z.r == 'ok' && b.ix.a == 'alf' && z.d?.n >= 100 && !chefe) await noti(st, id, eu.n, eu.pp, 'carga', String(z.d.n), agora); if (z.r == 'ok' && z.x < 0) await imposto(st, 'adu', -z.x, agora); return resp(z) }
+  if (b.ci && typeof b.ci == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], ss: [] }); return resp(await cinema(muda, st, id, b.ci, agora, L9, ban, n => n && !PROIB.test(n) && !RESERV.test(n) ? String(n).slice(0, 14) : 'Jogador')) }
   if (b.iv && typeof b.iv == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', o: {}, p: {}, zm: {} }); const z = await imoveis(muda, st, id, b.iv, agora, k => { const n = L9[k]?.n; return n && !ban.includes(k) && !PROIB.test(n) && !RESERV.test(n) ? String(n).slice(0, 16) : 'Jogador' }); if (z.novo && !chefe) await noti(st, id, eu.n, eu.pp, 'imov', z.novo, agora); if (z.r == 'ok' && z.x < 0) await imposto(st, 'emp', -z.x, agora); return resp(z) }
   if (b.ex && typeof b.ex == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', e: [], h: [], c: [], eco: [], ct: {} }); const z = await empresa(muda, st, id, b.ex, agora, L9, ban, n => !PROIB.test(n) && !RESERV.test(n)); if (!chefe) { if (z.novo) await noti(st, id, eu.n, eu.pp, 'empx', z.novo, agora); for (const f of z.fal || []) if (!PROIB.test(f)) await noti(st, id, eu.n, eu.pp, 'fali', f, agora) } return resp(z) }
   if (b.mc && typeof b.mc == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], e: [], sn: '' }); const z = await merc(st, id, b.mc, eu, ban, agora); if (z.r == 'ok' && b.mc.a == 'por' && ['emp', 'imo'].includes(b.mc.t) && !chefe) { const q = (z.l || []).filter(q => q.eu && q.t == b.mc.t && !q.vd).sort((p, q) => (q.d || q.h || 0) - (p.d || p.h || 0))[0]; if (q) await noti(st, id, eu.n, eu.pp, b.mc.t == 'emp' ? 'vemp' : 'vimo', String(q.q).slice(0, 26), agora) } if (z.r == 'ok' && b.mc.a == 'compra') await imposto(st, 'mer', +b.mc.v, agora); return resp(z) }
@@ -869,7 +871,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'tvb', D => D.l[id] ? delete D.l[id] : false, tv0);
     await muda(st, 'flay', D => { if (!D.l[id] && !D.sel[id] && D.ld?.id != id) return false; if (D.ld?.id == id) D.ld = null; delete D.l[id]; delete D.sel[id]; D.m = D.m.filter(z => z.id != id); return true }, fp0);
     await muda(st, 'merc', D => { let m = false; for (const i in D.l) { const z = D.l[i]; if (z.de == id && !z.vd) { delete D.l[i]; m = true } else { if (z.de == id && z.vd) { z.vd.s = 1; z.n = 'Jogador'; m = true } if (z.vd?.id == id) { z.vd.a = 1; z.vd.n = 'Jogador'; m = true } if (z.of.some(o => o.id == id)) { z.of = z.of.filter(o => o.id != id); m = true } if (z.rs?.id == id) z.rs = 0; if (z.le?.b?.id == id) { z.le = z.le.x ? 0 : { ...z.le, b: null, nb: 0, p: [] }; m = true } if (z.vd?.a && z.vd.s) delete D.l[i] } } if (D.es?.[id]) { delete D.es[id]; m = true } for (const k in D.av) if (D.av[k].b == id || D.av[k].s == id) { delete D.av[k]; m = true } return m }, mk0);
-    await nuApaga(muda, st, id); await ljApaga(muda, st, id); await emxApaga(muda, st, id); await imvApaga(muda, st, id); await muda(st, 'imx:' + id, D => D.n ? (D.o = {}, D.a = [], D.op = [], D.h = [], D.g = [], D.n = 0, true) : false, () => ({ n: 0 }));
+    await nuApaga(muda, st, id); await ljApaga(muda, st, id); await emxApaga(muda, st, id); await imvApaga(muda, st, id); await cineApaga(muda, st, id); await muda(st, 'imx:' + id, D => D.n ? (D.o = {}, D.a = [], D.op = [], D.h = [], D.g = [], D.n = 0, true) : false, () => ({ n: 0 }));
     await muda(st, 'repub', D => rpTira(D, id), rp0);
     await muda(st, 'surp', D => { const q = D.l.find(q => q[0] == id); if (q) q[1] = 'Jogador'; return !!q }, () => ({ s: 0, l: [] }));
     await muda(st, 'desa', D => { const a = D.ant?.l.find(q => q[0] == id); if (a) { a[0] = ''; a[1] = 'Jogador'; a[2] = ''; a[3] = 'eu' } if (D.gi == id) D.g = D.gi = ''; return D.l[id] ? delete D.l[id] : !!a }, d0);
@@ -1126,9 +1128,9 @@ class Bet {
   }
 }
 // Salas ao vivo: discotecas, futebol a dois e combates. Passa as posicoes de uns para os outros; nada fica guardado
-const SALV = new Map(), SMX = { n: 40, f: 2, c: 6 };
+const SALV = new Map(), SMX = { n: 40, f: 2, c: 6, k: 46 };
 class Sala {
-  constructor(est) { this.est = est; globalThis.bandaSala = s => SALV.get(s)?.size || 0 }
+  constructor(est, cine) { this.est = est; this.cine = cine; globalThis.bandaSala = s => SALV.get(s)?.size || 0 }
   todos(c, t) { for (const w of SALV.get(c.sl)?.values() || []) if (w !== c) try { w.ws.send(t) } catch { } }
   liga(ws) {
     const c = { ws, id: '', sl: '', i: 0, q: 0, tq: 0, tc: 0 }; ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
@@ -1138,8 +1140,8 @@ class Sala {
   texto(c, t) {
     if (typeof t != 'string' || t.length > 1400) return c.ws.close();
     if (!c.id) {
-      const d = JSON.parse(t), E = this.est(), nao = m => { c.ws.send(JSON.stringify({ t: 'nao', m })); c.ws.close() }; if (typeof d.k != 'string' || !/^[0-9a-f]{32}$/.test(d.k) || !/^[nfc]:[a-z0-9:]{1,40}$/.test(d.sl)) return c.ws.close();
-      const id = sha('jog:' + d.k).slice(0, 12), eu = E?.on[id]; if (!eu || E.ban.includes(id)) return nao('fora'); let S = SALV.get(d.sl); if (!S) { if (SALV.size >= 200) return nao('cheia'); SALV.set(d.sl, S = new Map()) }
+      const d = JSON.parse(t), E = this.est(), nao = m => { c.ws.send(JSON.stringify({ t: 'nao', m })); c.ws.close() }; if (typeof d.k != 'string' || !/^[0-9a-f]{32}$/.test(d.k) || !/^[nfck]:[a-z0-9:]{1,40}$/.test(d.sl)) return c.ws.close();
+      const id = sha('jog:' + d.k).slice(0, 12), eu = E?.on[id]; if (!eu || E.ban.includes(id)) return nao('fora'); if (d.sl[0] == 'k' && !cinePode(this.cine?.(), d.sl, id)) return nao('bilhete'); let S = SALV.get(d.sl); if (!S) { if (SALV.size >= 200) return nao('cheia'); SALV.set(d.sl, S = new Map()) }
       const v = S.get(id); if (!v && S.size >= SMX[d.sl[0]]) return nao('cheia'); if (v) { S.delete(id); try { v.ws.close() } catch { } }
       c.id = id; c.sl = d.sl; const us = new Set([...S.values()].map(w => w.i)); while (us.has(c.i)) c.i++; const l = String(d.l || '').replace(/[^a-z0-9]/g, '').slice(0, 6); c.f = { i: c.i, id, n: eu.ch ? 'Na Banda' : eu.n, pp: eu.pp, l }; S.set(id, c);
       c.ws.send(JSON.stringify({ t: 'ola', i: c.i, l: [...S.values()].filter(w => w !== c).map(w => w.f) })); return this.todos(c, JSON.stringify({ t: 'veio', ...c.f }));
@@ -1154,7 +1156,7 @@ class Sala {
 export class Banda extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env); this.m = new Map(); this.v = 0;
-    ctx.blockConcurrencyWhile(async () => { for (const k of ['estado', 'livro', 'placar', 'caixa', 'stat', 'pontos', 'ativ', 'assa']) { const t = await ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)) } });
+    ctx.blockConcurrencyWhile(async () => { for (const k of ['estado', 'livro', 'placar', 'caixa', 'stat', 'pontos', 'ativ', 'assa', 'cine']) { const t = await ctx.storage.get(k); if (t) this.m.set(k, JSON.parse(t)) } });
     this.st = {
       getWithMetadata: async k => await this.traz(k) ? { data: this.m.get(k), etag: '1' } : null,
       get: async k => { await this.traz(k); return this.m.get(k) ?? null },
@@ -1167,7 +1169,7 @@ export class Banda extends DurableObject {
   // o livro e o placar gravam-se sempre; no estado, so quando muda uma conversa, uma queixa ou uma expulsao
   marca(k, d) { return k != 'estado' ? ++this.v : [d.seq, d.ge.length, d.ge.at(-1)?.t, d.ge.at(-1)?.c, d.q.length, d.q.at(-1)?.t, d.ban.length, (d.sv || []).join()].join('|') }
   async fetch(req) {
-    if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); if (req.url.endsWith('?sala')) (this.sl ??= new Sala(() => this.m.get('estado'))).liga(b); else if (req.url.endsWith('?bet')) (this.bet ??= new Bet(this, () => this.m.get('estado'), () => this.st.get('livro'))).liga(b); else (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
+    if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); if (req.url.endsWith('?sala')) (this.sl ??= new Sala(() => this.m.get('estado'), () => this.m.get('cine'))).liga(b); else if (req.url.endsWith('?bet')) (this.bet ??= new Bet(this, () => this.m.get('estado'), () => this.st.get('livro'))).liga(b); else (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
     try {
       const pf = /[?]foto=([0-9a-f]{20})$/.exec(req.url); if (pf) { const b = await this.ctx.storage.get('pfd:' + pf[1]); return !b ? new Response('Nao ha', { status: 404, headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } }) : new Response(b, { headers: { 'access-control-allow-origin': '*', 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=604800, s-maxage=86400, immutable' } }) }
       if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
