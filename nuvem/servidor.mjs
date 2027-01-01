@@ -440,10 +440,10 @@ async function merc(st, id, m, eu, ban, agora) {
 // FLAY PODCAST: sextas as 20h (hora de Luanda). As pessoas inscrevem-se, o dono escolhe quem vai e da os premios (ate 100 milhoes a cada um)
 const FPM = 1e8, fp0 = () => ({ ed: '', l: {}, sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null });
 const fpT = agora => { const a = new Date(agora + 36e5), d = a.getUTCDay(), f = (5 - d + 7) % 7; return { ed: dia(agora + f * DIA), hj: d == 5, no: d == 5 && a.getUTCHours() == 20 } };
-const fpVivo = (D, agora) => { const T = fpT(agora); return !!D && !(D.fm && D.ed == T.ed && agora >= D.fm) && (D.ab > agora || T.no && D.fe != T.ed) };
+const fpVivo = (D, agora) => { const T = fpT(agora); return !!D && !(D.fm && D.ed == T.ed && (agora >= D.fm || D.rb?.f == 9 && agora > D.rb.t + 6000)) && (D.ab > agora || T.no && D.fe != T.ed) };
 const fpVira = (D, agora) => { const T = fpT(agora); if (D.ed == T.ed) return; if (D.ed) { for (const i in D.sel) delete D.l[i]; Object.assign(D, { sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null }); delete D.rb; delete D.dn; delete D.fg } delete D.fm; D.ed = T.ed };
 // acabar mais cedo com despedida: o apresentador da os premios prometidos e fecha. FPJA: edicoes que o dono mandou encerrar antes da hora
-const FPJA = ['2027-01-01'], FPDESP = 6e4, fpJa = (D, agora) => { if (FPJA.includes(D.ed) && D.fm === undefined && D.rb && D.rb.f < 8) D.fm = agora + FPDESP };
+const FPJA = ['2027-01-01'], fpAdeus = (D, agora) => { D.fm = agora + 6e4; D.rb.c = ''; D.rb.f = 8; D.rb.t = 0; delete D.rb.pd; delete D.rb.rp }, fpJa = (D, agora) => { if (FPJA.includes(D.ed) && D.fm === undefined && D.rb && D.rb.f < 8) fpAdeus(D, agora) };
 // o apresentador automatico da um passo, se for altura disso; entrega os premios que prometeu
 const fpCartas = async (st, L, agora) => { if (L.length) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: L.map((q, i) => ({ pa: q.p, x: q.x, c: 'fp' + agora + i, g: 1 })) }, true, agora) };
 // o estudio de voz do programa: todos ouvem, so fala quem esta no palco, quem lidera e a visita especial
@@ -486,7 +486,7 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
     if (a == 'tira') { delete D.sel[p]; r = 'ok'; return true }
     if (a == 'premio') { const z = D.sel[p], ja = D.pr[p] || 0; if (!z || v < 1000) return false; if (ja + v > FPM) { r = 'max'; return false } D.pr[p] = ja + v; carta = 'PRD#' + JSON.stringify({ t: 'din', v }); diz = '🎙️ @' + z.n + ' ganhou ' + String(v).replace(/\B(?=(\d{3})+$)/g, '.') + ' Kz no FLAY PodCast!'; r = 'ok'; return true }
     if (a == 'abre') { D.ab = agora + 36e5; D.fe = ''; D.fm = 0; delete D.rb; diz = '🎙️ O FLAY PodCast está no ar! Entrem no Menu e venham ver.'; r = 'ok'; return true }
-    if (a == 'fecha') { if (vivo && !D.fm && D.au !== 0 && D.rb && D.rb.f < 8) { D.fm = agora + FPDESP; r = 'ok'; return true } D.ab = 0; D.fe = fpT(agora).ed; r = 'ok'; return true }
+    if (a == 'fecha') { if (vivo && !D.fm && D.au !== 0 && D.rb && D.rb.f < 8) { fpAdeus(D, agora); r = 'ok'; return true } D.ab = 0; D.fe = fpT(agora).ed; r = 'ok'; return true }
     return false;
   }, fp0);
   if (r == 'ok' && carta) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: [{ pa: p, x: carta, c: 'fp' + agora, g: 1 }] }, true, agora);
