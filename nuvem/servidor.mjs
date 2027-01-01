@@ -733,10 +733,16 @@ async function noites(st, id, m, eu, ban, chefe, agora) {
 }
 const nSinal = (D, id) => { for (const k of D?.u[id] || []) { const c = D.c[k]; if (c?.av9 || c?.ev) return [k, c.av9 || '', c.ev ? 1 : 0] } return D?.cr[id] ? ['', 'cr', 0] : null };
 // NOTICIAS DA BANDA: so acontecimentos verdadeiros e publicos. Nunca conversas, telefones nem valores
-const NTC = { casa: /^[a-z]{2,8}$/, carro: /^[a-z0-9]{2,8}$/, emig: /^(br|fr|us|ca)$/, emp: /^[a-z]{2,8}$/, hab: /^[a-z]{2,8}$/ };
+const NTC = { casa: /^[a-z]{2,8}$/, carro: /^[a-z0-9]{2,8}$/, emig: /^(br|fr|us|ca)$/, emp: /^[a-z]{2,8}$/, hab: /^[a-z]{2,8}$/, lar: /^(ani|chu|jan|noi|cas|ina|rev|nas|sur|lux)$/ };
 export async function noti(st, id, n, pp, k, x, agora, um) { // um: so pode acontecer uma vez na vida
   n = String(n || ''); if (!n || PROIB.test(n) || RESERV.test(n) || /^rigo$/i.test(n.trim())) return; x = txt(x, 24);
   await muda(st, 'noti', D => { const ja = D.l.filter(z => z[2] == id); if (ja.some(z => z[1] == k && z[5] == x && (um || agora - z[0] < DIA)) || ja.filter(z => agora - z[0] < DIA).length >= 8) return false; D.l.push([agora, k, id, txt(n, 16), /^[a-z]{1,3}\d?$/.test(pp) ? pp : 'eu', x]); D.l = D.l.slice(-80); return true }, () => ({ l: [] }));
+}
+// quem visitou o perfil de cada um; 'q' (pediu em namoro) só entre quem disse que está livre
+export async function visitas(st, id, eu, l, E, ban, LV, agora) {
+  const n = String(eu?.n || ''); if (!n || PROIB.test(n) || RESERV.test(n) || /^rigo$/i.test(n.trim())) return;
+  const L = l.slice(0, 6).filter(q => Array.isArray(q) && /^[0-9a-f]{12}$/.test(q[0]) && q[0] != id && LV[q[0]] && !ban.includes(q[0]) && (q[1] == 'v' || q[1] == 'q' && E.on[id]?.nq && E.on[q[0]]?.nq)); if (!L.length) return;
+  await muda(st, 'vis', D => { let m = false; for (const [pa, k] of L) { const z = (D.l[pa] || []).filter(a => agora - a[0] < 14 * DIA), a = z.find(a => a[2] == id); if (a && agora - a[0] < 6e5 && (k == 'v' || a[1] == 'q')) continue; D.l[pa] = [[agora, a?.[1] == 'q' ? 'q' : k, id, txt(n, 16), /^[a-z]{1,3}\d?$/.test(eu.pp) ? eu.pp : 'eu'], ...z.filter(a => a[2] != id)].slice(0, 20); m = true } const K = Object.keys(D.l); if (K.length > 800) K.sort((a, b) => D.l[a][0][0] - D.l[b][0][0]).slice(0, 100).forEach(k => delete D.l[k]); return m }, () => ({ l: {} }));
 }
 const ntUsa = (st, id, eu, b, z, agora) => { // o que se cria ou compra nos mundos partilhados
   if (z?.r != 'ok' || !eu) return z; const q = (k, x) => noti(st, id, eu.n, eu.pp, k, x, agora).then(() => z);
@@ -792,7 +798,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null)); await muda(st, 'horas', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} }));
     await muda(st, 'assa', D => { let m = false; if (D.s?.[id]) { delete D.s[id]; m = true } for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
     await muda(st, 'rec', D => D[id] ? delete D[id] : false, () => ({})); await muda(st, 'lid', D => D[id] ? delete D[id] : false, () => ({}));
-    await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} })); await muda(st, 'noti', D => { const n = D.l.length; D.l = D.l.filter(z => z[2] != id); return D.l.length != n }, () => ({ l: [] }));
+    await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} })); await muda(st, 'vis', D => { let m = false; if (D.l[id]) { delete D.l[id]; m = true } for (const k in D.l) { const n = D.l[k].filter(z => z[2] != id); if (n.length != D.l[k].length) { m = true; if (n.length) D.l[k] = n; else delete D.l[k] } } return m }, () => ({ l: {} })); await muda(st, 'noti', D => { const n = D.l.length; D.l = D.l.filter(z => z[2] != id); return D.l.length != n }, () => ({ l: [] }));
     await muda(st, 'parab', D => { let m = D.l[id] ? delete D.l[id] : false; for (const k in D.l) { const z = D.l[k]; if (z.p[id]) m = delete z.p[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, pb0);
     await muda(st, 'flapoio', A => { let m = A.l[id] ? delete A.l[id] : false; for (const k in A.l) { const z = A.l[k]; if (z.v[id]) m = delete z.v[id]; if (z.r[id]) m = delete z.r[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, fa0);
     await muda(st, 'tvb', D => D.l[id] ? delete D.l[id] : false, tv0);
@@ -834,6 +840,9 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
   if (!b.sair && !r.cheio && (b.s || b.r || b.hj)) sai.hr = await horas(st, id, b, r, fl, banL, agora);
+  if (b.ul && !b.sair) { const te = (await st.get('assa', LE))?.te || {}; sai.ul = Object.entries(LV).filter(([i, z]) => i != id && !E.on[i] && !te[i] && !banL.includes(i) && agora - z.p1 < DIA && z.n && !PROIB.test(z.n) && !RESERV.test(z.n) && !/^rigo$/i.test(z.n.trim())).sort((x, y) => y[1].p1 - x[1].p1).slice(0, 100).map(([i, z]) => [i, z.n, BAIRROS.includes(z.b) ? z.b : '', /^[a-z]{1,3}\d?$/.test(z.pp) ? z.pp : 'eu', z.p1]) }
+  if (Array.isArray(b.vp) && !fl && !tn && !chefe && !E.ban.includes(id) && LV[id]) await visitas(st, id, { n: r.n || LV[id].n, pp: r.pp || LV[id].pp }, b.vp, E, banL, LV, agora);
+  if (!b.sair && !r.cheio && (b.s || b.r || b.nw)) { const v = (await st.get('vis', LE))?.l?.[id]; sai.vp = (v || []).filter(z => !banL.includes(z[2]) && agora - z[0] < 14 * DIA) }
   if (Array.isArray(b.nt) && !fl && !tn && !E.ban.includes(id) && LV[id]) for (const q of b.nt.slice(0, 4)) if (Array.isArray(q) && Object.hasOwn(NTC, q[0]) && NTC[q[0]].test(String(q[1]))) await noti(st, id, r.n || LV[id].n, r.pp || LV[id].pp, q[0], q[1], agora);
   if (!b.sair && !r.cheio && (b.s || b.r || b.nw)) { sai.no = await ntLista(st, banL, agora); const pv = (await st.get('repub', LE))?.p; if (pv && !banL.includes(pv.id) && agora - pv.t < 7 * DIA) sai.no = [...sai.no, [pv.t, pv.c == 'golpe' ? 'golpe' : 'pres', pv.id, pv.n, pv.pp, '']].sort((x, y) => y[0] - x[0]); sai.eb = ntEst(LV, await st.get('horas', LE), agora); sai.eb.o = TD.length }
   if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
