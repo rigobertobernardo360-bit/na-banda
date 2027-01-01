@@ -36,7 +36,7 @@ export class Cerebro {
   constructor(ctx, env, st, FPV) { Object.assign(this, { ctx, env, st, FPV, g: null, er: 0, ate: 0, oc: 0, ou: 0, F: [], de: '', tm: 0, sinal: '?' }); if (env?.AI) ctx.waitUntil(this.pensa(SISTEMA, 'AGORA: diz boa noite à banda numa frase curta.').then(s => { this.sinal = serve(s) ? 'vivo' : 'calado' }).catch(() => { })) }
   get pronto() { return !!this.env?.AI && Date.now() > this.ate }
   async gasto(n) { const d = new Date().toISOString().slice(0, 10); this.g ??= await this.ctx.storage.get('cerebro') || { d, n: 0 }; if (this.g.d != d) this.g = { d, n: 0 }; if (n) { this.g.n += n; await this.ctx.storage.put('cerebro', this.g) } return this.g.n }
-  falhou(e) { console.error('cerebro', e?.message || e); if (++this.er >= 3) { this.er = 0; this.ate = Date.now() + 9e4 } }
+  falhou(e) { this.ult = String(e?.message || e).slice(0, 80); console.error('cerebro', e?.message || e); if (++this.er >= 3) { this.er = 0; this.ate = Date.now() + 9e4 } }
   async pensa(sis, txt) {
     for (const mo of [MODELO, RESERVA]) try {
       if (await this.gasto() > LIMITE) { this.ate = Date.now() + 6e5; return '' }
