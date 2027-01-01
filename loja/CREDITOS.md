@@ -1,0 +1,405 @@
+# Loja da Banda: creditos das imagens
+
+Fotografias de produtos: Amazon Berkeley Objects (ABO), (c) Amazon.com, CC BY 4.0, https://amazon-berkeley-objects.s3.amazonaws.com/index.html . Imagens recortadas e reduzidas. Nomes, marcas e precos do jogo sao inventados.
+
+Texturas dos materiais de construcao: ambientCG, CC0.
+
+Imagens feitas a partir de modelos 3D da colecao Objaverse (originais no Sketchfab), com licenca CC BY 4.0 ou CC0:
+
+- Telemóvel antigo Múcua: "motorola razr cell phone" de berylvanness (by) https://sketchfab.com/3d-models/15c2adf9af7a46fd8eb059ff053bec6a
+- Telemóvel antigo Ginguba: "Old Damaged Mobile Phone" de shooter24994 (by) https://sketchfab.com/3d-models/bad5e04d290841779dad272897f384e1
+- Telemóvel antigo Kongo: "Senwa cell phone s319 blue - Highpoly" de kaleljuarez (by) https://sketchfab.com/3d-models/4e45d6c738c94e34a549003d2cb9b871
+- Telemóvel antigo Samba: "PCT phone" de dogdoy (by) https://sketchfab.com/3d-models/9783d77d4f2449feb27f9dc2d53a9727
+- Telemóvel antigo Mussulo: "Sony z500I" de axl_d (by) https://sketchfab.com/3d-models/3132aef4f917454ea9c9c2caa688e841
+- Telemóvel antigo Ilha: "Phone - Prop Build" de CdLM.arts (by) https://sketchfab.com/3d-models/223b376823b54d56a783f7b733aabe29
+- Tijolão Kuando: "Celly McPhoneFace" de indierocktopus (by) https://sketchfab.com/3d-models/708c7214aa7f4c30b5656f046be7ba1a
+- Tijolão Savana: "Retro Android Phone" de futurepunk (by) https://sketchfab.com/3d-models/7f658554a3854ce28cae876c2a3fafd4
+- Tijolão Chokwe: "( FREE ) Retro Phone" de nixo_design (by) https://sketchfab.com/3d-models/19a1d4c33c094fa2ae7aea81c47db225
+- Tijolão Kwanza: "Nokia Tijolão" de moustachecat (by) https://sketchfab.com/3d-models/4ab5a9d412ae4700bcda1c9dafe6def5
+- Tijolão Nzambi: "hello-neighbor-alpha-1-phone" de Youthful-Strawberry (by) https://sketchfab.com/3d-models/22c0fa4190db425ca8f6b5318f9e162f
+- Portátil Zaire: "Laptop" de CG_Soul_Motion (by) https://sketchfab.com/3d-models/a14d471ffda04d38a1910b9ef87e8dff
+- Portátil Cacuaco: "Surface Pro Black [Download]" de wackyblocks (by) https://sketchfab.com/3d-models/4c23ef1cb8d2476cae143f3025be9857
+- Portátil Uíge: "laptop" de malikalberto (by) https://sketchfab.com/3d-models/c76723abab6e4e2696bf7e3e1a27e861
+- Portátil Kizomba: "Mac Book 1" de bzhang (by) https://sketchfab.com/3d-models/f2f85fc7c4df416e86fdb701901466d1
+- Portátil Welwitschia: "#3DST24 (Not that) old mac" de vtsst (by) https://sketchfab.com/3d-models/e6225e5e006842dcb9214bef8041850b
+- Portátil Kongo: "Baked 3d Shortcut" de funkypixie (by) https://sketchfab.com/3d-models/933b943b67664ab692052bdceaf11f4e
+- Portátil Gajaja: "PC1" de laldskin (by) https://sketchfab.com/3d-models/f84beda470b540e998e8a1dcfec93336
+- Portátil Lunda: "laptop" de fkon408 (by) https://sketchfab.com/3d-models/d62cdacba902477ea16ad2268627fdf4
+- Portátil Kalandula: "ipad_air" de pewcus-tunbek-4Buvso (by) https://sketchfab.com/3d-models/46bb9561bf23477aaad941e143a52803
+- Portátil Malanje: "Nebula Learning Device" de coolioboss7 (by) https://sketchfab.com/3d-models/b87137a7189a46679de99a0b09fc9e7e
+- Portátil Kuando: "PC DELL G5 5590" de CONTxE (by) https://sketchfab.com/3d-models/2cda50e73f69438598eabf8259e27cb7
+- Portátil Baía: "Laptop" de MelvinMiguel (by) https://sketchfab.com/3d-models/6f4a0b64512f412aa46403796201ac1c
+- Televisão antiga Muxima: "Vintage TV Free" de donnichols (by) https://sketchfab.com/3d-models/ed92cac6b8d64ea48ea4f91ce9bf350b
+- Televisão antiga Kinaxixi: "Asset Electronic TV" de burunduk (by) https://sketchfab.com/3d-models/933fdfca5aa749d19b0750dc08bb0592
+- Televisão antiga Dondo: "game ready low poly old tv cartoon style model" de nathramn (by) https://sketchfab.com/3d-models/061241020d7c42deacdd6b9ec5073c0c
+- Televisão antiga Menongue: "Old TV 01" de Aki_Kato (by) https://sketchfab.com/3d-models/6099a956fb4c4a21b2957bc2e4874d55
+- Televisão antiga Samakaka: "CRT TV MODEL 4/9" de tobyporter (by) https://sketchfab.com/3d-models/60a6471bad834ba5881d55e6125f8556
+- Televisão antiga Kwanza: "SM RetroTV 01 A" de sanchibbo (by) https://sketchfab.com/3d-models/64e61bf3cb704534bcaa3dea5fa2516d
+- Televisão antiga Catete: "OLD-TV" de ghantee (by) https://sketchfab.com/3d-models/60a75dfbc31a4c09832eb2d2aee28272
+- Televisão antiga Sumbe: "3December 2021 Day 16: TV Time" de LiberiArcano (by) https://sketchfab.com/3d-models/c8ca01f1ab5c42728480328d02b0b2f9
+- Televisão antiga Okavango: "1970's  Vintage Television" de ra3id (by) https://sketchfab.com/3d-models/0b1b8114e4ff41c0802a901442abae79
+- Televisão antiga Ginguba: "Classic TV - No Signal" de luis230799 (by) https://sketchfab.com/3d-models/020a2199c72a4f8eaea8f1212271a1b0
+- Monitor Namibe: "Monitor" de portgl16 (by) https://sketchfab.com/3d-models/9f6f9018f14a4dbea1ad1aea0ce89e7c
+- Monitor Capim: "High Definition Television/Computer Monitor" de ra3id (by) https://sketchfab.com/3d-models/5e384da966574a9a9a337d413dd37b9a
+- Monitor Mussulo: "Acer K222HQL Model Monitor" de bahayalniz (by) https://sketchfab.com/3d-models/864c7f9afa2e49e1a64ad05b2a29f66a
+- Monitor Kissama: "animated computer mouse" de timislav (by) https://sketchfab.com/3d-models/9a9a351cd3e047d3b86bdcca20e61e06
+- Monitor Cacuaco: "Standard Moniter (Low Poly)" de alexlh2003 (by) https://sketchfab.com/3d-models/6ebc71dc1f3441059910b90c04d92541
+- Monitor Cuito: "tjoc monitor- not really" de mhaipisica2 (by) https://sketchfab.com/3d-models/011f2cd821e94596863378daa134cf0e
+- Monitor Palanca: "Monitor" de aivarsted (by) https://sketchfab.com/3d-models/47558534407a45169544dfb5d86b8c08
+- Monitor Ngola: "Monitor 4:3" de Lillya (by) https://sketchfab.com/3d-models/10450e17f2dc46d5ad21ef0dd1d46166
+- Monitor Ginguba: "Computer" de uouoamy (by) https://sketchfab.com/3d-models/d6332219454e45f3b27d834224238f28
+- Computador antigo Viana: "Old Monitor Hyundai" de i.deal3d (by) https://sketchfab.com/3d-models/bfbf6cde4a8d4ca399df04f6862d5dff
+- Computador antigo Kilamba: "Break Room TV" de LordBradence (by) https://sketchfab.com/3d-models/e20ebbfd0fa440c38a6bd1bb3f22a2f1
+- Câmara fotográfica Savana: "Camera Zorki - 4" de Siromaha_Dmitry (by) https://sketchfab.com/3d-models/62829a25b4634d63a2ba2b0220335b3e
+- Câmara fotográfica Talatona: "Retro Polaroid Camera" de Jackmcm (by) https://sketchfab.com/3d-models/89e655a7ef994d5c8360766d59b5921f
+- Câmara fotográfica Lunda: "Stylized Camera "Nicon"" de JackEvans (by) https://sketchfab.com/3d-models/6a88d4caa17641b48534216759b204ee
+- Câmara fotográfica Kuduro: "Canon AE-1 Program 35mm Film Camera" de whitewashstudio (by) https://sketchfab.com/3d-models/03b0ac7d99c44197a09640179f360f3c
+- Câmara fotográfica Benguela: "Camera Modelling" de ddamlayagli (by) https://sketchfab.com/3d-models/f49a08efb8a544efb98d4d806b0d1c27
+- Câmara fotográfica Moco: "Canon SX260 HS" de nkloski (by) https://sketchfab.com/3d-models/559ae91218c641a88f57ccd6d9522ae4
+- Comando Dendém: "PS2 CONTROLLER" de enricpa1 (by) https://sketchfab.com/3d-models/107d43ee934b431687fa659a857b5072
+- Comando Maianga: "Dualshock" de GSSA (by) https://sketchfab.com/3d-models/cb23c076db2a4799850f32eda807fb2c
+- Consola retro Mukanda: "ARCADE STICK!" de xtello_98 (by) https://sketchfab.com/3d-models/f802fa8051c643a2a4cd6995319a5715
+- Consola retro Savana: "Atari 2600 Joystick" de SteveTheDragon (by) https://sketchfab.com/3d-models/cd1f700e4895400d8e8ad7ee46fb28bf
+- Consola retro Okavango: "Atari Control" de gunnarcorrea (by) https://sketchfab.com/3d-models/80b511cb62994475aa11d46e1cd0e94a
+- Consola retro Luena: "basic Atari Joystick" de mismailsbasura (by) https://sketchfab.com/3d-models/8f51072b74fe456fa35bd1ac48e038e8
+- Auscultadores de DJ Palanca: "Headphones" de IrenaSantoso (by) https://sketchfab.com/3d-models/ef7799bcdba043238c4deef9d2832730
+- Auscultadores de DJ Soyo: "Headphones" de LikeTea (by) https://sketchfab.com/3d-models/60d3cb0210bf4c2e9c802cf35122116f
+- Auscultadores de DJ Catete: "Headset" de medusa21 (by) https://sketchfab.com/3d-models/d1935e44ac724c62810dd4a6f89eeebd
+- Auscultadores de DJ Hungu: "Headphones" de stella.apparatus (by) https://sketchfab.com/3d-models/3ec4946f4ef3431cac30b4076830715d
+- Auscultadores de DJ Ovimbundu: "Headphones" de TahirNilin (by) https://sketchfab.com/3d-models/64e39011fe414955bd559883ea12face
+- Auscultadores de DJ Ginguba: "War Headphones" de hell3879 (by) https://sketchfab.com/3d-models/ee00e4ecbb8e44f2b483dd6b092ff817
+- Colunas de festa Kianda: "Sound system" de yryabchenko (by) https://sketchfab.com/3d-models/725273fbdde54a1babaf6ce1c95b96b4
+- Colunas de festa Benguela: "Speakers Low Poly" de killercondo99 (by) https://sketchfab.com/3d-models/b2e3d6ecef4e40d994066416c395bf0a
+- Colunas de festa Saurimo: "KRK Speakers" de bossdeff (by) https://sketchfab.com/3d-models/7609bd23a74f408694fb4847ae69b3dd
+- Colunas de festa Rangel: "Monitor Speaker" de Saandy (by) https://sketchfab.com/3d-models/a8dd30124e9d4c32a77fc5c4b8c689bd
+- Colunas de festa Hungu: "Stereo Speakers" de jimbogies (by) https://sketchfab.com/3d-models/f7d5399fef1744b28a503f59437db29d
+- Colunas de festa Huambo: "Speakers" de ArnauRocherAlcayde (by) https://sketchfab.com/3d-models/1bd4e460815147d8b539a0c158c0877e
+- Colunas de festa Ekuikui: "Speakers🔈🔉🔊 (ANIMATED!!!)" de durvesh123 (by) https://sketchfab.com/3d-models/9ef270e08e5f44efaa4e26159acc7f3a
+- Computador de torre Kianda: "Computer case" de simonpasi96 (by) https://sketchfab.com/3d-models/3cb0c95b955747aea22476264eecf390
+- Router Kuduro: "PLASH SPEED 5G Router" de johnniewhiskey (by) https://sketchfab.com/3d-models/2190b03d39804f34960aaf6fcacced30
+- Router Maboque: "3D Router" de GrandDogStudio (by) https://sketchfab.com/3d-models/fc90c018647c4fd1a3a9f62559bf67f0
+- Router Kassanje: "ROUTER" de ReZuSZverus (by) https://sketchfab.com/3d-models/0f07b43af2ec4d60ad94115da8d21c42
+- Router Capim: "Router" de VA-3DModels (by) https://sketchfab.com/3d-models/1a5a5dbdb6de43f7aa9dfa2f31b326b9
+- Router Ilha: "Router 5G" de jussikajala (by) https://sketchfab.com/3d-models/84f5c1363273479fafc15e73c7c83abb
+- Computador gaming completo Kuduro: "desktop computer" de lexpartizan (by) https://sketchfab.com/3d-models/89f5bca8380d442687ccc0c1e970d75d
+- Computador gaming completo Pitanga: "gaming-desk" de theo9728 (by) https://sketchfab.com/3d-models/827a5f280970497f90d2b54dd7318c6a
+- Microfone de palco Kikongo: "Vintage Microphone" de Klasy (by) https://sketchfab.com/3d-models/a5986b39102f47c5b32b212365dd7276
+- Microfone de palco Kongo: "Microphone" de 3DPeeDee (by) https://sketchfab.com/3d-models/674959decc084dc092b67fd3cb5193f3
+- Microfone de palco Cuito: "Microphone" de spookyghostboo (by) https://sketchfab.com/3d-models/9c8483481a134ecf84d3864b45faca6a
+- Microfone de palco Sumbe: "Condenser Microphone" de kylermichaelson (by) https://sketchfab.com/3d-models/4d32ad54ac72488995da9474e3436bbd
+- Microfone de palco Samakaka: "elephant mic 1 retexture 3" de shaylastewart (by) https://sketchfab.com/3d-models/ca023ce7e8184205af165034ac1bf19b
+- Microfone de palco Ngola: "Wireless Microphone" de carteaga3d (by) https://sketchfab.com/3d-models/1f48a1a02fa448e5b9b2f350f05a401d
+- Microfone de podcast Savana: "Shure SM58" de GRIP420 (by) https://sketchfab.com/3d-models/89d38b9c53f8496a922ce1199ca57afc
+- Microfone de podcast Ekuikui: "Shure Super 55" de VivernaNeva (by) https://sketchfab.com/3d-models/fac08019fef5474189f965bb495771eb
+- Microfone de podcast Moco: "Microphone GXL 066 by gistold" de waleguene (by) https://sketchfab.com/3d-models/5272152dfe5f4cc5aafdf399b10a79e0
+- Microfone de podcast Welwitschia: "Old Microphone" de bursttraffic_des (by) https://sketchfab.com/3d-models/90c26d29a3124fa8bfd1456d2d63507c
+- Microfone de podcast Zaire: "gummibars microphone" de tgummybearfan (by) https://sketchfab.com/3d-models/4d2f4fc53bbf4c4bb9a1fed821e0dbf3
+- Microfone de podcast Pitanga: "Mic" de tomas.anglim.811 (by) https://sketchfab.com/3d-models/4ffc8ffb491f4db49308f4a730ae24a0
+- Microfone de podcast Viana: "Microphone Two" de ulob91 (by) https://sketchfab.com/3d-models/dd8fdc8d682e469792d432389344a49a
+- Impressora Huambo: "HW_5_(detailed object_3)" de Nick_Sherman (by) https://sketchfab.com/3d-models/c8bd51746dba48c1b6dc014a50a84aa3
+- Impressora Ambriz: "fusion epilog laser cutter M2 opened" de nimadan111 (by) https://sketchfab.com/3d-models/8a4ab629e80f4f0c856dfbf3ec958356
+- Impressora Kianda: "TestLab-2021-01" de siggitec (by) https://sketchfab.com/3d-models/73622641d52648df8bdef5da81f6f4bc
+- Impressora Kizomba: "Archivio" de davide.defend (by) https://sketchfab.com/3d-models/d6904dbdae8544f580c87c3054695219
+- Impressora Mumuíla: "BAG FILLER" de omar.trujillo96 (by) https://sketchfab.com/3d-models/743858eaa3fa4a4b8981968c1fb268de
+- Impressora Deserto: "GZZ 3" de yy110 (by) https://sketchfab.com/3d-models/c15bf550c4204805ad848c2dceba99a2
+- Relógio de luxo Benguela: "hand watch  (FREE MODEL)" de javadbayat (by) https://sketchfab.com/3d-models/e3a78e329e7d4050a1c9d1c0bd19e47f
+- Relógio de luxo Huambo: "Watch Women's Darci Rose Gold" de aztiz (by) https://sketchfab.com/3d-models/6da2e7e8066f483c89f9c98a2b5cb371
+- Relógio de luxo Rangel: "HW_XYZ Detailing 3/1 - (wrist watch)" de evgeniy_gubenok (by) https://sketchfab.com/3d-models/ef0253ad994a4f808c42fccafed066e8
+- Relógio de luxo Semba: "Bamboo Watch" de tigg (by) https://sketchfab.com/3d-models/d6006217de99465da78c9e5b08e1f9ae
+- Relógio de luxo Muxima: "Light Yagami's Wrist watch" de 1user (by) https://sketchfab.com/3d-models/238930a5e57e49109dbb3350c316db62
+- Relógio inteligente Malanje: "Wrist Watch" de Dinesh_TS (by) https://sketchfab.com/3d-models/cd471b55a205468ba87a2e8494a99746
+- Relógio inteligente Baía: "Digital Wristwatch" de hippostance (by) https://sketchfab.com/3d-models/63e67b020cd349e89c3a506a513c1108
+- Relógio inteligente Ngola: "casio watch" de kiarash8585 (by) https://sketchfab.com/3d-models/607bbb98277d4259a20715a4750e52f0
+- Relógio inteligente Zaire: "Digital AIRx Bracelet" de tigerwutz (by) https://sketchfab.com/3d-models/c4b7f8e858d946bdb2f6dbda9540efa9
+- Relógio de bolso antigo Kissama: "Compass" de shaftdg3 (by) https://sketchfab.com/3d-models/515b783e0444464c84d7fa0cebd31cab
+- Frigorífico Benguela: "House Props : Fridge" de whitend.3d (by) https://sketchfab.com/3d-models/2fdaa56bbd85404cb4206dcaedc16658
+- Frigorífico Njinga: "Refrigerator - Grey Polished Metal" de ra3id (by) https://sketchfab.com/3d-models/2071bda681b642218b6829b82e4fd93b
+- Frigorífico Lubango: "Fridge / Stylized / gameready" de Myjato (by) https://sketchfab.com/3d-models/f57bb579c5da4b9c95f1cb874ec558f7
+- Frigorífico Lunda: "French Door Refrigerator - Stainless" de Smokahontas (by) https://sketchfab.com/3d-models/ebe62ed6dd9b446a9c9b7d7d6a8086e7
+- Frigorífico Zaire: "Refrigerator" de neeldesai2016 (by) https://sketchfab.com/3d-models/5adb3486557b46eaab0e1ab643709a9c
+- Frigorífico Gajaja: "Refrigerator" de EnergyCOREs (by) https://sketchfab.com/3d-models/1a4bcd31c5a2408aa93ecdac424e9e4c
+- Frigorífico Marginal: "Samsung Refrigerator RF24FSEDBSR B00D8W9I50" de allenbranch (by) https://sketchfab.com/3d-models/57d2004875be4878b25493723cf45469
+- Fogão Farol: "Gas Stove" de zian_0912 (by) https://sketchfab.com/3d-models/fe4339a62a544ec081d23f85e1a8c7f7
+- Fogão Lunda: "Stove from Poly by Google" de ie-niels (by) https://sketchfab.com/3d-models/68e164f1a9414c29820ac2eaf6d8ac04
+- Fogão Ganguela: "Gas Stove" de AyunFat (by) https://sketchfab.com/3d-models/8a983b17bc484fedbc1ead6eb61b55b5
+- Máquina de lavar Namibe: "Dryer" de ra3id (by) https://sketchfab.com/3d-models/ea0080f2433b41578145944a3d0b350c
+- Máquina de lavar Benguela: "[Stylized] Washing machine" de metrosp (by) https://sketchfab.com/3d-models/5ee9aa73c0344183ac2b14355b32e5ed
+- Máquina de lavar Kuduro: "Washing machine" de RMrando (by) https://sketchfab.com/3d-models/a7fc42a0751c4be6a4cc22775b9b2cc5
+- Máquina de lavar Lobito: "Washing Machine" de bitman (by) https://sketchfab.com/3d-models/cb7b2c3673c24d24a9615ed864735a31
+- Micro-ondas Luena: "Microwave [XYZ School Homework]" de erinsavel (by) https://sketchfab.com/3d-models/6e4cc39012504c99b7841314f2218e0e
+- Micro-ondas Maianga: "Microwave Rigged (Free - NonCommercial)" de dennish2010 (by) https://sketchfab.com/3d-models/951cea7c961541d6a27a9d1abca27ee9
+- Micro-ondas Viana: "Microwave Oven" de Mustafa97 (by) https://sketchfab.com/3d-models/3421e492257f40959859104f46128304
+- Micro-ondas Ovimbundu: "SamMicroWm" de anybody (by) https://sketchfab.com/3d-models/69a33a97aa884e98be90b1cf87715cc2
+- Micro-ondas Mumuíla: "Old Microwave" de sookendestroy1 (by) https://sketchfab.com/3d-models/cf860a30743f4fc7a849732488a9005f
+- Micro-ondas Kissanje: "Connected Microwave" de johnathany (by) https://sketchfab.com/3d-models/e5449c37bb284598b6c838106f925c0c
+- Micro-ondas Múcua: "Old TV-Radio" de manq0r (by) https://sketchfab.com/3d-models/627f07ff02df45259f86ad74c30f6745
+- Micro-ondas Welwitschia: "Assignment 6 - Game Object" de APeguero (by) https://sketchfab.com/3d-models/c534e0eacfe1486e8eb652f94411af43
+- Guitarra Savana: "Guitar" de ivanlynx (by) https://sketchfab.com/3d-models/a44930f9c14544a6ae6967d5544417e8
+- Guitarra Mussulo: "BC Rich Warlock" de pibraclab (by) https://sketchfab.com/3d-models/1d52c72ef97c4a3a90a99075bd7904e1
+- Guitarra Maboque: "Fender Jaguar Electric Guitar" de dannpastor (by) https://sketchfab.com/3d-models/h8G3IqzmKOMRsOS2iiuq7Xs3wOV
+- Guitarra Ganguela: "Giita!!!" de elbert.nathanaeltkg (by) https://sketchfab.com/3d-models/87d99d809938482bb95d0f293550f778
+- Guitarra Capim: "Electric Guitar" de beagleknight (by) https://sketchfab.com/3d-models/c5897bfaa1fd435ab7bf37741b302625
+- Guitarra Huambo: "Ukulele" de vistarity (by) https://sketchfab.com/3d-models/4b883942ae254cdbb32bfe9ff5420455
+- Guitarra Kikongo: "Guitarra 2.0" de agusbm (by) https://sketchfab.com/3d-models/38f24c1eb8ae44d5bf2a4f9b940c96ec
+- Guitarra Cuito: "Electric guitar" de maxkorkiat (by) https://sketchfab.com/3d-models/b11676c2a21d4d8081fa800d75dfd149
+- Piano Ganguela: "Minecraft - Antique Piano  [Blockbench]" de sedona1029 (by) https://sketchfab.com/3d-models/17edabd5c78e442eae45fa7f7bf26c0f
+- Piano Semba: "Grand Piano" de farhad.Guli (by) https://sketchfab.com/3d-models/371090c279ff4e77a59acdebc25b5892
+- Piano Mumuíla: "Old Piano" de lois.aubree (by) https://sketchfab.com/3d-models/fc9cc06615084298b4c0c0a02244f356
+- Piano Kianda: "Piano" de shakiller (by) https://sketchfab.com/3d-models/aafcb75617a44ccf9e6aedc3cb0b638b
+- Violino Kwanza: "Violin" de Voldepreuss (by) https://sketchfab.com/3d-models/0162dea1b1044cd281c57af5e5fc2046
+- Violino Imbondeiro: "Violin" de RafalTlalka (by) https://sketchfab.com/3d-models/06f60e7f2ccb48d1a6dbf15fbb1cebfb
+- Violino Namibe: "Violin" de sajinjin9232 (by) https://sketchfab.com/3d-models/c45475ead1024e42b6665339544791cf
+- Saxofone Tundavala: "Sax" de shakiller (by) https://sketchfab.com/3d-models/f137c64c274d46ba8a7157450541ed0b
+- Saxofone Miramar: "Saxophone" de MattCaddie (by) https://sketchfab.com/3d-models/f72747715883480b9555a75558b3e9cd
+- Saxofone Mumuíla: "Quarantink Challenge - Day 30 - Anything" de ecohunt (by) https://sketchfab.com/3d-models/ac2416e85233443bbf0a9d43c4bff9ae
+- Saxofone Pitanga: "Saxophon" de Floras_alt (by) https://sketchfab.com/3d-models/221449dda3b54ec481584509a9e12863
+- Saxofone Deserto: "sax" de kelumeiguidzyh (by) https://sketchfab.com/3d-models/9d17119cc0f041e39b2a11211a677366
+- Tambores e bateria Chokwe: "Djembe ( African Instrument )" de tykrastagames (by) https://sketchfab.com/3d-models/c05369adb63b41968de1cb242c22e51d
+- Tambores e bateria Ilha: "Drum Kit" de alpacpoly (by) https://sketchfab.com/3d-models/621662bcb60a442fa8eee08d3eba4fc4
+- Tambores e bateria Savana: "Drum" de microsoft (by) https://sketchfab.com/3d-models/2254d3c911d74f9a9c5386e683c6ef85
+- Iate Baía: "ZEFIRO" de angeloraffaelecatalano (by) https://sketchfab.com/3d-models/5c29921a556346f09684eadfbc51a91d
+- Iate Chokwe: "Yate" de deathcow (by) https://sketchfab.com/3d-models/38cd0b9138c64c4fa5fb125c5f6796f6
+- Iate Savana: "Crustacea Cape cod" de angeloraffaelecatalano (by) https://sketchfab.com/3d-models/98aeec3157124afe8ae14d399a6ade0c
+- Iate Tundavala: "rich-boat" de madexc (by) https://sketchfab.com/3d-models/93d57f0c4ae04a89b698b84a5cc28620
+- Iate Alvalade: "small-yacht" de madexc (by) https://sketchfab.com/3d-models/37cd5168919f478489cd818db86f414b
+- Iate Kwanza: "船船" de sani1107 (by) https://sketchfab.com/3d-models/c21aa5ca52cb46a691c7d942b34f8fb9
+- Lancha Kwanza: "Rey Rocker - Yate Paper Toy" de intifx (by) https://sketchfab.com/3d-models/1c5b01f4ebf14c4c968e3afd4061e001
+- Barco à vela Moco: "Viking Longship" de iedalton (by) https://sketchfab.com/3d-models/4d403792f4dd477a9334b600a8ba17b7
+- Barco à vela Imbondeiro: "The repance boat" de madexc (by) https://sketchfab.com/3d-models/e8edbeb250a54ecc816a9018886d1c08
+- Barco à vela Kuduro: "Pirate Lotr Ship" de Mitro123 (by) https://sketchfab.com/3d-models/6a06f52061d84ff9951ee57c7c5332be
+- Barco à vela Catete: "Pirate Ship LowPoly" de tarunsharma.02.28 (by) https://sketchfab.com/3d-models/15aaf52d00dd4c78a984bf97ed9d7967
+- Barco de pesca Namibe: "Lancha low poly" de JuanSimon (by) https://sketchfab.com/3d-models/fcfd6b9a12f3402b8edd867a0d4af9e7
+- Barco de pesca Kimpa: "Wooden Boat" de sumitmangela (by) https://sketchfab.com/3d-models/800ba0d317de4b86b0e3646416c77193
+- Lancha rápida Herero: "fishing-boat" de madexc (by) https://sketchfab.com/3d-models/75e25577f8cc44c9bc4ee089d235afc3
+- Buggy Kwanza: "HCR2 Buggy" de oakar258 (by) https://sketchfab.com/3d-models/a65fe5c27464448cbce7fe61c49159ef
+- Buggy Lobito: "HCR2 Rotator" de oakar258 (by) https://sketchfab.com/3d-models/f03e95525b4c48cfb659064a76d8cd53
+- Buggy Savana: "Suzuki Quadzilla 500 ATV" de csharp122705 (by) https://sketchfab.com/3d-models/62c046fe80614cd09d66b792b7947569
+- Buggy Mukanda: "Megatron TF3 DOTM Alt Mode" de YohanPL (by) https://sketchfab.com/3d-models/cc9f42ab0a4b4543935908ff387cc06a
+- Buggy Sumbe: "Grabowski Brothers Subaru" de Sigmation9 (by) https://sketchfab.com/3d-models/acd11b98bf5f47309af91b913912c26c
+- Helicóptero Talatona: "Trotter Fly chopper copter" de harway (by) https://sketchfab.com/3d-models/e79a07b4d48e49009d8ade1df7abc109
+- Helicóptero Menongue: "Wessex" de manilov.ap (by) https://sketchfab.com/3d-models/0e61fc13a27b457e984276d8f28bd6cf
+- Helicóptero Nzambi: "Ka27" de manilov.ap (by) https://sketchfab.com/3d-models/7fe5deb6632344d6a01b22b0cb3fc412
+- Helicóptero Miramar: "helicopter - minercaft" de radher (by) https://sketchfab.com/3d-models/421cb6e21ac94abd826c5b28a5b39ee9
+- Helicóptero Kongo: "Mi4" de manilov.ap (by) https://sketchfab.com/3d-models/de3b5b5a112748439557191f2d7afeb2
+- Helicóptero Dendém: "Ka25" de manilov.ap (by) https://sketchfab.com/3d-models/43792309ab8347d383fecf459d8365a5
+- Jato privado Huambo: "Northrop T-38 Talon" de jratanatharathorn (by) https://sketchfab.com/3d-models/6b41501c97eb4d96942a8de0e414928c
+- Jato privado Kalunga: "Vehicle2" de neutralize (by) https://sketchfab.com/3d-models/664dcfe9ec1e43c18461a70cc08540ea
+- Jato privado Semba: "luqmanL" de luqmansalah71 (by) https://sketchfab.com/3d-models/f7338f63211b436c930f695dcecf0183
+- Jato privado Menongue: "Toy Plane" de l3clarke (by) https://sketchfab.com/3d-models/804d6814818247978f28d12efcc38cce
+- Avioneta Miramar: "Cartoon Plane" de antonmoek (by) https://sketchfab.com/3d-models/f312ec9f87794bdd83630a3bc694d8ea
+- Avioneta Baía: "Gee Bee" de manilov.ap (by) https://sketchfab.com/3d-models/9382585b9e5c47999f83ed9658f82dcb
+- Avioneta Kwanza: "Tails' BiPlane from Sonic the hedgehog 2" de Narasamsa (by) https://sketchfab.com/3d-models/8965b91e0e1d422e9d96e4816ecce387
+- Avioneta Ekuikui: "Yak12" de manilov.ap (by) https://sketchfab.com/3d-models/7c0ba25cfd4947d88b34f7eb488fcf1b
+- Avioneta Sumbe: "Dh60" de manilov.ap (by) https://sketchfab.com/3d-models/6800e0a23178413aa393a4f5110b0a14
+- Avião comercial Semba: "Tu154" de manilov.ap (by) https://sketchfab.com/3d-models/dca474693e4b4b2da2e415c14ccf8900
+- Avião comercial Ganguela: "Bristol175" de manilov.ap (by) https://sketchfab.com/3d-models/5fb1e3254a7c492cb33f32cbd20bc55e
+- Avião comercial Samba: "Tu204" de manilov.ap (by) https://sketchfab.com/3d-models/49fbdf2b8ba84facac8f9d3af6c26926
+- Avião comercial Saurimo: "C5" de manilov.ap (by) https://sketchfab.com/3d-models/056cfd8c9b984719b1f96fd7829c981d
+- Avião comercial Menongue: "bac111" de manilov.ap (by) https://sketchfab.com/3d-models/d289352ec15449b285d6c94f6176060b
+- Avião comercial Ilha: "Boeing KLM" de Akiko.Tomiyoshi (by) https://sketchfab.com/3d-models/fb99aa884587417c9f205f848611278b
+- Ambulância Muxima: "ГАЗ-3221 Скорая помощь / GAZ-3221 Ambulance R.2" de grox777 (by) https://sketchfab.com/3d-models/f3daf79ea4e843c8a159e8ead7af6e74
+- Ambulância Semba: "Ambulance" de retrovalorem (by) https://sketchfab.com/3d-models/1061168f9ec345db81cffb81c17f3649
+- Ambulância Saurimo: "Rettungswagen / Krankenwagen /  Ambulance" de GRIP420 (by) https://sketchfab.com/3d-models/e6c4858d34f0440394c2aa772ebaca38
+- Ambulância Mumuíla: "Раф "Скорая помощь" / Raf "Ambulance"" de grox777 (by) https://sketchfab.com/3d-models/c4d356968b8046249da720d73206e699
+- Ambulância Kuando: "AMBULANCE CAR - LOW POLY" de jasmin.daniel (by) https://sketchfab.com/3d-models/25392b75045946f7a4c9a03e3bea969e
+- Ambulância Savana: "2007 Baird C-Series Ambulance" de aduong278 (by) https://sketchfab.com/3d-models/fcc1aed5629849e6bc6d01bd1ca3c7e6
+- Ambulância Welwitschia: "Transformers Universe: Triage Vehicle Form" de Primus03 (by) https://sketchfab.com/3d-models/a9d5d0a3655e4e0a85e1ae9ef4f88ce0
+- Autocarro Malanje: "Generic Town Bus" de own.guest (by) https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd
+- Autocarro Kissama: "HCR2 Bus" de oakar258 (by) https://sketchfab.com/3d-models/25255c777f9342bc94dacbeb027dd15d
+- Autocarro Ambriz: "bus" de niktord22 (by) https://sketchfab.com/3d-models/51b66585d32142058500fc5001567d1d
+- Autocarro Kongo: "Karosa C734" de swifterik (by) https://sketchfab.com/3d-models/21262813724e401b88333d381c4626f7
+- Autocarro Gajaja: "Paz Bus" de grox777 (by) https://sketchfab.com/3d-models/f895bb31d5d244f6828608f438189993
+- Autocarro Farol: "LowPoly Bus" de scudmorello (by) https://sketchfab.com/3d-models/5c8b8d30a37543feae428846484d316b
+- Autocarro Huambo: "Double Decker Bus" de scailman (by) https://sketchfab.com/3d-models/2f2a6a6f30f64fc38fca1c662903b591
+- Autocarro Talatona: "SMP | Bus" de grox777 (by) https://sketchfab.com/3d-models/25d9a6bf3c72495d951f738da383c606
+- Autocarro Ingombota: "Microbus Mexico DF" de alexvzzz (by) https://sketchfab.com/3d-models/2e11ed69dd064236aca7e18412ab89db
+- Autocarro Dendém: "3December 2021 Day 11: Bus" de LiberiArcano (by) https://sketchfab.com/3d-models/17353b094e7c4072b6f6544294cd194d
+- Autocarro escolar Mumuíla: "volkswagen t3 poly" de dzhusione (by) https://sketchfab.com/3d-models/77c72e749da24942b34cc2d2959d66bf
+- Autocarro escolar Semba: "lowpoly bus" de x88665577 (by) https://sketchfab.com/3d-models/eb264cd5dfe54d71b7b92c9702351338
+- Autocarro escolar Chokwe: "SCHOOL  BUS - low poly model" de jasmin.daniel (by) https://sketchfab.com/3d-models/08f1dfe418d2431bb1a6f48316208e88
+- Autocarro escolar Muxima: "Escalitas" de EmanuelRestrepoVelez (by) https://sketchfab.com/3d-models/7426364684264ca69c159a0c063120bf
+- Máquina de obras Cacuaco: "[DP4 XYZ] Meha Dozer II" de iptestcs (by) https://sketchfab.com/3d-models/d395532c07d347f9b5cf6544aaf96c56
+- Máquina de obras Palanca: "Bulldozer Photogrammetry" de bertanbaday (by) https://sketchfab.com/3d-models/baa53594134f4a4f99d96ce4ba25492e
+- Máquina de obras Talatona: "Load Mic" de rhymone (by) https://sketchfab.com/3d-models/d2190b455c064dffaf3c8c72e10b982c
+- Máquina de obras Lunda: "50's Bulldozer [Carmageddon 1]" de Rysky (by) https://sketchfab.com/3d-models/710419f948544e6bbe895198aab6994d
+- Máquina de obras Kuando: "simple excavator" de vidux (by) https://sketchfab.com/3d-models/705ee3aa18c54aabb8eafa3001cc80e4
+- Máquina de obras Alvalade: "[DP4 XYZ] Meha Dozer" de iptestcs (by) https://sketchfab.com/3d-models/ca72e6c6a99241a6b9792de380ff48d6
+- Empilhador Lubango: "Forklift low poly" de 380660711785 (by) https://sketchfab.com/3d-models/8ab650b3982243f8b661142de50f79c9
+- Empilhador Welwitschia: "Forklift" de zell-wu (by) https://sketchfab.com/3d-models/5dc8cc11062c4ce59b8e93eb24a11cf9
+- Empilhador Menongue: "Forklift" de snowfall (by) https://sketchfab.com/3d-models/4c1fdfa1694c44ba9dbcba8550ec4ca0
+- Empilhador Palanca: "Forklift with Rig" de danorzc (by) https://sketchfab.com/3d-models/bb8b8dab8b4c4fc1ac6af310b70f1b6e
+- Empilhador Malanje: "Lift Truck" de aspiresilence (by) https://sketchfab.com/3d-models/1c090260738847c68e045e6d3f16a93e
+- Empilhador Dondo: "Low poly Forklift Truck" de KolosStudios (by) https://sketchfab.com/3d-models/81b895de490646de8c6fb1ba03099e08
+- Empilhador Kimpa: "Free Fire Forklift Truck" de threedjaj (by) https://sketchfab.com/3d-models/ce761e37e048474d8c40d3c2deafcfa9
+- Trator Bailundo: "Tractor" de le0tard (by) https://sketchfab.com/3d-models/278fc1e0516c401eba358d3aa2e55635
+- Trator Kuduro: "traktor" de skolskaknjiga (by) https://sketchfab.com/3d-models/57929b16fed84be89ffabae491a3de13
+- Trator Ilha: "Tractor - game asset" de discodancer (by) https://sketchfab.com/3d-models/fe97d02daaac44bea0caffc4f1cb93a4
+- Trator Chokwe: "lamborghini dl25" de John_Constantine (by) https://sketchfab.com/3d-models/b135100c5d514f85841b93a3763c05b2
+- Trator Catete: "Tracteur Lowpoly" de Cloudstrife678 (by) https://sketchfab.com/3d-models/090772a1894b45f6813ca2a04ae0857c
+- Trator Herero: "MTZ 80" de tornear (by) https://sketchfab.com/3d-models/e0d993974f054f0a838d43323de8140b
+- Trator Deserto: "Tractor 04" de libbsyb (by) https://sketchfab.com/3d-models/bbd739a130c54e478d49b92262cd6500
+- Camião TIR Savana: "Light Box Truck - Low poly model" de DanielZhabotinsky (by) https://sketchfab.com/3d-models/cbc508a5ad424d79b2f2c8a3de7e1cd3
+- Camião TIR Kwanza: "Kenworth T-800" de danieljorge435 (by) https://sketchfab.com/3d-models/f0b7ca0f694c4213b799677e49041896
+- Camião TIR Palanca: "HCR2 Racing Truck" de oakar258 (by) https://sketchfab.com/3d-models/8506b2861e734c4083db2e96a717dbf1
+- Camião TIR Zaire: "Italeri Truck" de hasnatahmedkhan216 (by) https://sketchfab.com/3d-models/efdce2d230764de599cd574f5a20b55c
+- Camião TIR Kissama: "Truck" de roy.gearloft.in (by) https://sketchfab.com/3d-models/eda924f23ba04cd5b1e5160abf2320fa
+- Camião TIR Lobito: "CAMION CON DIVISIONES TERMICAS" de kevmartineza (by) https://sketchfab.com/3d-models/28d6c7d1096345e3b99119e5b6b9f5f2
+- Camião TIR Lubango: "Volvo Truck 3d model (re-created)" de 4sakthi4 (by) https://sketchfab.com/3d-models/d09c31ba28994f1d953362fceb3df226
+- Camião TIR Cuito: "IVECO Bus" de mini_fish (by) https://sketchfab.com/3d-models/bfdd04a15273482694e7319ca98fc468
+- Camião TIR Baía: "Semi Truck" de rio3dstudios (by) https://sketchfab.com/3d-models/3297f0944c624cdf98a80af047cd44b3
+- Camião Kimpa: "Japanese Mini Truck" de chirag.swamy.1993 (by) https://sketchfab.com/3d-models/d5d938791b30473498507ade5ad92066
+- Camião Mumuíla: "RUSTY TRUCK" de randombug (by) https://sketchfab.com/3d-models/0e44906698d74142a58cd90addbba927
+- Camião Saurimo: "KAMAZ" de Lolik123654 (by) https://sketchfab.com/3d-models/bdc8eb3e2a10409bafdfa85fca906204
+- Camião Deserto: "Optimus Prime Convoy Mode" de jitdebnath2442 (by) https://sketchfab.com/3d-models/493fb514801d453e8482f52f6f6c2d89
+- Camião Imbondeiro: "Ice Scream Horror Game: Rod's Van" de EWTube0 (by) https://sketchfab.com/3d-models/02dd46d99a98426c84aa47d2e2150aeb
+- Camião Ngola: "DraftPunk_HW6_Detailed_1" de sipabyss (by) https://sketchfab.com/3d-models/a2916e544eba4b19b76b454fb0a638c5
+- Camião Dendém: "low poly military truck" de KolosStudios (by) https://sketchfab.com/3d-models/9fd961a22cb84b9383570869b2f0efa9
+- Camião Samba: "LP Offroad Truck1" de scudmorello (by) https://sketchfab.com/3d-models/3f1667eef68f427dafdadf9902ba1f3d
+- Camião de serviço Pitanga: "Garbage Truck" de cardboard (by) https://sketchfab.com/3d-models/5d505fdbcc594cb3b3f1b30be8240ad7
+- Camião de serviço Miramar: "Avtozak Draft" de ilyakapustin (by) https://sketchfab.com/3d-models/e9478aef8065474fafa7af4bd4cf36c4
+- Camião de serviço Marimba: "Car 1 Detailed" de iskandar1ch (by) https://sketchfab.com/3d-models/c3e45d7d11cd4f7a907b9d28191a824d
+- Camião de serviço Nzambi: "Garbage Truck" de iedalton (by) https://sketchfab.com/3d-models/abc7705b46bd4e9fa7a245ea15f9d89a
+- Triciclo Kissama: "Cycle" de gajerapooja123 (by) https://sketchfab.com/3d-models/ae4426721f1c4407a2c944e5d22697e3
+- Triciclo Capim: "Tricycle" de Marousiya (by) https://sketchfab.com/3d-models/d30c207f4c0246588f766b0dd49b459c
+- Triciclo Mumuíla: "Low poly kids tricycle" de assetfactory (by) https://sketchfab.com/3d-models/158d45e79a9b449fbff24ddb7b36446d
+- Scooter Mussulo: "HCR2 Scooter" de oakar258 (by) https://sketchfab.com/3d-models/1052e50c722547f992f5154267255ab9
+- Scooter Miramar: "Vespa 200 Rally" de fakevalerie (by) https://sketchfab.com/3d-models/e3bfc0046bcf4ecea6e1b291311b8280
+- Scooter Kissanje: "DZ_Detailing_scooter_XYZ_DraftPunk_4" de Shinsin (by) https://sketchfab.com/3d-models/e71545e7f1804c5096e9348aaf6e0c26
+- Mota desportiva Ambriz: "Harley styled motorcycle - Minecraft" de Sprintpt (by) https://sketchfab.com/3d-models/3e6f9b9cbaec41dfa411696177759431
+- Mota desportiva Rangel: "HCR2 Motocross" de oakar258 (by) https://sketchfab.com/3d-models/1898d35154c64b0cba12881ea68e56d9
+- Mota desportiva Semba: "Red Motorcycle" de dgeraci (by) https://sketchfab.com/3d-models/622a6275e0154c92969795ea4d7ae7f0
+- Mota de coleção Bailundo: "Motorcycle" de animanyarty (by) https://sketchfab.com/3d-models/38404e2077ca4b209cd2f1db30541b94
+- Mota de coleção Kuando: "HCR2 Chopper" de oakar258 (by) https://sketchfab.com/3d-models/4caff3c560474f8988a37d7ceed5236d
+- Mota de coleção Kwanza: "Motorcycle_80s" de Maidenlel09 (by) https://sketchfab.com/3d-models/f623ab40922944f881caf38d057e5d9d
+- Mota de coleção Lunda: "MOTO AFRICA 1938 low poly" de forge-world-40k-3d (by) https://sketchfab.com/3d-models/69c704a4679642dc9090b7b1caa1645b
+- Mota de coleção Ginguba: "HCR2 Superbike" de oakar258 (by) https://sketchfab.com/3d-models/91979ad79916460d92c7697464f2b5f4
+- Mota de coleção Cuito: "Low poly motorcycle" de matisosanimation (by) https://sketchfab.com/3d-models/4fc3500e04b14e73b942d85bc948c5e9
+- Mota de coleção Soyo: "Bike" de AdityaGirgit (by) https://sketchfab.com/3d-models/c931e2457d4c46598c3bbdde5efd0d10
+- Mota de coleção Cabinda: "Motorcycle" de Jenna-W (by) https://sketchfab.com/3d-models/fab401e6e0a14c88a3f3bc994627e313
+- Mota de coleção Cacuaco: "Motorcycle LowPoly" de empty_mirror (by) https://sketchfab.com/3d-models/7ff73be80293427ea2de0bdd02c4f4c4
+- Mota de coleção Rebita: "Harley Davidson" de madman982 (by) https://sketchfab.com/3d-models/857b2346837f4e4790cabbab2e76df1a
+- Mota de coleção Rangel: "Motorbike bmw r ninet" de JoeRoechow (by) https://sketchfab.com/3d-models/3ec4459f787d4872b263496118c9a9e0
+- Carro de corrida Uíge: "BMW M3 GTR (Razor)" de vighols05 (by) https://sketchfab.com/3d-models/25bb95639bee4e2aa5c4f7a7e7f36b38
+- Carro de corrida Alvalade: "Kart" de RickyManiac (by) https://sketchfab.com/3d-models/222d072cbd0f43eaa16a9e51e1f5078d
+- Carro de corrida Marginal: "Lancer  evp XIII NFSMW" de movartD (by) https://sketchfab.com/3d-models/d0c64b4957d546cb99be983f656bdcce
+- Carro de corrida Rebita: "Toyota Supra MK4 (Castrol JGTC)" de ashminggu (by) https://sketchfab.com/3d-models/b32ffedac5e14a2c960e03185f2f89d0
+- Carro de corrida Samakaka: "Low Poly Car Muscle Car 2 (stanced)" de the_86_guy (by) https://sketchfab.com/3d-models/725d20cd7d55483392d5f7d60215f5ec
+- Carro de corrida Kalunga: "NFS MW Sonny Golf GTI" de movartD (by) https://sketchfab.com/3d-models/e0544293ddf14ce28147160be6b22d30
+- Carro de corrida Kinaxixi: "Big Lou Eclipse GT NFSMW" de movartD (by) https://sketchfab.com/3d-models/7bcf8626eaca40e592ffd0aed08aa30b
+- Carro de corrida Ganguela: "Toyowoodjgtc" de gustavo.darktooth.ricci9 (by) https://sketchfab.com/3d-models/d5e474d0cecf4688b488d84819dc8790
+- Carro de corrida Huambo: "Ferrari 375 F1" de luis.adrian.designs3D (by) https://sketchfab.com/3d-models/9c0fe3afda4a4bbeb66e482f79c1e070
+- Carro de corrida Njinga: "Nissan 350z" de David_Holiday (by) https://sketchfab.com/3d-models/18c081f765854d249bb8dc580a1e9f7c
+- Carro clássico Cuito: "Smart ForTwo w451 Low poly model" de DanielZhabotinsky (by) https://sketchfab.com/3d-models/25c6874d173a4f6ca63e150bbd505686
+- Carro clássico Ilha: "Vehicle - Peugeot 206" de thcyrax3D (by) https://sketchfab.com/3d-models/33657ac0e044493daf495d45424ead7a
+- Carro clássico Kissama: "GTR Interceptor MK2" de glebchik20 (by) https://sketchfab.com/3d-models/e30380ec13d740719b7de6e3113add72
+- Carro clássico Kuduro: "Laytonmobile (Professor Layton Car)(Citroen 2CV)" de KidpaddleetcieGlin (by) https://sketchfab.com/3d-models/35bf247a88ce49c2a2be1af65279e374
+- Carro clássico Talatona: "Wrecked Car" de Netherender10 (by) https://sketchfab.com/3d-models/bbee8a44206f4fae8f672f3f93297bd5
+- Carro clássico Miramar: "Datsun 240Z" de hanzoj (by) https://sketchfab.com/3d-models/8c5b991b4c0a4bfcb13e0eea894343b1
+- Carro clássico Chokwe: "Renault R4" de nicovandijk (by) https://sketchfab.com/3d-models/89dbf73cd4bc4a068bf7b0727d8c09a1
+- Carro clássico Cabinda: "cartoon car" de pat460 (by) https://sketchfab.com/3d-models/cca5f25e7e084df7b8c132d7708a71de
+- Carro clássico Sumbe: "Toyota Supra" de vasilkovvalera (by) https://sketchfab.com/3d-models/48d41b9edeb44def903b6930333c7699
+- Carro clássico Maianga: "brumbrum" de dubson (by) https://sketchfab.com/3d-models/cf09b650f05147b98c05417531110766
+- Carro clássico Namibe: "Lambo" de KYNUX (by) https://sketchfab.com/3d-models/cfa91c978d4e4dd7b7b7a4462082a3a7
+- Limusina Benguela: "Limousine White" de surveytown (by) https://sketchfab.com/3d-models/3c240b7314da4c00ab2a357fd7dca6d6
+- Limusina Samba: "Cabriolete" de surveytown (by) https://sketchfab.com/3d-models/963a1bcaae9345738440116ae7bb1ff4
+- Limusina Moco: "FFX Runner - Black Van" de LosCarsChannel (by) https://sketchfab.com/3d-models/7fbe7e469b784e8884eb07389d990a01
+- Limusina Dendém: "Impala 1967" de Kuina_romo (by) https://sketchfab.com/3d-models/92580d6824c946ee8874f757a6766f33
+- Limusina Ambriz: "COCHE" de 201801658 (by) https://sketchfab.com/3d-models/ca8dbc02573d4463835df01e43ff998a
+- Carrinha clássica Rangel: "Lowpoly Ford F100 - No Textures" de barbo-autos (by) https://sketchfab.com/3d-models/8168ee85cf044d7ab0f7b5164da98460
+- Carrinha clássica Jindungo: "Toyota Pickup truck" de alban (by) https://sketchfab.com/3d-models/cad83751a295463bbb8b823c11a181ea
+- Carrinha clássica Samakaka: "High performance truck - Low poly model" de DanielZhabotinsky (by) https://sketchfab.com/3d-models/91c3814711da49ceb39d8011a7d8f3eb
+- Carrinha clássica Ekuikui: "Low Poly Truck Scan" de Ashkelon (by) https://sketchfab.com/3d-models/d63fdbec56bd49208c17a9c9d1501629
+- Carrinha clássica Cuito: "Blue Sedan | Stylized Low Poly" de R3indeer (by) https://sketchfab.com/3d-models/a4c46087374a4a3e979092512f92c057
+- Carrinha clássica Semba: "1965 Chevrolet C10" de Kapuriada (by) https://sketchfab.com/3d-models/3d625e357197454fb4503ca1a0e7977d
+- Carrinha clássica Viana: "HCR2 Super Diesel" de oakar258 (by) https://sketchfab.com/3d-models/df3578dca7f844ab8b7205a1fbea5ed5
+- Carrinha clássica Ovimbundu: "Pickup" de glebchik20 (by) https://sketchfab.com/3d-models/8164d1322d7e4e9d857d71c79a90db17
+- Carrinha Cabinda: "Cartoon Low Poly Volkswagen T3 UVW" de renderbunny (by) https://sketchfab.com/3d-models/0921bb6998d74a58bfeb35ae12660eb5
+- Carrinha Kianda: "Ibishu  Pigeon" de ATK-G (by) https://sketchfab.com/3d-models/399b5aca63cb4b148019f9542a96ee03
+- Carrinha Palanca: "D3S MB Vito Panel Van (W447) '15" de danzzzeg (by) https://sketchfab.com/3d-models/98d85b403ba0426f84636b575319e4f7
+- Carrinha Talatona: "Rord S80" de salatis (by) https://sketchfab.com/3d-models/f739e58c5f7641cd871ba04722ba67a8
+- Carrinha Miramar: "Chevy Suburban-FBI" de David_Holiday (by) https://sketchfab.com/3d-models/f2d0cce3acaa4643bf6a724d16e6feac
+- Carrinha Ovimbundu: "Minivan" de Han66st (by) https://sketchfab.com/3d-models/0d8e9b33b6114387b226f2c7d9d696fd
+- Carrinha Deserto: "D3S MB Vito NEF (W447) '14" de danzzzeg (by) https://sketchfab.com/3d-models/2fab5f1e288245c989798818e7d5e68a
+- Carrinha Malanje: "Chevrolet Suburban 2015-Unmarked" de David_Holiday (by) https://sketchfab.com/3d-models/b01950cf99aa48c1ba2ebd0addc8a9d4
+- Carro de patrulha de coleção Maianga: "Dodge Charger Police" de alexnazario63 (by) https://sketchfab.com/3d-models/6e9adfb45e3248f6ba3a9ad735b2caab
+- Carro de patrulha de coleção Kilamba: "Dodge Charger Police NYPD" de David_Holiday (by) https://sketchfab.com/3d-models/578e2bfb9c8f415d932527a938e2fc64
+- Carro de patrulha de coleção Muxima: "Vaz 2109 Police" de EvgenyS (by) https://sketchfab.com/3d-models/b81e6c505db745aab15b93c2d2f0024a
+- Bicicleta Menongue: "Old Bicycle" de tidominer (by) https://sketchfab.com/3d-models/17ab00cb733443a2b552a2b620a68087
+- Bicicleta Uíge: "3D road bike" de jamielynne69 (by) https://sketchfab.com/3d-models/43860f8a9f174cb9b9cc15a3f6786fbf
+- Bicicleta Herero: "family bike" de kreems (by) https://sketchfab.com/3d-models/692d4d1536f647acb6c7f652a99ecca7
+- Bicicleta Kwanza: "Bicycle" de thedrone (by) https://sketchfab.com/3d-models/197dd882a69846e0825e80566996cbba
+- Bicicleta Cuito: "Mad Max Bike" de kreems (by) https://sketchfab.com/3d-models/46f6b1cd2d7846a7b9a26b6e4f12e38d
+- Carrinho de golfe Kikongo: "Golf car - Low Poly model" de DanielZhabotinsky (by) https://sketchfab.com/3d-models/5c3f4d1c558746808711eb84ec4b5731
+- Carrinho de golfe Talatona: "area 9 golf cart" de maxdragon (by) https://sketchfab.com/3d-models/5fd13a5303af4f3bbbba993dad35f788
+- Carrinho de golfe Semba: "Golf Cart" de Sengchor (by) https://sketchfab.com/3d-models/06f92d4d488d4a048360eb19667e231a
+- Carrinho de golfe Nzambi: "Homework_7_anatomy_of_model" de zanyleno (by) https://sketchfab.com/3d-models/4c47315a4ec34d21ab2302376be5eafd
+- Carrinho de golfe Viana: "Golf Cart" de mikethornley (by) https://sketchfab.com/3d-models/c47ccbe5107d4d8f92b3caaf93f3d9cc
+- Riquexó Nzambi: "XYZ COURSE WORK: DRUFT "Steam-punk-taxi"" de troxin (by) https://sketchfab.com/3d-models/46b641045c954194aa1f47d7570a719f
+- Gerador Kissama: "Diesel Generator" de lifmon (by) https://sketchfab.com/3d-models/9e78d9b0aba144fa8463fa0135f2da80
+- Painéis solares Kianda: "Post-apo Solar" de thunderpwn (by) https://sketchfab.com/3d-models/dbb8f79e62904810ad47db92920be94c
+- Painéis solares Sumbe: "SolarPanel" de joelfromsweden (by) https://sketchfab.com/3d-models/0f5a6f5205a94b66a73b6fbef923f4a3
+- Painéis solares Cunene: "soler panel setup" de kking88gb (by) https://sketchfab.com/3d-models/087f976a313f401da2d38f0df73905ff
+- Painéis solares Kassanje: "Solar Panel" de aero3d.ua (by) https://sketchfab.com/3d-models/8f094196d83e43fb9865df4c7501a930
+- Painéis solares Kuando: "Braced Single Post Carport" de one80solar (by) https://sketchfab.com/3d-models/d1b8914c07514268b8d4111fc8de89ca
+- Painéis solares Zaire: "Full Cantilever T" de one80solar (by) https://sketchfab.com/3d-models/bb8d20b556a64ba4a8058d165e0ad372
+- Painéis solares Kinaxixi: "2022035-AVAN" de burakakgul (by) https://sketchfab.com/3d-models/379521dccffd4f7aad399a02da1a1b6e
+- Lustre antigo Gajaja: "Chandelier & Kinklink" de Peardian (by) https://sketchfab.com/3d-models/9c02ef66b6ad41889b324bba06805c93
+- Lustre antigo Kinaxixi: "Chandelier" de djangospel (by) https://sketchfab.com/3d-models/fb1d8d60d3354b7d888741de33090f23
+- Lustre antigo Cuito: "Crystal Chandelier" de Platrium (by) https://sketchfab.com/3d-models/6df3fcc1561c4a26910ea52919f66fb8
+- Lustre antigo Menongue: "Old Fashion Light" de KGBurger (by) https://sketchfab.com/3d-models/14f036886e984c6cb8942f7a86e2a96b
+- Lustre antigo Maianga: "Chandelier" de TheCoffeeCup (by) https://sketchfab.com/3d-models/ba90f173220944eea071e7839547ee4e
+- Lustre antigo Benguela: "Chandolier2" de davor90 (by) https://sketchfab.com/3d-models/366b50081c884690bb2ce4df6dacad59
+- Mesa de bilhar Cuito: "Pool Table (Animation)" de Yanez-Designs (by) https://sketchfab.com/3d-models/0f2ae181a2dd4b00a6ec25073692037f
+- Mesa de bilhar Talatona: "Pool Table [Low Poly]" de Arasnia (by) https://sketchfab.com/3d-models/625c012402074e91a1a534b771920a17
+- Mesa de bilhar Saurimo: "Pool Table Set" de NTSC (by) https://sketchfab.com/3d-models/7a91611c0e5d4f519c9e7cd1425d066a
+- Mesa de bilhar Rebita: "Pool Test" de KageG (by) https://sketchfab.com/3d-models/f6fec9539faa4556b70a087736491f59
+- Mesa de bilhar Mussulo: "Billiards" de beatriss208 (by) https://sketchfab.com/3d-models/81fe61e043ba411c951e4b3b80e82ca4
+- Mesa de bilhar Kizomba: "Pool table" de MH... (by) https://sketchfab.com/3d-models/353ac8a56c6b427592666eb01dfec65b
+- Mesa de bilhar Savana: "Pool Table" de Adityakm (by) https://sketchfab.com/3d-models/468aa9e803d14e719eb97da28f9d5026
+- Mesa de bilhar Palanca: "Pooltable" de Ocfenton (by) https://sketchfab.com/3d-models/5b954fd27d184bdb82b911517b0e44c1
+- Coroa Kwanza: "Crown" de AndyMar (by) https://sketchfab.com/3d-models/02dc97bdd42b4ebaac170ae0a75bb030
+- Coroa Kissanje: "A regal crown" de nickhavas (by) https://sketchfab.com/3d-models/22a8606de16345729947b7ec10c655d4
+- Coroa Cunene: "Golden crown" de Badboy17Aiden (by) https://sketchfab.com/3d-models/5689a9525a2c425d93f7d483b93d8cfa
+- Coroa Ondjiva: "Fall Guys Crown" de PatelDev (by) https://sketchfab.com/3d-models/64e55ffd4f864a20a943710c581d194f
+- Coroa Ganguela: "crown" de Jay.Kalra (by) https://sketchfab.com/3d-models/978f0d98d6474618a4f9047d6d9fd377
+- Coroa Kimpa: "Crown" de shooter24994 (by) https://sketchfab.com/3d-models/bdeedbaad80e41f19d6a50b17cbe7051
+- Coroa Zaire: "Coronaadqsdasd" de andotesti (by) https://sketchfab.com/3d-models/ce527189c1ca44d59b24a6b6118ab21d
+- Coroa Lobito: "Crown" de Ensign_Crusher (by) https://sketchfab.com/3d-models/4fd49ea011a145c8909bb5e9a0cd2908
+- Coroa Viana: "Royal Crown of Etrand (Outdated)" de waysofdarkness (by) https://sketchfab.com/3d-models/42eec66827084ea6b1990c4796c800d5
+- Taça Kuduro: "A cool little cup just for fun :)" de syntystudios (by) https://sketchfab.com/3d-models/afd10a0435184da58cb5f391c0499b14
+- Taça Bailundo: "FIFA Club World Cup" de anDDDres (by) https://sketchfab.com/3d-models/e9c627f9d5b14f3a8e53569b266cffc2
+- Taça Dondo: "Champion cup 30th" de allexandr007 (by) https://sketchfab.com/3d-models/9651174d092f476a9e86fc8bd4c2b028
+- Taça Viana: "22 Racing Trophy" de mrice22racing (by) https://sketchfab.com/3d-models/e1f3a66552364b94af673fc9b88aec63
+- Escultura Kikongo: "Juan Bordes - Lacquered bronze" de mookan (by) https://sketchfab.com/3d-models/1f60399f99304ff087274e0e39352389
+- Escultura Imbondeiro: "Anjo de Cemitério/ Angel Cemitery" de plinioranhel (by) https://sketchfab.com/3d-models/bac9ee64eb454a66a637ae0c20f56364
+- Escultura Kinaxixi: "Estatua de los enamorados" de ariosgeo (by) https://sketchfab.com/3d-models/f9c0755c8c9448f3a643f0e452c6a996
+- Escultura Kalandula: "Statue (Photogramtree)" de edemaistre (by) https://sketchfab.com/3d-models/57ab34c523874fe2bdb62475c1c7c380
+- Escultura Bailundo: "Nude from Manjež park, Belgrade" de ultrahome (by) https://sketchfab.com/3d-models/73bc5f5503de4782b8425fbbb8384f72
+- Escultura Ingombota: "Shinto Style Statue/Shrine" de ninteenfrog (by) https://sketchfab.com/3d-models/fa45f368c7de498fbda39ddacf7b7d93
+- Estátua Saurimo: "Venus de Milo #StatuesTexturingChallenge [SMK]" de smkmuseum (cc0) https://sketchfab.com/3d-models/2983d92ac4e744f485492580ca7629f2
+- Estátua Samba: "Lovers" de mosheca (by) https://sketchfab.com/3d-models/626caadfc8e34042805f9eb230fd7246
+- Estátua Kassanje: "Virgen Madonna" de MinisteriodeCulturaPeru (by) https://sketchfab.com/3d-models/3f859435a4e24735bc10f5bd9bf85c88
+- Estátua Kizomba: "Bacanal - 3408 (Arte Italiano)" de MinisteriodeCulturaPeru (by) https://sketchfab.com/3d-models/83546fa4286e445abbcaee30fe4e1f11
+- Estátua Chokwe: "Statue Lowres" de manoloescobedo22 (by) https://sketchfab.com/3d-models/a114586cd915407b869b138853fc59af
+- Estátua Semba: "Diógenes - 69269 (Arte Italiano)" de MinisteriodeCulturaPeru (by) https://sketchfab.com/3d-models/57dc3919998d439895e800ee5e0b0c64
+- Estátua Catete: "portrait sculpting" de sia7ash (by) https://sketchfab.com/3d-models/6a62d098e0c548e384ae122d0947604a
+- Estátua Kinaxixi: "Statue am St. Josef-Stift Celle" de kavg (by) https://sketchfab.com/3d-models/918bad4d31ab45d695c3bf08621f4ccc
+- Estátua Benguela: "Sculpture From Tretyakovskaya Galereya" de yanix (by) https://sketchfab.com/3d-models/e8b32da76b8444c59aa13b749db5fc56
+- Jarra de arte Mumuíla: "Stylized Vase 1" de Nameera (by) https://sketchfab.com/3d-models/d726514a97f74f168b104fd6ba538331
+- Jarra de arte Kizomba: "Large Vase" de GoncMira02 (by) https://sketchfab.com/3d-models/7370199a9ce64332ad9f76a0e14273ca
+- Jarra de arte Samakaka: "Vaso Vintage PROP" de Vituzao (by) https://sketchfab.com/3d-models/42ab0a962b964b9cb42e54cfee8ea443
+- Jarra de arte Marimba: "Old Polish Slavic Jug" de Sircher (by) https://sketchfab.com/3d-models/5ef8564938fe4de39fac93c3fd496015
+- Jarra de arte Chokwe: "Vase" de crowempires (by) https://sketchfab.com/3d-models/e7caba92073d4adba3477c21aa25e91f
+- Jarra de arte Kuduro: "Old Pot" de Batuhan13 (by) https://sketchfab.com/3d-models/c3102c6cd57c4e60abe4ce9d0c3a41d3
+- Jarra de arte Malanje: "Black Vase" de inven2000 (by) https://sketchfab.com/3d-models/4d6810fae48b49928d765c4bcdd06f29
+- Jarra de arte Kassanje: "Deco Vase" de Luiz.Valore (by) https://sketchfab.com/3d-models/41c181cbec8c4af4ad4b32b90acebd51
+- Jarra de arte Rangel: "Vase" de rhcreations (by) https://sketchfab.com/3d-models/1e7c24861ab0453184cf78fa781e284d
+- Jarra de arte Hungu: "Vase" de JeremyW (by) https://sketchfab.com/3d-models/d4be9b208b1b4f238692875d83286a58
+- Jarra de arte Kuando: "Vaso texturizzato" de miccoro.virtual (by) https://sketchfab.com/3d-models/bb0d4e90dfde4cd58076859edf0a129d
+- Jarra de arte Ondjiva: "Poseable Uvula" de nullvoid868 (by) https://sketchfab.com/3d-models/f0d9eb24b76b4ef583d6e9a74056c613
+- Moeda rara Kuando: "Quarter" de lawrencepompey (by) https://sketchfab.com/3d-models/d1a388d93c0745d885c5c4fc5fe51cc2
+- Moeda rara Ngola: "Dirhams Coin Of United Arab Emirates" de MOHMAX1 (by) https://sketchfab.com/3d-models/6055192e98664de2ac018c66294c0be0
+- Moeda rara Ingombota: "Silver Eagle" de podr108 (by) https://sketchfab.com/3d-models/342abd080b3b46ac893ab1790007ce21
+- Moeda rara Kuduro: "Degenesis Gold Coin One" de teauorent (by) https://sketchfab.com/3d-models/9bf7126cbee5479a9b79564313a51092
+- Moeda rara Menongue: "Coin" de vinod.1122kumar (by) https://sketchfab.com/3d-models/b636c0b27abf4aa79e6a04748d1ebce8
+- Espada histórica Ganguela: "Isildur's Sword" de cat_critical (by) https://sketchfab.com/3d-models/f2b54451866748f2a7c7d9afe2f2bee5

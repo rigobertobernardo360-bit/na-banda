@@ -3,6 +3,9 @@
 /gente/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=604800
+/loja/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
 /carros/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=604800

@@ -1,6 +1,7 @@
 // Servidor do Na Banda: quem esta online, conversas, chamadas e ofertas do gestor.
 import { DurableObject } from 'cloudflare:workers';
 import { createHash } from 'node:crypto';
+import { loja, ljTem, ljPassa, ljConta } from './loja.mjs';
 
 const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122';
 const BAIRROS = ['Cazenga','Viana','Sambizanga','Maianga','Rangel','Kilamba','Cacuaco','Bengo','Benguela','Bié','Cabinda','Cuando','Cuanza Norte','Cuanza Sul','Cubango','Cunene','Huambo','Huíla','Icolo e Bengo','Luanda','Lunda Norte','Lunda Sul','Malanje','Moxico','Moxico Leste','Namibe','Uíge','Zaire','Lubango'];
@@ -357,7 +358,7 @@ async function devolve(st, id, b, chefe, E, LV, agora) {
   if (v) await muda(st, 'ricos', D => D.l[a] ? delete D.l[a] : false, () => ({ l: {} })); return v;
 }
 // ======== MERCADO: os jogadores vendem uns aos outros casas, carros, negocio e roupa. Quem vende recebe; quem compra leva. Cada venda so acontece uma vez
-const MKT = { casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, hab: /^(ouro|ent|per|bol|iman|moed|imu|pulo|voar|lobo|falcao|tigre)$/, vis: /^[cbshoj]\d{1,2}$/, aco: /^[1-8]-(5|10|20)$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
+const MKT = { prod: { test: ljTem }, casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, hab: /^(ouro|ent|per|bol|iman|moed|imu|pulo|voar|lobo|falcao|tigre)$/, vis: /^[cbshoj]\d{1,2}$/, aco: /^[1-8]-(5|10|20)$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
 const mkLimpa = (D, agora) => { for (const i in D.l) { const z = D.l[i]; if (z.vd ? agora - z.vd.t > 90 * DIA : agora - z.d > MKD) delete D.l[i]; else if (z.rs && agora - z.rs.t > DIA) { z.of = z.of.filter(o => o.id != z.rs.id); z.rs = 0 } } };
 // o que mudou para esta pessoa: serve de aviso
 const mkSinal = (D, id) => { let s = ''; for (const i in D?.l || {}) { const z = D.l[i]; if (z.vd) { if (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s) s += 'v' + i } else if (z.de == id) s += z.of.filter(o => !o.st).map(o => 'o' + i + o.id.slice(0, 4) + o.v).join('') + (z.cm?.some(c => c.id != id) ? 'c' + z.cm.findLast(c => c.id != id).t : ''); else { const o = z.of.find(o => o.id == id); if (o?.st) s += 'r' + i + o.st + (o.cv || ''); if (z.cm?.some(c => c.id == id)) { const c = z.cm.findLast(c => c.id == z.de); if (c) s += 'c' + c.t } } } return s ? sha(s).slice(0, 8) : '' };
@@ -375,11 +376,11 @@ async function mkOut(st, id, ban, agora) {
 }
 async function merc(st, id, m, eu, ban, agora) {
   const a = String(m?.a || ''), i = txt(m?.i, 10), v = num(m?.v, 0, 1e10), nome = !eu?.n || PROIB.test(eu.n) || RESERV.test(eu.n) ? 'Jogador' : eu.n, b = BAIRROS.includes(eu?.b) ? eu.b : '', pp = /^[a-z]{1,3}\d?$/.test(eu?.pp) ? eu.pp : 'eu';
-  let r = 'nao', av = '';
+  let r = 'nao', av = '', ps = null; const tx = a == 'por' && m.t == 'prod' ? await ljConta(st, id, String(m.q)) : 0;
   if (a == 'lista') r = 'ok'; else await muda(st, 'merc', D => {
-    r = 'nao'; av = ''; mkLimpa(D, agora);
+    r = 'nao'; av = ''; ps = null; mkLimpa(D, agora);
     if (a == 'por') {
-      const t = txt(m.t, 5), q = String(m.q ?? '').slice(0, 20); if (!MKT[t]?.test(q) || v < 1000) return false; const M = Object.values(D.l).filter(z => z.de == id && !z.vd), J = M.filter(z => z.t == t && z.q == q).length, j = J >= (t == 'car' ? num(m.x, 1, 8) : 1); // carros iguais: um anuncio por carro
+      const t = txt(m.t, 5), q = String(m.q ?? '').slice(0, 20); if (!MKT[t]?.test(q) || v < 1000) return false; const M = Object.values(D.l).filter(z => z.de == id && !z.vd), J = M.filter(z => z.t == t && z.q == q).length, j = J >= (t == 'prod' ? tx : t == 'car' ? num(m.x, 1, 8) : 1); // carros iguais: um anuncio por carro
       if (j) { r = 'ja'; return false } if (M.length >= 60 || Object.keys(D.l).length >= 1500) { r = 'cheio'; return false }
       D.q++; D.l['k' + D.q.toString(36)] = { de: id, n: nome, b, pp, t, q, c: /^m?#[0-9a-f]{6}$/i.test(m.c) ? m.c : '', v, d: agora, of: [], rs: 0 }; r = 'ok'; if (!M.some(z => agora - z.d < 6e5)) av = 'por'; return true;
     }
@@ -400,9 +401,10 @@ async function merc(st, id, m, eu, ban, agora) {
     }
     if (ban.includes(z.de)) { r = 'foi'; return false }
     if (a == 'oferta' && v >= 1000) { if (z.rs) { r = 'res'; return false } z.of = z.of.filter(o => o.id != id); if (z.of.length >= 25) { r = 'cheio'; return false } z.of.push({ id, n: nome, pp, v, st: 0 }); r = 'ok'; return true }
-    if (a == 'compra') { if (z.rs && z.rs.id != id) { r = 'res'; return false } const o = z.of.find(o => o.id == id), p = z.rs ? z.rs.v : o?.st == 3 ? Math.min(o.cv, z.v) : z.v; if (v != p) { r = 'preco'; return false } z.vd = { id, n: nome, v: p, t: agora, a: 0, s: 0 }; z.of = []; z.rs = 0; r = 'ok'; return true }
+    if (a == 'compra') { if (z.rs && z.rs.id != id) { r = 'res'; return false } const o = z.of.find(o => o.id == id), p = z.rs ? z.rs.v : o?.st == 3 ? Math.min(o.cv, z.v) : z.v; if (v != p) { r = 'preco'; return false } z.vd = { id, n: nome, v: p, t: agora, a: 0, s: 0 }; z.of = []; z.rs = 0; if (z.t == 'prod') ps = [z.de, z.q]; r = 'ok'; return true }
     return false;
   }, mk0);
+  if (r == 'ok' && ps) await ljPassa(muda, st, ps[0], id, ps[1]);
   const D = await st.get('merc', LE) || mk0();
   return { id, r, ...mkVer(D, id, ban, agora, i), sn: mkSinal(D, id), xt: await mkOut(st, id, ban, agora) };
 }
@@ -798,6 +800,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.lg && typeof b.lg == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await ntUsa(st, id, chefe ? null : eu, b, await clubes(st, id, b.lg, eu, ban, chefe, agora), agora)) }
   if (b.rp && typeof b.rp == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], E = await st.get('estado', LE), ban = E?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await ntUsa(st, id, chefe ? null : eu, b, await republica(st, id, b.rp, eu, L9, ban, E?.on || {}, chefe || /^rigo$/i.test(String(eu.n || '').trim()), agora), agora)) }
   if (b.gg && typeof b.gg == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await (async () => { const z = await gangs(st, id, b.gg, eu, ban, chefe, agora); if (z.x?.p && b.gg.a == 'assa' && z.r == 'ok') toque(z.x.p); return z })()) }
+  if (b.lj && typeof b.lj == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', i: {}, f: {}, ra: {}, top: [] }); return resp(await loja(muda, st, id, b.lj, agora)) }
   if (b.mc && typeof b.mc == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], e: [], sn: '' }); return resp(await merc(st, id, b.mc, eu, ban, agora)) }
   // convites: quem entrou pelo link de um amigo. So conta quem nunca jogou, e depois de dois minutos no jogo
   let cvR = 0; const cv = typeof b.cv == 'string' && /^[0-9a-f]{12}$/.test(b.cv) && b.cv != id ? b.cv : '';
