@@ -15,6 +15,8 @@ Estúdio: pasta `NA-BANDA-STUDIO/` do repositório do jogo. Nada aqui altera o j
 5. Não publicar nas redes sem confirmação expressa do dono.
 6. Gravar sem contactar o servidor dos jogadores (`tools/jogo.mjs` já bloqueia a rede).
 
+**Antes de começar, ler `references/instrucoes/INSTRUCOES.md`** (técnicas pedidas pelo dono). Referência nova: guardar em `references/instrucoes/`, correr `tools/estuda.py` e acrescentar lá o que se aprendeu.
+
 ## Fórmula da história (15–60 s)
 - **0–3 s:** começar a meio do problema, com movimento e uma hora ou número grande. Nunca começar com o logótipo.
 - Uma personagem com nome (Beto), um desejo, um erro, um preço, uma segunda oportunidade.

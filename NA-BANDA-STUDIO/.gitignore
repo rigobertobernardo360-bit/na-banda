@@ -12,3 +12,5 @@ previews/*
 references/videos/*
 !references/videos/.gitkeep
 __pycache__
+references/instrucoes/imagens
+references/instrucoes/videos

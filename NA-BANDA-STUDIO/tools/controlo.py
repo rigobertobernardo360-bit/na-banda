@@ -9,8 +9,8 @@ I=float(re.findall(r"I:\s+(-?[\d.]+) LUFS",e)[-1]);P=float(re.findall(r"Peak:\s+
 pr=[x for x in re.findall(r"black_start:([\d.]+)",e) if float(x)<d-.6];diz("sem negros",not pr,pr);fr=re.findall(r"freeze_start: ([\d.]+)",e);diz("sem paragens",not fr,fr);si=re.findall(r"silence_start: ([\d.]+)",e);diz("sem silencios longos",not si,si)
 if pj:
     from faster_whisper import WhisperModel
-    import librosa
-    m=WhisperModel(os.environ.get("WHISPER","/home/user/tools/models/faster-whisper-large-v3-turbo-ct2"),device="cpu",compute_type="int8",cpu_threads=4);y,_=librosa.load(v,sr=16000)
+    import numpy as np
+    m=WhisperModel(os.environ.get("WHISPER","/home/user/tools/models/faster-whisper-large-v3-turbo-ct2"),device="cpu",compute_type="int8",cpu_threads=4);y=np.frombuffer(sp.run(["ffmpeg","-v","error","-i",v,"-ac","1","-ar","16000","-f","f32le","-"],capture_output=True).stdout,np.float32)
     tx=" ".join(s.text for s in m.transcribe(y,language="pt",beam_size=2)[0]);N=lambda s:re.sub(r"\W+"," ","".join(c for c in unicodedata.normalize("NFD",s.lower()) if not unicodedata.combining(c))).split()
     g=" ".join(f["t"] for f in json.load(open(pj+"/guiao.json"))["falas"]);r=difflib.SequenceMatcher(None,N(g),N(tx)).ratio();diz("voz entendida sobre a musica",r>.8,f"{r:.2f} | {tx}")
 sp.run(["ffmpeg","-v","error","-y","-i",v,"-vf","fps=1,scale=216:-2,tile=10x6","-frames:v","1",O+"/segundo-a-segundo.jpg"])
