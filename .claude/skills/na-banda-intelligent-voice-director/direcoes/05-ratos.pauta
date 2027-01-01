@@ -110,8 +110,7 @@ rak08|rato|vingança|10|7|inverter os papéis|eu
 > Agora, quem fecha a tampa sou eu. {hoarse, trembling rage under control, slow}
 rak09|rato|assombração|10|4|nunca acabar|Ouves
 = "Ainda estou a bater. Ouves?"
-> Ainda estou a bater. {ghostly distant hoarse whisper; 1000}
-> Ouves? {childlike, hopeful, heartbreaking}
+> Ainda estou a bater... Ouves? {ghostly, hoarse, slow, hopeful}
 rak10|rato|memória|8|5|contar o dia|nove anos
 = "Eu tinha nove anos. A tampa fechou-se, e a chuva começou."
 > Eu tinha nove anos. {small sad voice, hoarse; 800}

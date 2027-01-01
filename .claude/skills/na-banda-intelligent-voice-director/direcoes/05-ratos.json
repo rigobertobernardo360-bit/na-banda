@@ -801,13 +801,8 @@
    ],
    "partes": [
     {
-     "t": "Ainda estou a bater.",
-     "como": "ghostly distant hoarse whisper",
-     "pausa": 1000
-    },
-    {
-     "t": "Ouves?",
-     "como": "childlike, hopeful, heartbreaking"
+     "t": "Ainda estou a bater... Ouves?",
+     "como": "ghostly, hoarse, slow, hopeful"
     }
    ],
    "fala_diferente": true
