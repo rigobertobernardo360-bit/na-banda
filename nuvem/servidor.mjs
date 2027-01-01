@@ -7,7 +7,8 @@ import { cinema, cineApaga, cinePode } from './cinema.mjs';
 import { imoveis, imvSinal, imvApaga, imvVe, imvQuantos, imvPassa } from './imoveis.mjs';
 import { empresa, emxSinal, emxApaga, emxVe, emxQuantas, emxPassa } from './empresa.mjs';
 import { nuGuarda, nuVisita, nuVer, nuFala, nuApaga } from './numeros.mjs';
-import { silencio, slSinal, slTem, slApaga, slVaga, SLN } from './silencio.mjs';
+import { silencio, slSinal, slTem, slApaga, slVaga, SLN, HMN, HOM } from './silencio.mjs';
+import { fpRobo, fpDoa, fpRb, fpMeta } from './podcast.mjs';
 import { loja, ljTem, ljPassa, ljConta, ljApaga } from './loja.mjs';
 
 const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122';
@@ -224,7 +225,7 @@ async function limpaR(st) {
 }
 // assassinos em serie: em cada numero, quem ja o descobriu, por ordem de chegada
 async function descobre(st, id, r, sc, agora, sf) {
-  let nv = 0; if (sc >= SLN && !slTem(await st.get('silen', LE), id)) sc = SLN - 1;
+  let nv = 0; if (sc >= SLN && !slTem(await st.get('silen', LE), id)) sc = SLN - 1; if (sc >= HMN && !slTem(await st.get('homem', LE), id)) sc = HMN - 1;
   const { d } = await muda(st, 'assa', D => {
     if (D.te?.[id]) return false; let m = slVaga(D), n9 = false; const za = D.z?.[id] || 0; for (let i = 0; i < sc - za; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; nv = i + 1; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = n9 = true }
     // quantas vitimas houve antes de cada prisao: [soma, casos medidos]
@@ -232,9 +233,9 @@ async function descobre(st, id, r, sc, agora, sf) {
     return m }, () => ({ l: [] })); if (nv) await noti(st, id, r.n, r.pp, 'det', nv, agora); return d;
 }
 // quem prova quem e O Silencio fica logo no n.º 11, mesmo que ainda ande atras dos anteriores
-async function slMarca(st, id, eu, agora) {
-  let ok = 0; await muda(st, 'assa', D => { ok = 0; slVaga(D); if (D.te?.[id] || D.l.length < SLN - 1) return false; const z = D.l[SLN - 1] ??= { t: 0, l: [], i: {} }; if (z.i[id]) return false; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, eu.n, eu.b || '', agora]); const s = (D.s ??= {})[id] ??= {}; s.t = agora; s.n = eu.n; s.b = eu.b || ''; ok = 1; return true }, () => ({ l: [] }));
-  if (ok) await noti(st, id, eu.n, eu.pp, 'det', SLN, agora);
+async function slMarca(st, id, eu, agora, N = SLN) {
+  let ok = 0; await muda(st, 'assa', D => { ok = 0; slVaga(D); if (D.te?.[id] || D.l.length < N - 1) return false; const z = D.l[N - 1] ??= { t: 0, l: [], i: {} }; if (z.i[id]) return false; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, eu.n, eu.b || '', agora]); const s = (D.s ??= {})[id] ??= {}; s.t = agora; s.n = eu.n; s.b = eu.b || ''; ok = 1; return true }, () => ({ l: [] }));
+  if (ok) await noti(st, id, eu.n, eu.pp, 'det', N, agora);
 }
 // melhores detetives: mais assassinos apanhados; no empate, quem precisou de menos vitimas; so depois a ordem de chegada
 export function melhores(D, ban = []) {
@@ -439,7 +440,15 @@ async function merc(st, id, m, eu, ban, agora) {
 const FPM = 1e8, fp0 = () => ({ ed: '', l: {}, sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null });
 const fpT = agora => { const a = new Date(agora + 36e5), d = a.getUTCDay(), f = (5 - d + 7) % 7; return { ed: dia(agora + f * DIA), hj: d == 5, no: d == 5 && a.getUTCHours() == 20 } };
 const fpVivo = (D, agora) => { const T = fpT(agora); return !!D && (D.ab > agora || T.no && D.fe != T.ed) };
-const fpVira = (D, agora) => { const T = fpT(agora); if (D.ed == T.ed) return; if (D.ed) { for (const i in D.sel) delete D.l[i]; Object.assign(D, { sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null }) } D.ed = T.ed };
+const fpVira = (D, agora) => { const T = fpT(agora); if (D.ed == T.ed) return; if (D.ed) { for (const i in D.sel) delete D.l[i]; Object.assign(D, { sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null }); delete D.rb; delete D.dn; delete D.fg } D.ed = T.ed };
+// o apresentador automatico da um passo, se for altura disso; entrega os premios que prometeu
+const fpCartas = async (st, L, agora) => { if (L.length) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: L.map((q, i) => ({ pa: q.p, x: q.x, c: 'fp' + agora + i, g: 1 })) }, true, agora) };
+// o estudio de voz do programa: todos ouvem, so fala quem esta no palco, quem lidera e a visita especial
+export const FPV = { v: 0, f: new Set(), t: new Map() };
+const fpVoz = (D, agora) => { const v = fpVivo(D || fp0(), agora) ? 1 : 0; FPV.v = v; FPV.f = new Set(v ? [D?.rb?.c, D?.ld?.ok ? D.ld.id : '', D?.fg?.id, ...(D?.au === 0 ? Object.keys(D.sel) : [])].filter(Boolean) : []) };
+const fpVe = new Map(); // quem esta a ver o programa agora
+const fpPasso = async (st, ban, agora, fg) => { const D0 = await st.get('flay', LE); if (!fpVivo(D0 || fp0(), agora) || D0?.au === 0 || D0?.rb?.f == 9 || !fg && D0?.rb && agora - D0.rb.t < 7000) return; const A = await st.get('flapoio', LE), ap = {}; for (const k in A?.l || {}) ap[k] = Object.keys(A.l[k].v || {}).filter(i => !ban.includes(i)).length; let C = [];
+  await muda(st, 'flay', D => { C = []; fpVira(D, agora); if (!fpVivo(D, agora)) return false; const h = agora + 36e5, fim = D.ab > agora ? D.ab - agora : 36e5 - h % 36e5; let x = false; if (fg && !D.sel[fg.id] && D.fg?.id != fg.id) { D.fg = fg; x = true } return fpRobo(D, agora, { ban, ap, cartas: C, fimEm: fim, voz: FPV.t.get(D.rb?.c) || 0 }) || x }, fp0); fpVoz(await st.get('flay', LE), agora); await fpCartas(st, C, agora) };
 // quem joga mais: so o dono ve esta lista, para convidar quem vai liderar o programa
 const fpTop = async (st, ban, agora) => { const lim = dia(agora - 6 * DIA); return Object.entries((await st.get('horas', LE))?.l || {}).filter(([i, q]) => !ban.includes(i) && q.n && !PROIB.test(q.n) && !RESERV.test(q.n)).map(([i, q]) => ({ id: i, n: q.n, b: q.b, pp: q.pp, m: Object.entries(q.d).reduce((a, [k, v]) => k >= lim ? a + v : a, 0) })).filter(q => q.m >= 10).sort((x, y) => y.m - x.m).slice(0, 5) };
 // a banda apoia, reage e comenta quem se candidatou: um apoio e uma reacao por pessoa
@@ -447,7 +456,7 @@ const fa0 = () => ({ l: {} }), FEM = /^(?=.*\p{Extended_Pictographic})[\p{Extend
 const fpSoc = (A, i, id, ban, tudo) => { const z = A?.l[i] || {}, R = {}, m = (z.m || []).filter(q => !ban.includes(q.id)); for (const k in z.r || {}) if (!ban.includes(k)) R[z.r[k]] = (R[z.r[k]] || 0) + 1; return { ap: Object.keys(z.v || {}).filter(k => !ban.includes(k)).length, ma: z.v?.[id] ? 1 : 0, rx: Object.entries(R).sort((x, y) => y[1] - x[1]).slice(0, 12), mr: z.r?.[id] || '', nc: m.length, ...(tudo ? { cm: m.map(q => ({ ...q, k: q.pp == 'logo' ? 2 : q.id == i ? 1 : 0 })) } : {}) } };
 async function flay(st, id, m, eu, ban, chefe, agora) {
   const a = String(m?.a || ''), p = txt(m?.id, 12), v = num(m?.v, 0, FPM), limpo = eu?.n && !PROIB.test(eu.n) && !RESERV.test(eu.n), nome = chefe ? 'Apresentador' : limpo ? eu.n : 'Jogador', b = BAIRROS.includes(eu?.b) ? eu.b : '', pp = /^[a-z]{1,3}\d?$/.test(eu?.pp) ? eu.pp : 'eu';
-  let r = 'nao', carta = null, diz = '', lid = false; const top = chefe ? await fpTop(st, ban, agora) : [];
+  let r = 'nao', carta = null, diz = '', lid = false, CT = []; const esp = limpo ? eu.n : 'Convidado especial'; await fpPasso(st, ban, agora, chefe ? { id, n: esp, b, pp } : null); const top = chefe ? await fpTop(st, ban, agora) : [];
   if (/^(apoia|reage|comenta|tirac)$/.test(a)) {
     const D = await st.get('flay', LE); if ((D?.l[p] || D?.sel[p]) && !ban.includes(p)) await muda(st, 'flapoio', A => {
       r = 'nao'; const z = Object.hasOwn(A.l, p) ? A.l[p] : { v: {}, r: {}, m: [] };
@@ -458,10 +467,12 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
       A.l[p] = z; for (const k in A.l) if (!D.l[k] && !D.sel[k] && k != p) delete A.l[k]; r = 'ok'; return true
     }, fa0);
   } else if (a == 'ver') r = 'ok'; else await muda(st, 'flay', D => {
-    r = 'nao'; carta = null; diz = ''; fpVira(D, agora); const vivo = fpVivo(D, agora); lid = D.ld?.id == id && !!D.ld.ok;
+    r = 'nao'; carta = null; diz = ''; CT = []; fpVira(D, agora); const vivo = fpVivo(D, agora); lid = D.ld?.id == id && !!D.ld.ok;
     if (a == 'entra') { const h = txt(m.h, 200).trim(); if (chefe || h.length < 3 || LIGA.test(h)) return false; if (!D.l[id] && Object.keys(D.l).length >= 500) { r = 'cheio'; return false } D.l[id] = { n: nome, b, pp, h, t: D.l[id]?.t || agora, p: 1 }; if (D.sel[id]) Object.assign(D.sel[id], { n: nome, b, pp, h }); r = 'ok'; return true }
     if (a == 'sai') { delete D.l[id]; delete D.sel[id]; r = 'ok'; return true }
-    if (a == 'msg') { const s = txtP(m.s, 140), M = D.m.filter(z => z.id == id); if (!vivo) { r = 'fim'; return false } if (!s || !chefe && LIGA.test(s)) return false; if (M.length && agora - M.at(-1).t < 1500) { r = 'calma'; return false } D.m.push({ id, n: nome, pp: chefe ? 'logo' : pp, s, t: agora, k: chefe ? 2 : lid ? 3 : D.sel[id] ? 1 : 0 }); D.m = D.m.slice(-60); r = 'ok'; return true }
+    if (a == 'msg') { const s = txtP(m.s, 140), M = D.m.filter(z => z.id == id); if (!vivo) { r = 'fim'; return false } if (!s || !chefe && LIGA.test(s)) return false; if (M.length && agora - M.at(-1).t < 1500) { r = 'calma'; return false } const au = D.au !== 0; if (au) fpRb(D).cm[id] = 1; D.m.push({ id, n: chefe && au ? esp : nome, pp: chefe && !au ? 'logo' : pp, s, t: agora, k: chefe ? au ? 1 : 2 : lid ? 3 : D.sel[id] ? 1 : 0 }); D.m = D.m.slice(-90); r = 'ok'; return true }
+    if (a == 'doa') { if (!vivo) { r = 'fim'; return false } if (ban.includes(p)) return false; r = fpDoa(D, id, chefe ? esp : nome, p, v, agora, CT); if (r == 'ok') { (D.dn.n ??= {})[id] = chefe ? esp : nome; (D.dn.q ??= {})[id] = pp } return r == 'ok' }
+    if (chefe && a == 'auto') { D.au = D.au === 0 ? 1 : 0; r = 'ok'; return true }
     if (a == 'vota') { if (!vivo || !D.sel[p] || p == id) return false; D.vt[id] = p; r = 'ok'; return true }
     if (a == 'lidsim' || a == 'lidnao') { if (D.ld?.id != id) return false; if (a == 'lidnao') D.ld = { ...D.ld, ok: 0, nao: 1 }; else { if (!D.ld.ok) diz = '🎙️ @' + D.ld.n + ' vai liderar o FLAY PodCast na sexta-feira, às 20h!'; D.ld = { ...D.ld, ok: 1, nao: 0 } } r = 'ok'; return true }
     if (chefe && a == 'convida') { const z = top.find(q => q.id == p); if (!z) return false; if (D.ld?.id == p && !D.ld.nao) { r = 'ok'; return false } D.ld = { id: p, n: z.n, b: z.b, pp: z.pp, ok: 0, t: agora }; carta = '🎙️ É das pessoas que mais jogam o Na Banda! Fica aqui o convite para liderar o FLAY PodCast na sexta-feira, às 20h. Abra o Menu, toque em FLAY PodCast e responda ao convite.'; r = 'ok'; return true }
@@ -475,10 +486,12 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
     return false;
   }, fp0);
   if (r == 'ok' && carta) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: [{ pa: p, x: carta, c: 'fp' + agora, g: 1 }] }, true, agora);
+  if (r == 'ok') await fpCartas(st, CT, agora);
   if (a == 'sai' && r == 'ok') await muda(st, 'flapoio', A => A.l[id] ? delete A.l[id] : false, fa0);
-  const A = await st.get('flapoio', LE), ab = txt(m?.o, 12), soc = i => fpSoc(A, i, id, ban, i == ab); const D = await st.get('flay', LE) || fp0(); fpVira(D, agora); const vt = {}; for (const k in D.vt) vt[D.vt[k]] = (vt[D.vt[k]] || 0) + 1;
+  const A = await st.get('flapoio', LE), ab = txt(m?.o, 12), soc = i => fpSoc(A, i, id, ban, i == ab); const D = await st.get('flay', LE) || fp0(); fpVira(D, agora); fpVoz(D, agora); const vt = {}; for (const k in D.vt) vt[D.vt[k]] = (vt[D.vt[k]] || 0) + 1;
   const ld = D.ld && !ban.includes(D.ld.id) && (chefe || D.ld.ok || D.ld.id == id && !D.ld.nao) ? { ...D.ld, ...(chefe ? {} : { nao: 0 }) } : null;
-  return { id, r, ld, ...(chefe ? { top } : {}), ed: D.ed, v: fpVivo(D, agora) ? 1 : 0, eu: D.sel[id] ? 2 : D.l[id] ? 1 : 0, h: D.l[id]?.h || '', n: Object.keys(D.l).length, s: Object.entries(D.sel).filter(([i]) => !ban.includes(i)).map(([i, z]) => ({ id: i, ...z, ...soc(i), vt: vt[i] || 0, pr: D.pr[i] || 0 })), mv: D.vt[id] || '', m: D.m.filter(z => !ban.includes(z.id)), l: Object.entries(D.l).filter(([i]) => !D.sel[i] && !ban.includes(i)).map(q => [...q, soc(q[0])]).sort((x, y) => y[2].ap - x[2].ap || x[1].t - y[1].t).slice(0, chefe ? 500 : 120).map(([i, z, q]) => ({ id: i, ...z, ...q, h: chefe || z.p || i == id ? z.h : '' })) };
+  fpVe.set(id, agora); if (fpVe.size > 3000) fpVe.clear(); let pu = 0; for (const [k, t] of fpVe) agora - t < 2e4 ? pu++ : fpVe.delete(k);
+  return { id, r, ld, pu, mt: fpMeta(D), dd: Object.entries(D.dn?.d || {}).filter(([i]) => !ban.includes(i)).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([i, v]) => [D.dn.n?.[i] || 'Jogador', v, D.dn.q?.[i] || 'eu', i]), ...(chefe ? { top } : {}), au: D.au === 0 ? 0 : 1, fg: D.fg && !D.sel[D.fg.id] && !ban.includes(D.fg.id) ? { ...D.fg, dn: D.dn?.p[D.fg.id] || 0 } : null, ed: D.ed, v: fpVivo(D, agora) ? 1 : 0, eu: D.sel[id] ? 2 : D.l[id] ? 1 : 0, h: D.l[id]?.h || '', n: Object.keys(D.l).length, s: Object.entries(D.sel).filter(([i]) => !ban.includes(i)).map(([i, z]) => ({ id: i, ...z, ...soc(i), vt: vt[i] || 0, pr: D.pr[i] || 0, dn: D.dn?.p[i] || 0, at: D.rb?.c == i ? 1 : 0 })), mv: D.vt[id] || '', m: D.m.filter(z => !ban.includes(z.id)), l: Object.entries(D.l).filter(([i]) => !D.sel[i] && !ban.includes(i)).map(q => [...q, soc(q[0])]).sort((x, y) => y[2].ap - x[2].ap || x[1].t - y[1].t).slice(0, chefe ? 500 : 120).map(([i, z, q]) => ({ id: i, ...z, ...q, h: chefe || z.p || i == id ? z.h : '' })) };
 }
 // TV BANDA: anuncios pagos das lojas dos jogadores. Um anuncio por loja; acaba sozinho
 const tv0 = () => ({ l: {} }), tvVivos = (D, ban, agora) => Object.entries(D?.l || {}).filter(([i, z]) => z.a > agora && !ban.includes(i));
@@ -851,10 +864,11 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.gg && typeof b.gg == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await (async () => { const z = await gangs(st, id, b.gg, eu, ban, chefe, agora); if (z.x?.p && b.gg.a == 'assa' && z.r == 'ok') toque(z.x.p); return z })()) }
   if (b.lj && typeof b.lj == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', i: {}, f: {}, ra: {}, top: [] }); const z = await loja(muda, st, id, b.lj, agora); if (z.r == 'ok' && b.lj.a == 'compra') await imposto(st, 'loj', z.x, agora); return resp(z) }
   if (b.ix && typeof b.ix == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', o: [], a: [], h: [], cs: {}, d: null }); const z = await importa(muda, st, id, b.ix, agora); if (z.r == 'ok' && b.ix.a == 'alf' && z.d?.n >= 100 && !chefe) await noti(st, id, eu.n, eu.pp, 'carga', String(z.d.n), agora); if (z.r == 'ok' && z.x < 0) await imposto(st, 'adu', -z.x, agora); return resp(z) }
-  if (b.slc && typeof b.slc == 'object') { // O Silencio: desconfiancas da banda, acusacao certa e tabela
+  const cs9 = b.hmc && typeof b.hmc == 'object' ? b.hmc : b.slc; if (cs9 && typeof cs9 == 'object') { // O Silencio e O Homem Que Nao Existe: desconfiancas da banda, acusacao certa e tabela
+    const h9 = cs9 === b.hmc;
     const L9 = await st.get('livro', LE) || {}, eu = L9[id], ban = (await st.get('estado', LE))?.ban || [], K = await st.get('assa', LE); if (!eu || ban.includes(id)) return resp({ id, r: 'nao', n: 0, top: [], v: { t: 0, o: {} } });
     const rig = n => /^rigo$/i.test(String(n || '').trim()), fora = i => ban.includes(i) || !!K?.te?.[i] || !!K?.z?.[i] || rig(L9[i]?.n), nome = n => !n || PROIB.test(n) || RESERV.test(n) ? 'Jogador' : n;
-    const z = await silencio(muda, st, id, b.slc, { ...eu, n: nome(eu.n) }, !chefe && !fora(id), q => fora(q[0]), agora); if (z.novo) await slMarca(st, id, { ...eu, n: nome(eu.n) }, agora); return resp(z);
+    const z = await silencio(muda, st, id, cs9, { ...eu, n: nome(eu.n) }, !chefe && !fora(id), q => fora(q[0]), agora, h9 ? HOM : undefined); if (z.novo) await slMarca(st, id, { ...eu, n: nome(eu.n) }, agora, h9 ? HMN : SLN); return resp(z);
   }
   if (b.ci && typeof b.ci == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], ss: [] }); return resp(await cinema(muda, st, id, b.ci, agora, L9, ban, n => n && !PROIB.test(n) && !RESERV.test(n) ? String(n).slice(0, 14) : 'Jogador')) }
   if (b.iv && typeof b.iv == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', o: {}, p: {}, zm: {} }); const z = await imoveis(muda, st, id, b.iv, agora, k => { const n = L9[k]?.n; return n && !ban.includes(k) && !PROIB.test(n) && !RESERV.test(n) ? String(n).slice(0, 16) : 'Jogador' }); if (z.novo && !chefe) await noti(st, id, eu.n, eu.pp, 'imov', z.novo, agora); if (z.r == 'ok' && z.x < 0) await imposto(st, 'emp', -z.x, agora); return resp(z) }
@@ -880,7 +894,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'parab', D => { let m = D.l[id] ? delete D.l[id] : false; for (const k in D.l) { const z = D.l[k]; if (z.p[id]) m = delete z.p[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, pb0);
     await muda(st, 'flapoio', A => { let m = A.l[id] ? delete A.l[id] : false; for (const k in A.l) { const z = A.l[k]; if (z.v[id]) m = delete z.v[id]; if (z.r[id]) m = delete z.r[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, fa0);
     await muda(st, 'tvb', D => D.l[id] ? delete D.l[id] : false, tv0);
-    await muda(st, 'flay', D => { if (!D.l[id] && !D.sel[id] && D.ld?.id != id) return false; if (D.ld?.id == id) D.ld = null; delete D.l[id]; delete D.sel[id]; D.m = D.m.filter(z => z.id != id); return true }, fp0);
+    await muda(st, 'flay', D => { let x = false; for (const c of ['p', 'd', 'n', 'q']) if (D.dn?.[c]?.[id] !== undefined) { delete D.dn[c][id]; x = true } if (D.fg?.id == id) { D.fg = null; x = true } if (D.rb?.cm?.[id] !== undefined) { delete D.rb.cm[id]; x = true } if (D.vt?.[id]) { delete D.vt[id]; x = true } if (!D.l[id] && !D.sel[id] && D.ld?.id != id && !D.m.some(z => z.id == id)) return x; if (D.ld?.id == id) D.ld = null; delete D.l[id]; delete D.sel[id]; D.m = D.m.filter(z => z.id != id); return true }, fp0);
     await muda(st, 'merc', D => { let m = false; for (const i in D.l) { const z = D.l[i]; if (z.de == id && !z.vd) { delete D.l[i]; m = true } else { if (z.de == id && z.vd) { z.vd.s = 1; z.n = 'Jogador'; m = true } if (z.vd?.id == id) { z.vd.a = 1; z.vd.n = 'Jogador'; m = true } if (z.of.some(o => o.id == id)) { z.of = z.of.filter(o => o.id != id); m = true } if (z.rs?.id == id) z.rs = 0; if (z.le?.b?.id == id) { z.le = z.le.x ? 0 : { ...z.le, b: null, nb: 0, p: [] }; m = true } if (z.vd?.a && z.vd.s) delete D.l[i] } } if (D.es?.[id]) { delete D.es[id]; m = true } for (const k in D.av) if (D.av[k].b == id || D.av[k].s == id) { delete D.av[k]; m = true } return m }, mk0);
     await nuApaga(muda, st, id); await ljApaga(muda, st, id); await emxApaga(muda, st, id); await imvApaga(muda, st, id); await cineApaga(muda, st, id); await slApaga(muda, st, id); await muda(st, 'imx:' + id, D => D.n ? (D.o = {}, D.a = [], D.op = [], D.h = [], D.g = [], D.n = 0, true) : false, () => ({ n: 0 }));
     await muda(st, 'repub', D => rpTira(D, id), rp0);
@@ -907,16 +921,16 @@ export async function trata(st, b, agora = Date.now()) {
   const temP = Number.isFinite(b.p?.tp) && !b.sair, PT = tn ? await st.get('pontos', LE) : temP && (b.s || b.r || r.mp) ? await soma(st, id, { ...b.p, n: r.n || 'Jogador' }, agora) : null;
   if (r.jt?.length) await soma2(st, r.jt, agora);
   const u = Number(b.u) || 0, sai = { id, ag: agora, ch: vis ? 1 : 0, on: [], ms: E.ms.filter(m => m.para == id && m.i > u).map(({ c, t, ...m }) => ({ ...m, h: agora - t })), seq: E.seq, erros: r.erros };
-  const TD = Object.keys(E.on), eu9 = E.on[id]; if (r.ir) sai.ir = r.ir; if (r.ao) sai.ao = 1; let VE = null; if (TD.length > VEZ) { sai.nt = TD.length; const L = TD.filter(k => k != id), d = k => { const z = E.on[k]; return z.pa != (eu9?.pa || 'ao') ? 1e9 : Math.hypot(z.x - (eu9?.x || 0), z.y - (eu9?.y || 0)) }, falo = new Set([...SALAS.values()].filter(z => z.w.has(id) || !z.pv && z.w.size).flatMap(z => [...z.w.keys()]).slice(0, 40)), de = new Set(E.ms.filter(m => m.para == id || m.de == id).map(m => m.para == id ? m.de : m.para)); const P9 = L.filter(k => d(k) < 1e9).map(k => [d(k), k]).sort((x, y) => x[0] - y[0]).slice(0, 70).map(z => z[1]); VE = new Set([...P9, ...L.filter(k => E.on[k].ch || falo.has(k) || de.has(k)), ...L.sort().slice(0, 50)]) }
+  const TD = Object.keys(E.on), eu9 = E.on[id]; if (r.ir) sai.ir = r.ir; if (r.ao) sai.ao = 1; let VE = null; if (TD.length > VEZ) { sai.nt = TD.length; const L = TD.filter(k => k != id), d = k => { const z = E.on[k]; return z.pa != (eu9?.pa || 'ao') ? 1e9 : Math.hypot(z.x - (eu9?.x || 0), z.y - (eu9?.y || 0)) }, falo = new Set([...SALAS.values()].filter(z => !z.pod && (z.w.has(id) || !z.pv && z.w.size)).flatMap(z => [...z.w.keys()]).slice(0, 40)), de = new Set(E.ms.filter(m => m.para == id || m.de == id).map(m => m.para == id ? m.de : m.para)); const P9 = L.filter(k => d(k) < 1e9).map(k => [d(k), k]).sort((x, y) => x[0] - y[0]).slice(0, 70).map(z => z[1]); VE = new Set([...P9, ...L.filter(k => E.on[k].ch || falo.has(k) || de.has(k)), ...L.sort().slice(0, 50)]) }
   for (const k in E.on) if (k != id && (!VE || VE.has(k))) { const { r: _, lc, wk, tp, sc, fz, nq, mk, ty, ...v } = E.on[k]; if (ty == id || ty == 'gestor' && chefe) v.ty = 1; if (nq) { v.nq = 1; if (E.on[id]?.nq) v.mk = mk } v.fz = chefe ? fz || '' : !fz ? '' : /^(fora|msg|preso|m[a-z]+|jala|cena|viv)$/.test(fz) && !/^mota$/.test(fz) ? 'oc' : fz; sai.on.push({ id: k, ...v }) }
-  { const V = [...SALAS.values()].filter(z => !z.pv && z.w.size > (z.ab ? 0 : 1)).map(z => [z.s, [...z.w.keys()], z.ab || 0, z.ab ? Math.round((agora - z.n) / 1000) : 0]); if (V.length) sai.vz = V } // quem esta numa chamada aberta
+  { const V = [...SALAS.values()].filter(z => !z.pod && !z.pv && z.w.size > (z.ab ? 0 : 1)).map(z => [z.s, [...z.w.keys()], z.ab || 0, z.ab ? Math.round((agora - z.n) / 1000) : 0]); if (V.length) sai.vz = V } // quem esta numa chamada aberta
   if (E.td && !chefe && !b.sair && agora - E.td.t < DIA && (b.s || b.r || agora - E.td.t < 9e4)) sai.td = E.td; // o dono mencionou todos
   if (E.sv?.length) sai.sv = E.sv; // selos entregues pelo dono
   if (!b.sair) { const l = await recolhe(st, id, Number(b.cu) || 0, chefe, agora); if (l.length) sai.ca = l }
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
   if (vis && !b.sair) { const o = (await st.get('opin', LE))?.l.filter(z => !z.v).length; if (o) sai.opn = o }
-  if (!b.sair) { const D = mkFecha(await st.get('merc', LE), agora), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const bq = globalThis.bandaBet?.(); if (bq) sai.bt = bq; const tq = tvAgora(await st.get('tvb', LE), E.ban || [], agora); if (tq) sai.tv = tq; const gk = gSinal(await st.get('gang', LE), id, agora); if (gk) sai.gk = gk; if (gvDeve(await st.get('repub', LE), id, agora)) { const C9 = []; await muda(st, 'repub', D => { rpVira(D, E.ban || [], agora); if (D.p?.id == id && D.gv) D.gv.vis = agora; rpG(D, agora, Object.keys(E.on || {}).length, C9); return true }, rp0); if (C9.length) await rpCartas(st, C9, agora) } const rp = rpSinal(await st.get('repub', LE), id, agora); if (rp) sai.rp = rp; const fa = (await st.get('clubes', LE))?.c[id]?.av; if (fa) sai.fa = fa; const ob9 = obSinal(await st.get('obras', LE), id, agora); if (ob9) sai.ob = ob9; const sd = sdSinal(await st.get('stand', LE), id); if (sd) sai.sd = sd; const nz = nSinal(await st.get('noite', LE), id); if (nz) sai.nz = nz; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si; const ix = await imxSinal(st, id, agora); if (ix) sai.ix = ix; const ex = await emxSinal(st, id); if (ex) sai.ex = ex; const iv = await imvSinal(st, id, agora); if (iv) sai.iv = iv; const F = await st.get('flay', LE), fv = fpVivo(F || fp0(), agora) ? 1 : 0; { const T9 = fpT(agora).ed, ok = F?.ed == T9, u = fv && ok ? F.m.filter(z => !banL.includes(z.id)).at(-1) : null; sai.fp = { v: fv, e: ok && F.sel[id] ? 1 : 0, ed: T9, n: Object.keys(F?.l || {}).length, i: F?.l[id] ? 1 : 0, ...(ok && F.ld?.id == id && !F.ld.ok && !F.ld.nao ? { ld: F.ld.t } : {}), ...(F?.l[id] ? (q => ({ a: q.ap, c: q.nc }))(fpSoc(await st.get('flapoio', LE), id, id, banL)) : {}), ...(u ? { u: { n: u.n, pp: u.pp, s: u.s, k: u.k } } : {}) } } const G9 = (await st.get('parab', LE))?.l[id]; if (G9) sai.pb = Object.keys(G9.p).length + G9.m.filter(z => z.id != id).length }
+  if (!b.sair) { const D = mkFecha(await st.get('merc', LE), agora), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const bq = globalThis.bandaBet?.(); if (bq) sai.bt = bq; const tq = tvAgora(await st.get('tvb', LE), E.ban || [], agora); if (tq) sai.tv = tq; const gk = gSinal(await st.get('gang', LE), id, agora); if (gk) sai.gk = gk; if (gvDeve(await st.get('repub', LE), id, agora)) { const C9 = []; await muda(st, 'repub', D => { rpVira(D, E.ban || [], agora); if (D.p?.id == id && D.gv) D.gv.vis = agora; rpG(D, agora, Object.keys(E.on || {}).length, C9); return true }, rp0); if (C9.length) await rpCartas(st, C9, agora) } const rp = rpSinal(await st.get('repub', LE), id, agora); if (rp) sai.rp = rp; const fa = (await st.get('clubes', LE))?.c[id]?.av; if (fa) sai.fa = fa; const ob9 = obSinal(await st.get('obras', LE), id, agora); if (ob9) sai.ob = ob9; const sd = sdSinal(await st.get('stand', LE), id); if (sd) sai.sd = sd; const nz = nSinal(await st.get('noite', LE), id); if (nz) sai.nz = nz; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si; const ix = await imxSinal(st, id, agora); if (ix) sai.ix = ix; const ex = await emxSinal(st, id); if (ex) sai.ex = ex; const iv = await imvSinal(st, id, agora); if (iv) sai.iv = iv; await fpPasso(st, banL, agora); const F = await st.get('flay', LE), fv = fpVivo(F || fp0(), agora) ? 1 : 0; { const T9 = fpT(agora).ed, ok = F?.ed == T9, u = fv && ok ? F.m.filter(z => !banL.includes(z.id)).at(-1) : null; sai.fp = { v: fv, e: ok && F.sel[id] ? 1 : 0, ed: T9, n: Object.keys(F?.l || {}).length, i: F?.l[id] ? 1 : 0, ...(ok && F.ld?.id == id && !F.ld.ok && !F.ld.nao ? { ld: F.ld.t } : {}), ...(F?.l[id] ? (q => ({ a: q.ap, c: q.nc }))(fpSoc(await st.get('flapoio', LE), id, id, banL)) : {}), ...(u ? { u: { n: u.n, pp: u.pp, s: u.s, k: u.k } } : {}) } } const G9 = (await st.get('parab', LE))?.l[id]; if (G9) sai.pb = Object.keys(G9.p).length + G9.m.filter(z => z.id != id).length }
   if (!b.sair && !chefe && !E.ban.includes(id)) await mbDeu(st, id, LV[id], agora);
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
@@ -939,7 +953,7 @@ export async function trata(st, b, agora = Date.now()) {
   if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n)).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
     let K = chefe ? await testa(st, id) : r.ms1 && !fl ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = (K?.l || []).map(z => ({ t: z.t, l: z.l.filter(w => !banL.includes(w[0]) && !eRigo(w[1])) }));
-    if (b.s || b.r) { const tr = new Set(banL); sai.slc = slSinal(await st.get('silen', LE), z => tr.has(z[0])) }
+    if (b.s || b.r) { const tr = new Set(banL); sai.slc = slSinal(await st.get('silen', LE), z => tr.has(z[0])); if (agora >= HOM.abre(1)) sai.hmc = slSinal(await st.get('homem', LE), z => tr.has(z[0])) }
     if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); { const M = melhores(K, banL); sai.dn = Object.fromEntries(M.map(q => [q[0], q[3]])); sai.pd = M.slice(0, 3).map(q => q[0]); if (b.s || b.r) sai.md = M.slice(0, 50).map(q => [...q, LV[q[0]]?.pp || 'eu']) } { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
   }
   if (PT && (b.s || b.r)) { const PV = Object.fromEntries(Object.entries(PT.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n))); sai.wk = 'sempre'; sai.top = estrelas(PV); sai.mg = PT.l[id] ? PT.l[id].g ?? PT.l[id].wp : 0; Object.assign(sai, selos(PV)); { const h = dia(agora); sai.nh = Object.values(await st.get('livro', LE) || {}).filter(z => dia(z.p1) == h).length } sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PV).map(([i, { c, g, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
@@ -953,7 +967,7 @@ class Voz {
   constructor(est) { this.est = est }
   ha(s, d) { const t = JSON.stringify(d); for (const w of s.w.values()) try { w.ws.send(t) } catch { } }
   lista(s) { return [...s.w].map(([id, w]) => [w.i, id, w.n, w.mu]) }
-  sala(s) { this.ha(s, { t: 'sala', s: s.s, l: this.lista(s), pv: s.pv ? 1 : 0, mx: MAXV }) }
+  sala(s) { if (s.pod) { s.tm ??= setTimeout(() => { s.tm = null; this.ha(s, { t: 'sala', s: s.s, l: this.lista(s).filter(q => FPV.f.has(q[1])), pv: 0, mx: 300, n: s.w.size }) }, 700); return } this.ha(s, { t: 'sala', s: s.s, l: this.lista(s), pv: s.pv ? 1 : 0, mx: MAXV }) }
   liga(ws) {
     const c = { ws, id: '', s: null, i: 0, n: '', mu: 0, q: 0, tq: 0 }; try { ws.binaryType = 'arraybuffer' } catch { } ws.accept(); const t0 = setTimeout(() => { if (!c.id) ws.close() }, 8000);
     ws.addEventListener('message', e => { try { typeof e.data == 'string' ? this.texto(c, e.data) : this.som(c, e.data) } catch (x) { console.error(x) } });
@@ -973,6 +987,7 @@ class Voz {
   som(c, b) {
     if (c.par) return this.parPassa(c, b);
     const s = c.s; if (!(b instanceof ArrayBuffer) || !s || s.w.get(c.id) !== c || b.byteLength > 900 || b.byteLength < 8) return;
+    if (s.pod) { if (!FPV.f.has(c.id)) return; FPV.t.set(c.id, Date.now()); if (FPV.t.size > 200) FPV.t.clear() }
     const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 16) return;
     const o = new Uint8Array(b.byteLength + 1); o[0] = c.i; o.set(new Uint8Array(b), 1); for (const w of s.w.values()) if (w !== c) try { w.ws.send(o.buffer) } catch { }
   }
@@ -987,19 +1002,21 @@ class Voz {
       if (d.lg) { const o = String(d.lg).slice(0, 12); if (!E.on[o] || o == c.id) return nao('fora'); const S = dois(c.id, o); if (S?.w.size) return this.entra(c, S); const v = ESP.get(c.id); c.esp = o; c.vai = S => { ESP.delete(c.id); this.entra(c, S) }; ESP.set(c.id, c); if (v) try { v.ws.close() } catch { } setTimeout(() => { if (ESP.get(c.id) === c) c.ws.close() }, 60000); return c.ws.send('{"t":"toca"}') } // quem liga fica ja com a voz pronta
       if (d.de) { const o = String(d.de).slice(0, 12), q = ESP.get(o); if (q?.esp == c.id) { const S = salaN(o, c.id, eu.ch || E.on[o]?.ch ? 1 : 0, Date.now()); if (!S) return nao('cheia'); q.vai(S); return this.entra(c, S) } } // atendeu: juntam-se no mesmo instante
       if (d.nova) { const a = Date.now(); if (a - (LIGS.get('rua' + c.id) || 0) < 1e4) return nao('calma'); LIGS.set('rua' + c.id, a); const z = salaN(c.id, '', 0, a); if (!z) return nao('cheia'); z.ab = c.id; return this.entra(c, z) } // chamada da rua: entra quem quiser
-      const S = typeof d.s == 'string' ? SALAS.get(d.s) : [...SALAS.values()].filter(z => z.g.has(c.id)).at(-1); if (!S) return nao('sala');
+      if (d.pod || d.s == 'podcast') { if (!FPV.v) return nao('fechada'); let z = SALAS.get('podcast'); if (!z) { const a = Date.now(); SALAS.set('podcast', z = { s: 'podcast', pod: 1, g: new Set(), w: new Map(), p: new Map(), i: 0, pv: 0, t: a, n: a }) } if (z.w.size >= 300 && !FPV.f.has(c.id)) return nao('cheia'); return this.entra(c, z) }
+      const S = typeof d.s == 'string' ? SALAS.get(d.s) : [...SALAS.values()].filter(z => !z.pod && z.g.has(c.id)).at(-1); if (!S) return nao('sala');
       if (S.g.has(c.id)) return this.entra(c, S); if (S.pv) return nao('privada'); if (!S.w.size) return nao('fechada'); if (S.w.size >= MAXV) return nao('cheia'); if (S.ab) { S.g.add(c.id); return this.entra(c, S) } if (S.p.size > 5) return nao('cheia');
       S.p.get(c.id)?.ws.close(); S.p.set(c.id, c); c.p = S; setTimeout(() => { if (S.p.get(c.id) === c) { S.p.delete(c.id); nao('resposta') } }, 30000); c.ws.send('{"t":"espera"}'); return this.ha(S, { t: 'quer', id: c.id, n: c.n });
     }
     if (d.t == 'mic' && s) { const v = d.v ? 1 : 0; if (c.mu !== v) { c.mu = v; this.sala(s) } return }
     if (d.t == 'sai') { this.sai(c, 1); return c.ws.close() } if (!s) return;
+    if (s.pod) return;
     if (d.t == 'conv') { if (typeof d.id == 'string' && E?.on[d.id] && !E.ban.includes(d.id) && s.w.size < MAXV && s.g.size < 80) s.g.add(d.id); return } // quem esta na chamada pode chamar mais pessoas
     const q = s.p.get(d.id); if (d.t == 'sim' && q && s.w.size < MAXV) { s.p.delete(d.id); s.g.add(d.id); this.entra(q, s) } else if (d.t == 'nao' && q) { s.p.delete(d.id); q.ws.send('{"t":"nao","m":"resposta"}'); q.ws.close() } else if (d.t == 'pv') { s.pv = d.v ? 1 : 0; if (s.pv) for (const [k, z] of s.p) { s.p.delete(k); try { z.ws.send('{"t":"nao","m":"privada"}'); z.ws.close() } catch { } } this.sala(s) }
   }
   entra(c, s) { const v = s.w.get(c.id); if (v) { v.s = null; try { v.ws.close() } catch { } } c.s = s; c.p = null; c.i = s.i = (s.i % 250) + 1; s.w.set(c.id, c); s.t = Date.now(); c.ws.send(JSON.stringify({ t: 'dentro', s: s.s, i: c.i, v: 2 })); this.sala(s) }
   sai(c, quer) {
     if (c.p?.p.get(c.id) === c) c.p.p.delete(c.id); const s = c.s; if (!s || s.w.get(c.id) !== c) return; s.w.delete(c.id); c.s = null; if (quer) s.g.delete(c.id);
-    this.ha(s, { t: 'saiu', i: c.i, id: c.id, n: c.n, q: quer ? 1 : 0 }); this.sala(s); if (!s.w.size) setTimeout(() => { if (!s.w.size) SALAS.delete(s.s) }, 20000);
+    if (!s.pod || FPV.f.has(c.id)) this.ha(s, { t: 'saiu', i: c.i, id: c.id, n: c.n, q: quer ? 1 : 0 }); this.sala(s); if (!s.w.size) setTimeout(() => { if (!s.w.size) SALAS.delete(s.s) }, 20000);
   }
 }
 // Fotos e ficheiros das mensagens: so quem enviou e quem recebe os pode abrir. Apagam-se ao fim de 30 dias.
