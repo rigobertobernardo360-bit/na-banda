@@ -440,8 +440,10 @@ async function merc(st, id, m, eu, ban, agora) {
 // FLAY PODCAST: sextas as 20h (hora de Luanda). As pessoas inscrevem-se, o dono escolhe quem vai e da os premios (ate 100 milhoes a cada um)
 const FPM = 1e8, fp0 = () => ({ ed: '', l: {}, sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null });
 const fpT = agora => { const a = new Date(agora + 36e5), d = a.getUTCDay(), f = (5 - d + 7) % 7; return { ed: dia(agora + f * DIA), hj: d == 5, no: d == 5 && a.getUTCHours() == 20 } };
-const fpVivo = (D, agora) => { const T = fpT(agora); return !!D && (D.ab > agora || T.no && D.fe != T.ed) };
-const fpVira = (D, agora) => { const T = fpT(agora); if (D.ed == T.ed) return; if (D.ed) { for (const i in D.sel) delete D.l[i]; Object.assign(D, { sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null }); delete D.rb; delete D.dn; delete D.fg } D.ed = T.ed };
+const fpVivo = (D, agora) => { const T = fpT(agora); return !!D && !(D.fm && D.ed == T.ed && agora >= D.fm) && (D.ab > agora || T.no && D.fe != T.ed) };
+const fpVira = (D, agora) => { const T = fpT(agora); if (D.ed == T.ed) return; if (D.ed) { for (const i in D.sel) delete D.l[i]; Object.assign(D, { sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null }); delete D.rb; delete D.dn; delete D.fg } delete D.fm; D.ed = T.ed };
+// acabar mais cedo com despedida: o apresentador da os premios prometidos e fecha. FPJA: edicoes que o dono mandou encerrar antes da hora
+const FPJA = ['2027-01-01'], FPDESP = 6e4, fpJa = (D, agora) => { if (FPJA.includes(D.ed) && D.fm === undefined && D.rb && D.rb.f < 8) D.fm = agora + FPDESP };
 // o apresentador automatico da um passo, se for altura disso; entrega os premios que prometeu
 const fpCartas = async (st, L, agora) => { if (L.length) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: L.map((q, i) => ({ pa: q.p, x: q.x, c: 'fp' + agora + i, g: 1 })) }, true, agora) };
 // o estudio de voz do programa: todos ouvem, so fala quem esta no palco, quem lidera e a visita especial
@@ -449,7 +451,7 @@ export const FPV = { v: 0, c: '', f: new Set(), t: new Map() };
 const fpVoz = (D, agora, ban = []) => { const v = fpVivo(D || fp0(), agora) ? 1 : 0, c0 = [...FPV.f].join(); FPV.v = v; FPV.c = v && D?.au !== 0 && D?.rb?.c || ''; FPV.f = new Set(v ? [D?.rb?.c, D?.ld?.ok ? D.ld.id : '', D?.fg?.id, ...(D?.au === 0 ? Object.keys(D.sel) : [])].filter(i => i && !ban.includes(i)) : []); if ([...FPV.f].join() != c0) FPV.muda?.() };
 const fpVe = new Map(); // quem esta a ver o programa agora
 const fpPasso = async (st, ban, agora, fg) => { const D0 = await st.get('flay', LE); if (!fpVivo(D0 || fp0(), agora) || D0?.au === 0 || D0?.rb?.f == 9 || !fg && D0?.rb && agora - D0.rb.t < (FPV.ce?.pronto ? 4000 : 7000)) return; const A = await st.get('flapoio', LE), ap = {}; for (const k in A?.l || {}) ap[k] = Object.keys(A.l[k].v || {}).filter(i => !ban.includes(i)).length; let C = [];
-  await muda(st, 'flay', D => { C = []; fpVira(D, agora); if (!fpVivo(D, agora)) return false; const h = agora + 36e5, fim = Math.max(D.ab - agora || 0, new Date(h).getUTCDay() == 5 && new Date(h).getUTCHours() == 20 ? 36e5 - h % 36e5 : 0); let x = false; if (fg && !D.sel[fg.id] && D.fg?.id != fg.id) { D.fg = fg; x = true } return fpRobo(D, agora, { ban, ap, cartas: C, fimEm: fim, voz: FPV.t.get(D.rb?.c) || 0, ia: FPV.ce?.pronto ? 1 : 0, ouvindo: FPV.ce?.ouvindo ? 1 : 0 }) || x }, fp0); if (FPV.ce && (await st.get('flay', LE))?.rb?.pd) FPV.ce.vai(); fpVoz(await st.get('flay', LE), agora, ban); await fpCartas(st, C, agora) };
+  await muda(st, 'flay', D => { C = []; fpVira(D, agora); if (!fpVivo(D, agora)) return false; fpJa(D, agora); const h = agora + 36e5, fim = D.fm ? D.fm - agora : Math.max(D.ab - agora || 0, new Date(h).getUTCDay() == 5 && new Date(h).getUTCHours() == 20 ? 36e5 - h % 36e5 : 0); let x = false; if (fg && !D.sel[fg.id] && D.fg?.id != fg.id) { D.fg = fg; x = true } return fpRobo(D, agora, { ban, ap, cartas: C, fimEm: fim, voz: FPV.t.get(D.rb?.c) || 0, ia: FPV.ce?.pronto ? 1 : 0, ouvindo: FPV.ce?.ouvindo ? 1 : 0 }) || x }, fp0); if (FPV.ce && (await st.get('flay', LE))?.rb?.pd) FPV.ce.vai(); fpVoz(await st.get('flay', LE), agora, ban); await fpCartas(st, C, agora) };
 // quem joga mais: so o dono ve esta lista, para convidar quem vai liderar o programa
 const fpTop = async (st, ban, agora) => { const lim = dia(agora - 6 * DIA); return Object.entries((await st.get('horas', LE))?.l || {}).filter(([i, q]) => !ban.includes(i) && q.n && !PROIB.test(q.n) && !RESERV.test(q.n)).map(([i, q]) => ({ id: i, n: q.n, b: q.b, pp: q.pp, m: Object.entries(q.d).reduce((a, [k, v]) => k >= lim ? a + v : a, 0) })).filter(q => q.m >= 10).sort((x, y) => y.m - x.m).slice(0, 5) };
 // a banda apoia, reage e comenta quem se candidatou: um apoio e uma reacao por pessoa
@@ -483,8 +485,8 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
     if (a == 'escolhe') { const z = D.l[p]; if (!z || ban.includes(p)) return false; if (!D.sel[p]) { if (Object.keys(D.sel).length >= 12) { r = 'cheio'; return false } D.sel[p] = { n: z.n, b: z.b, pp: z.pp, h: z.h }; carta = '🎙️ Parabéns! Foi escolha do FLAY PodCast. Esteja no jogo na sexta-feira, às 20h, e conte a sua história a toda a banda. Pode ganhar até 100 milhões!' } r = 'ok'; return true }
     if (a == 'tira') { delete D.sel[p]; r = 'ok'; return true }
     if (a == 'premio') { const z = D.sel[p], ja = D.pr[p] || 0; if (!z || v < 1000) return false; if (ja + v > FPM) { r = 'max'; return false } D.pr[p] = ja + v; carta = 'PRD#' + JSON.stringify({ t: 'din', v }); diz = '🎙️ @' + z.n + ' ganhou ' + String(v).replace(/\B(?=(\d{3})+$)/g, '.') + ' Kz no FLAY PodCast!'; r = 'ok'; return true }
-    if (a == 'abre') { D.ab = agora + 36e5; D.fe = ''; delete D.rb; diz = '🎙️ O FLAY PodCast está no ar! Entrem no Menu e venham ver.'; r = 'ok'; return true }
-    if (a == 'fecha') { D.ab = 0; D.fe = fpT(agora).ed; r = 'ok'; return true }
+    if (a == 'abre') { D.ab = agora + 36e5; D.fe = ''; D.fm = 0; delete D.rb; diz = '🎙️ O FLAY PodCast está no ar! Entrem no Menu e venham ver.'; r = 'ok'; return true }
+    if (a == 'fecha') { if (vivo && !D.fm && D.au !== 0 && D.rb && D.rb.f < 8) { D.fm = agora + FPDESP; r = 'ok'; return true } D.ab = 0; D.fe = fpT(agora).ed; r = 'ok'; return true }
     return false;
   }, fp0);
   if (r == 'ok' && carta) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: [{ pa: p, x: carta, c: 'fp' + agora, g: 1 }] }, true, agora);
