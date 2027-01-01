@@ -1,0 +1,6 @@
+cd /tmp/blen
+(ffmpeg -v error -y -f concat -safe 0 -i l.txt -i cartas/a.png -i mistura.wav $(for k in 1 2 3 4 5 6; do echo -n "-i cartas/l$k.png "; done) -filter_complex "[1]format=rgba,loop=-1:1,fps=24,trim=0:3.6,fade=in:0:20:alpha=1,fade=out:58:20:alpha=1,setpts=PTS+.6/TB[a];[0][a]overlay=0:-370:eof_action=pass,vignette=PI/5.2,noise=c0s=5:c0f=t[b];$(python3 leg.py)[z];[z]fade=in:0:16,fade=out:st=28.2:d=1[v]" -map "[v]" -map 2:a -t 29.2 -r 24 -c:v libx264 -crf 19 -preset slow -maxrate 5000k -bufsize 9000k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart cem-trailer-leg.mp4)&
+ffmpeg -v error -y -f concat -safe 0 -i l.txt -i cartas/a.png -i mistura.wav  -filter_complex "[1]format=rgba,loop=-1:1,fps=24,trim=0:3.6,fade=in:0:20:alpha=1,fade=out:58:20:alpha=1,setpts=PTS+.6/TB[a];[0][a]overlay=0:-370:eof_action=pass,vignette=PI/5.2,noise=c0s=5:c0f=t[b];[b]fade=in:0:16,fade=out:st=28.2:d=1[v]" -map "[v]" -map 2:a -t 29.2 -r 24 -c:v libx264 -crf 23 -preset slow -maxrate 2200k -bufsize 4400k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart cem-trailer.mp4
+wait
+ffmpeg -v error -y -i cem-trailer.mp4 -an -vf "crop=iw*.86:ih,scale=640:312" -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart cem-trailer-p.mp4
+ffmpeg -v error -y -ss 9.4 -i cem-trailer.mp4 -frames:v 1 -c:v libwebp -quality 78 cem-trailer.webp; ls -la cem-trailer*
