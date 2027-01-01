@@ -6,7 +6,7 @@ const CC=['branco','preto','cinzento','vermelho','bordeaux','laranja','amarelo',
 const H=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;return(x^x>>>13)>>>0},ar=v=>{const k=10**Math.max(0,Math.floor(Math.log10(v))-2);return Math.max(500,Math.round(v/k)*k)},dia=()=>new Date(Date.now()+36e5).toISOString().slice(0,10),
 base=(z,f)=>z.p*(1+.06*Math.sin(H(z.ci+'c'+dia())%628/100))*f,promo=z=>!z.r&&H(z.q+dia())%100<3?.7+H(z.q+dia())%15/100:1,
 preco=z=>z.t=='prod'?ar(base(z,L.st.f[z.q]||1)*promo(z)):z.t=='vis'?(P().vg||[]).includes(z.v)?0:z.p:C.mkPr(z.t,z.q),revenda=z=>ar(Math.min(ar(base(z,L.st.f[z.q]||1))*.5,preco(z)*.6)),
-im=n=>BL+n+'.webp',sem=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+im=n=>BL+n+'.webp?2',sem=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const corI=c=>{const r=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),a=r(/^#[0-9a-f]{6}$/i.test(c)?c:'#aab4bb');let b=0,m=1e9;MKCO.forEach((k,i)=>{const q=r(k),d=q.reduce((s,v,j)=>s+(v-a[j])**2,0);if(d<m){m=d;b=i}});return b};
 // a fotografia de qualquer coisa que se compra ou vende
 L.foto=(t,q,c)=>{if(t=='prod')return N[q]?im(q):'';if(t=='car'||t=='lux'){const z=CARROS[q],k=t=='lux'?q=='imp'?'dash':'gt':z?.m=='moto'?'moto':z?.t||'car';return im('v-'+k+'-'+corI((c||z?.cor||LUXO[q]?.[2]||'').replace('m#','#')))}if(t=='casa')return im('k-'+q);if(t=='neg')return im('k-n'+q);if(t=='vis'){const k=(''+q)[0],i=+(''+q).slice(1),x=k=='o'||k=='j'?k+i:k=='h'&&i==6?'h60':k+i.toString(36)+(k=='c'?({1:'21',2:'b1',3:'a1',4:'42',5:'21',6:'52',7:'b2',9:'21',10:'41'}[i]||'21'):({b:'b',s:'2',h:'4'}[k]));return im('r-'+x+'-'+(C.muM(P().pers)?'m':'h'))}return''};

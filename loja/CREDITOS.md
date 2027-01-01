@@ -1,6 +1,6 @@
 # Loja da Banda: creditos das imagens
 
-Fotografias de produtos: Amazon Berkeley Objects (ABO), (c) Amazon.com, CC BY 4.0, https://amazon-berkeley-objects.s3.amazonaws.com/index.html . Imagens recortadas e reduzidas. Nomes, marcas e precos do jogo sao inventados.
+Fotografias de produtos: Amazon Berkeley Objects (ABO), (c) Amazon.com, CC BY 4.0, https://amazon-berkeley-objects.s3.amazonaws.com/index.html . Imagens recortadas, reduzidas e com marcas e textos das embalagens apagados. Nomes, marcas e precos do jogo sao inventados.
 
 Texturas dos materiais de construcao: ambientCG, CC0.
 
