@@ -18,6 +18,7 @@ def trabalha(m, fila, i):
         try:
             torch.manual_seed(t.get("semente", 1)); np.random.seed(t.get("semente", 1))
             kw = {"reference_wav_path": t["ref"]} if t.get("ref") else {}
+            if t.get("guia"): kw.update(prompt_wav_path=t["guia"], prompt_text=t["guia_texto"])   # continua uma toma boa da mesma voz: fica com o mesmo sotaque
             est = f"({t['estilo']})" if t.get("estilo") else ""
             w = m.generate(text=est + t["texto"], cfg_value=t.get("cfg", 2.0),
                            inference_timesteps=t.get("passos", 10), **kw)
