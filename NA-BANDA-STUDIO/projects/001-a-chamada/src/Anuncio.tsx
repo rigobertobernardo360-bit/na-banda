@@ -56,10 +56,10 @@ export const Anuncio:React.FC=()=>{const f=useCurrentFrame(),{durationInFrames:D
   <Em a={.1} b={a('a2').a}><Hora t="06:00"/></Em>
   <Em a={a('a3').a} b={a('a4').a}><Carimbo t="LEVADOS" y={380}/></Em>
   <Em a={a('a4').a} b={a('a5').a}><Carimbo t="LEVADA" y={400} r={7}/></Em>
-  <Em a={a('b2').a} b={a('b3').a}><Carteira de={0} para={40000} ini={18} dur={28} leg="No bolso"/></Em>
+  <Em a={a('b2').a} b={a('b3').a}><Carteira de={0} para={40000} ini={18} dur={28} leg="No bolso" y={1330}/></Em>
   <Em a={a('b3').a} b={a('b4').a}><Selo t="Táxi" v="+ 2.500 Kz"/></Em>
   <Em a={a('b4').a} b={a('b2b').a}><Selo t="Obra" v="+ 4.000 Kz"/></Em>
-  <Em a={a('b2b').a} b={a('b5').a}><Carteira de={46500} para={1250000} ini={2} dur={38} leg="Kwanza a kwanza"/></Em>
+  <Em a={a('b2b').a} b={a('b5').a}><Carteira de={46500} para={1250000} ini={2} dur={38} leg="Kwanza a kwanza" y={1330}/></Em>
   <Em a={a('cif1').a} b={a('contrato').a}><Nome/></Em>
   <Em a={pal('L09','assinou.')+.35} b={a('e1').a}><Carimbo t="ASSINADO" y={360} r={-7}/></Em>
   <Em a={a('e1').a} b={a('e2').a}><Dia n={1}/></Em><Em a={a('e2').a} b={a('e3').a}><Dia n={2}/></Em><Em a={a('e3').a} b={a('e4').a}><Dia n={3}/></Em>
