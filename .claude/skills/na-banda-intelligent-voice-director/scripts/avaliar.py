@@ -9,11 +9,21 @@ from faster_whisper import WhisperModel
 from comum import *
 from sotaque import nota as sotaque
 
-NUM = {"1": "um", "2": "dois", "3": "três", "4": "quatro", "5": "cinco", "6": "seis", "9": "nove", "11": "onze", "20": "vinte", "24": "vinte e quatro", "33": "trinta e três", "100": "cem", "200": "duzentos", "500": "quinhentos", "600": "seiscentos"}
+_U = "zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezasseis dezassete dezoito dezanove".split()
+_D = "- - vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".split()
+_C = "- cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
+def extenso(n):
+    if n < 20: return _U[n]
+    if n < 100: return _D[n // 10] + (" e " + _U[n % 10] if n % 10 else "")
+    if n == 100: return "cem"
+    if n < 1000: return _C[n // 100] + (" e " + extenso(n % 100) if n % 100 else "")
+    if n < 10000: return ("" if n < 2000 else _U[n // 1000] + " ") + "mil" + (" e " + extenso(n % 1000) if n % 1000 else "")
+    return str(n)
 def limpa(t):
     t = re.sub(r"(\d+)\s*[h:]\s*(\d+)", r"\1 e \2", t)
-    t = re.sub(r"\d+", lambda m: NUM.get(m[0], m[0]), t.lower())
+    t = re.sub(r"\d+", lambda m: extenso(int(m[0])), t.lower())
     t = unicodedata.normalize("NFD", t); t = "".join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r"entas\b", "entos", t); t = re.sub(r"\bduas\b", "dois", t); t = re.sub(r"\buma\b", "um", t); t = re.sub(r"quan[sz]as", "kwanzas", t)
     return re.sub(r"[^a-z0-9]+", "", t)
 
 def mede(W, p, txt):
