@@ -357,21 +357,30 @@ async function devolve(st, id, b, chefe, E, LV, agora) {
   if (v) await muda(st, 'ricos', D => D.l[a] ? delete D.l[a] : false, () => ({ l: {} })); return v;
 }
 // ======== MERCADO: os jogadores vendem uns aos outros casas, carros, negocio e roupa. Quem vende recebe; quem compra leva. Cada venda so acontece uma vez
-const MKT = { casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, hab: /^(ouro|ent|per|bol|iman|moed|imu|pulo|voar|lobo|falcao|tigre)$/, aco: /^[1-8]-(5|10|20)$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
+const MKT = { casa: /^[a-z0-9]{2,8}$/, car: /^[a-z]{2,6}$/, lux: /^[a-z0-9]{2,8}$/, neg: /^[1-9]$/, hab: /^(ouro|ent|per|bol|iman|moed|imu|pulo|voar|lobo|falcao|tigre)$/, vis: /^[cbshoj]\d{1,2}$/, aco: /^[1-8]-(5|10|20)$/, roupa: /^(#[0-9a-f]{6})?,(#[0-9a-f]{6})?$/ }, MKD = 21 * DIA, mk0 = () => ({ q: 0, l: {} });
 const mkLimpa = (D, agora) => { for (const i in D.l) { const z = D.l[i]; if (z.vd ? agora - z.vd.t > 90 * DIA : agora - z.d > MKD) delete D.l[i]; else if (z.rs && agora - z.rs.t > DIA) { z.of = z.of.filter(o => o.id != z.rs.id); z.rs = 0 } } };
 // o que mudou para esta pessoa: serve de aviso
 const mkSinal = (D, id) => { let s = ''; for (const i in D?.l || {}) { const z = D.l[i]; if (z.vd) { if (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s) s += 'v' + i } else if (z.de == id) s += z.of.filter(o => !o.st).map(o => 'o' + i + o.id.slice(0, 4) + o.v).join('') + (z.cm?.some(c => c.id != id) ? 'c' + z.cm.findLast(c => c.id != id).t : ''); else { const o = z.of.find(o => o.id == id); if (o?.st) s += 'r' + i + o.st + (o.cv || ''); if (z.cm?.some(c => c.id == id)) { const c = z.cm.findLast(c => c.id == z.de); if (c) s += 'c' + c.t } } } return s ? sha(s).slice(0, 8) : '' };
 const mkVer = (D, id, ban, agora, qi) => ({
   l: Object.entries(D.l).filter(([, z]) => !z.vd && !ban.includes(z.de) && agora - z.d < MKD).sort((x, y) => y[1].d - x[1].d).slice(0, 300).map(([i, z]) => { const o = z.of.find(o => o.id == id); return { i, de: z.de, n: z.n, b: z.b, pp: z.pp, t: z.t, q: z.q, c: z.c, v: z.v, h: agora - z.d, no: z.of.filter(o => o.st != 2).length, ...(z.cm?.length ? { nc: z.cm.length } : {}), ...(z.cm?.length && (z.de == id || i == qi || z.cm.some(c => c.id == id)) ? { cm: z.cm.filter(c => !ban.includes(c.id)) } : {}), ...(z.rs ? { rs: z.rs.id == id ? 1 : 2, rv: z.rs.id == id || z.de == id ? z.rs.v : 0 } : {}), ...(o ? { mo: { v: o.v, st: o.st, cv: o.cv || 0 } } : {}), ...(z.de == id ? { eu: 1, of: z.of.map(o => ({ id: o.id, n: o.n, pp: o.pp, v: o.v, st: o.st, cv: o.cv || 0 })) } : {}) } }),
   e: Object.entries(D.l).filter(([, z]) => z.vd && (z.vd.id == id && !z.vd.a || z.de == id && !z.vd.s)).map(([i, z]) => ({ i, k: z.vd.id == id ? 'c' : 'v', t: z.t, q: z.q, c: z.c, v: z.vd.v, n: z.vd.id == id ? z.n : z.vd.n })) });
+// os bens que moram noutros livros (predios, stand, casas noturnas, craques): os meus e os que estao a venda
+async function mkOut(st, id, ban, agora) {
+  const [O, S, N, C] = [await st.get('obras', LE), await st.get('stand', LE), await st.get('noite', LE), await st.get('clubes', LE)], L = [], ve = (d, v) => d == id || v > 0 && d && !ban.includes(d);
+  for (const i in O?.o || {}) { const o = O.o[i], v = o.pn ? 0 : o.pv || 0; if (ve(o.dn, v)) L.push({ x: 'ob', i, s: o.t, n: o.n, d: o.d, pp: o.pp, de: o.dn, v, val: obV(o, agora), f: o.f, ...(o.pn ? { pn: 1 } : {}) }) }
+  if (S?.dn && ve(S.dn, S.pv) && (S.dn == id || agora - S.v <= SDS)) L.push({ x: 'sd', i: 'sd', s: '', n: S.n || 'Stand de ' + S.d, d: S.d, pp: S.pp, de: S.dn, v: S.pv || 0, val: SDV });
+  for (const i in N?.c || {}) { const c = N.c[i]; if (ve(c.dn, c.pv || 0)) L.push({ x: 'no', i, s: c.v, n: c.n, d: c.d, pp: c.pp, de: c.dn, v: c.pv || 0, val: 0 }) }
+  if (C?.p) for (const k in C.p) { const z = C.p[k]; if (z?.o == id) L.push({ x: 'cr', i: k, s: FCP[k][2], n: FCP[k][0], de: id, v: 0, val: Math.round(Math.min(z.v, fcV(FCP[k][3]) * 1.3)) }) }
+  return L.sort((a, b) => (b.de == id) - (a.de == id) || b.v - a.v).slice(0, 120).map(({ de, ...z }) => de == id ? { ...z, eu: 1 } : { ...z, de });
+}
 async function merc(st, id, m, eu, ban, agora) {
   const a = String(m?.a || ''), i = txt(m?.i, 10), v = num(m?.v, 0, 1e10), nome = !eu?.n || PROIB.test(eu.n) || RESERV.test(eu.n) ? 'Jogador' : eu.n, b = BAIRROS.includes(eu?.b) ? eu.b : '', pp = /^[a-z]{1,3}\d?$/.test(eu?.pp) ? eu.pp : 'eu';
   let r = 'nao', av = '';
   if (a == 'lista') r = 'ok'; else await muda(st, 'merc', D => {
     r = 'nao'; av = ''; mkLimpa(D, agora);
     if (a == 'por') {
-      const t = txt(m.t, 5), q = String(m.q ?? '').slice(0, 20); if (!MKT[t]?.test(q) || v < 1000) return false; const M = Object.values(D.l).filter(z => z.de == id && !z.vd), j = Object.keys(D.l).find(k => D.l[k].de == id && !D.l[k].vd && D.l[k].t == t && D.l[k].q == q);
-      if (j) { r = 'ja'; return false } if (M.length >= 12 || Object.keys(D.l).length >= 1500) { r = 'cheio'; return false }
+      const t = txt(m.t, 5), q = String(m.q ?? '').slice(0, 20); if (!MKT[t]?.test(q) || v < 1000) return false; const M = Object.values(D.l).filter(z => z.de == id && !z.vd), J = M.filter(z => z.t == t && z.q == q).length, j = J >= (t == 'car' ? num(m.x, 1, 8) : 1); // carros iguais: um anuncio por carro
+      if (j) { r = 'ja'; return false } if (M.length >= 60 || Object.keys(D.l).length >= 1500) { r = 'cheio'; return false }
       D.q++; D.l['k' + D.q.toString(36)] = { de: id, n: nome, b, pp, t, q, c: /^m?#[0-9a-f]{6}$/i.test(m.c) ? m.c : '', v, d: agora, of: [], rs: 0 }; r = 'ok'; if (!M.some(z => agora - z.d < 6e5)) av = 'por'; return true;
     }
     const z = Object.hasOwn(D.l, i) ? D.l[i] : null; if (!z) { r = 'foi'; return false }
@@ -395,7 +404,7 @@ async function merc(st, id, m, eu, ban, agora) {
     return false;
   }, mk0);
   const D = await st.get('merc', LE) || mk0();
-  return { id, r, ...mkVer(D, id, ban, agora, i), sn: mkSinal(D, id) };
+  return { id, r, ...mkVer(D, id, ban, agora, i), sn: mkSinal(D, id), xt: await mkOut(st, id, ban, agora) };
 }
 // FLAY PODCAST: sextas as 20h (hora de Luanda). As pessoas inscrevem-se, o dono escolhe quem vai e da os premios (ate 100 milhoes a cada um)
 const FPM = 1e8, fp0 = () => ({ ed: '', l: {}, sel: {}, vt: {}, pr: {}, m: [], ab: 0, fe: '', ld: null });
