@@ -187,6 +187,28 @@
    ]
   },
   {
+   "id": "fsd4840b0",
+   "quem": "simao",
+   "texto": "Furto. Cem kwanzas. Gasto mais do que isso em tinta.",
+   "intencao": "tired, dry humour",
+   "emocao": "tired, dry humour",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Furto. Cem kwanzas.",
+     "como": "tired, dry humour, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Gasto mais do que isso em tinta.",
+     "como": "tired, dry humour, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
    "id": "fz1fc5c1c",
    "quem": "zinha",
    "texto": "Senhor Abílio, porque é que rouba sempre a mesma coisa?",
@@ -304,6 +326,23 @@
    ]
   },
   {
+   "id": "fs05d4ea8",
+   "quem": "simao",
+   "texto": "Assine aqui. Cópia para o senhor, cópia para mim, cópia para Luanda.",
+   "intencao": "reciting, bored",
+   "emocao": "reciting, bored",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Assine aqui. Cópia para o senhor, cópia para mim, cópia para Luanda.",
+     "como": "reciting, bored, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
    "id": "fk2ed6554",
    "quem": "kalungaA",
    "texto": "Ele lê a queixa como quem lê uma carta. Com o dedo. Palavra por palavra.",
@@ -338,6 +377,28 @@
     {
      "t": "Falta o \"da\". Beco DA Mulemba, casa doze.",
      "como": "firm, courteous, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fs4ffff1d",
+   "quem": "simao",
+   "texto": "Um ladrão que me corrige a gramática. Já vi tudo.",
+   "intencao": "exasperated, almost laughing",
+   "emocao": "exasperated, almost laughing",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Um ladrão que me corrige a gramática.",
+     "como": "exasperated, almost laughing, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Já vi tudo.",
+     "como": "exasperated, almost laughing, native Brazilian Portuguese pronunciation, never Spanish",
      "pausa": 430
     }
    ]
@@ -794,6 +855,23 @@
    ]
   },
   {
+   "id": "fn0556ece",
+   "quem": "kalungaA",
+   "texto": "Você repara nas mãos dele: um calo no indicador e tinta azul na unha. Não são mãos de ladrão. São mãos de quem desenhou a vida inteira.",
+   "intencao": "quiet, observant, a little sad",
+   "emocao": "quiet, observant, a little sad",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Você repara nas mãos dele: um calo no indicador e tinta azul na unha. Não são mãos de ladrão. São mãos de quem desenhou a vida inteira.",
+     "como": "quiet, observant, a little sad, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
    "id": "fa0bc3a88",
    "quem": "abilio",
    "texto": "A si eu digo, porque ouve. Eu já tive secretária, carro e carimbo. Foi o carimbo que me estragou a vida.",
@@ -811,6 +889,23 @@
     {
      "t": "Foi o carimbo que me estragou a vida.",
      "como": "confiding, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fn454de75",
+   "quem": "kalungaA",
+   "texto": "Na cópia da queixa há um número que ninguém lê: \"Acto do Estado n.º 364, neste lugar\". Você lê duas vezes. Alguém anda a contar.",
+   "intencao": "confiding, intrigued ;; suspenseful",
+   "emocao": "confiding, intrigued ;; suspenseful",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Na cópia da queixa há um número que ninguém lê: \"Acto do Estado n.º 364, neste lugar\". Você lê duas vezes. Alguém anda a contar.",
+     "como": "confiding, intrigued, native Brazilian Portuguese pronunciation, never Spanish",
      "pausa": 430
     }
    ]
@@ -982,6 +1077,23 @@
     {
      "t": "E amanhã, às sete e dez, fique a dormir.",
      "como": "offering, smooth, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fn509612c",
+   "quem": "kalungaA",
+   "texto": "O dinheiro já está no seu bolso. Mas foi bater à porta dele na mesma. Nem você sabe porquê.",
+   "intencao": "quiet, guilty, heavy",
+   "emocao": "quiet, guilty, heavy",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O dinheiro já está no seu bolso. Mas foi bater à porta dele na mesma. Nem você sabe porquê.",
+     "como": "quiet, guilty, heavy, native Brazilian Portuguese pronunciation, never Spanish",
      "pausa": 430
     }
    ]
@@ -1475,6 +1587,45 @@
    ]
   },
   {
+   "id": "fne24ae03",
+   "quem": "kalungaA",
+   "texto": "O homem da porta agarra-lhe o braço. São sete e dez. Acabou.",
+   "intencao": "sharp, tense, defeated",
+   "emocao": "sharp, tense, defeated",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O homem da porta agarra-lhe o braço. São sete e dez. Acabou.",
+     "como": "sharp, tense, defeated, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fj60a0dc6",
+   "quem": "jojo",
+   "texto": "Bom dia, família! Não liguem, é só um assalto.",
+   "intencao": "cheerful, caught in the act",
+   "emocao": "cheerful, caught in the act",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Bom dia, família!",
+     "como": "cheerful, caught in the act, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Não liguem, é só um assalto.",
+     "como": "cheerful, caught in the act, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
    "id": "ftbf26bc9",
    "quem": "teresa",
    "texto": "Sargento, fui assaltada. Às sete e dez. Beco da Mulemba, casa doze. Com o \"da\".",
@@ -1558,6 +1709,84 @@
    ]
   },
   {
+   "id": "fs5fe96f3",
+   "quem": "simao",
+   "texto": "Escrevi esta morada trezentas e sessenta e quatro vezes. O doutor acha que eu não sei ler?",
+   "intencao": "very quiet, no joke left in him",
+   "emocao": "very quiet, no joke left in him",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Escrevi esta morada trezentas e sessenta e quatro vezes.",
+     "como": "very quiet, no joke left in him, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "O doutor acha que eu não sei ler?",
+     "como": "very quiet, no joke left in him, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fs6abd26f",
+   "quem": "simao",
+   "texto": "Tenho. É cem kwanzas. E já me pagaram.",
+   "intencao": "insulted, then tired",
+   "emocao": "insulted, then tired",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Tenho. É cem kwanzas.",
+     "como": "insulted, then tired, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E já me pagaram.",
+     "como": "insulted, then tired, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fs173e608",
+   "quem": "simao",
+   "texto": "Baixe lá as mãos. Ladrão desta rua nunca fugiu.",
+   "intencao": "half a smile",
+   "emocao": "half a smile",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Baixe lá as mãos. Ladrão desta rua nunca fugiu.",
+     "como": "half a smile, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fse3f3f37",
+   "quem": "simao",
+   "texto": "Beco. Da. Mulemba. Casa doze.",
+   "intencao": "reading, clear and steady",
+   "emocao": "reading, clear and steady",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Beco. Da. Mulemba. Casa doze.",
+     "como": "reading, clear and steady, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
    "id": "fv4161812",
    "quem": "norberto",
    "texto": "Foi combinado! Um roubo combinado não é roubo. Esse papel não vale nada!",
@@ -1592,6 +1821,23 @@
    ]
   },
   {
+   "id": "fh6985cdea",
+   "quem": "guarda",
+   "texto": "E eu! Casa nove!",
+   "intencao": "proud, loud",
+   "emocao": "proud, loud",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E eu! Casa nove!",
+     "como": "proud, loud, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
    "id": "fm4a767669",
    "quem": "vizinha",
    "texto": "Casa quinze. Roubei e volto a roubar.",
@@ -1604,6 +1850,28 @@
     {
      "t": "Casa quinze. Roubei e volto a roubar.",
      "como": "defiant, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fjb5d6272",
+   "quem": "jojo",
+   "texto": "Eu roubei duzentos. Mas posso devolver cem.",
+   "intencao": "confessing with a grin",
+   "emocao": "confessing with a grin",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Eu roubei duzentos.",
+     "como": "confessing with a grin, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Mas posso devolver cem.",
+     "como": "confessing with a grin, native Brazilian Portuguese pronunciation, never Spanish",
      "pausa": 430
     }
    ]
@@ -1699,6 +1967,28 @@
     {
      "t": "Falta o \"da\".",
      "como": "voice trembling, trying to be stern, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fs85b14dd",
+   "quem": "simao",
+   "texto": "Dê cá isso, homem. Dê cá isso.",
+   "intencao": "crying, pretending not to",
+   "emocao": "crying, pretending not to",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Dê cá isso, homem.",
+     "como": "crying, pretending not to, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Dê cá isso.",
+     "como": "crying, pretending not to, native Brazilian Portuguese pronunciation, never Spanish",
      "pausa": 430
     }
    ]
@@ -1870,6 +2160,40 @@
    ]
   },
   {
+   "id": "fnf08354e",
+   "quem": "kalungaA",
+   "texto": "A queixa valia. Mas faltava o mapa, a única prova de quem apagou a rua. E o mapa estava onde você o vendeu: com o Dr. Norberto.",
+   "intencao": "solemn, regretful ;; bitter, slow",
+   "emocao": "solemn, regretful ;; bitter, slow",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A queixa valia. Mas faltava o mapa, a única prova de quem apagou a rua. E o mapa estava onde você o vendeu: com o Dr. Norberto.",
+     "como": "solemn, regretful, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fn7c2e0a3",
+   "quem": "kalungaA",
+   "texto": "Levaram seis meses a discutir. As máquinas levaram uma manhã.",
+   "intencao": "bitter, slow, empty",
+   "emocao": "bitter, slow, empty",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Levaram seis meses a discutir. As máquinas levaram uma manhã.",
+     "como": "bitter, slow, empty, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
    "id": "fk3f0e5f3",
    "quem": "kalungaA",
    "texto": "Todos os dias, às sete e dez, vem aqui um homem. Não rouba nada. Já não há a quem.",
@@ -1887,6 +2211,23 @@
     {
      "t": "Já não há a quem.",
      "como": "broken, almost no voice, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fn8e72aec",
+   "quem": "kalungaA",
+   "texto": "No seu bolso há cinco milhões e uma nota de cem. Você já tentou gastar as duas coisas. Só uma não consegue.",
+   "intencao": "haunted, slow, remorseful",
+   "emocao": "haunted, slow, remorseful",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "No seu bolso há cinco milhões e uma nota de cem. Você já tentou gastar as duas coisas. Só uma não consegue.",
+     "como": "haunted, slow, remorseful, native Brazilian Portuguese pronunciation, never Spanish",
      "pausa": 430
     }
    ]

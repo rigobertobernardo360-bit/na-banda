@@ -1,0 +1,195 @@
+{
+ "cena": "21-cine",
+ "contexto": "Kalunga no palco do Cine Banda, antes e depois do filme",
+ "arco": [],
+ "falas": [
+  {
+   "id": "ck766ad38",
+   "quem": "kalungaA",
+   "texto": "Boa noite, banda.",
+   "intencao": "warm, low, welcoming, a grandfather greeting a full room, unhurried",
+   "emocao": "warm, low, welcoming, a grandfather greeting a full room, unhurried",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Boa noite, banda.",
+     "como": "warm, low, welcoming, a grandfather greeting a full room, unhurried, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "cke8cb66b",
+   "quem": "kalungaA",
+   "texto": "Eu sou o Kota Kalunga. E já vi muita sala cheia ficar em silêncio de repente.",
+   "intencao": "calm, dignified, quiet pride ;; hushed, mysterious, slowing down at the end",
+   "emocao": "calm, dignified, quiet pride ;; hushed, mysterious, slowing down at the end",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Eu sou o Kota Kalunga.",
+     "como": "calm, dignified, quiet pride, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    },
+    {
+     "t": "E já vi muita sala cheia ficar em silêncio de repente.",
+     "como": "hushed, mysterious, slowing down at the end, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "ck7140857",
+   "quem": "kalungaA",
+   "texto": "Olhe para quem está sentado ao seu lado. Acha mesmo que conhece essa pessoa?",
+   "intencao": "inviting, gentle ;; low, intriguing, almost a whisper, a knowing smile",
+   "emocao": "inviting, gentle ;; low, intriguing, almost a whisper, a knowing smile",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Olhe para quem está sentado ao seu lado.",
+     "como": "inviting, gentle, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    },
+    {
+     "t": "Acha mesmo que conhece essa pessoa?",
+     "como": "low, intriguing, almost a whisper, a knowing smile, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "ck93d8db6",
+   "quem": "kalungaA",
+   "texto": "Nesta cidade, há uma nota de cem kwanzas que já passou por muitas mãos. E só duas pessoas sabem o que está escrito nela.",
+   "intencao": "storytelling, slow, mysterious ;; very low, suspenseful, weighing each word",
+   "emocao": "storytelling, slow, mysterious ;; very low, suspenseful, weighing each word",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Nesta cidade, há uma nota de cem kwanzas que já passou por muitas mãos.",
+     "como": "storytelling, slow, mysterious, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    },
+    {
+     "t": "E só duas pessoas sabem o que está escrito nela.",
+     "como": "very low, suspenseful, weighing each word, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "ck2d638b0",
+   "quem": "kalungaA",
+   "texto": "Um homem rouba. Uma mulher deixa. E eu passei um ano inteiro sentado a uma mesa, a ver tudo, sem dizer uma palavra.",
+   "intencao": "flat, grave, short ;; tender, surprised ;; confessing, heavy, emotional, voice almost breaking",
+   "emocao": "flat, grave, short ;; tender, surprised ;; confessing, heavy, emotional, voice almost breaking",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Um homem rouba.",
+     "como": "flat, grave, short, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    },
+    {
+     "t": "Uma mulher deixa.",
+     "como": "tender, surprised, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    },
+    {
+     "t": "E eu passei um ano inteiro sentado a uma mesa, a ver tudo, sem dizer uma palavra.",
+     "como": "confessing, heavy, emotional, voice almost breaking, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "ckc62aa48",
+   "quem": "kalungaA",
+   "texto": "Hoje vou dizer.",
+   "intencao": "firm, intimate, final, after a long silence",
+   "emocao": "firm, intimate, final, after a long silence",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Hoje vou dizer.",
+     "como": "firm, intimate, final, after a long silence, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "ck3074fc4",
+   "quem": "kalungaA",
+   "texto": "Se no fim sentir um aperto no peito, não tenha vergonha. Foi assim que eu fiquei.",
+   "intencao": "fatherly, compassionate ;; soft, moved, honest",
+   "emocao": "fatherly, compassionate ;; soft, moved, honest",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Se no fim sentir um aperto no peito, não tenha vergonha.",
+     "como": "fatherly, compassionate, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    },
+    {
+     "t": "Foi assim que eu fiquei.",
+     "como": "soft, moved, honest, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "ckd9b774e",
+   "quem": "kalungaA",
+   "texto": "Apaguem as luzes.",
+   "intencao": "quiet command, deep, suspenseful",
+   "emocao": "quiet command, deep, suspenseful",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Apaguem as luzes.",
+     "como": "quiet command, deep, suspenseful, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  },
+  {
+   "id": "ck9e509b4",
+   "quem": "kalungaA",
+   "texto": "E agora já sabe. Da próxima vez que tiver uma nota de cem na mão, olhe bem para ela. Pode ser que alguém esteja à espera.",
+   "intencao": "soft, moved, slow ;; warm, wistful, letting the last words hang in the air",
+   "emocao": "soft, moved, slow ;; warm, wistful, letting the last words hang in the air",
+   "suspense": 4,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E agora já sabe.",
+     "como": "soft, moved, slow, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    },
+    {
+     "t": "Da próxima vez que tiver uma nota de cem na mão, olhe bem para ela. Pode ser que alguém esteja à espera.",
+     "como": "warm, wistful, letting the last words hang in the air, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 650
+    }
+   ]
+  }
+ ]
+}
