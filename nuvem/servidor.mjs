@@ -941,26 +941,26 @@ class Voz {
 const AXT = { jpg: 'image/jpeg', pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt: 'text/plain', csv: 'text/csv', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', mp4: 'video/mp4', webm: 'video/webm', '3gp': 'video/3gpp', voz: 'audio/webm' };
 // Fotos de perfil: uma por jogador, pequena (ate 60 KB), guardada uma so vez. pfi:<id> = { a: codigo, t: envios }; pfd:<codigo> = imagem. Aparece logo; o dono ve todas e apaga a que quiser.
 const PFT = /^[0-9a-f]{20}$/, PFI = /^[0-9a-f]{12}$/;
-const pfTira = async (S, id) => { const z = await S.get('pfi:' + id); if (!z) return; await S.delete([z.a, z.p].filter(Boolean).map(k => 'pfd:' + k)); await S.put('pfi:' + id, { t: z.t }) };
+const pfTira = async (S, id) => { const z = await S.get('pfi:' + id); if (!z) return; await S.delete([z.a, z.p, z.r].filter(Boolean).map(k => 'pfd:' + k)); await S.put('pfi:' + id, { t: z.t }) };
 async function perfilF(c, d, id, chefe, L, E, S, agora) {
   const a = c.pf, Q = await S.get('pfq'); // as que ainda esperavam aprovacao aparecem ja
   if (Q) { for (const w of Q) { const z = await S.get('pfi:' + w.id); if (z?.p) { const fora = z.a; z.a = z.p; delete z.p; await S.put('pfi:' + w.id, z); if (fora) await S.delete('pfd:' + fora) } } await S.delete('pfq') }
   if (a == 'ver') { // quem esta no ecra de quem pergunta, tudo num so pedido
-    const ids = [...new Set((Array.isArray(c.l) ? c.l : []).filter(q => typeof q == 'string' && PFI.test(q)))].slice(0, 64), R = ids.length ? await S.get(ids.map(q => 'pfi:' + q)) : new Map(), l = {};
-    for (const q of ids) { const z = R.get('pfi:' + q); l[q] = z?.a && !E.ban?.includes(q) ? z.a : 0 }
+    const ids = [...new Set((Array.isArray(c.l) ? c.l : []).filter(q => typeof q == 'string' && PFI.test(q)))].slice(0, 64), R = ids.length ? await S.get(ids.map(q => 'pfi:' + q)) : new Map(), l = {}, r = {}; // r: a segunda foto, a cara do boneco. So conta com as duas
+    for (const q of ids) { const z = R.get('pfi:' + q); l[q] = z?.a && !E.ban?.includes(q) ? z.a : 0; if (l[q] && z.r) r[q] = z.r }
     const eu = await S.get('pfi:' + id);
-    return resp({ l, eu: { a: eu?.a || 0 } });
+    return resp({ l, r, eu: { a: eu?.a || 0 } });
   }
   if (a == 'lista') { // so o dono: todas as fotos, as mais novas primeiro
-    if (!chefe) return resp({ erro: 'fora' }, 403); const f = [...await S.list({ prefix: 'pfi:' })].filter(([, z]) => z.a).map(([k, z]) => ({ id: k.slice(4), t: z.a, n: L[k.slice(4)]?.n || 'Jogador', d: z.t?.at(-1) || 0 })).sort((x, y) => y.d - x.d);
+    if (!chefe) return resp({ erro: 'fora' }, 403); const f = [...await S.list({ prefix: 'pfi:' })].filter(([, z]) => z.a).map(([k, z]) => ({ id: k.slice(4), t: z.a, r: z.r, n: L[k.slice(4)]?.n || 'Jogador', d: z.t?.at(-1) || 0 })).sort((x, y) => y.d - x.d);
     return resp({ f: f.slice(0, 300), n: f.length });
   }
-  if (a == 'tira') { const q = chefe && PFI.test(c.id) ? c.id : id; await pfTira(S, q); return resp({ ok: 1 }) }
+  if (a == 'tira') { if (c.r) { const z = await S.get('pfi:' + id); if (z?.r) { const f = z.r; delete z.r; await S.put('pfi:' + id, z); await S.delete('pfd:' + f) } return resp({ ok: 1 }) } const q = chefe && PFI.test(c.id) ? c.id : id; await pfTira(S, q); return resp({ ok: 1 }) }
   if (a != 'envia') return resp({ erro: 'mal' }, 400);
   if (d.length < 200 || d.length > 6e4) return resp({ erro: 'grande' }, 413); if (!(d[0] == 255 && d[1] == 216 && d[2] == 255)) return resp({ erro: 'tipo' }, 400);
-  const z = await S.get('pfi:' + id) || {}, ts = (z.t || []).filter(q => agora - q < 864e5); if (!chefe && ts.length >= 5) return resp({ erro: 'muitos' }, 429);
-  const k = [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join(''), fora = z.a;
-  await S.put({ ['pfd:' + k]: d, ['pfi:' + id]: { a: k, t: [...ts, agora] } }); if (fora) await S.delete('pfd:' + fora);
+  const z = await S.get('pfi:' + id) || {}, ts = (z.t || []).filter(q => agora - q < 864e5); if (c.r && !z.a) return resp({ erro: 'perfil' }, 400); if (!chefe && ts.length >= 8) return resp({ erro: 'muitos' }, 429);
+  const k = [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join(''), fora = c.r ? z.r : z.a;
+  await S.put({ ['pfd:' + k]: d, ['pfi:' + id]: { a: c.r ? z.a : k, ...(c.r ? { r: k } : z.r ? { r: z.r } : {}), t: [...ts, agora] } }); if (fora) await S.delete('pfd:' + fora);
   return resp({ t: k, ap: 1 });
 }
 async function anexo(o, buf) {
