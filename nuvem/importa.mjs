@@ -2,6 +2,7 @@
 // Tudo o que e sorte decide-se aqui, e o telemovel so sabe o resultado depois de acontecer.
 import { PR, RA } from './precos.mjs';
 import { ljF, ljTem } from './loja.mjs';
+import { emxCabe, emxMete, emxCarga } from './empresa.mjs';
 const LE = { type: 'json', consistency: 'strong' }, M = 6e4, HR = 36e5, i0 = () => ({ o: {}, a: [], op: [], h: [], n: 0 }), s0 = () => ({ c: {} });
 // pais: [categorias (com quanto se paga la, face ao preco de ca), minutos de barco, minutos de aviao]
 export const IPA = { ae: [{ 6: 0.325, 7: 0.406, 0: 0.426 }, 46, 11], cn: [{ 0: 0.386, 5: 0.433, 2: 0.405, 1: 0.383 }, 62, 15], us: [{ 0: 0.414, 1: 0.391, 4: 0.452 }, 54, 13], br: [{ 4: 0.421, 1: 0.387, 7: 0.406 }, 36, 9], pt: [{ 4: 0.439, 5: 0.446, 1: 0.399, 2: 0.435 }, 34, 9], fr: [{ 7: 0.39, 6: 0.342, 1: 0.403 }, 40, 10], de: [{ 5: 0.433, 3: 0.378, 2: 0.422 }, 44, 11], jp: [{ 0: 0.398, 3: 0.366 }, 66, 15], kr: [{ 0: 0.394, 7: 0.394 }, 64, 15], za: [{ 4: 0.43, 3: 0.381, 6: 0.335 }, 26, 7], tr: [{ 1: 0.376, 2: 0.409, 5: 0.442 }, 42, 10], ca: [{ 5: 0.437, 2: 0.426, 4: 0.443 }, 52, 12] };
@@ -44,9 +45,9 @@ export async function imxSinal(st, id, agora) { const D = await st.get('imx:' + 
 const sat = (S, c, agora) => { const z = S?.c?.[c]; return z ? z[0] * 2 ** ((z[1] - agora) / (12 * HR)) : 0 };
 export async function importa(muda, st, id, m, agora) {
   const a = String(m?.a || ''), o = /^[a-z0-9]{6,14}$/.test(m?.o) ? m.o : '', v = Math.max(0, +m?.v || 0), i = String(m?.i || ''); let r = 'nao', x = 0, d = null, ms = null;
-  const [S, L] = [await st.get('imsat', LE) || s0(), await st.get('loja', LE)];
+  const [S, L] = [await st.get('imsat', LE) || s0(), await st.get('loja', LE)], EX = a == 'emp' ? await st.get('empx:' + id, LE) : null; let ch = 0;
   const R1 = await muda(st, 'imx:' + id, D => {
-    r = 'nao'; x = 0; d = null; ms = null; const mu = vira(D, agora); if (a == 'ver') { r = 'ok'; return mu } if (!o) return mu;
+    r = 'nao'; x = 0; d = null; ms = null; ch = 0; const mu = vira(D, agora); if (a == 'ver') { r = 'ok'; return mu } if (!o) return mu;
     const ja = D.op.find(z => z[0] == o); if (ja) { r = 'ok'; x = ja[1]; d = ja[2] || null; return mu }
     const z = Object.hasOwn(D.o, i) ? D.o[i] : null, paga = c => { if (c > v) { r = 'falta'; d = { c }; return false } return true }, fecha = () => { r = 'ok'; D.op = [...D.op, [o, x, d]].slice(-40); return true };
     if (a == 'pede') {
@@ -65,11 +66,14 @@ export async function importa(muda, st, id, m, agora) {
     if (a == 'alf' && z?.st == 'alf') { if (z.ct > agora) { r = 'espera'; return mu }
       if (m.e == 1 && z.ch) { r = 'foi'; return mu } if (D.a.length >= 40) { r = 'arm'; return mu }
       if (m.e == 1) { z.ch = Math.random() < .5 ? 1 : 2; z.im = rd(z.im * (z.ch == 1 ? .6 : 1.2)); z.ct = agora + 5 * M; d = { ch: z.ch, im: z.im }; return fecha() }
-      const c = z.im + (z.dv || 0) - (z.cr || 0); if (c > 0 && !paga(c)) return mu; const n = Math.floor(z.n * (1 - z.pf)); z.st = n ? 'ok' : 'per'; z.tf = agora; x = -c; if (n) D.a.push({ i, q: z.q, n, n0: n, c: Math.max(0, Math.round((z.ga + c) / n)), pa: z.pa, t: agora, me: z.me, g: z.g }); d = { n }; ms = [CT[z.q], Math.min(1, val(z) / 4e7 + .2)]; return fecha() }
+      const c = z.im + (z.dv || 0) - (z.cr || 0); if (c > 0 && !paga(c)) return mu; const n = Math.floor(z.n * (1 - z.pf)); z.st = n ? 'ok' : 'per'; z.tf = agora; x = -c; if (n) D.a.push({ i, q: z.q, n, n0: n, c: Math.max(0, Math.round((z.ga + c) / n)), pa: z.pa, t: agora, me: z.me, g: z.g }); d = { n }; ch = n; ms = [CT[z.q], Math.min(1, val(z) / 4e7 + .2)]; return fecha() }
     if (a == 'grosso') { const l = D.a.find(l => l.i == i), n = Math.min(l?.n || 0, Math.max(1, m.n | 0)); if (!l || !n) { r = 'foi'; return mu } const c = CT[l.q], vq = D.vq?.[l.q], ja9 = vq ? vq[0] * 2 ** ((vq[1] - agora) / (12 * HR)) : 0, u = PR[c][l.q] * .74 * l.me * (1 + l.g) * Math.min(1, ljF(L, l.q, agora)) * (1 - .32 * Math.tanh(sat(S, c, agora) / 6)) * (1 - .3 * Math.tanh((ja9 + n / 2) / 900)); D.vq ??= {}; for (const k in D.vq) if (agora - D.vq[k][1] > 72 * HR) delete D.vq[k]; D.vq[l.q] = [ja9 + n, agora]; x = Math.max(100, rd(u * n)); d = { n, c: l.c * n, l: x - l.c * n }; l.n -= n; if (!l.n) D.a = D.a.filter(y => y != l); D.h.push([agora, l.q, n, l.c * n, x, 'g']); D.h = D.h.slice(-30); return fecha() }
     if (a == 'guarda') { const l = D.a.find(l => l.i == i), n = Math.min(l?.n || 0, Math.max(1, m.n | 0), 50); if (!l || !n) { r = 'foi'; return mu } l.n -= n; if (!l.n) D.a = D.a.filter(y => y != l); d = { n, q: l.q }; D.g = [...(D.g || []), [o, l.q, n]].slice(-20); return fecha() }
+    if (a == 'emp') { const l = D.a.find(l => l.i == i); if (!l) { r = 'foi'; return mu } const n = Math.min(l.n, emxCabe(EX, String(m.e || ''), l.q)); if (n < 1) { r = 'cabe'; return mu } l.n -= n; if (!l.n) D.a = D.a.filter(y => y != l); d = { n, q: l.q }; D.g3 = [...(D.g3 || []), [o, l.q, n, String(m.e)]].slice(-20); return fecha() }
     return mu;
   }, i0);
+  if (r == 'ok' && ch) await emxCarga(muda, st, id, ch);
+  if (R1?.d?.g3?.length) { const G = R1.d.g3; await emxMete(muda, st, id, G); await muda(st, 'imx:' + id, D => { D.g3 = (D.g3 || []).filter(z => !G.some(y => y[0] == z[0])); return true }, i0) }
   if (r == 'ok' && ms) await muda(st, 'imsat', S => { S.c[ms[0]] = [Math.min(40, sat(S, ms[0], agora) + ms[1]), agora]; return true }, s0);
   // mercadoria que passa do armazem para as coisas da pessoa: marca-se para nunca entrar duas vezes
   if (R1?.d?.g?.length) { const G = R1.d.g; await muda(st, 'lji:' + id, D => { let n = 0; for (const [k, q, q9] of G) if (!D.o.some(z => z[0] == 'g' + k)) { D.i[q] = (D.i[q] || 0) + q9; D.o = [...D.o, ['g' + k, 0]].slice(-60); n++ } return n > 0 }, () => ({ i: {}, o: [] })); await muda(st, 'imx:' + id, D => { D.g = (D.g || []).filter(z => !G.some(y => y[0] == z[0])); return true }, i0) }
