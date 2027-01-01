@@ -1,0 +1,1085 @@
+{
+ "cena": "09-mil",
+ "contexto": "Historia do Kota Kalunga",
+ "arco": [],
+ "falas": [
+  {
+   "id": "kahe9a10f4",
+   "quem": "kalungaA",
+   "texto": "Antes de continuar o que está a fazer, responda-me a uma coisa. Se encontrasse dinheiro de um homem morto, devolvia?",
+   "intencao": "hushed, testing him",
+   "emocao": "hushed, testing him",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Antes de continuar o que está a fazer, responda-me a uma coisa.",
+     "como": "hushed, testing him",
+     "pausa": 640
+    },
+    {
+     "t": "Se encontrasse dinheiro de um homem morto, devolvia?",
+     "como": "hushed, testing him",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kah9d855bc",
+   "quem": "kalungaA",
+   "texto": "Devolvia. Há vinte anos eu também respondia assim, sem pensar.",
+   "intencao": "amused, tender",
+   "emocao": "amused, tender",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Devolvia.",
+     "como": "amused, tender",
+     "pausa": 750
+    },
+    {
+     "t": "Há vinte anos eu também respondia assim, sem pensar.",
+     "como": "amused, tender",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kah56c33b8",
+   "quem": "kalungaA",
+   "texto": "Depende do morto. Gosto. Já não preciso de lhe explicar metade.",
+   "intencao": "dry chuckle",
+   "emocao": "dry chuckle",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Depende do morto.",
+     "como": "dry chuckle",
+     "pausa": 750
+    },
+    {
+     "t": "Gosto. Já não preciso de lhe explicar metade.",
+     "como": "dry chuckle",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kah2336971",
+   "quem": "kalungaA",
+   "texto": "Muito bem. Quem pergunta antes de responder vive mais tempo.",
+   "intencao": "approving, sly",
+   "emocao": "approving, sly",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Muito bem.",
+     "como": "approving, sly",
+     "pausa": 750
+    },
+    {
+     "t": "Quem pergunta antes de responder vive mais tempo.",
+     "como": "approving, sly",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kah614500b",
+   "quem": "kalungaA",
+   "texto": "Chamava-se Valdemar Kissanga. Desapareceu há três anos, e oitocentos e cinquenta milhões desapareceram com ele.",
+   "intencao": "low, leaning closer",
+   "emocao": "low, leaning closer",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Chamava-se Valdemar Kissanga. Desapareceu há três anos,",
+     "como": "low, leaning closer",
+     "pausa": 750
+    },
+    {
+     "t": "e oitocentos e cinquenta milhões desapareceram com ele.",
+     "como": "low, leaning closer",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kahd4d584e",
+   "quem": "kalungaA",
+   "texto": "Ontem de manhã, alguém levantou quarenta. Com a assinatura dele.",
+   "intencao": "confidential, almost a whisper",
+   "emocao": "confidential, almost a whisper",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ontem de manhã, alguém levantou quarenta.",
+     "como": "confidential, almost a whisper",
+     "pausa": 750
+    },
+    {
+     "t": "Com a assinatura dele.",
+     "como": "confidential, almost a whisper",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kahaf5f802",
+   "quem": "kalungaA",
+   "texto": "Essa pergunta vale mais do que a resposta. Guarde-a. Vai precisar dela no fim.",
+   "intencao": "caught, smiling",
+   "emocao": "caught, smiling",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Essa pergunta vale mais do que a resposta.",
+     "como": "caught, smiling",
+     "pausa": 640
+    },
+    {
+     "t": "Guarde-a. Vai precisar dela no fim.",
+     "como": "caught, smiling",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kahf1341cb",
+   "quem": "kalungaA",
+   "texto": "A filha chama-se Ondina. Está à porta do banco. Ouça o que ela diz, e repare no que não diz.",
+   "intencao": "instructing, calm",
+   "emocao": "instructing, calm",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A filha chama-se Ondina. Está à porta do banco.",
+     "como": "instructing, calm",
+     "pausa": 640
+    },
+    {
+     "t": "Ouça o que ela diz, e repare no que não diz.",
+     "como": "instructing, calm",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kahea20fba",
+   "quem": "kalungaA",
+   "texto": "Está bem. Quem não quer saber também escolheu. Mas a história não fica à espera de ninguém.",
+   "intencao": "patient, amused",
+   "emocao": "patient, amused",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Está bem.",
+     "como": "patient, amused",
+     "pausa": 530
+    },
+    {
+     "t": "Quem não quer saber também escolheu. Mas a história não fica à espera de ninguém.",
+     "como": "patient, amused",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah080b6d4",
+   "quem": "kalungaA",
+   "texto": "Quem lhe disse isso? Não. Não me diga. Ainda estou ao telefone.",
+   "intencao": "long silence, then flat",
+   "emocao": "long silence, then flat",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Quem lhe disse isso?",
+     "como": "long silence, then flat",
+     "pausa": 860
+    },
+    {
+     "t": "Não. Não me diga. Ainda estou ao telefone.",
+     "como": "long silence, then flat",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kah64e7d62",
+   "quem": "kalungaA",
+   "texto": "Nessa noite eu estava com ele. Fui a última pessoa a vê-lo.",
+   "intencao": "guarded, truth half hidden",
+   "emocao": "guarded, truth half hidden",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Nessa noite eu estava com ele.",
+     "como": "guarded, truth half hidden",
+     "pausa": 860
+    },
+    {
+     "t": "Fui a última pessoa a vê-lo.",
+     "como": "guarded, truth half hidden",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kaha20070b",
+   "quem": "kalungaA",
+   "texto": "Oiça. Faça barulho. Fale alto do caso em todo o lado. É mais seguro para si do que o silêncio.",
+   "intencao": "hurried, protective",
+   "emocao": "hurried, protective",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Oiça. Faça barulho. Fale alto do caso em todo o lado.",
+     "como": "hurried, protective",
+     "pausa": 860
+    },
+    {
+     "t": "É mais seguro para si do que o silêncio.",
+     "como": "hurried, protective",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kahcee5d17",
+   "quem": "kalungaA",
+   "texto": "E já agora: se encontrar um número de conta, diga-me a mim primeiro. Só a mim.",
+   "intencao": "too smooth, selling",
+   "emocao": "too smooth, selling",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E já agora: se encontrar um número de conta,",
+     "como": "too smooth, selling",
+     "pausa": 860
+    },
+    {
+     "t": "diga-me a mim primeiro. Só a mim.",
+     "como": "too smooth, selling",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kahe08c355",
+   "quem": "kalungaA",
+   "texto": "Um dia conto-lhe. Hoje ainda não consigo dizer aquilo em voz alta.",
+   "intencao": "ashamed, hoarse",
+   "emocao": "ashamed, hoarse",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Um dia conto-lhe.",
+     "como": "ashamed, hoarse",
+     "pausa": 860
+    },
+    {
+     "t": "Hoje ainda não consigo dizer aquilo em voz alta.",
+     "como": "ashamed, hoarse",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kah5fa04a3",
+   "quem": "kalungaA",
+   "texto": "Então pediu ajuda. Faz bem. Eu levei vinte anos a aprender isso.",
+   "intencao": "curious, pleased",
+   "emocao": "curious, pleased",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Então pediu ajuda.",
+     "como": "curious, pleased",
+     "pausa": 750
+    },
+    {
+     "t": "Faz bem. Eu levei vinte anos a aprender isso.",
+     "como": "curious, pleased",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kah3fb6599",
+   "quem": "kalungaA",
+   "texto": "Marquei uma mesa para hoje. Convidei-os a todos. Nenhum sabe dos outros.",
+   "intencao": "resolved, quiet",
+   "emocao": "resolved, quiet",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Marquei uma mesa para hoje. Convidei-os a todos.",
+     "como": "resolved, quiet",
+     "pausa": 750
+    },
+    {
+     "t": "Nenhum sabe dos outros.",
+     "como": "resolved, quiet",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kah8f4b6ba",
+   "quem": "kalungaA",
+   "texto": "Cada um vai mentir uma vez. Não discuta. Ponha a prova em cima da mesa e cale-se.",
+   "intencao": "instructing, intense",
+   "emocao": "instructing, intense",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Cada um vai mentir uma vez.",
+     "como": "instructing, intense",
+     "pausa": 750
+    },
+    {
+     "t": "Não discuta. Ponha a prova em cima da mesa e cale-se.",
+     "como": "instructing, intense",
+     "pausa": 750
+    }
+   ]
+  },
+  {
+   "id": "kah66f0436",
+   "quem": "kalungaA",
+   "texto": "Enganou-se. Não há tempo para vergonha. Ainda dá, se correr.",
+   "intencao": "urgent, not blaming",
+   "emocao": "urgent, not blaming",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Enganou-se. Não há tempo para vergonha.",
+     "como": "urgent, not blaming",
+     "pausa": 860
+    },
+    {
+     "t": "Ainda dá, se correr.",
+     "como": "urgent, not blaming",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kahef375c3",
+   "quem": "kalungaA",
+   "texto": "Acertou. Agora vem a parte que custa.",
+   "intencao": "fierce pride, urgent",
+   "emocao": "fierce pride, urgent",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Acertou.",
+     "como": "fierce pride, urgent",
+     "pausa": 860
+    },
+    {
+     "t": "Agora vem a parte que custa.",
+     "como": "fierce pride, urgent",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kah22319d6",
+   "quem": "kalungaA",
+   "texto": "O Valdemar está vivo. Dorme num barco azul, no porto. E o Lemba já vai a caminho.",
+   "intencao": "urgent, breathless",
+   "emocao": "urgent, breathless",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O Valdemar está vivo. Dorme num barco azul, no porto.",
+     "como": "urgent, breathless",
+     "pausa": 860
+    },
+    {
+     "t": "E o Lemba já vai a caminho.",
+     "como": "urgent, breathless",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kahd01f601",
+   "quem": "kalungaA",
+   "texto": "O Valdemar está no Hospital. Quarto doze. Não bata à porta com força.",
+   "intencao": "soft, pained",
+   "emocao": "soft, pained",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O Valdemar está no Hospital. Quarto doze.",
+     "como": "soft, pained",
+     "pausa": 860
+    },
+    {
+     "t": "Não bata à porta com força.",
+     "como": "soft, pained",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kah9884688",
+   "quem": "kalungaA",
+   "texto": "O Valdemar está no Aeroporto. Com um gelado na mão. Apanhe-me esse palhaço.",
+   "intencao": "bitter laugh",
+   "emocao": "bitter laugh",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O Valdemar está no Aeroporto. Com um gelado na mão.",
+     "como": "bitter laugh",
+     "pausa": 860
+    },
+    {
+     "t": "Apanhe-me esse palhaço.",
+     "como": "bitter laugh",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kah1fd2eaa",
+   "quem": "kalungaA",
+   "texto": "O Valdemar está debaixo do cimento do estaleiro. Há três anos que eu lhe ligava para um número que já não existia.",
+   "intencao": "broken, slow",
+   "emocao": "broken, slow",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O Valdemar está debaixo do cimento do estaleiro.",
+     "como": "broken, slow",
+     "pausa": 860
+    },
+    {
+     "t": "Há três anos que eu lhe ligava para um número que já não existia.",
+     "como": "broken, slow",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kah1981273",
+   "quem": "kalungaA",
+   "texto": "Há uma pergunta que ainda não fez. Onde estava eu nessa noite?",
+   "intencao": "tired, wanting to confess",
+   "emocao": "tired, wanting to confess",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Há uma pergunta que ainda não fez.",
+     "como": "tired, wanting to confess",
+     "pausa": 860
+    },
+    {
+     "t": "Onde estava eu nessa noite?",
+     "como": "tired, wanting to confess",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kaha1e6154",
+   "quem": "kalungaA",
+   "texto": "Ele pediu-me para o levar ao mar. Chovia. Eu disse que não, que tinha medo, e deixei-o ir sozinho. Passei três anos a contar essa história com outro fim.",
+   "intencao": "confession, breaking",
+   "emocao": "confession, breaking",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ele pediu-me para o levar ao mar. Chovia. Eu disse que não, que tinha medo, e deixei-o ir sozinho.",
+     "como": "confession, breaking",
+     "pausa": 860
+    },
+    {
+     "t": "Passei três anos a contar essa história com outro fim.",
+     "como": "confession, breaking",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kah0dcfef7",
+   "quem": "kalungaA",
+   "texto": "Fui lá pedir-lhe metade. Foi por isso que o mandei a si. Se fosse eu a encontrar o dinheiro, não o devolvia.",
+   "intencao": "naked honesty, self disgust",
+   "emocao": "naked honesty, self disgust",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Fui lá pedir-lhe metade.",
+     "como": "naked honesty, self disgust",
+     "pausa": 860
+    },
+    {
+     "t": "Foi por isso que o mandei a si. Se fosse eu a encontrar o dinheiro, não o devolvia.",
+     "como": "naked honesty, self disgust",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kahc61d212",
+   "quem": "kalungaA",
+   "texto": "Usei-o como isco. Quem calou o Valdemar também me procura a mim. Enquanto olhavam para si, não olhavam para quem eu estava a esconder.",
+   "intencao": "remorseful, direct",
+   "emocao": "remorseful, direct",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Usei-o como isco. Quem calou o Valdemar também me procura a mim. Enquanto olhavam para si,",
+     "como": "remorseful, direct",
+     "pausa": 860
+    },
+    {
+     "t": "não olhavam para quem eu estava a esconder.",
+     "como": "remorseful, direct",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kahbc51961",
+   "quem": "kalungaA",
+   "texto": "Perguntou-me no primeiro dia o que é que eu ganhava. Era isto. Ganhava dizê-lo a alguém.",
+   "intencao": "wry, humbled",
+   "emocao": "wry, humbled",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Perguntou-me no primeiro dia o que é que eu ganhava.",
+     "como": "wry, humbled",
+     "pausa": 860
+    },
+    {
+     "t": "Era isto. Ganhava dizê-lo a alguém.",
+     "como": "wry, humbled",
+     "pausa": 860
+    }
+   ]
+  },
+  {
+   "id": "kahdb5bdf5",
+   "quem": "kalungaA",
+   "texto": "Não sei o que se responde a isso. Nunca mo tinham dito.",
+   "intencao": "moved, barely audible",
+   "emocao": "moved, barely audible",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Não sei o que se responde a isso.",
+     "como": "moved, barely audible",
+     "pausa": 640
+    },
+    {
+     "t": "Nunca mo tinham dito.",
+     "como": "moved, barely audible",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kah716f220",
+   "quem": "kalungaA",
+   "texto": "Devia. Da próxima vez, digo. E se eu não disser, pergunte.",
+   "intencao": "accepting",
+   "emocao": "accepting",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Devia.",
+     "como": "accepting",
+     "pausa": 640
+    },
+    {
+     "t": "Da próxima vez, digo. E se eu não disser, pergunte.",
+     "como": "accepting",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kah394f046",
+   "quem": "kalungaA",
+   "texto": "Está no seu direito. Eu fico com o seu número. Não para ligar. Para saber que existe.",
+   "intencao": "quiet dignity",
+   "emocao": "quiet dignity",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Está no seu direito.",
+     "como": "quiet dignity",
+     "pausa": 640
+    },
+    {
+     "t": "Eu fico com o seu número. Não para ligar. Para saber que existe.",
+     "como": "quiet dignity",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kahdae378b",
+   "quem": "kalungaA",
+   "texto": "Quanto aos vinte e cinco milhões: gaste-os devagar. É a única coisa que eles lhe vão dar.",
+   "intencao": "icy calm",
+   "emocao": "icy calm",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Quanto aos vinte e cinco milhões:",
+     "como": "icy calm",
+     "pausa": 640
+    },
+    {
+     "t": "gaste-os devagar. É a única coisa que eles lhe vão dar.",
+     "como": "icy calm",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kah1e618d5",
+   "quem": "kalungaA",
+   "texto": "Mandei-lhe uma coisa. Não é pagamento. Os amigos não se pagam. Dividem-se as despesas.",
+   "intencao": "warm, offering",
+   "emocao": "warm, offering",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Mandei-lhe uma coisa. Não é pagamento.",
+     "como": "warm, offering",
+     "pausa": 640
+    },
+    {
+     "t": "Os amigos não se pagam. Dividem-se as despesas.",
+     "como": "warm, offering",
+     "pausa": 640
+    }
+   ]
+  },
+  {
+   "id": "kahbdabeca",
+   "quem": "kalungaA",
+   "texto": "Está em casa. Aproveite este minuto, que depois de me ouvires a sala já não é a mesma.",
+   "intencao": "soft, intimate, almost fond",
+   "emocao": "soft, intimate, almost fond",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Está em casa.",
+     "como": "soft, intimate, almost fond",
+     "pausa": 530
+    },
+    {
+     "t": "Aproveite este minuto, que depois de me ouvires a sala já não é a mesma.",
+     "como": "soft, intimate, almost fond",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kahc837b53",
+   "quem": "kalungaA",
+   "texto": "Vai a conduzir. Encoste. O que lhe vou dizer não se ouve a mudar de mudança.",
+   "intencao": "amused, commanding",
+   "emocao": "amused, commanding",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Vai a conduzir. Encoste.",
+     "como": "amused, commanding",
+     "pausa": 530
+    },
+    {
+     "t": "O que lhe vou dizer não se ouve a mudar de mudança.",
+     "como": "amused, commanding",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kahab3e7b1",
+   "quem": "kalungaA",
+   "texto": "Ouço música. Afaste-se das colunas e não olhe para trás, que as pessoas reparam.",
+   "intencao": "smiling over the music",
+   "emocao": "smiling over the music",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ouço música. Afaste-se das colunas",
+     "como": "smiling over the music",
+     "pausa": 530
+    },
+    {
+     "t": "e não olhe para trás, que as pessoas reparam.",
+     "como": "smiling over the music",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kahcdeede1",
+   "quem": "kalungaA",
+   "texto": "Longe de Luanda, hã? Há conversas que até se dizem melhor com um mar no meio.",
+   "intencao": "impressed, distant",
+   "emocao": "impressed, distant",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Longe de Luanda, hã?",
+     "como": "impressed, distant",
+     "pausa": 530
+    },
+    {
+     "t": "Há conversas que até se dizem melhor com um mar no meio.",
+     "como": "impressed, distant",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah1659da0",
+   "quem": "kalungaA",
+   "texto": "Senhor Presidente. Mande sair quem está na sala. Incluindo os de confiança. Sobretudo esses.",
+   "intencao": "low, respectful irony",
+   "emocao": "low, respectful irony",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Senhor Presidente. Mande sair quem está na sala.",
+     "como": "low, respectful irony",
+     "pausa": 530
+    },
+    {
+     "t": "Incluindo os de confiança. Sobretudo esses.",
+     "como": "low, respectful irony",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah09f3d6b",
+   "quem": "kalungaA",
+   "texto": "Detetive. Hoje não trago uma resposta. Trago uma pergunta que ninguém quis fazer.",
+   "intencao": "colleague to colleague",
+   "emocao": "colleague to colleague",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Detetive.",
+     "como": "colleague to colleague",
+     "pausa": 530
+    },
+    {
+     "t": "Hoje não trago uma resposta. Trago uma pergunta que ninguém quis fazer.",
+     "como": "colleague to colleague",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah74f8c63",
+   "quem": "kalungaA",
+   "texto": "Sei quanto deve ao Cifrão. Toda a gente sabe. O que ninguém sabe é de onde veio o dinheiro dele.",
+   "intencao": "sympathetic, sly",
+   "emocao": "sympathetic, sly",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sei quanto deve ao Cifrão. Toda a gente sabe.",
+     "como": "sympathetic, sly",
+     "pausa": 530
+    },
+    {
+     "t": "O que ninguém sabe é de onde veio o dinheiro dele.",
+     "como": "sympathetic, sly",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kahef897d0",
+   "quem": "kalungaA",
+   "texto": "Como vai a empresa? Não responda. Quem responde depressa a essa pergunta está a mentir.",
+   "intencao": "businesslike, teasing",
+   "emocao": "businesslike, teasing",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Como vai a empresa? Não responda.",
+     "como": "businesslike, teasing",
+     "pausa": 530
+    },
+    {
+     "t": "Quem responde depressa a essa pergunta está a mentir.",
+     "como": "businesslike, teasing",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah93e8f2e",
+   "quem": "kalungaA",
+   "texto": "Já não precisa de dinheiro. É por isso que lhe ligo. Os que precisam não me ouvem até ao fim.",
+   "intencao": "dry, warning",
+   "emocao": "dry, warning",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Já não precisa de dinheiro.",
+     "como": "dry, warning",
+     "pausa": 530
+    },
+    {
+     "t": "É por isso que lhe ligo. Os que precisam não me ouvem até ao fim.",
+     "como": "dry, warning",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah9fede8b",
+   "quem": "kalungaA",
+   "texto": "Também não dorme. Ainda bem. As verdades só têm coragem a esta hora.",
+   "intencao": "late-night hush",
+   "emocao": "late-night hush",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Também não dorme.",
+     "como": "late-night hush",
+     "pausa": 530
+    },
+    {
+     "t": "Ainda bem. As verdades só têm coragem a esta hora.",
+     "como": "late-night hush",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kahb3dfc75",
+   "quem": "kalungaA",
+   "texto": "Ouvi dizer que o mês está comprido. Não lhe ofereço trabalho. Ofereço-lhe uma história, e às vezes vale mais.",
+   "intencao": "gentle, direct",
+   "emocao": "gentle, direct",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ouvi dizer que o mês está comprido.",
+     "como": "gentle, direct",
+     "pausa": 530
+    },
+    {
+     "t": "Não lhe ofereço trabalho. Ofereço-lhe uma história, e às vezes vale mais.",
+     "como": "gentle, direct",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kaha65119b",
+   "quem": "kalungaA",
+   "texto": "Não diga o meu nome alto. Só quero saber uma coisa: tem tempo para ouvir a verdade?",
+   "intencao": "mysterious, unhurried",
+   "emocao": "mysterious, unhurried",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Não diga o meu nome alto.",
+     "como": "mysterious, unhurried",
+     "pausa": 530
+    },
+    {
+     "t": "Só quero saber uma coisa: tem tempo para ouvir a verdade?",
+     "como": "mysterious, unhurried",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah411c62e",
+   "quem": "kalungaA",
+   "texto": "Da outra vez disse que não queria saber. E no entanto atendeu.",
+   "intencao": "knowing, patient",
+   "emocao": "knowing, patient",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Da outra vez disse que não queria saber.",
+     "como": "knowing, patient",
+     "pausa": 530
+    },
+    {
+     "t": "E no entanto atendeu.",
+     "como": "knowing, patient",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah9673780",
+   "quem": "kalungaA",
+   "texto": "Deixou uma cadeira vazia na história. Não a arrumei. Achei que voltava.",
+   "intencao": "concerned, trying not to show it",
+   "emocao": "concerned, trying not to show it",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Deixou uma cadeira vazia na história.",
+     "como": "concerned, trying not to show it",
+     "pausa": 530
+    },
+    {
+     "t": "Não a arrumei. Achei que voltava.",
+     "como": "concerned, trying not to show it",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kah126dbca",
+   "quem": "kalungaA",
+   "texto": "Ainda está zangado comigo? Faz bem. Mostra que estava a ouvir.",
+   "intencao": "careful, honest",
+   "emocao": "careful, honest",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ainda está zangado comigo?",
+     "como": "careful, honest",
+     "pausa": 530
+    },
+    {
+     "t": "Faz bem. Mostra que estava a ouvir.",
+     "como": "careful, honest",
+     "pausa": 530
+    }
+   ]
+  },
+  {
+   "id": "kahab4c5cf",
+   "quem": "kalungaA",
+   "texto": "Onde é que nós íamos? Ah. Na parte em que deixava de dormir.",
+   "intencao": "picking up the thread",
+   "emocao": "picking up the thread",
+   "suspense": 2,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Onde é que nós íamos?",
+     "como": "picking up the thread",
+     "pausa": 530
+    },
+    {
+     "t": "Ah. Na parte em que deixava de dormir.",
+     "como": "picking up the thread",
+     "pausa": 530
+    }
+   ]
+  }
+ ]
+}

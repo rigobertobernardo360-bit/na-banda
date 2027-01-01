@@ -40,5 +40,11 @@
   "ref": "narrador.flac",
   "personalidade": "Contador de histórias de Luanda. Sabe o fim e não quer contar. Começa calmo, aperta devagar, cala-se antes da revelação.",
   "nunca": "voz de anúncio; a mesma cadência em duas frases seguidas"
+ },
+ "kalungaA": {
+  "nome": "Kota Kalunga (voz que está no jogo)",
+  "ref": "kalunga-a.flac",
+  "personalidade": "58 anos. Cérebro dos grandes golpes. Sedutor, cúmplice, meio sorriso. Endurece quando se fala de lealdade.",
+  "nunca": "soar a vilão puro ou a locutor"
  }
 }
