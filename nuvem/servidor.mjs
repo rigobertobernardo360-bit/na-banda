@@ -214,11 +214,12 @@ async function limpaR(st) {
 }
 // assassinos em serie: em cada numero, quem ja o descobriu, por ordem de chegada
 async function descobre(st, id, r, sc, agora, sf) {
+  let nv = 0;
   const { d } = await muda(st, 'assa', D => {
-    if (D.te?.[id]) return false; let m = false; const za = D.z?.[id] || 0; for (let i = 0; i < sc - za; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = true }
+    if (D.te?.[id]) return false; let m = false; const za = D.z?.[id] || 0; for (let i = 0; i < sc - za; i++) { const z = D.l[i] ??= { t: 0, l: [], i: {} }; if (z.i[id]) continue; z.i[id] = 1; z.t++; nv = i + 1; if (z.l.length < 30) z.l.push([id, r.n || 'Jogador', r.b || '', agora]); m = true }
     // quantas vitimas houve antes de cada prisao: [soma, casos medidos]
     if (m) { const c = num(sf?.[1], 0, sc), z = (D.s ??= {})[id] ??= {}; z.t = agora; z.n = r.n || 'Jogador'; z.b = r.b || ''; if (c) { z.c = c; z.v = num(sf?.[0], c, c * 6) } }
-    return m }, () => ({ l: [] })); return d;
+    return m }, () => ({ l: [] })); if (nv) await noti(st, id, r.n, r.pp, 'det', nv, agora); return d;
 }
 // melhores detetives: mais assassinos apanhados; no empate, quem precisou de menos vitimas; so depois a ordem de chegada
 export function melhores(D, ban = []) {
@@ -321,7 +322,8 @@ async function estatuas(st, id, b, rc, ban, LV, agora, hr) {
 // OS MILIONARIOS: os tres mais ricos do jogo. O dono do jogo nunca entra
 async function ricos(st, id, b, r, chefe, ban, agora) {
   const v = Math.floor(Number(b.p?.rq)), vale = !chefe && Number.isFinite(v) && v >= 0 && v <= 1e300; // sem limite: o dinheiro pode crescer a vontade
-  const { d: D } = await muda(st, 'ricos', D => { const a = D.l[id]; if (chefe) return a && !b.tn ? delete D.l[id] : false; if (!vale || a && a[3] == v && a[0] == r.n && a[1] == r.b && a[2] == r.pp && agora - a[4] < DIA) return false; D.l[id] = [r.n, r.b, r.pp, v, agora]; const k = Object.keys(D.l); if (k.length > 3000) k.sort((x, y) => D.l[x][3] - D.l[y][3]).slice(0, 300).forEach(z => z != id && delete D.l[z]); return true }, () => ({ l: {} }));
+  let marco = 0; const { d: D } = await muda(st, 'ricos', D => { const a = D.l[id]; if (chefe) return a && !b.tn ? delete D.l[id] : false; if (!vale || a && a[3] == v && a[0] == r.n && a[1] == r.b && a[2] == r.pp && agora - a[4] < DIA) return false; marco = a ? [1e12, 1e9, 1e6].find(m => a[3] < m && v >= m) || 0 : 0; D.l[id] = [r.n, r.b, r.pp, v, agora]; const k = Object.keys(D.l); if (k.length > 3000) k.sort((x, y) => D.l[x][3] - D.l[y][3]).slice(0, 300).forEach(z => z != id && delete D.l[z]); return true }, () => ({ l: {} }));
+  if (marco) await noti(st, id, r.n, r.pp, 'rico', marco, agora, 1);
   const L = Object.entries(D?.l || {}).filter(([i, q]) => !ban.includes(i) && agora - q[4] < 30 * DIA).sort((x, y) => y[1][3] - x[1][3]), i = L.findIndex(q => q[0] == id);
   return { l: L.slice(0, 3).map(([i, q]) => [i, ...q.slice(0, 4)]), eu: i + 1, n: L.length, m: L.filter(q => q[1][3] >= 1e6).length };
 }
@@ -730,6 +732,21 @@ async function noites(st, id, m, eu, ban, chefe, agora) {
   return { id, r, x, cr: D.cr[id] || 0, l: K.map(k => pub(k, D.c[k])).sort((p, q) => q.q - p.q || q.es - p.es).slice(0, 80), me: (D.u[id] || []).filter(k => D.c[k]).map(k => { const c = D.c[k]; return { ...c, i: k, es: nEst(c), ab: nAb(c, agora), g: nGas(c), rf: nR(c), va: 0, en: 0, fr: Object.entries(c.fr).map(([i, f]) => ({ id: i, ...f, on: on[i] ? 1 : 0 })), pd: Object.entries(c.pd).map(([i, f]) => ({ id: i, ...f })), pr: Object.entries(c.pr).map(([i, f]) => ({ id: i, ...f })), ac: Object.entries(c.ac).map(([i, f]) => ({ id: i, ...f })), lg: c.lg.slice().reverse(), q: globalThis.bandaSala?.('n:' + k) || 0, fc: c.fc > agora ? c.fc - agora : 0 } }), j: D.j.slice(-15).reverse() };
 }
 const nSinal = (D, id) => { for (const k of D?.u[id] || []) { const c = D.c[k]; if (c?.av9 || c?.ev) return [k, c.av9 || '', c.ev ? 1 : 0] } return D?.cr[id] ? ['', 'cr', 0] : null };
+// NOTICIAS DA BANDA: so acontecimentos verdadeiros e publicos. Nunca conversas, telefones nem valores
+const NTC = { casa: /^[a-z]{2,8}$/, carro: /^[a-z0-9]{2,8}$/, emig: /^(br|fr|us|ca)$/, emp: /^[a-z]{2,8}$/, hab: /^[a-z]{2,8}$/ };
+export async function noti(st, id, n, pp, k, x, agora, um) { // um: so pode acontecer uma vez na vida
+  n = String(n || ''); if (!n || PROIB.test(n) || RESERV.test(n) || /^rigo$/i.test(n.trim())) return; x = txt(x, 24);
+  await muda(st, 'noti', D => { const ja = D.l.filter(z => z[2] == id); if (ja.some(z => z[1] == k && z[5] == x && (um || agora - z[0] < DIA)) || ja.filter(z => agora - z[0] < DIA).length >= 8) return false; D.l.push([agora, k, id, txt(n, 16), /^[a-z]{1,3}\d?$/.test(pp) ? pp : 'eu', x]); D.l = D.l.slice(-80); return true }, () => ({ l: [] }));
+}
+const ntUsa = (st, id, eu, b, z, agora) => { // o que se cria ou compra nos mundos partilhados
+  if (z?.r != 'ok' || !eu) return z; const q = (k, x) => noti(st, id, eu.n, eu.pp, k, x, agora).then(() => z);
+  if (b.ob?.a == 'firma') return q('firma', b.ob.n); if (b.ob?.a == 'terreno') return q('obra', ''); if (b.sd?.a == 'compra') return q('stand', ''); if (b.sd?.a == 'carro') return q('luxo', b.sd.k);
+  if (b.nn?.a == 'cria') return q('noite', b.nn.n); if (b.lg?.a == 'cria') return q('clube', b.lg.n); if (b.rp?.a == 'cand') return q('cand', ''); return z };
+const ntLista = async (st, ban, agora) => ((await st.get('noti', LE))?.l || []).filter(z => !ban.includes(z[2]) && agora - z[0] < 14 * DIA).slice(-16).reverse();
+function ntEst(L, H, agora) { // hoje, novos, novos em 7 dias, total e minutos de jogo por pessoa hoje
+  const v = Object.values(L || {}), h = dia(agora), d = Object.values(H?.l || {}).map(q => q.d?.[h] || 0).filter(n => n > 0);
+  return { h: v.filter(z => dia(z.p1) == h).length, n: v.filter(z => dia(z.p0) == h).length, s: v.filter(z => agora - z.p0 < 7 * DIA).length, t: v.length, m: d.length ? Math.round(d.reduce((a, n) => a + n, 0) / d.length) : 0 };
+}
 export async function trata(st, b, agora = Date.now()) {
   // falhas tecnicas dos telemoveis (sem nomes nem identificacao), para se poderem corrigir
   if (b?.falhas) return resp({ falhas: Object.entries((await st.get('falhas', { type: 'json', consistency: 'strong' }))?.l || {}).map(([m, v]) => ({ m, ...v })).sort((x, y) => y.t - x.t), fluidez: Object.entries((await st.get('fluidez', { type: 'json', consistency: 'strong' }))?.l || {}).map(([k, v]) => ({ k, n: v.n, fps: Math.round(v.f / v.n), pior: Math.round(v.p / v.n), v: v.v, t: v.t })).sort((x, y) => y.t - x.t) });
@@ -752,11 +769,11 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.tv && typeof b.tv == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [] }); return resp(await tvb(st, id, b.tv, eu, ban, agora)) }
   if (b.fp && typeof b.fp == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', s: [], m: [] }); return resp(await flay(st, id, b.fp, eu, ban, chefe, agora)) }
   if (b.pb && typeof b.pb == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [] }); return resp(await parab(st, id, b.pb, eu, ban, chefe, agora)) }
-  if (b.ob && typeof b.ob == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await obras(st, id, b.ob, eu, agora)) }
-  if (b.sd && typeof b.sd == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await stands(st, id, b.sd, eu, agora)) }
-  if (b.nn && typeof b.nn == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await noites(st, id, b.nn, eu, ban, chefe, agora)) }
-  if (b.lg && typeof b.lg == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await clubes(st, id, b.lg, eu, ban, chefe, agora)) }
-  if (b.rp && typeof b.rp == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], E = await st.get('estado', LE), ban = E?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await republica(st, id, b.rp, eu, L9, ban, E?.on || {}, chefe || /^rigo$/i.test(String(eu.n || '').trim()), agora)) }
+  if (b.ob && typeof b.ob == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await ntUsa(st, id, chefe ? null : eu, b, await obras(st, id, b.ob, eu, agora), agora)) }
+  if (b.sd && typeof b.sd == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await ntUsa(st, id, chefe ? null : eu, b, await stands(st, id, b.sd, eu, agora), agora)) }
+  if (b.nn && typeof b.nn == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await ntUsa(st, id, chefe ? null : eu, b, await noites(st, id, b.nn, eu, ban, chefe, agora), agora)) }
+  if (b.lg && typeof b.lg == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await ntUsa(st, id, chefe ? null : eu, b, await clubes(st, id, b.lg, eu, ban, chefe, agora), agora)) }
+  if (b.rp && typeof b.rp == 'object') { const L9 = await st.get('livro', LE) || {}, eu = L9[id], E = await st.get('estado', LE), ban = E?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await ntUsa(st, id, chefe ? null : eu, b, await republica(st, id, b.rp, eu, L9, ban, E?.on || {}, chefe || /^rigo$/i.test(String(eu.n || '').trim()), agora), agora)) }
   if (b.gg && typeof b.gg == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao' }); return resp(await (async () => { const z = await gangs(st, id, b.gg, eu, ban, chefe, agora); if (z.x?.p && b.gg.a == 'assa' && z.r == 'ok') toque(z.x.p); return z })()) }
   if (b.mc && typeof b.mc == 'object') { const eu = (await st.get('livro', LE))?.[id], ban = (await st.get('estado', LE))?.ban || []; if (!eu || ban.includes(id)) return resp({ id, r: 'nao', l: [], e: [], sn: '' }); return resp(await merc(st, id, b.mc, eu, ban, agora)) }
   // convites: quem entrou pelo link de um amigo. So conta quem nunca jogou, e depois de dois minutos no jogo
@@ -775,7 +792,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'placar', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} })); await muda(st, 'pontos', L => L.l?.[id] ? delete L.l[id] : false, () => pontos0(null)); await muda(st, 'horas', L => L.l?.[id] ? delete L.l[id] : false, () => ({ l: {} }));
     await muda(st, 'assa', D => { let m = false; if (D.s?.[id]) { delete D.s[id]; m = true } for (const z of D.l) { const k = z.l.findIndex(q => q[0] == id); if (k >= 0) { z.l[k] = ['', 'Jogador', '', z.l[k][3]]; m = true } } return m }, () => ({ l: [] }));
     await muda(st, 'rec', D => D[id] ? delete D[id] : false, () => ({})); await muda(st, 'lid', D => D[id] ? delete D[id] : false, () => ({}));
-    await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} }));
+    await muda(st, 'ricos', D => D.l[id] ? delete D.l[id] : false, () => ({ l: {} })); await muda(st, 'noti', D => { const n = D.l.length; D.l = D.l.filter(z => z[2] != id); return D.l.length != n }, () => ({ l: [] }));
     await muda(st, 'parab', D => { let m = D.l[id] ? delete D.l[id] : false; for (const k in D.l) { const z = D.l[k]; if (z.p[id]) m = delete z.p[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, pb0);
     await muda(st, 'flapoio', A => { let m = A.l[id] ? delete A.l[id] : false; for (const k in A.l) { const z = A.l[k]; if (z.v[id]) m = delete z.v[id]; if (z.r[id]) m = delete z.r[id]; if (z.m.some(q => q.id == id)) { z.m = z.m.filter(q => q.id != id); m = true } } return m }, fa0);
     await muda(st, 'tvb', D => D.l[id] ? delete D.l[id] : false, tv0);
@@ -817,6 +834,8 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
   if (!b.sair && !r.cheio && (b.s || b.r)) sai.rc = await ricos(st, id, b, r, fl, banL, agora);
   if (!b.sair && !r.cheio && (b.s || b.r || b.hj)) sai.hr = await horas(st, id, b, r, fl, banL, agora);
+  if (Array.isArray(b.nt) && !fl && !tn && !E.ban.includes(id) && LV[id]) for (const q of b.nt.slice(0, 4)) if (Array.isArray(q) && Object.hasOwn(NTC, q[0]) && NTC[q[0]].test(String(q[1]))) await noti(st, id, r.n || LV[id].n, r.pp || LV[id].pp, q[0], q[1], agora);
+  if (!b.sair && !r.cheio && (b.s || b.r || b.nw)) { sai.no = await ntLista(st, banL, agora); const pv = (await st.get('repub', LE))?.p; if (pv && !banL.includes(pv.id) && agora - pv.t < 7 * DIA) sai.no = [...sai.no, [pv.t, pv.c == 'golpe' ? 'golpe' : 'pres', pv.id, pv.n, pv.pp, '']].sort((x, y) => y[0] - x[0]); sai.eb = ntEst(LV, await st.get('horas', LE), agora); sai.eb.o = TD.length }
   if (cvR) sai.cvr = cvR; if (!b.sair) { const C = await st.get('cv:' + id, LE); if (C?.l.length) sai.cvt = [C.l.length, C.l.slice(-6).map(q => q[1])] }
   if (r.cheio) sai.cheio = 1;
   if (!b.sair && (b.s || b.r || b.dm || b.dir || r.gr)) { const l = await meusG(st, id), v = sha('gr:' + JSON.stringify(l)).slice(0, 10); if (b.gh != v) { sai.grs = l; sai.gh = v } }
@@ -830,7 +849,7 @@ export async function trata(st, b, agora = Date.now()) {
   if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n)).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
   if (!b.sair && !r.cheio && Number.isFinite(b.p?.sc)) {
     let K = chefe ? await testa(st, id) : r.ms1 && !fl ? await descobre(st, id, r, num(b.p.sc, 0, 99), agora, b.p.sf) : await st.get('assa', LE), l = (K?.l || []).map(z => ({ t: z.t, l: z.l.filter(w => !banL.includes(w[0]) && !eRigo(w[1])) }));
-    if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); { const M = melhores(K, banL); sai.dn = Object.fromEntries(M.map(q => [q[0], q[3]])); sai.pd = M.slice(0, 3).map(q => q[0]); if (b.s || b.r) sai.md = M } { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
+    if (b.s || b.r) sai.sk = l.map(z => ({ t: z.t, l: z.l })); sai.ds = l.map(z => z.l[0]?.[0] || ''); { const M = melhores(K, banL); sai.dn = Object.fromEntries(M.map(q => [q[0], q[3]])); sai.pd = M.slice(0, 3).map(q => q[0]); if (b.s || b.r) sai.md = M.slice(0, 50).map(q => [...q, LV[q[0]]?.pp || 'eu']) } { const z = l.at(-1)?.l[0]; sai.sl = z ? [l.length, z[1], z[0]] : [0, '', ''] }
   }
   if (PT && (b.s || b.r)) { const PV = Object.fromEntries(Object.entries(PT.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n))); sai.wk = 'sempre'; sai.top = estrelas(PV); sai.mg = PT.l[id] ? PT.l[id].g ?? PT.l[id].wp : 0; Object.assign(sai, selos(PV)); { const h = dia(agora); sai.nh = Object.values(await st.get('livro', LE) || {}).filter(z => dia(z.p1) == h).length } sai.tt = PT.t; sai.th = PT.h.d == dia(agora) ? PT.h.t : {}; sai.pl = Object.entries(PV).map(([i, { c, g, ...v }]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) }
   if (chefe && b.livro) { const L = await st.get('livro', { type: 'json', consistency: 'strong' }) || {}; sai.livro = Object.entries(L).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.p0 - x.p0).slice(0, 200); sai.total = Object.keys(L).length; sai.est = conta(L, await st.get('stat', LE), agora); sai.est.pi = picoV(await st.get('pico', LE), L, agora); { const AV = await st.get('ativ', LE); sai.est.at = ativos(AV, agora); sai.est.vg = idas(AV, agora) } { const J = (await st.get('junto', LE))?.d || {}, s = {}; for (let i = 0; i < 7; i++) for (const [k, n] of Object.entries(J[dia(agora - i * DIA)] || {})) s[k] = (s[k] || 0) + n; sai.est.jt = { h: J[dia(agora)] || {}, s } } { const c = {}; for (const z of Object.values(L)) if (z.pf) c[z.pf] = (c[z.pf] || 0) + 1; sai.est.pf = Object.entries(c).sort((x, y) => y[1] - x[1]) } sai.q = E.q; sai.bans = E.ban }
