@@ -61,7 +61,7 @@ async function filma(planos, k) {
         const e = document.getElementById('nbv'), h = (fe ? `<div class=c></div><div class=t>${fe.titulo}</div><div class=s>${fe.sub}</div><div class=b>${fe.botao}</div>` : '') + (leg ? `<div class="l${fala ? ' f' : ''}">${leg.replace(/["“”]/g, '')}</div>` : '');
         if (e.k9 !== h) { e.innerHTML = h; e.k9 = h; } e.style.opacity = al;
       }, [PROVA ? 42 : (f - ult) * 1000 / FPS, leg && leg[2], q.fecho, q.fecho ? Math.min(1, t / .4) : 1, /^["“]/.test(q.voz || '')]); ult = f;
-      const im = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93 })).data, 'base64');
+      const im = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, clip: { x: 0, y: 0, width: 540, height: 960, scale: PROVA ? 1 : 2 } })).data, 'base64');
       if (PROVA) fs.writeFileSync(path.join(TMP, `p${q.i}.jpg`), im); else if (!enc.stdin.write(im)) await new Promise(r => enc.stdin.once('drain', r));
     }
     if (enc) { enc.stdin.end(); await new Promise((r, x) => enc.on('close', c => c ? x(Error('codificador ' + c)) : r())); }
@@ -93,6 +93,6 @@ function mistura(total) {
   await Promise.all(C.map((c, k) => filma(c[1], k)));
   if (PROVA) { const s = path.join(TMP, 'prova.jpg'); ff([...R.planos.flatMap(p => ['-i', path.join(TMP, `p${p.i}.jpg`)]), '-filter_complex', R.planos.map((p, i) => `[${i}]scale=300:-1[a${i}]`).join(';') + ';' + R.planos.map((p, i) => `[a${i}]`).join('') + `hstack=${R.planos.length}`, s]); return console.log('prova', s, total.toFixed(1) + ' s'); }
   const l = path.join(TMP, 'lista.txt'); fs.writeFileSync(l, R.planos.map(p => `file 'p${p.i}.mp4'`).join('\n'));
-  ff(['-f', 'concat', '-safe', '0', '-i', l, '-f', 'f32le', '-ar', '' + SR, '-ac', '1', '-i', mistura(total), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', '30', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', SAI]);
+  ff(['-f', 'concat', '-safe', '0', '-i', l, '-f', 'f32le', '-ar', '' + SR, '-ac', '1', '-i', mistura(total), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', '30', '-af', 'acompressor=threshold=-18dB:ratio=3:attack=6:release=180:makeup=2,loudnorm=I=-14:TP=-2:LRA=9,aresample=192000,alimiter=limit=0.76:level=0', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', SAI]);
   console.log('pronto', SAI, total.toFixed(1) + ' s', 'em', ((Date.now() - t0) / 1000).toFixed(0) + ' s');
 })().catch(e => { console.error('FALHOU:', e.message); process.exit(1); });
