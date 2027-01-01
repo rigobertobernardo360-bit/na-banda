@@ -1,0 +1,120 @@
+cena: A noite do crime
+contexto: Abertura de cada caso. O narrador prepara a casa, mata a luz e aponta para quem mente. As frases são sorteadas, por isso cada uma tem de ter começo e queda próprios.
+arco: lenda > silêncio > intruso > crime > rasto > mentira
+wn01|narrador|lenda|5|2|contar como os mais velhos|nunca acaba
+> Dizem os mais velhos que há casas onde a noite nunca acaba. {old storyteller by the fire, warm, mysterious}
+wn02|narrador|inquietação|7|3|parar o tempo|Ninguém
+> Nesta casa, o relógio parou às três da manhã. {calm, precise, slow; 900}
+> Ninguém lhe tocou. {eerie whisper}
+wn03|narrador|choque contido|7|5|pôr o morto em cena|morto
+> E, antes do meio-dia, já havia um morto no quarto. {grave, sudden weight, slow}
+wn04|narrador|aviso|6|3|desejar sorte sem acreditar|Vai precisar
+> Boa sorte, detetive. {dry, sympathetic; 700}
+> Vai precisar. {ominous, low}
+wn05|narrador|presságio|7|3|calar os animais|cães
+> Naquele dia, até os cães se calaram. {hushed, foreboding}
+wn06|narrador|suspeita|7|3|abrir uma brecha|quase
+> Ninguém ouviu nada. {flat; 900}
+> Ou quase ninguém. {suggestive whisper}
+wn07|narrador|ironia sombria|7|3|desmentir com uma palavra|Parecia
+= A casa parecia tranquila. Parecia.
+> A casa parecia tranquila. {peaceful, soft; 1000}
+> Parecia... {doubtful, dark, low}
+wn08|narrador|intruso|8|4|seguir no escuro|escuras
+> Alguém andava pela casa às escuras. {stalking whisper, slow}
+wn09|narrador|aproximação|8|4|andar em bicos de pés|sombra
+> Passos leves. {barely audible; 700}
+> Uma sombra na parede. {tense whisper}
+wn10|narrador|suspeita|7|3|sugerir alguém de casa|bem
+> Uma sombra conhecia bem o caminho. {knowing, suspicious, low}
+wn11|narrador|ocultação|7|4|esconder a cara|tapada
+> De cara tapada. {tense, terse, low}
+wn12|narrador|determinação|7|4|mostrar intenção|direito
+> Foi direito ao que queria. {cold, determined, low}
+wn13|narrador|frieza|8|5|medir o crime|feito
+> Em menos de um minuto, {tense, tight; 400}
+> estava feito. {cold, final}
+wn14|narrador|acusação velada|7|3|estreitar os suspeitos|muito bem
+> Sabia muito bem onde procurar. {insinuating, slow, suspicious}
+wn15|narrador|compaixão|8|4|temer pela vítima|não ouviu
+> A vítima não ouviu os passos. {pity and dread, soft}
+wn16|narrador|suspensão|9|5|prender o ar|prendeu
+> Atrás dela, alguém prendeu a respiração. {holding breath, very close, whisper}
+wn17|narrador|fatalidade|8|6|chegar tarde|tarde
+> Quando se virou, {rising tension; 700}
+> já era tarde. {sorrowful, falling, final}
+wn18|narrador|certeza|5|3|devolver esperança|sempre
+> Mas ficaram rastos. {alert; 700}
+> Ficam sempre. {quiet confidence}
+wn19|narrador|método|5|3|ensinar a olhar|sempre
+> Quem foge deixa sempre alguma coisa. {wise, steady, encouraging}
+wn20|narrador|segredo|6|3|apontar para baixo|segredo
+> O chão guardou um segredo. {intriguing, soft, slow}
+wn21|narrador|suspeita|7|4|pôr todos à prova|mentir
+> Três pessoas em casa. {measured; 800}
+> Uma delas está a mentir. {accusing, slow, low}
+wn22|narrador|suspeita|7|4|pôr todos à prova|mentir
+> Quatro pessoas em casa. {measured; 800}
+> Uma delas está a mentir. {quiet suspicion, slow}
+wn23|narrador|suspeita|7|4|pôr todos à prova|mentir
+> Três pessoas por perto. {watchful; 800}
+> Uma delas está a mentir. {accusing, slow, low}
+wn24|narrador|suspeita|7|4|pôr todos à prova|mentir
+> Quatro pessoas por perto. {watchful; 800}
+> Uma delas está a mentir. {quiet suspicion, slow}
+wn25|narrador|alarme|5|5|acordar a banda|inteira
+> A sirene acordou a rua inteira. {alarmed, urgent, louder; vol1}
+ws01|narrador|predador|7|3|separar o homem da cidade|Ele não
+> A cidade dorme. {peaceful, hushed; 1000}
+> Ele não. {dark, sudden cold}
+ws02|narrador|escuro|6|2|baixar a luz|sem lua
+> Mais uma noite sem lua. {weary, dark, slow}
+ws03|narrador|resignação|7|3|reconhecer o dono da noite|dele
+> Outra vez a noite dele. {resigned dread, low}
+ws04|narrador|aparição|9|5|mostrar a cara|sangue
+> Uma máscara branca. {frozen stare; 900}
+> Lágrimas de sangue. {horrified whisper}
+ws05|narrador|aparição|9|5|mostrar o vazio|ninguém
+> Um capuz vermelho. {slow reveal; 900}
+> Lá dentro, ninguém. {empty, chilling whisper}
+ws06|narrador|aparição|9|5|ser olhado|Todos
+> Uma máscara cheia de olhos. {disturbed, slow; 900}
+> Todos abertos. {terrified whisper}
+ws07|narrador|aparição|9|5|morder|dentes
+> A escuridão tinha dentes. {deep dread, slow, hushed}
+ws08|narrador|aparição|9|4|fazer ouvir|outro
+> Primeiro, ouviu-se um casco. {listening, hushed; 900}
+> Depois, outro. {closer, tense whisper}
+ws09|narrador|aparição|9|4|dar vida ao errado|respirava
+> Um brinquedo. {innocent, soft; 1000}
+> Só que respirava. {creeping horror whisper}
+ws10|narrador|aparição|9|4|abrir a dupla cara|sorrir
+> Chorava. {sad, soft; 900}
+> Mas estava a sorrir por dentro. {sinister realization, slow}
+ws11|narrador|aparição|9|5|encurtar a distância|fome
+> Ele tinha fome. {dark, low, predatory}
+ws12|narrador|aparição|9|4|virar o papel|escreveu
+> Tudo isto foi ele que escreveu. {unsettling revelation, slow}
+ws13|narrador|aparição|9|5|corrigir o que se vê|sangue
+> A sombra dele não era sombra. {doubt, slow; 900}
+> Era sangue. {horrified whisper}
+ws14|narrador|medo puro|10|5|pôr alguém ao lado|ao seu lado
+> Está escuro. {shaky breath; 1100}
+> Alguém respira mesmo ao seu lado. {terrified whisper, trembling}
+ws15|narrador|paralisia|10|4|apontar sem mexer|olhar
+> Está ali alguém. {frozen whisper; 800}
+> Quieto... a olhar. {barely breathing, slow}
+= Está ali alguém. Quieto. A olhar.
+ws16|narrador|ordem aflita|10|5|segurar os olhos|Não pisque
+> Não pisque os olhos. {urgent hushed warning}
+ws17|narrador|revelação|10|4|apagar o alívio|nunca
+> Ele nunca se foi embora. {awful realization, slow whisper}
+ws18|narrador|assinatura|8|4|mostrar a parede|escorrer
+> E deixou a sua marca, a escorrer pela parede. {sickened, slow, low}
+ws19|narrador|enigma|6|3|desafiar|mentira
+> Deixou rastos. {investigative; 800}
+> Um deles é mentira. {challenging, intriguing, low}
+ws20|narrador|presságio|8|4|multiplicar o perigo|sozinho
+> O capuchinho não caça sozinho. {ominous warning, slow}
+ws21|narrador|ameaça|9|5|soltar a matilha|fome
+> Os lobos tinham fome. {dark, predatory, hushed}

@@ -1,0 +1,145 @@
+cena: Ratos: a cidade por baixo da cidade
+contexto: Um menino bateu onze noites numa tampa de esgoto e ninguém abriu. Cresceu lá em baixo. O narrador sabe, desde a primeira frase, que o detetive também passou por cima.
+arco: calma nocturna > estranheza > claustrofobia > medo > tristeza > culpa revelada
+rae01|narrador|calma nocturna|3|2|pousar a câmara sobre a cidade|por cima
+> Quatro da manhã. {calm, quiet, unhurried opening; 700}
+> A cidade dormia por cima dele. {soft, mysterious, hint of something below}
+rae02|narrador|estranheza|6|3|fazer ouvir|Por baixo
+> Alguém estava a bater. {listening closely, hushed; 800}
+> Por baixo da estrada. {darker, uneasy whisper}
+rae03|narrador|ameaça|7|4|desmentir a lógica|sozinha
+> A tampa pesa cem quilos. {factual, steady; 900}
+> Abriu-se sozinha. {chilled whisper, slow}
+rak01|rato|alívio doente|8|5|ser finalmente ouvido|onze dias
+= "Ouviste-me? Finalmente. Bati durante onze dias."
+> Ouviste-me? Finalmente. {hoarse, desperate relief, close; 700}
+> Bati durante onze dias. {broken, sad, exhausted whisper}
+rak02|rato|súplica|9|4|proteger o escuro|também não
+= "Não acendas a luz. Eles não gostam. E eu também não."
+> Não acendas a luz. Eles não gostam. {nervous pleading whisper; 800}
+> E eu também não. {colder, hoarse, threatening}
+rae04|narrador|vertigem|6|4|abrir o mapa do inferno|outra Luanda
+> Por baixo de Luanda há outra Luanda. {wonder mixed with dread, slow; 600}
+> Sem ruas. Sem luz. Sem saída. {each phrase quieter and more claustrophobic}
+rae05|narrador|suspeita|7|4|trocar o predador|outra coisa
+> Os ratos não fugiam do detetive. {puzzled, low; 800}
+> Fugiam de outra coisa. {ominous, slow, hushed}
+rae06|narrador|arrepio|8|4|contar e errar a conta|a mais
+> Subiu a escada e contou os seus passos. {quiet, precise; 900}
+> Havia passos a mais. {frightened whisper, realizing}
+rae07|narrador|intrusão|8|3|levar o medo para casa|respirar
+> Em casa, o ralo da cozinha começou a respirar. {intimate, disturbed, slow, breathy}
+rae08|narrador|aprisionamento|8|6|fechar a saída|por cima
+> Desceu outra vez. {tense, resigned; 600}
+> E a tampa fechou-se por cima da sua cabeça. {trapped, tight breath, heavy}
+rak03|rato|ternura torta|9|4|partilhar uma habilidade horrível|nove anos
+= "Sabes nadar às escuras? Eu aprendi aos nove anos."
+> Sabes nadar às escuras? {childlike curious whisper, hoarse; 900}
+> Eu aprendi aos nove anos. {sad, flat, damaged}
+rae09|narrador|urgência|7|7|fazer subir a água|numa hora
+> Lá fora, choveu o mês inteiro numa hora. {urgent, rising tension, alarmed; x1.04}
+rae10|narrador|horror triste|9|5|revelar quem bateu|unhas,criança
+> Do lado de dentro da tampa, havia marcas de unhas. {forensic, hushed; 800}
+> Eram pequenas. {voice faltering; 800}
+> Eram de criança. {devastated whisper, grief}
+rae11|narrador|gravidade|6|4|contar os mortos com dignidade|não voltaram
+> Cinco tampas abertas na mesma rua. {grave, report-like; 600}
+> Cinco pessoas que não voltaram para jantar. {sorrowful, human, quiet}
+rae12|narrador|repulsa|8|4|largar a frase errada no fim|Algumas
+> Na parede, marcas de dentes. {disgusted, low; 800}
+> Algumas eram de rato. {sinister implication, slow}
+rae13|narrador|alerta|9|5|isolar um olhar|Só um par
+> Centenas de olhos no escuro. {breathless, hushed; 800}
+> Só um par é dele. {terrified whisper}
+rae14|narrador|paralisia|10|5|não deixar piscar|Ele não
+> Os ratos pestanejam. {very quiet; 1100}
+> Ele não. {dead still, chilling}
+rae15|narrador|pânico mudo|10|5|apagar e continuar a ver|continuaram
+> Apagou a lanterna. {holding breath; 1100}
+> Os olhos continuaram lá. {horrified whisper, slow}
+rae16|narrador|descoberta|8|4|pôr a mesa|seis cadeiras
+> Debaixo do mercado, encontrou um quarto. {cautious, exploring; 600}
+> Uma mesa, uma vela e seis cadeiras. {slow inventory, growing dread}
+rak04|rato|saudade|7|4|apresentar a família|família
+= "Os ratos comem juntos. É a única família que nunca me deixou."
+> Os ratos comem juntos. {gentle, hoarse, almost proud; 700}
+> É a única família que nunca me deixou. {lonely, broken, tender}
+rae17|narrador|revelação|10|6|dar o lugar ao jogador|o seu
+> Cada cadeira tinha um nome. {quiet, suspenseful; 1200}
+> A última tinha o seu. {disturbing revelation, barely whispered}
+rak05|rato|hospitalidade sinistra|10|4|convidar|todos
+= "Senta-te. Já estamos todos à mesa."
+> Senta-te. {soft hoarse invitation; 900}
+> Já estamos todos à mesa. {eerie warmth, smiling whisper}
+rae18|narrador|perseguição|8|6|pôr alguém atrás|corria
+> A corrente levou o barco. {tense, moving; 500}
+> Atrás, alguma coisa corria pelo teto. {frightened, faster breath; x1.03}
+rae19|narrador|falsa paz|7|4|estragar o amanhecer|sapato de criança
+> Saiu ao nascer do sol. {relieved, warm exhale; 900}
+> No fundo do barco, havia um sapato de criança. {relief collapsing into sorrow, slow}
+rae20|narrador|acusação|6|6|culpar a rua inteira|Toda a gente
+> Durante onze noites, uma criança bateu nesta tampa. {restrained grief, slow; 800}
+> Toda a gente ouviu. {quiet accusation, bitter}
+rae21|narrador|vergonha|7|6|deixar cair a sentença|Ninguém
+> Ninguém abriu. {ashamed, hollow, almost silent, heavy}
+rak06|rato|acusação calma|9|5|mostrar a contagem|sapatos
+= "Seis pessoas passaram por cima de mim. Contei-lhes os sapatos."
+> Seis pessoas passaram por cima de mim. {hoarse, calm, hurt; 800}
+> Contei-lhes os sapatos. {obsessive whisper, precise}
+rae22|narrador|instinto|7|4|ler os animais|sempre
+> Os ratos sabem onde ele está. {hushed guidance; 600}
+> E fogem sempre para o outro lado. {urgent hint, low}
+rae23|narrador|desorientação|8|4|fechar o labirinto|entrado
+> Encontrou a saída. {hopeful; 1000}
+> Era a porta por onde tinha entrado. {hope dying, slow dread}
+rae24|narrador|descida|8|4|apontar o centro|todos os canos
+> O ninho fica onde acabam todos os canos. {deep, slow, ominous}
+rae25|narrador|horror quieto|9|4|mostrar a colecção|Centenas
+> Sapatos. {stunned; 900}
+> Centenas de sapatos, arrumados aos pares. {horrified, slow, reverent}
+rak07|rato|reconhecimento|10|6|acusar o detetive|Tu
+= "Tu também passaste. Tinhas sapatos pretos, e muita pressa."
+> Tu também passaste. {hoarse accusation, intimate; 1000}
+> Tinhas sapatos pretos, e muita pressa. {hurt, remembering every detail}
+rae26|narrador|culpa|9|7|abrir a memória|fingiu
+> Lembrou-se. {guilt hitting, breath stops; 900}
+> Um passeio, uma tampa, {memory returning, fragile; 500}
+> um barulho que fingiu não ouvir. {deep shame, voice breaking}
+rak08|rato|vingança|10|7|inverter os papéis|eu
+= "Agora, quem fecha a tampa sou eu."
+> Agora, quem fecha a tampa sou eu. {hoarse, trembling rage under control, slow}
+rak09|rato|assombração|10|4|nunca acabar|Ouves
+= "Ainda estou a bater. Ouves?"
+> Ainda estou a bater... Ouves? {ghostly, hoarse, slow, hopeful}
+rak10|rato|memória|8|5|contar o dia|nove anos
+= "Eu tinha nove anos. A tampa fechou-se, e a chuva começou."
+> Eu tinha nove anos. {small sad voice, hoarse; 800}
+> A tampa fechou-se, e a chuva começou. {fear of a child returning, trembling}
+rak11|rato|abandono|8|6|explicar os ratos|únicos
+= "Gritei até perder a voz. Os ratos foram os únicos que vieram."
+> Gritei até perder a voz. {almost no voice left, rasping; 800}
+> Os ratos foram os únicos que vieram. {grateful and desolate}
+rak12|rato|defesa|9|5|recusar a culpa|mostrei
+= "Eu não matei ninguém, detetive. Só lhes mostrei onde eu morava."
+> Eu não matei ninguém, detetive. {calm, sincere, hoarse; 900}
+> Só lhes mostrei onde eu morava. {chilling innocence, slow}
+rae27|narrador|luto|5|4|despedir|ficaram a olhar
+> A água levou-o. {quiet mourning; 900}
+> Os ratos ficaram a olhar. {desolate, slow, fading}
+rae31|narrador|regresso do medo|9|4|bater em casa|três vezes
+> Em casa, alguém bateu três vezes. {still, listening; 1000}
+> Por baixo do chão. {terrified whisper}
+rae32|narrador|invasão|9|4|sujar o íntimo|sua roupa
+> Debaixo da cama, havia um ninho. {disturbed, slow; 900}
+> Feito com a sua roupa. {violated, whispering}
+rae33|narrador|repulsa|9|4|dentes errados|gente
+> Na cozinha, o pão estava roído. {ordinary, calm; 900}
+> Com dentes de gente. {revolted whisper}
+rae34|narrador|impossível|9|5|negar a realidade|Nunca
+> Levantou o tapete. Havia uma tampa. {slow discovery; 1000}
+> Nunca tinha havido uma tampa. {disbelief turning to dread}
+rae35|narrador|inevitável|10|5|abrir|aberta
+> Na noite seguinte, a tampa estava aberta. {fatalistic, hushed, very slow}
+rae36|narrador|última picada|9|4|deixar faltar um|Faltava
+> De manhã, os seus sapatos estavam arrumados. {deceptively peaceful; 1100}
+> Faltava um. {cold whisper}

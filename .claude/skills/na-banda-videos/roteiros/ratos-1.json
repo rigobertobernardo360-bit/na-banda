@@ -1,0 +1,13 @@
+{
+ "nome": "ratos-1", "teste": "sk4", "lista": "ratE(1)", "fundo": 0.06,
+ "ambiente": [{"s": "chuva", "v": 0.12}],
+ "planos": [
+  {"usa": "Alguém estava a bater", "voz": "Alguém estava a bater. Por baixo da estrada.", "entra": 1.3, "sons": [{"s": "batida", "t": 0.1, "v": 0.8}, {"s": "batida", "t": 0.5, "v": 0.8}, {"s": "batida", "t": 0.9, "v": 0.9}, {"s": "trov2", "t": 2.4, "v": 0.35}]},
+  {"usa": "Quatro da manhã", "voz": "Quatro da manhã. A cidade dormia por cima dele."},
+  {"usa": "A tampa pesa cem quilos", "voz": "A tampa pesa cem quilos. Abriu-se sozinha.", "sons": [{"s": "subida", "t": 0.8, "d": 2.2, "v": 0.5}, {"s": "impacto", "t": 3.0, "v": 0.7}]},
+  {"usa": "Não acendas a luz", "voz": "\"Não acendas a luz. Eles não gostam. E eu também não.\"", "sons": [{"s": "agudo", "t": 0, "v": 0.5}, {"s": "impacto", "t": 0, "v": 0.7}]},
+  {"usa": "Os ratos não fugiam", "voz": "Os ratos não fugiam do detetive. Fugiam de outra coisa.", "sons": [{"s": "coracao", "t": 0, "d": 6, "v": 0.5}]},
+  {"usa": "Subiu a escada", "voz": "Subiu a escada e contou os seus passos. Havia passos a mais.", "fica": 1.0, "sons": [{"s": "passo", "t": 0.3, "v": 0.7}, {"s": "passo", "t": 0.9, "v": 0.7}, {"s": "passo", "t": 1.5, "v": 0.7}, {"s": "passo", "t": 2.1, "v": 0.7}, {"s": "passo", "t": 2.7, "v": 0.7}, {"s": "subida", "t": 3.6, "d": 3, "v": 0.6}]},
+  {"usa": "A tampa pesa cem quilos", "d": 3.6, "fecho": {"titulo": "Na Banda", "sub": "Joga grátis no telemóvel", "botao": "jogonabanda.com"}, "sons": [{"s": "impacto", "t": 0, "v": 0.9}, {"s": "trov1", "t": 0.1, "v": 0.4}]}
+ ]
+}

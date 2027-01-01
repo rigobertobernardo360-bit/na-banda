@@ -9,3 +9,6 @@ netlify.toml
 wrangler.jsonc
 node_modules
 README.md
+.claude
+.claude/**
+CLAUDE.md

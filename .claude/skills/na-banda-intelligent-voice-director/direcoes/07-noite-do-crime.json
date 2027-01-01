@@ -1,0 +1,960 @@
+{
+ "cena": "A noite do crime",
+ "contexto": "Abertura de cada caso. O narrador prepara a casa, mata a luz e aponta para quem mente. As frases são sorteadas, por isso cada uma tem de ter começo e queda próprios.",
+ "arco": [
+  "lenda",
+  "silêncio",
+  "intruso",
+  "crime",
+  "rasto",
+  "mentira"
+ ],
+ "falas": [
+  {
+   "id": "wn01",
+   "quem": "narrador",
+   "texto": "Dizem os mais velhos que há casas onde a noite nunca acaba.",
+   "intencao": "contar como os mais velhos",
+   "emocao": "lenda",
+   "suspense": 5,
+   "intensidade": 2,
+   "enfase": [
+    "nunca acaba"
+   ],
+   "partes": [
+    {
+     "t": "Dizem os mais velhos que há casas onde a noite nunca acaba.",
+     "como": "old storyteller by the fire, warm, mysterious"
+    }
+   ]
+  },
+  {
+   "id": "wn02",
+   "quem": "narrador",
+   "texto": "Nesta casa, o relógio parou às três da manhã. Ninguém lhe tocou.",
+   "intencao": "parar o tempo",
+   "emocao": "inquietação",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "Ninguém"
+   ],
+   "partes": [
+    {
+     "t": "Nesta casa, o relógio parou às três da manhã.",
+     "como": "calm, precise, slow",
+     "pausa": 900
+    },
+    {
+     "t": "Ninguém lhe tocou.",
+     "como": "eerie whisper"
+    }
+   ]
+  },
+  {
+   "id": "wn03",
+   "quem": "narrador",
+   "texto": "E, antes do meio-dia, já havia um morto no quarto.",
+   "intencao": "pôr o morto em cena",
+   "emocao": "choque contido",
+   "suspense": 7,
+   "intensidade": 5,
+   "enfase": [
+    "morto"
+   ],
+   "partes": [
+    {
+     "t": "E, antes do meio-dia, já havia um morto no quarto.",
+     "como": "grave, sudden weight, slow"
+    }
+   ]
+  },
+  {
+   "id": "wn04",
+   "quem": "narrador",
+   "texto": "Boa sorte, detetive. Vai precisar.",
+   "intencao": "desejar sorte sem acreditar",
+   "emocao": "aviso",
+   "suspense": 6,
+   "intensidade": 3,
+   "enfase": [
+    "Vai precisar"
+   ],
+   "partes": [
+    {
+     "t": "Boa sorte, detetive.",
+     "como": "dry, sympathetic",
+     "pausa": 700
+    },
+    {
+     "t": "Vai precisar.",
+     "como": "ominous, low"
+    }
+   ]
+  },
+  {
+   "id": "wn05",
+   "quem": "narrador",
+   "texto": "Naquele dia, até os cães se calaram.",
+   "intencao": "calar os animais",
+   "emocao": "presságio",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "cães"
+   ],
+   "partes": [
+    {
+     "t": "Naquele dia, até os cães se calaram.",
+     "como": "hushed, foreboding"
+    }
+   ]
+  },
+  {
+   "id": "wn06",
+   "quem": "narrador",
+   "texto": "Ninguém ouviu nada. Ou quase ninguém.",
+   "intencao": "abrir uma brecha",
+   "emocao": "suspeita",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "quase"
+   ],
+   "partes": [
+    {
+     "t": "Ninguém ouviu nada.",
+     "como": "flat",
+     "pausa": 900
+    },
+    {
+     "t": "Ou quase ninguém.",
+     "como": "suggestive whisper"
+    }
+   ]
+  },
+  {
+   "id": "wn07",
+   "quem": "narrador",
+   "texto": "A casa parecia tranquila. Parecia.",
+   "intencao": "desmentir com uma palavra",
+   "emocao": "ironia sombria",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "Parecia"
+   ],
+   "partes": [
+    {
+     "t": "A casa parecia tranquila.",
+     "como": "peaceful, soft",
+     "pausa": 1000
+    },
+    {
+     "t": "Parecia...",
+     "como": "doubtful, dark, low"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "wn08",
+   "quem": "narrador",
+   "texto": "Alguém andava pela casa às escuras.",
+   "intencao": "seguir no escuro",
+   "emocao": "intruso",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "escuras"
+   ],
+   "partes": [
+    {
+     "t": "Alguém andava pela casa às escuras.",
+     "como": "stalking whisper, slow"
+    }
+   ]
+  },
+  {
+   "id": "wn09",
+   "quem": "narrador",
+   "texto": "Passos leves. Uma sombra na parede.",
+   "intencao": "andar em bicos de pés",
+   "emocao": "aproximação",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "sombra"
+   ],
+   "partes": [
+    {
+     "t": "Passos leves.",
+     "como": "barely audible",
+     "pausa": 700
+    },
+    {
+     "t": "Uma sombra na parede.",
+     "como": "tense whisper"
+    }
+   ]
+  },
+  {
+   "id": "wn10",
+   "quem": "narrador",
+   "texto": "Uma sombra conhecia bem o caminho.",
+   "intencao": "sugerir alguém de casa",
+   "emocao": "suspeita",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "bem"
+   ],
+   "partes": [
+    {
+     "t": "Uma sombra conhecia bem o caminho.",
+     "como": "knowing, suspicious, low"
+    }
+   ]
+  },
+  {
+   "id": "wn11",
+   "quem": "narrador",
+   "texto": "De cara tapada.",
+   "intencao": "esconder a cara",
+   "emocao": "ocultação",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "tapada"
+   ],
+   "partes": [
+    {
+     "t": "De cara tapada.",
+     "como": "tense, terse, low"
+    }
+   ]
+  },
+  {
+   "id": "wn12",
+   "quem": "narrador",
+   "texto": "Foi direito ao que queria.",
+   "intencao": "mostrar intenção",
+   "emocao": "determinação",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "direito"
+   ],
+   "partes": [
+    {
+     "t": "Foi direito ao que queria.",
+     "como": "cold, determined, low"
+    }
+   ]
+  },
+  {
+   "id": "wn13",
+   "quem": "narrador",
+   "texto": "Em menos de um minuto, estava feito.",
+   "intencao": "medir o crime",
+   "emocao": "frieza",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "feito"
+   ],
+   "partes": [
+    {
+     "t": "Em menos de um minuto,",
+     "como": "tense, tight",
+     "pausa": 400
+    },
+    {
+     "t": "estava feito.",
+     "como": "cold, final"
+    }
+   ]
+  },
+  {
+   "id": "wn14",
+   "quem": "narrador",
+   "texto": "Sabia muito bem onde procurar.",
+   "intencao": "estreitar os suspeitos",
+   "emocao": "acusação velada",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "muito bem"
+   ],
+   "partes": [
+    {
+     "t": "Sabia muito bem onde procurar.",
+     "como": "insinuating, slow, suspicious"
+    }
+   ]
+  },
+  {
+   "id": "wn15",
+   "quem": "narrador",
+   "texto": "A vítima não ouviu os passos.",
+   "intencao": "temer pela vítima",
+   "emocao": "compaixão",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "não ouviu"
+   ],
+   "partes": [
+    {
+     "t": "A vítima não ouviu os passos.",
+     "como": "pity and dread, soft"
+    }
+   ]
+  },
+  {
+   "id": "wn16",
+   "quem": "narrador",
+   "texto": "Atrás dela, alguém prendeu a respiração.",
+   "intencao": "prender o ar",
+   "emocao": "suspensão",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "prendeu"
+   ],
+   "partes": [
+    {
+     "t": "Atrás dela, alguém prendeu a respiração.",
+     "como": "holding breath, very close, whisper"
+    }
+   ]
+  },
+  {
+   "id": "wn17",
+   "quem": "narrador",
+   "texto": "Quando se virou, já era tarde.",
+   "intencao": "chegar tarde",
+   "emocao": "fatalidade",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [
+    "tarde"
+   ],
+   "partes": [
+    {
+     "t": "Quando se virou,",
+     "como": "rising tension",
+     "pausa": 700
+    },
+    {
+     "t": "já era tarde.",
+     "como": "sorrowful, falling, final"
+    }
+   ]
+  },
+  {
+   "id": "wn18",
+   "quem": "narrador",
+   "texto": "Mas ficaram rastos. Ficam sempre.",
+   "intencao": "devolver esperança",
+   "emocao": "certeza",
+   "suspense": 5,
+   "intensidade": 3,
+   "enfase": [
+    "sempre"
+   ],
+   "partes": [
+    {
+     "t": "Mas ficaram rastos.",
+     "como": "alert",
+     "pausa": 700
+    },
+    {
+     "t": "Ficam sempre.",
+     "como": "quiet confidence"
+    }
+   ]
+  },
+  {
+   "id": "wn19",
+   "quem": "narrador",
+   "texto": "Quem foge deixa sempre alguma coisa.",
+   "intencao": "ensinar a olhar",
+   "emocao": "método",
+   "suspense": 5,
+   "intensidade": 3,
+   "enfase": [
+    "sempre"
+   ],
+   "partes": [
+    {
+     "t": "Quem foge deixa sempre alguma coisa.",
+     "como": "wise, steady, encouraging"
+    }
+   ]
+  },
+  {
+   "id": "wn20",
+   "quem": "narrador",
+   "texto": "O chão guardou um segredo.",
+   "intencao": "apontar para baixo",
+   "emocao": "segredo",
+   "suspense": 6,
+   "intensidade": 3,
+   "enfase": [
+    "segredo"
+   ],
+   "partes": [
+    {
+     "t": "O chão guardou um segredo.",
+     "como": "intriguing, soft, slow"
+    }
+   ]
+  },
+  {
+   "id": "wn21",
+   "quem": "narrador",
+   "texto": "Três pessoas em casa. Uma delas está a mentir.",
+   "intencao": "pôr todos à prova",
+   "emocao": "suspeita",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "mentir"
+   ],
+   "partes": [
+    {
+     "t": "Três pessoas em casa.",
+     "como": "measured",
+     "pausa": 800
+    },
+    {
+     "t": "Uma delas está a mentir.",
+     "como": "accusing, slow, low"
+    }
+   ]
+  },
+  {
+   "id": "wn22",
+   "quem": "narrador",
+   "texto": "Quatro pessoas em casa. Uma delas está a mentir.",
+   "intencao": "pôr todos à prova",
+   "emocao": "suspeita",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "mentir"
+   ],
+   "partes": [
+    {
+     "t": "Quatro pessoas em casa.",
+     "como": "measured",
+     "pausa": 800
+    },
+    {
+     "t": "Uma delas está a mentir.",
+     "como": "quiet suspicion, slow"
+    }
+   ]
+  },
+  {
+   "id": "wn23",
+   "quem": "narrador",
+   "texto": "Três pessoas por perto. Uma delas está a mentir.",
+   "intencao": "pôr todos à prova",
+   "emocao": "suspeita",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "mentir"
+   ],
+   "partes": [
+    {
+     "t": "Três pessoas por perto.",
+     "como": "watchful",
+     "pausa": 800
+    },
+    {
+     "t": "Uma delas está a mentir.",
+     "como": "accusing, slow, low"
+    }
+   ]
+  },
+  {
+   "id": "wn24",
+   "quem": "narrador",
+   "texto": "Quatro pessoas por perto. Uma delas está a mentir.",
+   "intencao": "pôr todos à prova",
+   "emocao": "suspeita",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "mentir"
+   ],
+   "partes": [
+    {
+     "t": "Quatro pessoas por perto.",
+     "como": "watchful",
+     "pausa": 800
+    },
+    {
+     "t": "Uma delas está a mentir.",
+     "como": "quiet suspicion, slow"
+    }
+   ]
+  },
+  {
+   "id": "wn25",
+   "quem": "narrador",
+   "texto": "A sirene acordou a rua inteira.",
+   "intencao": "acordar a banda",
+   "emocao": "alarme",
+   "suspense": 5,
+   "intensidade": 5,
+   "enfase": [
+    "inteira"
+   ],
+   "partes": [
+    {
+     "t": "A sirene acordou a rua inteira.",
+     "como": "alarmed, urgent, louder",
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "id": "ws01",
+   "quem": "narrador",
+   "texto": "A cidade dorme. Ele não.",
+   "intencao": "separar o homem da cidade",
+   "emocao": "predador",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "Ele não"
+   ],
+   "partes": [
+    {
+     "t": "A cidade dorme.",
+     "como": "peaceful, hushed",
+     "pausa": 1000
+    },
+    {
+     "t": "Ele não.",
+     "como": "dark, sudden cold"
+    }
+   ]
+  },
+  {
+   "id": "ws02",
+   "quem": "narrador",
+   "texto": "Mais uma noite sem lua.",
+   "intencao": "baixar a luz",
+   "emocao": "escuro",
+   "suspense": 6,
+   "intensidade": 2,
+   "enfase": [
+    "sem lua"
+   ],
+   "partes": [
+    {
+     "t": "Mais uma noite sem lua.",
+     "como": "weary, dark, slow"
+    }
+   ]
+  },
+  {
+   "id": "ws03",
+   "quem": "narrador",
+   "texto": "Outra vez a noite dele.",
+   "intencao": "reconhecer o dono da noite",
+   "emocao": "resignação",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "dele"
+   ],
+   "partes": [
+    {
+     "t": "Outra vez a noite dele.",
+     "como": "resigned dread, low"
+    }
+   ]
+  },
+  {
+   "id": "ws04",
+   "quem": "narrador",
+   "texto": "Uma máscara branca. Lágrimas de sangue.",
+   "intencao": "mostrar a cara",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "sangue"
+   ],
+   "partes": [
+    {
+     "t": "Uma máscara branca.",
+     "como": "frozen stare",
+     "pausa": 900
+    },
+    {
+     "t": "Lágrimas de sangue.",
+     "como": "horrified whisper"
+    }
+   ]
+  },
+  {
+   "id": "ws05",
+   "quem": "narrador",
+   "texto": "Um capuz vermelho. Lá dentro, ninguém.",
+   "intencao": "mostrar o vazio",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "ninguém"
+   ],
+   "partes": [
+    {
+     "t": "Um capuz vermelho.",
+     "como": "slow reveal",
+     "pausa": 900
+    },
+    {
+     "t": "Lá dentro, ninguém.",
+     "como": "empty, chilling whisper"
+    }
+   ]
+  },
+  {
+   "id": "ws06",
+   "quem": "narrador",
+   "texto": "Uma máscara cheia de olhos. Todos abertos.",
+   "intencao": "ser olhado",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "Todos"
+   ],
+   "partes": [
+    {
+     "t": "Uma máscara cheia de olhos.",
+     "como": "disturbed, slow",
+     "pausa": 900
+    },
+    {
+     "t": "Todos abertos.",
+     "como": "terrified whisper"
+    }
+   ]
+  },
+  {
+   "id": "ws07",
+   "quem": "narrador",
+   "texto": "A escuridão tinha dentes.",
+   "intencao": "morder",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "dentes"
+   ],
+   "partes": [
+    {
+     "t": "A escuridão tinha dentes.",
+     "como": "deep dread, slow, hushed"
+    }
+   ]
+  },
+  {
+   "id": "ws08",
+   "quem": "narrador",
+   "texto": "Primeiro, ouviu-se um casco. Depois, outro.",
+   "intencao": "fazer ouvir",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "outro"
+   ],
+   "partes": [
+    {
+     "t": "Primeiro, ouviu-se um casco.",
+     "como": "listening, hushed",
+     "pausa": 900
+    },
+    {
+     "t": "Depois, outro.",
+     "como": "closer, tense whisper"
+    }
+   ]
+  },
+  {
+   "id": "ws09",
+   "quem": "narrador",
+   "texto": "Um brinquedo. Só que respirava.",
+   "intencao": "dar vida ao errado",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "respirava"
+   ],
+   "partes": [
+    {
+     "t": "Um brinquedo.",
+     "como": "innocent, soft",
+     "pausa": 1000
+    },
+    {
+     "t": "Só que respirava.",
+     "como": "creeping horror whisper"
+    }
+   ]
+  },
+  {
+   "id": "ws10",
+   "quem": "narrador",
+   "texto": "Chorava. Mas estava a sorrir por dentro.",
+   "intencao": "abrir a dupla cara",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "sorrir"
+   ],
+   "partes": [
+    {
+     "t": "Chorava.",
+     "como": "sad, soft",
+     "pausa": 900
+    },
+    {
+     "t": "Mas estava a sorrir por dentro.",
+     "como": "sinister realization, slow"
+    }
+   ]
+  },
+  {
+   "id": "ws11",
+   "quem": "narrador",
+   "texto": "Ele tinha fome.",
+   "intencao": "encurtar a distância",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "fome"
+   ],
+   "partes": [
+    {
+     "t": "Ele tinha fome.",
+     "como": "dark, low, predatory"
+    }
+   ]
+  },
+  {
+   "id": "ws12",
+   "quem": "narrador",
+   "texto": "Tudo isto foi ele que escreveu.",
+   "intencao": "virar o papel",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "escreveu"
+   ],
+   "partes": [
+    {
+     "t": "Tudo isto foi ele que escreveu.",
+     "como": "unsettling revelation, slow"
+    }
+   ]
+  },
+  {
+   "id": "ws13",
+   "quem": "narrador",
+   "texto": "A sombra dele não era sombra. Era sangue.",
+   "intencao": "corrigir o que se vê",
+   "emocao": "aparição",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "sangue"
+   ],
+   "partes": [
+    {
+     "t": "A sombra dele não era sombra.",
+     "como": "doubt, slow",
+     "pausa": 900
+    },
+    {
+     "t": "Era sangue.",
+     "como": "horrified whisper"
+    }
+   ]
+  },
+  {
+   "id": "ws14",
+   "quem": "narrador",
+   "texto": "Está escuro. Alguém respira mesmo ao seu lado.",
+   "intencao": "pôr alguém ao lado",
+   "emocao": "medo puro",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "ao seu lado"
+   ],
+   "partes": [
+    {
+     "t": "Está escuro.",
+     "como": "shaky breath",
+     "pausa": 1100
+    },
+    {
+     "t": "Alguém respira mesmo ao seu lado.",
+     "como": "terrified whisper, trembling"
+    }
+   ]
+  },
+  {
+   "id": "ws15",
+   "quem": "narrador",
+   "texto": "Está ali alguém. Quieto. A olhar.",
+   "intencao": "apontar sem mexer",
+   "emocao": "paralisia",
+   "suspense": 10,
+   "intensidade": 4,
+   "enfase": [
+    "olhar"
+   ],
+   "partes": [
+    {
+     "t": "Está ali alguém.",
+     "como": "frozen whisper",
+     "pausa": 800
+    },
+    {
+     "t": "Quieto... a olhar.",
+     "como": "barely breathing, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "ws16",
+   "quem": "narrador",
+   "texto": "Não pisque os olhos.",
+   "intencao": "segurar os olhos",
+   "emocao": "ordem aflita",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "Não pisque"
+   ],
+   "partes": [
+    {
+     "t": "Não pisque os olhos.",
+     "como": "urgent hushed warning"
+    }
+   ]
+  },
+  {
+   "id": "ws17",
+   "quem": "narrador",
+   "texto": "Ele nunca se foi embora.",
+   "intencao": "apagar o alívio",
+   "emocao": "revelação",
+   "suspense": 10,
+   "intensidade": 4,
+   "enfase": [
+    "nunca"
+   ],
+   "partes": [
+    {
+     "t": "Ele nunca se foi embora.",
+     "como": "awful realization, slow whisper"
+    }
+   ]
+  },
+  {
+   "id": "ws18",
+   "quem": "narrador",
+   "texto": "E deixou a sua marca, a escorrer pela parede.",
+   "intencao": "mostrar a parede",
+   "emocao": "assinatura",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "escorrer"
+   ],
+   "partes": [
+    {
+     "t": "E deixou a sua marca, a escorrer pela parede.",
+     "como": "sickened, slow, low"
+    }
+   ]
+  },
+  {
+   "id": "ws19",
+   "quem": "narrador",
+   "texto": "Deixou rastos. Um deles é mentira.",
+   "intencao": "desafiar",
+   "emocao": "enigma",
+   "suspense": 6,
+   "intensidade": 3,
+   "enfase": [
+    "mentira"
+   ],
+   "partes": [
+    {
+     "t": "Deixou rastos.",
+     "como": "investigative",
+     "pausa": 800
+    },
+    {
+     "t": "Um deles é mentira.",
+     "como": "challenging, intriguing, low"
+    }
+   ]
+  },
+  {
+   "id": "ws20",
+   "quem": "narrador",
+   "texto": "O capuchinho não caça sozinho.",
+   "intencao": "multiplicar o perigo",
+   "emocao": "presságio",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "sozinho"
+   ],
+   "partes": [
+    {
+     "t": "O capuchinho não caça sozinho.",
+     "como": "ominous warning, slow"
+    }
+   ]
+  },
+  {
+   "id": "ws21",
+   "quem": "narrador",
+   "texto": "Os lobos tinham fome.",
+   "intencao": "soltar a matilha",
+   "emocao": "ameaça",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "fome"
+   ],
+   "partes": [
+    {
+     "t": "Os lobos tinham fome.",
+     "como": "dark, predatory, hushed"
+    }
+   ]
+  }
+ ]
+}

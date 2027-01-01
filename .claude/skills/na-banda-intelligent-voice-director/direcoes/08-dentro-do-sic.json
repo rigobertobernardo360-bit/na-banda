@@ -1,0 +1,654 @@
+{
+ "cena": "Ele está dentro do SIC",
+ "contexto": "O assassino pode ser um colega. Cada episódio aproxima-o: do corredor ao gabinete, do gabinete à casa.",
+ "arco": [
+  "vigília",
+  "presença",
+  "eco",
+  "traição",
+  "casa invadida",
+  "confronto"
+ ],
+ "falas": [
+  {
+   "id": "we00",
+   "quem": "narrador",
+   "texto": "No fundo do corredor, alguém estava à espera.",
+   "intencao": "plantar o vulto",
+   "emocao": "presença",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "à espera"
+   ],
+   "partes": [
+    {
+     "t": "No fundo do corredor, alguém estava à espera.",
+     "como": "slow, hushed, dread building"
+    }
+   ]
+  },
+  {
+   "id": "we01",
+   "quem": "narrador",
+   "texto": "As luzes começaram a apagar-se. Uma a uma.",
+   "intencao": "apagar em cadência",
+   "emocao": "cerco",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "Uma a uma"
+   ],
+   "partes": [
+    {
+     "t": "As luzes começaram a apagar-se.",
+     "como": "tense",
+     "pausa": 600
+    },
+    {
+     "t": "Uma a uma...",
+     "como": "slower, fading whisper"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "we02",
+   "quem": "narrador",
+   "texto": "Sumiu. No chão, ficou só um presente.",
+   "intencao": "trocar o homem por um objecto",
+   "emocao": "sumiço",
+   "suspense": 8,
+   "intensidade": 3,
+   "enfase": [
+    "presente"
+   ],
+   "partes": [
+    {
+     "t": "Sumiu.",
+     "como": "startled, short",
+     "pausa": 900
+    },
+    {
+     "t": "No chão, ficou só um presente.",
+     "como": "uneasy, slow"
+    }
+   ]
+  },
+  {
+   "id": "we03",
+   "quem": "narrador",
+   "texto": "Lá dentro, uma fotografia. Tirada hoje.",
+   "intencao": "provar que foi agora",
+   "emocao": "intrusão",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "hoje"
+   ],
+   "partes": [
+    {
+     "t": "Lá dentro, uma fotografia.",
+     "como": "careful, quiet",
+     "pausa": 900
+    },
+    {
+     "t": "Tirada hoje.",
+     "como": "cold realization"
+    }
+   ]
+  },
+  {
+   "id": "we04",
+   "quem": "narrador",
+   "texto": "Onze da noite. No SIC, só uma luz acesa.",
+   "intencao": "abrir em paz cansada",
+   "emocao": "vigília",
+   "suspense": 3,
+   "intensidade": 2,
+   "enfase": [
+    "só"
+   ],
+   "partes": [
+    {
+     "t": "Onze da noite. No SIC, só uma luz acesa.",
+     "como": "tired, calm, intimate"
+    }
+   ]
+  },
+  {
+   "id": "we05",
+   "quem": "narrador",
+   "texto": "Tantos rostos. O mesmo desenho. O mesmo vermelho.",
+   "intencao": "ligar os rostos",
+   "emocao": "obsessão",
+   "suspense": 6,
+   "intensidade": 4,
+   "enfase": [
+    "mesmo"
+   ],
+   "partes": [
+    {
+     "t": "Tantos rostos.",
+     "como": "weary sorrow",
+     "pausa": 700
+    },
+    {
+     "t": "O mesmo desenho. O mesmo vermelho.",
+     "como": "obsessive, tightening, low"
+    }
+   ]
+  },
+  {
+   "id": "we06",
+   "quem": "narrador",
+   "texto": "O chão desapareceu debaixo dos pés.",
+   "intencao": "tirar o chão",
+   "emocao": "queda",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [
+    "desapareceu"
+   ],
+   "partes": [
+    {
+     "t": "O chão desapareceu debaixo dos pés.",
+     "como": "sudden vertigo, breathless"
+    }
+   ]
+  },
+  {
+   "id": "we07",
+   "quem": "narrador",
+   "texto": "O chefe saiu. O telefone da secretária, não.",
+   "intencao": "deixar tocar",
+   "emocao": "estranheza",
+   "suspense": 8,
+   "intensidade": 3,
+   "enfase": [
+    "não"
+   ],
+   "partes": [
+    {
+     "t": "O chefe saiu.",
+     "como": "plain",
+     "pausa": 800
+    },
+    {
+     "t": "O telefone da secretária, não.",
+     "como": "eerie, slow"
+    }
+   ]
+  },
+  {
+   "id": "we08",
+   "quem": "narrador",
+   "texto": "O número era da primeira vítima.",
+   "intencao": "dar o nome à chamada",
+   "emocao": "choque",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "primeira vítima"
+   ],
+   "partes": [
+    {
+     "t": "O número era da primeira vítima.",
+     "como": "shocked whisper, slow"
+    }
+   ]
+  },
+  {
+   "id": "we09",
+   "quem": "narrador",
+   "texto": "Um. Dois. Três.",
+   "intencao": "contar o coração",
+   "emocao": "contagem",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "Três"
+   ],
+   "partes": [
+    {
+     "t": "Um... dois... três.",
+     "como": "counting slowly, terrified, breath between numbers"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "we10",
+   "quem": "narrador",
+   "texto": "Na cadeira do chefe, ainda quente, um presente.",
+   "intencao": "mostrar que foi há segundos",
+   "emocao": "proximidade",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "ainda quente"
+   ],
+   "partes": [
+    {
+     "t": "Na cadeira do chefe, ainda quente, um presente.",
+     "como": "hushed, alarmed, slow"
+    }
+   ]
+  },
+  {
+   "id": "we11",
+   "quem": "narrador",
+   "texto": "Cada passo seu tinha um eco.",
+   "intencao": "dar companhia aos passos",
+   "emocao": "eco",
+   "suspense": 8,
+   "intensidade": 3,
+   "enfase": [
+    "eco"
+   ],
+   "partes": [
+    {
+     "t": "Cada passo seu tinha um eco.",
+     "como": "quiet, rhythmic, uneasy"
+    }
+   ]
+  },
+  {
+   "id": "we12",
+   "quem": "narrador",
+   "texto": "Parou. O eco continuou a andar.",
+   "intencao": "o eco que não pára",
+   "emocao": "terror",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "continuou"
+   ],
+   "partes": [
+    {
+     "t": "Parou.",
+     "como": "holding breath",
+     "pausa": 1200
+    },
+    {
+     "t": "O eco continuou a andar.",
+     "como": "terrified whisper, slow"
+    }
+   ]
+  },
+  {
+   "id": "we13",
+   "quem": "narrador",
+   "texto": "E estava cada vez mais perto.",
+   "intencao": "aproximar",
+   "emocao": "aperto",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "mais perto"
+   ],
+   "partes": [
+    {
+     "t": "E estava cada vez mais perto.",
+     "como": "panic rising, trembling whisper"
+    }
+   ]
+  },
+  {
+   "id": "we14",
+   "quem": "narrador",
+   "texto": "O chefe não veio trabalhar. O café dele ainda fumegava.",
+   "intencao": "café quente",
+   "emocao": "ausência",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "ainda"
+   ],
+   "partes": [
+    {
+     "t": "O chefe não veio trabalhar.",
+     "como": "worried, plain",
+     "pausa": 800
+    },
+    {
+     "t": "O café dele ainda fumegava.",
+     "como": "uneasy, slow, low"
+    }
+   ]
+  },
+  {
+   "id": "we15",
+   "quem": "narrador",
+   "texto": "Alguém mudou os fios. Agora, todos levavam ao chefe.",
+   "intencao": "mudar a culpa",
+   "emocao": "traição",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "chefe"
+   ],
+   "partes": [
+    {
+     "t": "Alguém mudou os fios.",
+     "como": "suspicious",
+     "pausa": 800
+    },
+    {
+     "t": "Agora, todos levavam ao chefe.",
+     "como": "grave implication, slow"
+    }
+   ]
+  },
+  {
+   "id": "we16",
+   "quem": "narrador",
+   "texto": "Era o chefe. Depois, já não era.",
+   "intencao": "perder o amigo",
+   "emocao": "transformação",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "já não era"
+   ],
+   "partes": [
+    {
+     "t": "Era o chefe.",
+     "como": "relieved",
+     "pausa": 900
+    },
+    {
+     "t": "Depois, já não era.",
+     "como": "relief turning to horror, whisper"
+    }
+   ]
+  },
+  {
+   "id": "we17",
+   "quem": "narrador",
+   "texto": "A sua rua. A sua casa. A porta aberta.",
+   "intencao": "chegar a casa",
+   "emocao": "violação",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "aberta"
+   ],
+   "partes": [
+    {
+     "t": "A sua rua. A sua casa.",
+     "como": "familiar, warm",
+     "pausa": 800
+    },
+    {
+     "t": "A porta aberta.",
+     "como": "cold fear"
+    }
+   ]
+  },
+  {
+   "id": "we18",
+   "quem": "narrador",
+   "texto": "Chamou. Ninguém respondeu.",
+   "intencao": "chamar em vão",
+   "emocao": "vazio",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "Ninguém"
+   ],
+   "partes": [
+    {
+     "t": "Chamou.",
+     "como": "anxious",
+     "pausa": 1100
+    },
+    {
+     "t": "Ninguém respondeu.",
+     "como": "hollow, scared"
+    }
+   ]
+  },
+  {
+   "id": "we19",
+   "quem": "narrador",
+   "texto": "A mesa estava posta para três.",
+   "intencao": "contar os lugares",
+   "emocao": "convidado",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "três"
+   ],
+   "partes": [
+    {
+     "t": "A mesa estava posta para três.",
+     "como": "disturbed, slow, quiet"
+    }
+   ]
+  },
+  {
+   "id": "we20",
+   "quem": "narrador",
+   "texto": "Seis noites. Seis desenhos. Um nome escondido.",
+   "intencao": "juntar as peças",
+   "emocao": "decifração",
+   "suspense": 6,
+   "intensidade": 4,
+   "enfase": [
+    "escondido"
+   ],
+   "partes": [
+    {
+     "t": "Seis noites. Seis desenhos.",
+     "como": "methodical, tense",
+     "pausa": 700
+    },
+    {
+     "t": "Um nome escondido.",
+     "como": "intrigued, low"
+    }
+   ]
+  },
+  {
+   "id": "we21",
+   "quem": "narrador",
+   "texto": "As letras estiveram sempre à sua frente.",
+   "intencao": "ver finalmente",
+   "emocao": "clareza",
+   "suspense": 7,
+   "intensidade": 5,
+   "enfase": [
+    "sempre"
+   ],
+   "partes": [
+    {
+     "t": "As letras estiveram sempre à sua frente.",
+     "como": "dawning realization, slow"
+    }
+   ]
+  },
+  {
+   "id": "we22",
+   "quem": "narrador",
+   "texto": "Desta vez, ele não fugiu.",
+   "intencao": "parar a fuga",
+   "emocao": "confronto",
+   "suspense": 9,
+   "intensidade": 6,
+   "enfase": [
+    "não fugiu"
+   ],
+   "partes": [
+    {
+     "t": "Desta vez, ele não fugiu.",
+     "como": "steely tension, low"
+    }
+   ]
+  },
+  {
+   "id": "we23",
+   "quem": "narrador",
+   "texto": "Olhos nos olhos.",
+   "intencao": "encostar as caras",
+   "emocao": "duelo",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "olhos"
+   ],
+   "partes": [
+    {
+     "t": "Olhos nos olhos.",
+     "como": "intense, still, whisper"
+    }
+   ]
+  },
+  {
+   "id": "we24",
+   "quem": "narrador",
+   "texto": "Em casa, tudo calmo. Calmo demais.",
+   "intencao": "estragar o sossego",
+   "emocao": "falsa paz",
+   "suspense": 8,
+   "intensidade": 3,
+   "enfase": [
+    "demais"
+   ],
+   "partes": [
+    {
+     "t": "Em casa, tudo calmo.",
+     "como": "relaxed exhale",
+     "pausa": 1000
+    },
+    {
+     "t": "Calmo demais.",
+     "como": "suspicion, darkening"
+    }
+   ]
+  },
+  {
+   "id": "we25",
+   "quem": "narrador",
+   "texto": "Ninguém entrou. Mas havia mais uma fotografia no quadro.",
+   "intencao": "acrescentar uma cara",
+   "emocao": "impossível",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "mais uma"
+   ],
+   "partes": [
+    {
+     "t": "Ninguém entrou.",
+     "como": "certain",
+     "pausa": 800
+    },
+    {
+     "t": "Mas havia mais uma fotografia no quadro.",
+     "como": "disturbed, slow"
+    }
+   ]
+  },
+  {
+   "id": "we26",
+   "quem": "narrador",
+   "texto": "Era a sua.",
+   "intencao": "virar a fotografia",
+   "emocao": "revelação",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "a sua"
+   ],
+   "partes": [
+    {
+     "t": "Era a sua.",
+     "como": "devastating whisper, slow"
+    }
+   ]
+  },
+  {
+   "id": "we27",
+   "quem": "narrador",
+   "texto": "Alguém dormiu na sua cama.",
+   "intencao": "aquecer os lençóis",
+   "emocao": "violação",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "sua cama"
+   ],
+   "partes": [
+    {
+     "t": "Alguém dormiu na sua cama.",
+     "como": "violated, hushed, slow"
+    }
+   ]
+  },
+  {
+   "id": "we28",
+   "quem": "narrador",
+   "texto": "No bolso do chefe, um pedaço de pano vermelho.",
+   "intencao": "sujar o amigo",
+   "emocao": "suspeita",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "vermelho"
+   ],
+   "partes": [
+    {
+     "t": "No bolso do chefe, um pedaço de pano vermelho.",
+     "como": "reluctant discovery, grave"
+    }
+   ]
+  },
+  {
+   "id": "we29",
+   "quem": "narrador",
+   "texto": "Não era um. Nunca foi só um.",
+   "intencao": "multiplicar o inimigo",
+   "emocao": "revelação",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "um"
+   ],
+   "partes": [
+    {
+     "t": "Não era um.",
+     "como": "stunned",
+     "pausa": 1000
+    },
+    {
+     "t": "Nunca foi só um.",
+     "como": "dark revelation, slow whisper"
+    }
+   ]
+  },
+  {
+   "id": "we30",
+   "quem": "narrador",
+   "texto": "Agora já sabe. Só falta ter coragem.",
+   "intencao": "entregar a decisão",
+   "emocao": "coragem",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [
+    "coragem"
+   ],
+   "partes": [
+    {
+     "t": "Agora já sabe.",
+     "como": "calm, serious",
+     "pausa": 800
+    },
+    {
+     "t": "Só falta ter coragem.",
+     "como": "challenging, intimate, firm"
+    }
+   ]
+  }
+ ]
+}
