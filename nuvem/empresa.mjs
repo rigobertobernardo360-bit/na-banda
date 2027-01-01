@@ -65,11 +65,23 @@ export async function emxCarga(muda, st, id, n) { await muda(st, 'empi', G => { 
 // uma importacao que vai direta para a empresa: diz quanto vale e se cabe
 export const emxCabe = (D, i, q) => { const c = Object.hasOwn(D?.e || {}, i) ? D.e[i] : null; if (!c) return 0; const k = PR.findIndex(o => Object.hasOwn(o, q)); return k >= 0 && EMT[c.t][3].includes(k) ? Math.floor((TETO(c) - c.sk) / (PR[k][q] * .66)) : 0 };
 export async function emxMete(muda, st, id, G9) { let F = []; await muda(st, 'empx:' + id, D => { let m = 0; F = []; for (const [o, q, n, i] of G9) { if (D.op.some(z => z[0] == 'g' + o)) continue; m = 1; D.op = [...D.op, ['g' + o, 0, null]].slice(-60); const c = D.e[i], k = PR.findIndex(x => Object.hasOwn(x, q)); if (!c || k < 0) { D.op.pop(); F.push(o); continue } const v = PR[k][q] * .66 * n; c.sq = (c.sq * c.sk + .5 * v) / (c.sk + v); c.sk += v } return m > 0 }, i0); return F }
+// vender a empresa inteira a outro jogador: o que se mostra, quantas ja tem, e a passagem (pode repetir-se sem duplicar)
+// antes de mostrar ou passar, fazem-se as contas em atraso com as regras do dono ausente
+const emDia = async (muda, st, id) => { const G = await st.get('empi', LE) || g0(); await muda(st, 'empx:' + id, D => Object.keys(D.e).length ? vira(D, Date.now(), G, id) : false, i0) };
+export async function emxVe(muda, st, id, i) { await emDia(muda, st, id); const D = await st.get('empx:' + id, LE), c = Object.hasOwn(D?.e || {}, i) ? D.e[i] : null; return c ? { n: c.n, d: { t: c.t, b: c.b, lv: c.lv, rp: Math.round(c.rp), mn: Math.round(c.mn), cx: Math.floor(c.cx), sk: Math.floor(c.sk), lt: Math.round(c.lt), val: valor(c) } } : null }
+export async function emxQuantas(st, id) { return Object.keys((await st.get('empx:' + id, LE))?.e || {}).length }
+export async function emxPassa(muda, st, de, para, i, k, v) {
+  await emDia(muda, st, de); const A = await st.get('empx:' + de, LE), c = Object.hasOwn(A?.e || {}, i) ? A.e[i] : null; let novo = '';
+  await muda(st, 'empx:' + para, D => { const ja = (D.rc || []).find(z => z[0] == k); novo = ja ? ja[1] : ''; if (ja) return false; if (!c || Object.keys(D.e).length >= 3) return false; D.n++; novo = 'e' + D.n; D.e[novo] = { ...c, tv: Date.now() }; D.rc = [...(D.rc || []), [k, novo]].slice(-20); return true }, i0);
+  if (!novo) return false; if (c) { await muda(st, 'empx:' + de, D => Object.hasOwn(D.e, i) ? (D.h = [...(D.h || []), [Date.now(), c.n, c.t, 'ven', v, c.lg]].slice(-12), delete D.e[i]) : false, i0);
+    await muda(st, 'empi', G => { const z = G.e[de + ':' + i]; if (!z) return false; delete G.e[de + ':' + i]; G.e[para + ':' + novo] = [para, ...z.slice(1)]; return true }, g0) }
+  return true }
 // L: livro dos jogadores; bom(nome): diz se o nome se pode mostrar
 export async function empresa(muda, st, id, m, agora, L, ban, bom) {
   const a = String(m?.a || ''), o = /^[a-z0-9]{6,14}$/.test(m?.o) ? m.o : '', v = Math.max(0, +m?.v || 0), i = String(m?.i || ''), q = Math.max(0, Math.min(1e13, Math.floor(+m?.q || 0))), nj = (+m?.n | 0); let r = 'nao', x = 0, d = null, novo = '', fal = [];
   const G = await st.get('empi', LE) || g0(), nome = String(m?.nm || '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 22), lg = Array.isArray(m?.lg) ? [lim(m.lg[0] | 0, 0, 7), lim(m.lg[1] | 0, 0, 7), lim(m.lg[2] | 0, 0, 20)] : [0, 0, 0];
   const igual = n => Object.entries(G.e).some(([k, z]) => z[3].toLowerCase() == n.toLowerCase() && k != id + ':' + i);
+  const av9 = a == 'tira' || a == 'fecha' ? Object.values((await st.get('merc', LE))?.l || {}).some(z => z.de == id && z.t == 'emp' && z.q == i && (!z.vd || z.vd.p)) : false;
   await muda(st, 'empx:' + id, D => {
     r = 'nao'; x = 0; d = null; novo = ''; fal = []; const mu = vira(D, agora, G, id); for (const k in D.e) D.e[k].tv = agora; if (D.fa?.length) { fal = D.fa; D.fa = [] }
     if (a == 'ver') { r = 'ok'; return mu || fal.length > 0 || Object.keys(D.e).length > 0 } if (!o) return mu;
@@ -80,6 +92,7 @@ export async function empresa(muda, st, id, m, agora, L, ban, bom) {
       const C = T[0] * 1e6; if (!paga(C)) return mu; D.n++; i9(D, { t, n: nome, lg, b: m.b, lv: 1, w: 2, sl: 1, ad: 0, pm: 1, ge: 0, sk: C * .15, sq: 0, cx: Math.round(C * .1), mn: 100, rp: 50, lt: 0, vt: 0, it: 0, h: [], t0: agora, tu: agora, tv: agora, pe: agora + R(3, 7) * HR, ev: null }); x = -C; d = { i: 'e' + D.n }; novo = nome; return fecha();
     }
     if (!c) { r = 'foi'; return mu }
+    if (av9) { r = 'venda'; return mu }
     if (a == 'mete') { if (!q || !paga(q)) return mu; c.cx += q; x = -q; return fecha() }
     if (a == 'tira') { if (!q || !cx(q)) return mu; c.cx -= q; x = q; return fecha() }
     if (a == 'compra') { const f = FO[m.f | 0], h = lim(+m.n || 0, .5, 60); if (!f) return mu; const cabe = TETO(c) - c.sk, qt = Math.min(BS(c) * h, cabe), k = rd(qt * f[0] * infl(agora)); if (qt < BS(c) * .5) { r = 'cheio'; return mu } if (!cx(k)) return mu; c.cx -= k; c.sq = (c.sq * c.sk + f[1] * qt) / (c.sk + qt); c.sk += qt; d = { k }; return fecha() }
