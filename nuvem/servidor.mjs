@@ -990,8 +990,8 @@ class Voz {
   som(c, b) {
     if (c.par) return this.parPassa(c, b);
     const s = c.s; if (!(b instanceof ArrayBuffer) || !s || s.w.get(c.id) !== c || b.byteLength > 900 || b.byteLength < 8) return;
-    if (s.pod) { if (!FPV.f.has(c.id)) return; FPV.t.set(c.id, Date.now()); FPV.ce?.som(c.id, b); if (FPV.t.size > 200) FPV.t.clear() }
-    const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 16) return;
+    if (s.pod) { if (!FPV.f.has(c.id)) return; FPV.t.set(c.id, Date.now()); if (FPV.t.size > 200) FPV.t.clear() }
+    const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 16) return; if (s.pod) FPV.ce?.som(c.id, b);
     const o = new Uint8Array(b.byteLength + 1); o[0] = c.i; o.set(new Uint8Array(b), 1); for (const w of s.w.values()) if (w !== c) try { w.ws.send(o.buffer) } catch { }
   }
   texto(c, t) {

@@ -26,8 +26,8 @@ const TAREFA = {
 };
 const limpa = s => String(s ?? '').replace(/[\r\n\t]+/g, ' ').replace(/[<>{}]/g, '').slice(0, 300);
 export function conversa(D, R, k, ban) {
-  const z = D.sel[R.c], M = D.m.filter(m => !ban.includes(m.id)), nm = m => m.id == 'robo' ? 'TU' : '@' + limpa(m.n) + (m.id == R.c ? ' (no palco)' : ''), L = M.slice(-26).map(m => nm(m) + (m.t > (R.lc || 0) && m.id != 'robo' ? ' [novo]' : '') + ': ' + limpa(m.s).slice(0, 220));
-  const tr = (R.tr || []).slice(-6).map(q => '- ' + limpa(q.s));
+  const z = ban.includes(R.c) ? null : D.sel[R.c], M = D.m.filter(m => !ban.includes(m.id)), nm = m => m.id == 'robo' ? 'TU' : '@' + limpa(m.n) + (m.id == R.c ? ' (no palco)' : ''), L = M.slice(-26).map(m => nm(m) + (m.t > (R.lc || 0) && m.id != 'robo' ? ' [novo]' : '') + ': ' + limpa(m.s).slice(0, 220));
+  const tr = (z && R.tr || []).slice(-6).map(q => '- ' + limpa(q.s));
   return [z ? 'NO PALCO: @' + limpa(z.n) + (z.b ? ', de ' + limpa(z.b) : '') + '. Inscreveu-se com esta história: ' + limpa(z.h) : 'NO PALCO: ninguém.', tr.length ? 'O QUE DISSE AO MICROFONE (passado a texto por uma máquina, pode ter palavras trocadas; a última é a mais recente):\n' + tr.join('\n') : '', 'CONVERSA EM DIRECTO:\n' + (L.join('\n') || '(ainda ninguém escreveu)'), 'AGORA: ' + TAREFA[k]].filter(Boolean).join('\n\n');
 }
 // o que nao se deixa passar: promessas de dinheiro, ligacoes, conversa de maquina
@@ -42,14 +42,14 @@ export class Cerebro {
       if (await this.gasto() > LIMITE) { this.ate = Date.now() + 6e5; return '' }
       const est = Math.ceil((sis.length + txt.length) / 3), r = await Promise.race([this.env.AI.run(mo, { messages: [{ role: 'system', content: sis }, { role: 'user', content: txt }], temperature: .85, ...(mo == MODELO ? { max_completion_tokens: 160, chat_template_kwargs: { enable_thinking: false } } : { max_tokens: 140 }) }), new Promise((_, n) => setTimeout(() => n(new Error('demorou')), 5500))]);
       const u = r?.usage, c = CUSTO[mo]; await this.gasto((u?.prompt_tokens || est) * c[0] / 1e6 + (u?.completion_tokens || 160) * c[1] / 1e6); const s = r?.response ?? r?.choices?.[0]?.message?.content; if (s) { this.er = 0; return s } throw new Error('vazio');
-    } catch (e) { await this.gasto(20); this.falhou(e) }
+    } catch (e) { await this.gasto(mo == RESERVA ? 70 : 25); this.falhou(e) }
     return '';
   }
   // o programa pediu uma fala: pensa-se fora da fila do jogo, e so se diz se ainda fizer sentido
   vai() { if (!this.oc) { this.oc = 1; this.ctx.waitUntil(this.diz().catch(e => this.falhou(e)).finally(() => { this.oc = 0 })) } }
   async diz() {
-    const D0 = await this.st.get('flay'), P = D0?.rb?.pd; if (!P) return; const ban = (await this.st.get('estado'))?.ban || [], ul = D0.m.filter(m => m.id == 'robo').slice(-8).map(m => m.s), t = D0.m.at(-1)?.t || 0, s = serve(await this.pensa(SISTEMA, conversa(D0, D0.rb, P.k, ban)), ul);
-    const D = await this.st.get('flay'), R = D?.rb; if (!R?.pd || R.pd.t != P.t) return; const a = Date.now(); R.pd = null; R.lc = t; fpDiz(D, s || P.s, a); await this.st.setJSON('flay', D);
+    const D0 = await this.st.get('flay'), P = D0?.rb?.pd; if (!P) return; const ban = (await this.st.get('estado'))?.ban || [], n0 = ban.length, ul = D0.m.filter(m => m.id == 'robo').slice(-8).map(m => m.s), t = D0.m.at(-1)?.t || 0, s = serve(await this.pensa(SISTEMA, conversa(D0, D0.rb, P.k, ban)), ul);
+    const b2 = (await this.st.get('estado'))?.ban || [], D = await this.st.get('flay'), R = D?.rb; if (!R?.pd || R.pd.t != P.t) return; if (b2.length != n0 || P.c != R.c || D.au === 0 || R.f == 9 || !this.FPV.v) { R.pd = null; return this.st.setJSON('flay', D) } const a = Date.now(); R.pd = null; R.lc = t; fpDiz(D, s || P.s, a); await this.st.setJSON('flay', D);
   }
   // o microfone de quem esta no palco: junta a fala e passa-a a texto quando a pessoa respira
   som(id, b) { if (!this.pronto || id != this.FPV.c) return; if (this.de != id) { this.F = []; this.de = id } this.F.push(new Uint8Array(b.slice(0))); clearTimeout(this.tm); if (this.F.length >= 220) this.ouve(); else this.tm = setTimeout(() => this.ouve(), 1300) }
