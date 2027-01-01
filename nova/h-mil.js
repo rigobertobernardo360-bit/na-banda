@@ -10,7 +10,7 @@ $ laura=m6:Inspetora Laura Kamuanga:polícia
 $ enf=m2:Enfermeira Celina:turno da noite
 $ pesc=h8:Mestre Horácio:pescador
 $ paulo=h6:Paulo Ngunza:capataz dos trabalhadores
-$ jojo=h7:Kota Jojó:taxista
+$ jojo=jojo:Kota Jojó:taxista
 $ h1=h1:Um homem:desconhecido
 $ h2=h3:Outro homem:desconhecido
 ~ q L O V P

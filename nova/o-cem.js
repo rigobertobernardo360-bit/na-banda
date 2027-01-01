@@ -152,13 +152,13 @@ a{laughing until he coughs}: {Minha filha/Meu filho}... a patrulha é o sargento
 > cam perto a; a faz nada; mus triste; a olha c
 a{the laugh dies, looking at the street}: Esta árvore já cá estava quando a minha mãe chegou. | Tinha eu três anos.
 [p det]> cam obj 30 30 -150 60
-[p det] n: Você repara nas mãos dele: um calo no indicador e tinta azul na unha. Não são mãos de ladrão. São mãos de quem desenhou a vida inteira.
+[p det] n{quiet, observant, a little sad}: Você repara nas mãos dele: um calo no indicador e tinta azul na unha. Não são mãos de ladrão. São mãos de quem desenhou a vida inteira.
 [p det] +C3 Mãos de desenhador :: Abílio tem a mão de quem passou a vida a desenhar plantas e mapas.
 [p jor]> cam perto a
 [p jor] a{confiding}: A si eu digo, porque ouve. Eu já tive secretária, carro e carimbo. | Foi o carimbo que me estragou a vida.
 [p jor] +C3 O carimbo :: Abílio já trabalhou para o Estado. Diz que foi um carimbo que lhe estragou a vida.
 [p adv]> cam obj 30 30 -150 60
-[p adv] n: Na cópia da queixa há um número que ninguém lê: "Acto do Estado n.º 364, neste lugar". Você lê duas vezes. Alguém anda a contar.
+[p adv] n{confiding, intrigued ;; suspenseful}: Na cópia da queixa há um número que ninguém lê: "Acto do Estado n.º 364, neste lugar". Você lê duas vezes. Alguém anda a contar.
 [p adv] +C3 Acto n.º 364 :: Cada queixa é um acto do Estado, com número e com lugar. Alguém os anda a contar.
 > som carro; cam geral; a olha d; mus tenso
 k{dark, unhurried ;; menacing, very low}: Ao fundo da rua, o carro preto abriu uma porta. | E ficou à espera.
@@ -192,7 +192,7 @@ v{offering, smooth}: Escreva que ele é um burlão. | E amanhã, às sete e dez,
 $ a 30 -170 c senta
 $ z -140 120 f
 [vendeu]> cam cara z; mus triste
-[vendeu] n: O dinheiro já está no seu bolso. Mas foi bater à porta dele na mesma. Nem você sabe porquê.
+[vendeu] n{quiet, guilty, heavy}: O dinheiro já está no seu bolso. Mas foi bater à porta dele na mesma. Nem você sabe porquê.
 > z vai -34 -150; cam geral; som chuva; mus triste
 ~ 2.4
 > cam dois z a; z olha a; z faz entrega; obj mapa z
@@ -288,7 +288,7 @@ $ g 20 -140 f
 $ z -60 -120 f
 $ j 60 230 f
 > cam perto g; som silencio; mus nada
-n: O homem da porta agarra-lhe o braço. São sete e dez. Acabou.
+n{sharp, tense, defeated}: O homem da porta agarra-lhe o braço. São sete e dez. Acabou.
 > j vai 26 -170; som porta; cam segue j; mus leve
 ~ 2.4
 > j faz tira; obj nota j; som caixa; cam perto j; j olha c
@@ -339,7 +339,7 @@ v{fast, lawyerly}: Foi combinado! Um roubo combinado não é roubo. Esse papel n
 > cam perto m1; m1 olha s
 m1{hand raised, solemn}: Sargento, eu também roubei cem kwanzas à Dona Teresa.
 > cam perto h6; h6 olha s
-h6{proud}: E eu! Casa nove!
+h6{proud, loud}: E eu! Casa nove!
 > cam perto m4; m4 olha s
 m4{defiant}: Casa quinze. Roubei e volto a roubar.
 > cam perto j; j faz ri
@@ -408,14 +408,14 @@ k{soft, moved, final, slow}: Toda a gente devia ter uma maneira de devolver aqui
 = y1 vazio tarde 3
 $ z 120 120 f
 > cam geral; mus triste; som vento; z vai 30 -120
-n: A queixa valia. Mas faltava o mapa, a única prova de quem apagou a rua. E o mapa estava onde você o vendeu: com o Dr. Norberto.
+n{solemn, regretful ;; bitter, slow}: A queixa valia. Mas faltava o mapa, a única prova de quem apagou a rua. E o mapa estava onde você o vendeu: com o Dr. Norberto.
 > cam cara z; z olha c
-n: Levaram seis meses a discutir. As máquinas levaram uma manhã.
+n{bitter, slow, empty}: Levaram seis meses a discutir. As máquinas levaram uma manhã.
 $ a 200 40 f
 > hora 7:10; a vai 20 -190; cam segue a; mus nada
 k{empty, grieving ;; broken, almost no voice}: Todos os dias, às sete e dez, vem aqui um homem. Não rouba nada. | Já não há a quem.
 > cam obj 20 30 -170 90; a faz chapeu
-n: No seu bolso há cinco milhões e uma nota de cem. Você já tentou gastar as duas coisas. Só uma não consegue.
+n{haunted, slow, remorseful}: No seu bolso há cinco milhões e uma nota de cem. Você já tentou gastar as duas coisas. Só uma não consegue.
 -> fim3
 `,
  fins:{fim1:['A rua existe','O Beco da Mulemba voltou ao mapa. E você sabe um segredo do Kota Kalunga.'],fim2:['Dois nomes','O beco voltou ao mapa, e a verdade também. O Kalunga leu a notícia três vezes. Ainda não ligou.'],fim3:['Terreno vazio','O beco desapareceu. Há coisas que se vendem uma vez só.']}

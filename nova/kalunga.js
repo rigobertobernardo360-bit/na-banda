@@ -69,7 +69,7 @@ function efeito(e, H) {
 const pode = o => { const r = /kz-(\d+)/.exec(o.e || ''); return !r || X.tenho() >= +r[1] };
 const fala = t => t.replace('{par}', clean(P().par || 'A sua família', 16)).replace(/\{([^{}\/]+)\/([^{}]+)\}/g, (_, a, b) => X.oa(a, b));
 const quem = w => { const H = le(M().h?.id); return w == 'k' ? { n: 'Kota Kalunga', p: 'kal' } : H?.pp[w] || { n: '', p: 'logo' } };
-const MOD = { lemba: 'f-h5', laura: 'f-m6', paulo: 'h6', pesc: 'h8', jojo: 'h7', enf: 'm2', h1: 'f-h1', h2: 'f-h3' };
+const MOD = { lemba: 'f-h5', laura: 'f-m6', paulo: 'h6', pesc: 'h8', jojo: 'jojo', enf: 'm2', h1: 'f-h1', h2: 'f-h3' };
 const cara = k => { const m = MOD[k], p = quem(k).p; if (m && X.tem(m)) return m; if (m) X.pede(m); return p };
 const noDe = id => { const H = le(M().h?.id); return H?.N[id] || SOL()[id] };
 let _sol; const SOL = () => _sol = _sol || linhas(window.nbHist?.soltas || '', { _o: [] });
