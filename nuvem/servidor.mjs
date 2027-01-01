@@ -8,7 +8,7 @@ import { imoveis, imvSinal, imvApaga, imvVe, imvQuantos, imvPassa } from './imov
 import { empresa, emxSinal, emxApaga, emxVe, emxQuantas, emxPassa } from './empresa.mjs';
 import { nuGuarda, nuVisita, nuVer, nuFala, nuApaga } from './numeros.mjs';
 import { silencio, slSinal, slTem, slApaga, slVaga, SLN, HMN, HOM } from './silencio.mjs';
-import { fpRobo, fpDoa, fpRb, fpMeta } from './podcast.mjs';
+import { fpRobo, fpDoa, fpRb, fpMeta, fpDiz } from './podcast.mjs';
 import { loja, ljTem, ljPassa, ljConta, ljApaga } from './loja.mjs';
 
 const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122';
@@ -444,11 +444,11 @@ const fpVira = (D, agora) => { const T = fpT(agora); if (D.ed == T.ed) return; i
 // o apresentador automatico da um passo, se for altura disso; entrega os premios que prometeu
 const fpCartas = async (st, L, agora) => { if (L.length) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: L.map((q, i) => ({ pa: q.p, x: q.x, c: 'fp' + agora + i, g: 1 })) }, true, agora) };
 // o estudio de voz do programa: todos ouvem, so fala quem esta no palco, quem lidera e a visita especial
-export const FPV = { v: 0, f: new Set(), t: new Map() };
-const fpVoz = (D, agora) => { const v = fpVivo(D || fp0(), agora) ? 1 : 0; FPV.v = v; FPV.f = new Set(v ? [D?.rb?.c, D?.ld?.ok ? D.ld.id : '', D?.fg?.id, ...(D?.au === 0 ? Object.keys(D.sel) : [])].filter(Boolean) : []) };
+export const FPV = { v: 0, c: '', f: new Set(), t: new Map() };
+const fpVoz = (D, agora, ban = []) => { const v = fpVivo(D || fp0(), agora) ? 1 : 0, c0 = [...FPV.f].join(); FPV.v = v; FPV.c = v && D?.au !== 0 && D?.rb?.c || ''; FPV.f = new Set(v ? [D?.rb?.c, D?.ld?.ok ? D.ld.id : '', D?.fg?.id, ...(D?.au === 0 ? Object.keys(D.sel) : [])].filter(i => i && !ban.includes(i)) : []); if ([...FPV.f].join() != c0) FPV.muda?.() };
 const fpVe = new Map(); // quem esta a ver o programa agora
 const fpPasso = async (st, ban, agora, fg) => { const D0 = await st.get('flay', LE); if (!fpVivo(D0 || fp0(), agora) || D0?.au === 0 || D0?.rb?.f == 9 || !fg && D0?.rb && agora - D0.rb.t < 7000) return; const A = await st.get('flapoio', LE), ap = {}; for (const k in A?.l || {}) ap[k] = Object.keys(A.l[k].v || {}).filter(i => !ban.includes(i)).length; let C = [];
-  await muda(st, 'flay', D => { C = []; fpVira(D, agora); if (!fpVivo(D, agora)) return false; const h = agora + 36e5, fim = D.ab > agora ? D.ab - agora : 36e5 - h % 36e5; let x = false; if (fg && !D.sel[fg.id] && D.fg?.id != fg.id) { D.fg = fg; x = true } return fpRobo(D, agora, { ban, ap, cartas: C, fimEm: fim, voz: FPV.t.get(D.rb?.c) || 0 }) || x }, fp0); fpVoz(await st.get('flay', LE), agora); await fpCartas(st, C, agora) };
+  await muda(st, 'flay', D => { C = []; fpVira(D, agora); if (!fpVivo(D, agora)) return false; const h = agora + 36e5, fim = Math.max(D.ab - agora || 0, new Date(h).getUTCDay() == 5 && new Date(h).getUTCHours() == 20 ? 36e5 - h % 36e5 : 0); let x = false; if (fg && !D.sel[fg.id] && D.fg?.id != fg.id) { D.fg = fg; x = true } return fpRobo(D, agora, { ban, ap, cartas: C, fimEm: fim, voz: FPV.t.get(D.rb?.c) || 0 }) || x }, fp0); fpVoz(await st.get('flay', LE), agora, ban); await fpCartas(st, C, agora) };
 // quem joga mais: so o dono ve esta lista, para convidar quem vai liderar o programa
 const fpTop = async (st, ban, agora) => { const lim = dia(agora - 6 * DIA); return Object.entries((await st.get('horas', LE))?.l || {}).filter(([i, q]) => !ban.includes(i) && q.n && !PROIB.test(q.n) && !RESERV.test(q.n)).map(([i, q]) => ({ id: i, n: q.n, b: q.b, pp: q.pp, m: Object.entries(q.d).reduce((a, [k, v]) => k >= lim ? a + v : a, 0) })).filter(q => q.m >= 10).sort((x, y) => y.m - x.m).slice(0, 5) };
 // a banda apoia, reage e comenta quem se candidatou: um apoio e uma reacao por pessoa
@@ -470,10 +470,11 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
     r = 'nao'; carta = null; diz = ''; CT = []; fpVira(D, agora); const vivo = fpVivo(D, agora); lid = D.ld?.id == id && !!D.ld.ok;
     if (a == 'entra') { const h = txt(m.h, 200).trim(); if (chefe || h.length < 3 || LIGA.test(h)) return false; if (!D.l[id] && Object.keys(D.l).length >= 500) { r = 'cheio'; return false } D.l[id] = { n: nome, b, pp, h, t: D.l[id]?.t || agora, p: 1 }; if (D.sel[id]) Object.assign(D.sel[id], { n: nome, b, pp, h }); r = 'ok'; return true }
     if (a == 'sai') { delete D.l[id]; delete D.sel[id]; r = 'ok'; return true }
-    if (a == 'msg') { const s = txtP(m.s, 140), M = D.m.filter(z => z.id == id); if (!vivo) { r = 'fim'; return false } if (!s || !chefe && LIGA.test(s)) return false; if (M.length && agora - M.at(-1).t < 1500) { r = 'calma'; return false } const au = D.au !== 0; if (au) fpRb(D).cm[id] = 1; D.m.push({ id, n: chefe && au ? esp : nome, pp: chefe && !au ? 'logo' : pp, s, t: agora, k: chefe ? au ? 1 : 2 : lid ? 3 : D.sel[id] ? 1 : 0 }); D.m = D.m.slice(-90); r = 'ok'; return true }
+    if (a == 'msg') { const s = txtP(m.s, 140), M = D.m.filter(z => z.id == id); if (!vivo) { r = 'fim'; return false } if (!s || !chefe && LIGA.test(s)) return false; if (M.length && agora - M.at(-1).t < 1500) { r = 'calma'; return false } const au = D.au !== 0; if (au) { const R = fpRb(D); R.cm[id] = 1; if (R.c == id) R.ut = { s, t: agora } } D.m.push({ id, n: chefe && au ? esp : nome, pp: chefe && !au ? 'logo' : pp, s, t: agora, k: chefe ? au ? 1 : 2 : lid ? 3 : D.sel[id] ? 1 : 0 }); D.m = D.m.slice(-90); r = 'ok'; return true }
     if (a == 'doa') { if (!vivo) { r = 'fim'; return false } if (ban.includes(p)) return false; r = fpDoa(D, id, chefe ? esp : nome, p, v, agora, CT); if (r == 'ok') { (D.dn.n ??= {})[id] = chefe ? esp : nome; (D.dn.q ??= {})[id] = pp } return r == 'ok' }
+    if (a == 'desce') { const R = D.rb; if (!vivo || R?.c != id) return false; R.c = ''; R.fe[id] = 1; fpDiz(D, '@' + nome + ' prefere contar noutro dia. Palmas na mesma! 👏 Quem é o próximo?', agora); r = 'ok'; return true }
     if (chefe && a == 'auto') { D.au = D.au === 0 ? 1 : 0; r = 'ok'; return true }
-    if (a == 'vota') { if (!vivo || !D.sel[p] || p == id) return false; D.vt[id] = p; r = 'ok'; return true }
+    if (a == 'vota') { if (!vivo || !Object.hasOwn(D.sel, p) || p == id) return false; D.vt[id] = p; r = 'ok'; return true }
     if (a == 'lidsim' || a == 'lidnao') { if (D.ld?.id != id) return false; if (a == 'lidnao') D.ld = { ...D.ld, ok: 0, nao: 1 }; else { if (!D.ld.ok) diz = '🎙️ @' + D.ld.n + ' vai liderar o FLAY PodCast na sexta-feira, às 20h!'; D.ld = { ...D.ld, ok: 1, nao: 0 } } r = 'ok'; return true }
     if (chefe && a == 'convida') { const z = top.find(q => q.id == p); if (!z) return false; if (D.ld?.id == p && !D.ld.nao) { r = 'ok'; return false } D.ld = { id: p, n: z.n, b: z.b, pp: z.pp, ok: 0, t: agora }; carta = '🎙️ É das pessoas que mais jogam o Na Banda! Fica aqui o convite para liderar o FLAY PodCast na sexta-feira, às 20h. Abra o Menu, toque em FLAY PodCast e responda ao convite.'; r = 'ok'; return true }
     if (chefe && a == 'desconvida') { D.ld = null; r = 'ok'; return true }
@@ -481,14 +482,14 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
     if (a == 'escolhe') { const z = D.l[p]; if (!z || ban.includes(p)) return false; if (!D.sel[p]) { if (Object.keys(D.sel).length >= 12) { r = 'cheio'; return false } D.sel[p] = { n: z.n, b: z.b, pp: z.pp, h: z.h }; carta = '🎙️ Parabéns! Foi escolha do FLAY PodCast. Esteja no jogo na sexta-feira, às 20h, e conte a sua história a toda a banda. Pode ganhar até 100 milhões!' } r = 'ok'; return true }
     if (a == 'tira') { delete D.sel[p]; r = 'ok'; return true }
     if (a == 'premio') { const z = D.sel[p], ja = D.pr[p] || 0; if (!z || v < 1000) return false; if (ja + v > FPM) { r = 'max'; return false } D.pr[p] = ja + v; carta = 'PRD#' + JSON.stringify({ t: 'din', v }); diz = '🎙️ @' + z.n + ' ganhou ' + String(v).replace(/\B(?=(\d{3})+$)/g, '.') + ' Kz no FLAY PodCast!'; r = 'ok'; return true }
-    if (a == 'abre') { D.ab = agora + 36e5; D.fe = ''; diz = '🎙️ O FLAY PodCast está no ar! Entrem no Menu e venham ver.'; r = 'ok'; return true }
+    if (a == 'abre') { D.ab = agora + 36e5; D.fe = ''; delete D.rb; diz = '🎙️ O FLAY PodCast está no ar! Entrem no Menu e venham ver.'; r = 'ok'; return true }
     if (a == 'fecha') { D.ab = 0; D.fe = fpT(agora).ed; r = 'ok'; return true }
     return false;
   }, fp0);
   if (r == 'ok' && carta) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: [{ pa: p, x: carta, c: 'fp' + agora, g: 1 }] }, true, agora);
   if (r == 'ok') await fpCartas(st, CT, agora);
   if (a == 'sai' && r == 'ok') await muda(st, 'flapoio', A => A.l[id] ? delete A.l[id] : false, fa0);
-  const A = await st.get('flapoio', LE), ab = txt(m?.o, 12), soc = i => fpSoc(A, i, id, ban, i == ab); const D = await st.get('flay', LE) || fp0(); fpVira(D, agora); fpVoz(D, agora); const vt = {}; for (const k in D.vt) vt[D.vt[k]] = (vt[D.vt[k]] || 0) + 1;
+  const A = await st.get('flapoio', LE), ab = txt(m?.o, 12), soc = i => fpSoc(A, i, id, ban, i == ab); const D = await st.get('flay', LE) || fp0(); fpVira(D, agora); fpVoz(D, agora, ban); const vt = {}; for (const k in D.vt) vt[D.vt[k]] = (vt[D.vt[k]] || 0) + 1;
   const ld = D.ld && !ban.includes(D.ld.id) && (chefe || D.ld.ok || D.ld.id == id && !D.ld.nao) ? { ...D.ld, ...(chefe ? {} : { nao: 0 }) } : null;
   fpVe.set(id, agora); if (fpVe.size > 3000) fpVe.clear(); let pu = 0; for (const [k, t] of fpVe) agora - t < 2e4 ? pu++ : fpVe.delete(k);
   return { id, r, ld, pu, mt: fpMeta(D), dd: Object.entries(D.dn?.d || {}).filter(([i]) => !ban.includes(i)).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([i, v]) => [D.dn.n?.[i] || 'Jogador', v, D.dn.q?.[i] || 'eu', i]), ...(chefe ? { top } : {}), au: D.au === 0 ? 0 : 1, fg: D.fg && !D.sel[D.fg.id] && !ban.includes(D.fg.id) ? { ...D.fg, dn: D.dn?.p[D.fg.id] || 0 } : null, ed: D.ed, v: fpVivo(D, agora) ? 1 : 0, eu: D.sel[id] ? 2 : D.l[id] ? 1 : 0, h: D.l[id]?.h || '', n: Object.keys(D.l).length, s: Object.entries(D.sel).filter(([i]) => !ban.includes(i)).map(([i, z]) => ({ id: i, ...z, ...soc(i), vt: vt[i] || 0, pr: D.pr[i] || 0, dn: D.dn?.p[i] || 0, at: D.rb?.c == i ? 1 : 0 })), mv: D.vt[id] || '', m: D.m.filter(z => !ban.includes(z.id)), l: Object.entries(D.l).filter(([i]) => !D.sel[i] && !ban.includes(i)).map(q => [...q, soc(q[0])]).sort((x, y) => y[2].ap - x[2].ap || x[1].t - y[1].t).slice(0, chefe ? 500 : 120).map(([i, z, q]) => ({ id: i, ...z, ...q, h: chefe || z.p || i == id ? z.h : '' })) };
@@ -930,6 +931,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (!b.sair && (b.s || b.r || b.dz || b.ds)) sai.dz = await desafio(st, id, b, r, fl, banL, agora);
   if (!b.sair && (b.s || b.r || b.cx)) sai.sx = await surpresa(st, id, b, r, fl, agora);
   if (vis && !b.sair) { const o = (await st.get('opin', LE))?.l.filter(z => !z.v).length; if (o) sai.opn = o }
+  if (!b.sair && FPV.v && FPV.c == id) sai.pc = 1; // e a vez desta pessoa no palco
   if (!b.sair) { const D = mkFecha(await st.get('merc', LE), agora), s = mkSinal(D, id), n = Object.values(D?.l || {}).filter(z => !z.vd).length; if (s) sai.mk = s; if (n) sai.mn = n; const bq = globalThis.bandaBet?.(); if (bq) sai.bt = bq; const tq = tvAgora(await st.get('tvb', LE), E.ban || [], agora); if (tq) sai.tv = tq; const gk = gSinal(await st.get('gang', LE), id, agora); if (gk) sai.gk = gk; if (gvDeve(await st.get('repub', LE), id, agora)) { const C9 = []; await muda(st, 'repub', D => { rpVira(D, E.ban || [], agora); if (D.p?.id == id && D.gv) D.gv.vis = agora; rpG(D, agora, Object.keys(E.on || {}).length, C9); return true }, rp0); if (C9.length) await rpCartas(st, C9, agora) } const rp = rpSinal(await st.get('repub', LE), id, agora); if (rp) sai.rp = rp; const fa = (await st.get('clubes', LE))?.c[id]?.av; if (fa) sai.fa = fa; const ob9 = obSinal(await st.get('obras', LE), id, agora); if (ob9) sai.ob = ob9; const sd = sdSinal(await st.get('stand', LE), id); if (sd) sai.sd = sd; const nz = nSinal(await st.get('noite', LE), id); if (nz) sai.nz = nz; const si = imSinal(await st.get('imp', LE), id, E.on[id]?.pa || 'ao'); if (si) sai.si = si; const ix = await imxSinal(st, id, agora); if (ix) sai.ix = ix; const ex = await emxSinal(st, id); if (ex) sai.ex = ex; const iv = await imvSinal(st, id, agora); if (iv) sai.iv = iv; await fpPasso(st, banL, agora); const F = await st.get('flay', LE), fv = fpVivo(F || fp0(), agora) ? 1 : 0; { const T9 = fpT(agora).ed, ok = F?.ed == T9, u = fv && ok ? F.m.filter(z => !banL.includes(z.id)).at(-1) : null; sai.fp = { v: fv, e: ok && F.sel[id] ? 1 : 0, ed: T9, n: Object.keys(F?.l || {}).length, i: F?.l[id] ? 1 : 0, ...(ok && F.ld?.id == id && !F.ld.ok && !F.ld.nao ? { ld: F.ld.t } : {}), ...(F?.l[id] ? (q => ({ a: q.ap, c: q.nc }))(fpSoc(await st.get('flapoio', LE), id, id, banL)) : {}), ...(u ? { u: { n: u.n, pp: u.pp, s: u.s, k: u.k } } : {}) } } const G9 = (await st.get('parab', LE))?.l[id]; if (G9) sai.pb = Object.keys(G9.p).length + G9.m.filter(z => z.id != id).length }
   if (!b.sair && !chefe && !E.ban.includes(id)) await mbDeu(st, id, LV[id], agora);
   if (!b.sair && !tn && !E.ban.includes(id) && (b.s || b.r)) { const v = await devolve(st, id, b, chefe, E, LV, agora); if (v) sai.dv = v }
@@ -964,7 +966,7 @@ export async function trata(st, b, agora = Date.now()) {
 // Chamadas de voz: o som passa por aqui, de uns para os outros, e nao fica guardado em lado nenhum.
 const MAXV = 15, PARES = new Map(); // jogar juntos: um mostra o jogo, o outro ajuda. So passa se os dois se escolheram
 class Voz {
-  constructor(est) { this.est = est }
+  constructor(est) { this.est = est; FPV.muda = () => { const s = SALAS.get('podcast'); if (s) this.sala(s) } }
   ha(s, d) { const t = JSON.stringify(d); for (const w of s.w.values()) try { w.ws.send(t) } catch { } }
   lista(s) { return [...s.w].map(([id, w]) => [w.i, id, w.n, w.mu]) }
   sala(s) { if (s.pod) { s.tm ??= setTimeout(() => { s.tm = null; this.ha(s, { t: 'sala', s: s.s, l: this.lista(s).filter(q => FPV.f.has(q[1])), pv: 0, mx: 300, n: s.w.size }) }, 700); return } this.ha(s, { t: 'sala', s: s.s, l: this.lista(s), pv: s.pv ? 1 : 0, mx: MAXV }) }
