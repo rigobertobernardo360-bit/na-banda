@@ -554,9 +554,9 @@
    ]
   },
   {
-   "id": "kah0dcfef7",
+   "id": "kahfadd739",
    "quem": "kalungaA",
-   "texto": "Fui lá pedir-lhe metade. Foi por isso que o mandei a si. Se fosse eu a encontrar o dinheiro, não o devolvia.",
+   "texto": "Fui lá pedir-lhe metade. Foi por isso que lhe pedi a si. Se fosse eu a encontrar o dinheiro, não o devolvia.",
    "intencao": "naked honesty, self disgust",
    "emocao": "naked honesty, self disgust",
    "suspense": 8,
@@ -569,16 +569,16 @@
      "pausa": 860
     },
     {
-     "t": "Foi por isso que o mandei a si. Se fosse eu a encontrar o dinheiro, não o devolvia.",
+     "t": "Foi por isso que lhe pedi a si. Se fosse eu a encontrar o dinheiro, não o devolvia.",
      "como": "naked honesty, self disgust",
      "pausa": 860
     }
    ]
   },
   {
-   "id": "kahc61d212",
+   "id": "kah3af05ed",
    "quem": "kalungaA",
-   "texto": "Usei-o como isco. Quem calou o Valdemar também me procura a mim. Enquanto olhavam para si, não olhavam para quem eu estava a esconder.",
+   "texto": "Fiz de si um isco. Há gente que me procura desde essa noite. Enquanto olhavam para si, não olhavam para mim.",
    "intencao": "remorseful, direct",
    "emocao": "remorseful, direct",
    "suspense": 8,
@@ -586,12 +586,12 @@
    "enfase": [],
    "partes": [
     {
-     "t": "Usei-o como isco. Quem calou o Valdemar também me procura a mim. Enquanto olhavam para si,",
+     "t": "Fiz de si um isco. Há gente que me procura desde essa noite. Enquanto olhavam para si,",
      "como": "remorseful, direct",
      "pausa": 860
     },
     {
-     "t": "não olhavam para quem eu estava a esconder.",
+     "t": "não olhavam para mim.",
      "como": "remorseful, direct",
      "pausa": 860
     }
@@ -730,9 +730,9 @@
    ]
   },
   {
-   "id": "kahbdabeca",
+   "id": "kah7c7c7b6",
    "quem": "kalungaA",
-   "texto": "Está em casa. Aproveite este minuto, que depois de me ouvires a sala já não é a mesma.",
+   "texto": "Está em casa. Aproveite este minuto, que depois de me ouvir a sala já não é a mesma.",
    "intencao": "soft, intimate, almost fond",
    "emocao": "soft, intimate, almost fond",
    "suspense": 2,
@@ -745,7 +745,7 @@
      "pausa": 530
     },
     {
-     "t": "Aproveite este minuto, que depois de me ouvires a sala já não é a mesma.",
+     "t": "Aproveite este minuto, que depois de me ouvir a sala já não é a mesma.",
      "como": "soft, intimate, almost fond",
      "pausa": 530
     }
@@ -818,9 +818,9 @@
    ]
   },
   {
-   "id": "kah1659da0",
+   "id": "kahf67a7f1",
    "quem": "kalungaA",
-   "texto": "Senhor Presidente. Mande sair quem está na sala. Incluindo os de confiança. Sobretudo esses.",
+   "texto": "Presidente. Mande sair quem está na sala. Incluindo os de confiança. Sobretudo esses.",
    "intencao": "low, respectful irony",
    "emocao": "low, respectful irony",
    "suspense": 2,
@@ -828,7 +828,7 @@
    "enfase": [],
    "partes": [
     {
-     "t": "Senhor Presidente. Mande sair quem está na sala.",
+     "t": "Presidente. Mande sair quem está na sala.",
      "como": "low, respectful irony",
      "pausa": 530
     },
@@ -1038,9 +1038,9 @@
    ]
   },
   {
-   "id": "kah126dbca",
+   "id": "kah2e0c108",
    "quem": "kalungaA",
-   "texto": "Ainda está zangado comigo? Faz bem. Mostra que estava a ouvir.",
+   "texto": "Ainda tem raiva de mim? Faz bem. Mostra que estava a ouvir.",
    "intencao": "careful, honest",
    "emocao": "careful, honest",
    "suspense": 2,
@@ -1048,7 +1048,7 @@
    "enfase": [],
    "partes": [
     {
-     "t": "Ainda está zangado comigo?",
+     "t": "Ainda tem raiva de mim?",
      "como": "careful, honest",
      "pausa": 530
     },

@@ -4,7 +4,7 @@ import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { file
 const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), N0 = +process.argv[2] || 4000, W = { document: { head: { append() {} }, getElementById: () => null, querySelectorAll: () => [] } };
 W.window = W; const cx = vm.createContext({ ...W, console, setTimeout: () => 0, clearTimeout() {}, setInterval() {}, clearInterval() {}, innerWidth: 400, innerHeight: 700 }); cx.window = cx;
 for (const f of ['nova/h-mil.js', 'nova/kalunga.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), cx);
-let P, S; const X = new Proxy({ P: () => P, T: () => 0, h: () => ({}), save() {}, tenho: () => 1e8, tira: v => { P.g += v }, sit: () => S, clean: t => t, kz: String, lug: () => ({}) }, { get: (o, k) => o[k] ?? (() => {}) });
+let P, S; const X = new Proxy({ P: () => P, T: () => 0, h: () => ({}), save() {}, tenho: () => 1e8, tira: v => { P.g += v }, sit: () => S, clean: t => t, oa: a => a, kz: String, lug: () => ({}) }, { get: (o, k) => o[k] ?? (() => {}) });
 const K = cx.novaKalunga(X), _ = K._, rnd = a => a[Math.random() * a.length | 0], falhas = new Map(), F = m => falhas.set(m, (falhas.get(m) || 0) + 1), vis = {}, fins = {}, E = [], tx = new Set();
 const H0 = K.le('mil');
 for (const id of H0.N._o) { const n = H0.N[id]; for (const d of [...n.ir.map(q => q.d), ...n.o.map(q => q.d), ...n.po.map(q => q.d)]) if (d != 'adia' && !H0.N[d]) F('ligação para lado nenhum: ' + id + ' -> ' + d) }

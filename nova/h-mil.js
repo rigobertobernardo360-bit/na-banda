@@ -60,7 +60,7 @@ ondina: E ontem o banco telefona-me. "O seu pai esteve cá, menina." Às sete e 
 [viuass q=P] +P1 Data de polícia :: A data do levantamento está escrita como nos relatórios da Esquadra.
 [viudin] ondina: Ninguém. Enquanto não houver corpo, o Dr. Lemba guarda tudo. Se o pai for dado como morto, sou eu. Se estiver vivo, é dele.
 [viudin] +N2 Ninguém pode tocar :: Enquanto houver dúvida, o Dr. Lemba guarda os 850 milhões.
-[lenco] n: Ela aceita o lenço e não o usa. Dobra-o muito bem dobrado. "O senhor é a primeira pessoa que não me pergunta pelo dinheiro."
+[lenco] n: Ela aceita o lenço e não o usa. Dobra-o muito bem dobrado. "É a primeira pessoa que não me pergunta pelo dinheiro."
 [lenco] ondina: Então eu digo-lhe uma coisa que não disse à polícia. Na véspera, o pai abraçou-me duas vezes. Ele nunca abraçava duas vezes.
 [lenco] +N3 Dois abraços :: Na véspera de desaparecer, Valdemar despediu-se da filha sem lho dizer.
 ondina: Não confie em ninguém que lhe diga que tem a certeza. Nem em mim.
@@ -183,7 +183,7 @@ laura: Caso fechado. Homem rico, dívidas escondidas, mar. Eu não faço as hist
 -> hubv
 
 : por cena porto noi chu t3
-pesc: O mar devolve tudo, meu filho. Menos o que não quer que se saiba.
+pesc: O mar devolve tudo, {meu filho/minha filha}. Menos o que não quer que se saiba.
 [q=L] pesc: Há um homem que dorme no barco azul. Não fala com ninguém. Quando troveja, diz sempre a mesma coisa: "O Lemba não, o Lemba não."
 [q=L] +L6 O homem do barco azul :: Um homem escondido no porto tem medo do Dr. Lemba.
 [q=O] pesc: Uma menina de preto compra-me medicamentos que vêm de fora. Paga bem. Chora no regresso, nunca na ida.
@@ -211,7 +211,7 @@ paulo: Éramos quatrocentos. Três meses sem salário. O meu mais novo fez anos 
 ? "Lamento. Tenho de ir." -> hubv ; f:seco
 : obr2 cena armaz tar t1
 [bolo] paulo: Não aceito esmolas. Aceito um convite: domingo, na minha casa. Venha comer do bolo.
-[promessa] paulo: Já ouvi essa. Mas o senhor disse-a a olhar para mim. Vou guardá-la.
+[promessa] paulo: Já ouvi essa. Mas disse-a a olhar para mim. Vou guardá-la.
 -> hubv
 : hubv volta hub
 
@@ -222,7 +222,7 @@ paulo: Éramos quatrocentos. Três meses sem salário. O meu mais novo fez anos 
 : n1 sms t4
 d: Número desconhecido
 m: Três portas, três perguntas. Está a ir bem.
-m: Já pensou porque é que o Kalunga o escolheu a si?
+m: Já pensou porque é que o Kalunga escolheu logo a si?
 m: Pergunte-lhe onde estava ele na noite em que o Valdemar desapareceu.
 ? Ligar já ao Kalunga e perguntar -> n2a ; cor+1 f:perg
 ? Não dizer nada ao Kalunga e ficar atento -> n2b ; obs+1 f:calei
@@ -379,10 +379,11 @@ n: A prova fica em cima da mesa. Durante cinco segundos, ninguém toca nos copos
 -> acusa
 : pv1n cena mesa noi t4
 n: Olham para a prova, e depois uns para os outros. Alguém respira de alívio. Não conseguiu ver quem.
-[f=L] lemba: Lá porque uma coisa parece minha, não quer dizer que eu seja culpado.
-[f=O] ondina: Comprei, sim. Os velhos tinham buracos, e eu tinha vergonha de chorar com os pés molhados.
-[f=V] ondina: O meu pai gostava de sonhar com coisas. Sonhar não é fugir.
-[f=P] laura: As pessoas desconfiam sempre da farda. Às vezes têm razão. Hoje não sei se têm.
+[f=L mostrouf] lemba: Lá porque uma coisa parece minha, não quer dizer que eu seja culpado.
+[f=O mostrouf] ondina: Comprei, sim. Os velhos tinham buracos, e eu tinha vergonha de chorar com os pés molhados.
+[f=V mostrouf] ondina: O meu pai gostava de sonhar com coisas. Sonhar não é fugir.
+[f=P mostrouf] laura: As pessoas desconfiam sempre da farda. Às vezes têm razão. Hoje não sei se têm.
+[!mostrouf] n: Não provava nada. E agora todos à mesa sabem o que você sabe.
 -> acusa
 : acusa cena mesa noi t5
 n: Pelo telefone, o Kalunga não diz nada. É a sua vez.
@@ -397,7 +398,8 @@ n: Pelo telefone, o Kalunga não diz nada. É a sua vez.
 [q=V aV] n: O telefone do Dr. Lemba toca em cima da mesa. No ecrã: "V. K." Ninguém respira. Atende você.
 [q=V aV] valdemar: Então? Já me choraram que chegue?
 [q=P aP] laura: O mar já o tinha matado quando eu o encontrei. Eu só guardei o relógio. E a assinatura. E os outros três anos.
-[q=L !aL] n: A pessoa que acusou levanta-se e sai sem dizer nada. Lemba serve-se de vinho. "Coitada", diz ele. E sorri para dentro do copo.
+[q=L aV] n: Ninguém responde. Como se acusa uma cadeira vazia? Lemba serve-se de vinho. "Deixe os mortos em paz", diz ele. E sorri para dentro do copo.
+[q=L !aL !aV] n: A pessoa que acusou levanta-se e sai sem dizer nada. Lemba serve-se de vinho. "Coitada", diz Lemba. E sorri para dentro do copo.
 [q=O !aO] n: Ondina fecha os olhos, aliviada, e odeia-se por isso. Quando os abre, está a olhar para si. E você percebe. Tarde.
 [q=V !aV] n: No meio da confusão, o telefone do advogado toca. "V. K.", lê você. Ele apaga o ecrã. Já viu.
 [q=P !aP] n: A inspetora põe as algemas na mesa, a brincar com elas. "Muito bem", diz. "Eu trato da papelada." Foi aí que percebeu quem tinha tratado da outra.
@@ -532,8 +534,8 @@ n: A carta arde depressa. Só se conseguiu ler uma palavra, antes de o papel se 
 : kf tel t4
 k{tired, wanting to confess}: Há uma pergunta que ainda não fez. | Onde estava eu nessa noite?
 [m=c] k{confession, breaking}: Ele pediu-me para o levar ao mar. Chovia. Eu disse que não, que tinha medo, e deixei-o ir sozinho. | Passei três anos a contar essa história com outro fim.
-[m=l] k{naked honesty, self disgust}: Fui lá pedir-lhe metade. | Foi por isso que o mandei a si. Se fosse eu a encontrar o dinheiro, não o devolvia.
-[m=i] k{remorseful, direct}: Usei-o como isco. Quem calou o Valdemar também me procura a mim. Enquanto olhavam para si, | não olhavam para quem eu estava a esconder.
+[m=l] k{naked honesty, self disgust}: Fui lá pedir-lhe metade. | Foi por isso que lhe pedi a si. Se fosse eu a encontrar o dinheiro, não o devolvia.
+[m=i] k{remorseful, direct}: Fiz de si um isco. Há gente que me procura desde essa noite. Enquanto olhavam para si, | não olhavam para mim.
 [desc] k{wry, humbled}: Perguntou-me no primeiro dia o que é que eu ganhava. | Era isto. Ganhava dizê-lo a alguém.
 ? "Obrigado por me dizer." -> kg ; f:perdoa conf+2 int+1
 ? "Devia ter-me dito no princípio." -> kg ; f:zanga mem+1
@@ -542,10 +544,10 @@ k{tired, wanting to confess}: Há uma pergunta que ainda não fez. | Onde estava
 [perdoa] k{moved, barely audible}: Não sei o que se responde a isso. | Nunca mo tinham dito.
 [zanga] k{accepting}: Devia. | Da próxima vez, digo. E se eu não disser, pergunte.
 [corta] k{quiet dignity}: Está no seu direito. | Eu fico com o seu número. Não para ligar. Para saber que existe.
-[fim3] k{icy calm}: Quanto aos vinte e cinco milhões: | gaste-os devagar. É a única coisa que eles lhe vão dar.
-[!fim3] k{warm, offering}: Mandei-lhe uma coisa. Não é pagamento. | Os amigos não se pagam. Dividem-se as despesas.
+[fim3 !japago] k{icy calm}: Quanto aos vinte e cinco milhões: | gaste-os devagar. É a única coisa que eles lhe vão dar.
+[!fim3 !japago] k{warm, offering}: Mandei-lhe uma coisa. Não é pagamento. | Os amigos não se pagam. Dividem-se as despesas.
 [!fim3] ! kz+12000000
-[promessa !fim3] n: No estaleiro, quatrocentos homens recebem o que lhes deviam. Paulo Ngunza conta as notas, e depois conta-as outra vez, só pelo gosto.
+[promessa !fim3 !q=O ou promessa fim2 q=O] n: No estaleiro, quatrocentos homens recebem o que lhes deviam. Paulo Ngunza conta as notas, e depois conta-as outra vez, só pelo gosto.
 -> esp2
 : esp2 esp 20
 -> ep
@@ -553,7 +555,7 @@ k{tired, wanting to confess}: Há uma pergunta que ainda não fez. | Onde estava
 = 6|O que ficou
 : ep cena rua tar t2
 [bolo] n: É domingo. À porta de uma casa pequena há uma mesa comprida e um bolo torto. "Guardámos-lhe a fatia do meio", diz Paulo.
-[bolo] paulo: O meu mais novo quer saber se o senhor é rico. Eu disse-lhe que não sei. Que é boa pessoa.
+[bolo] paulo: O meu mais novo quer saber se é uma pessoa rica. Eu disse-lhe que não sei. Que é boa pessoa.
 [!bolo fim1] ondina: Andei à sua procura. Não é por nada. Queria que alguém me visse com sapatos de outra cor.
 [!bolo fim2] n: Chega um envelope sem remetente. Dentro, só um lenço muito bem dobrado. Por abrir, ainda quente do ferro.
 [!bolo fim3] n: Na rua, uma mulher de preto para do outro lado da estrada. Olha para si. Tem os sapatos velhos outra vez.
@@ -563,7 +565,7 @@ k{tired, wanting to confess}: Há uma pergunta que ainda não fez. | Onde estava
 n: No restaurante, já fechado, um homem limpa a última mesa. Encontra um nome riscado na madeira: o seu.
 h1: Quer que tratemos disso, senhor?
 n: Ele sacode o pano, dobra-o, e pousa uma chávena limpa no lugar onde você se sentou.
-h2: Não. Gosto dele. Repara nas coisas. Um dia vai reparar em mim.
+h2: Não. Gosto {dele/dela}. Repara nas coisas. Um dia vai reparar em mim.
 -> fim
 : fim fim Os 850 milhões
 `;
@@ -582,7 +584,7 @@ m: Já comeu?
 m: Não é código. É só para saber.
 : s4 par mans noi t4 se=seguido
 n: Numa rua escura, um carro parado. O rádio dá o relato de um jogo antigo.
-h1: Para onde é que ele foi depois?
+h1: Para onde é que {ele/ela} foi depois?
 h2: Comprou pão. Cumprimentou a vizinha.
 h1: Escreve isso. As pessoas que cumprimentam a vizinha são as mais difíceis.
 : s5 sms t3 se=!seguido
@@ -600,11 +602,11 @@ n: Passa pela porta do Banco. Está fechado. No degrau, alguém deixou uma flor 
 `;
 // Como o Kalunga abre uma chamada, conforme onde o jogador esta e o que ja viveram. Cada linha tem a sua gravacao.
 nbHist.aberturas=String.raw`
-[casa] k{soft, intimate, almost fond}: Está em casa. | Aproveite este minuto, que depois de me ouvires a sala já não é a mesma.
+[casa] k{soft, intimate, almost fond}: Está em casa. | Aproveite este minuto, que depois de me ouvir a sala já não é a mesma.
 [dir] k{amused, commanding}: Vai a conduzir. Encoste. | O que lhe vou dizer não se ouve a mudar de mudança.
 [festa] k{smiling over the music}: Ouço música. Afaste-se das colunas | e não olhe para trás, que as pessoas reparam.
 [fora] k{impressed, distant}: Longe de Luanda, hã? | Há conversas que até se dizem melhor com um mar no meio.
-[pres] k{low, respectful irony}: Senhor Presidente. Mande sair quem está na sala. | Incluindo os de confiança. Sobretudo esses.
+[pres] k{low, respectful irony}: Presidente. Mande sair quem está na sala. | Incluindo os de confiança. Sobretudo esses.
 [det] k{colleague to colleague}: Detetive. | Hoje não trago uma resposta. Trago uma pergunta que ninguém quis fazer.
 [div] k{sympathetic, sly}: Sei quanto deve ao Cifrão. Toda a gente sabe. | O que ninguém sabe é de onde veio o dinheiro dele.
 [emp] k{businesslike, teasing}: Como vai a empresa? Não responda. | Quem responde depressa a essa pergunta está a mentir.
@@ -616,6 +618,6 @@ nbHist.aberturas=String.raw`
 nbHist.regressos=String.raw`
 [recusou] k{knowing, patient}: Da outra vez disse que não queria saber. | E no entanto atendeu.
 [perdido] k{concerned, trying not to show it}: Deixou uma cadeira vazia na história. | Não a arrumei. Achei que voltava.
-[zangado] k{careful, honest}: Ainda está zangado comigo? | Faz bem. Mostra que estava a ouvir.
+[zangado] k{careful, honest}: Ainda tem raiva de mim? | Faz bem. Mostra que estava a ouvir.
 [] k{picking up the thread}: Onde é que nós íamos? | Ah. Na parte em que deixava de dormir.
 `;
