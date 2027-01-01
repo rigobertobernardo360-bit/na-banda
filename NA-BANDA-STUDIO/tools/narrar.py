@@ -12,5 +12,5 @@ for k in range(N):
     p=f"{out}/{f['id']}_{k}.wav"
     if os.path.exists(p):continue
     torch.manual_seed(100+k*17);t=f["t"];t=f"({f['e']}){t}" if f["e"] else t
-    with contextlib.redirect_stderr(io.StringIO()):w=m.generate(text=t,reference_wav_path=V[f["v"]],cfg_value=2.0,inference_timesteps=12)
+    with contextlib.redirect_stderr(io.StringIO()):w=m.generate(text=t,reference_wav_path=V[f["v"]],cfg_value=2.0,inference_timesteps=12,max_len=int(len(f["t"])*.8)+16)
     sf.write(p,w,m.tts_model.sample_rate);print(f["id"],k,round(len(w)/m.tts_model.sample_rate,1),flush=True)

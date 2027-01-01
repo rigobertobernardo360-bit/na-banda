@@ -4,7 +4,7 @@
 {"id":"L03","v":"n","e":"dry irony, a small pause before the punchline","t":"Só não levaram o dono... porque esse já não valia nada."},
 {"id":"L04","v":"n","e":"warm, intimate storyteller","t":"Chamava-se Beto. E não nasceu rico."},
 {"id":"L05","v":"n","e":"warm, nostalgic storyteller","t":"Começou com quarenta mil kwanzas no bolso... e nenhum emprego."},
-{"id":"L06","v":"n","e":"proud, building energy","t":"Conduziu táxi. Carregou cimento. Juntou, kwanza a kwanza."},
+{"id":"L06","tomada":2,"v":"n","e":"deep low voice, proud, steady","t":"Foi taxista. Carregou cimento. Juntou, kwanza a kwanza."},
 {"id":"L07","v":"n","e":"tension rising, foreboding","t":"Até ao dia em que quis tudo... de uma só vez."},
 {"id":"L08","v":"n","e":"almost whispering, suspenseful","t":"Foi aí... que o telefone tocou."},
 {"id":"C01","v":"c","e":"","t":"Comigo, o dinheiro chega rápido. A paz... é que pode demorar a voltar."},
@@ -14,5 +14,5 @@
 {"id":"L12","v":"n","e":"quiet, melancholic, tender","t":"Hoje, o Beto voltou ao princípio. Os mesmos quarenta mil. A mesma rua."},
 {"id":"L13","v":"n","e":"hopeful, determined, proud","t":"Mas agora... já conhece o caminho."},
 {"id":"L14","v":"n","e":"epic movie trailer voice, powerful","t":"Na Banda. A tua vida começa do zero."},
-{"id":"L15","v":"n","e":"close, intimate, provocative whisper","t":"E tu... atendias o telefone?"}
+{"id":"L15","tomada":2,"antes":0.35,"v":"n","e":"deep low voice, calm, serious, direct question","t":"E tu... tinhas atendido?"}
 ]}

@@ -9,7 +9,7 @@ m=WhisperModel(os.environ.get("WHISPER","/home/user/tools/models/faster-whisper-
 N=lambda s:"".join(c for c in unicodedata.normalize("NFD",s.lower().replace("quanza","kwanza").replace("40 mil","quarenta mil")) if c.isalnum())
 cf=tk+"/notas.json";C=json.load(open(cf)) if os.path.exists(cf) else {}
 def nota(f,t):
-    k=os.path.basename(f)+str(os.path.getsize(f))
+    k=os.path.basename(f)+str(int(os.path.getmtime(f)))
     if k not in C:
         y,_=librosa.load(f,sr=16000);s=list(m.transcribe(y,language="pt",beam_size=2,word_timestamps=True)[0]);tx=" ".join(x.text for x in s)
         f0,v,_=librosa.pyin(y,fmin=50,fmax=300,sr=16000);q=f0[v&np.isfinite(f0)]
