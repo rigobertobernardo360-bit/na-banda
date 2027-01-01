@@ -924,10 +924,39 @@ class Voz {
 }
 // Fotos e ficheiros das mensagens: so quem enviou e quem recebe os pode abrir. Apagam-se ao fim de 30 dias.
 const AXT = { jpg: 'image/jpeg', pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt: 'text/plain', csv: 'text/csv', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', mp4: 'video/mp4', webm: 'video/webm', '3gp': 'video/3gpp', voz: 'audio/webm' };
+// Fotos de perfil: uma por jogador, pequena (ate 60 KB), guardada uma so vez. pfi:<id> = { a: aprovada, p: a espera, t: envios }; pfd:<codigo> = imagem. So o dono aprova.
+const PFT = /^[0-9a-f]{20}$/, PFI = /^[0-9a-f]{12}$/;
+const pfTira = async (S, id) => { const z = await S.get('pfi:' + id); if (!z) return; const q = await S.get('pfq') || []; if (q.some(w => w.id == id)) await S.put('pfq', q.filter(w => w.id != id)); await S.delete([z.a, z.p].filter(Boolean).map(k => 'pfd:' + k)); await S.put('pfi:' + id, { t: z.t }) };
+async function perfilF(c, d, id, chefe, L, E, S, agora) {
+  const a = c.pf;
+  if (a == 'ver') { // quem esta no ecra de quem pergunta, tudo num so pedido
+    const ids = [...new Set((Array.isArray(c.l) ? c.l : []).filter(q => typeof q == 'string' && PFI.test(q)))].slice(0, 64), R = ids.length ? await S.get(ids.map(q => 'pfi:' + q)) : new Map(), l = {};
+    for (const q of ids) { const z = R.get('pfi:' + q); l[q] = z?.a && !E.ban?.includes(q) ? z.a : 0 }
+    const eu = await S.get('pfi:' + id);
+    return resp({ l, eu: { a: eu?.a || 0, p: eu?.p ? 1 : 0 }, ...(chefe ? { q: (await S.get('pfq') || []).slice(0, 30) } : {}) });
+  }
+  if (a == 'abre') { const k = String(c.t || ''); if (!chefe || !PFT.test(k)) return resp({ erro: 'fora' }, 403); const b = await S.get('pfd:' + k); return b ? new Response(b, { headers: { ...cab, 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff' } }) : resp({ erro: 'nao ha' }, 404) }
+  if (a == 'tira') { const q = chefe && PFI.test(c.id) ? c.id : id; await pfTira(S, q); return resp({ ok: 1 }) }
+  if (a == 'ok') {
+    if (!chefe) return resp({ erro: 'fora' }, 403); const Q = await S.get('pfq') || [], w = Q.find(q => q.k == c.t); if (!w) return resp({ ok: 1, q: Q.slice(0, 30) });
+    const z = await S.get('pfi:' + w.id) || {}, fica = Q.filter(q => q != w); await S.put('pfq', fica);
+    if (z.p == w.k) { const fora = c.v ? z.a : z.p; if (c.v) z.a = z.p; delete z.p; await S.put('pfi:' + w.id, z); if (fora) await S.delete('pfd:' + fora) }
+    return resp({ ok: 1, q: fica.slice(0, 30) });
+  }
+  if (a != 'envia') return resp({ erro: 'mal' }, 400);
+  if (d.length < 200 || d.length > 6e4) return resp({ erro: 'grande' }, 413); if (!(d[0] == 255 && d[1] == 216 && d[2] == 255)) return resp({ erro: 'tipo' }, 400);
+  const z = await S.get('pfi:' + id) || {}, ts = (z.t || []).filter(q => agora - q < 864e5); if (!chefe && ts.length >= 5) return resp({ erro: 'muitos' }, 429);
+  const Q = (await S.get('pfq') || []).filter(q => q.id != id); if (!chefe && Q.length >= 500) return resp({ erro: 'cheio' }, 429);
+  const k = [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join(''), fora = [z.p, chefe && z.a].filter(Boolean);
+  z.t = [...ts, agora]; delete z.p; if (chefe) z.a = k; else { z.p = k; Q.push({ k, id, n: String(E.on?.[id]?.n || L[id]?.n || 'Jogador').replace(/[<>\n]/g, '').slice(0, 16), t: agora }) }
+  await S.put({ ['pfd:' + k]: d, ['pfi:' + id]: z, pfq: Q }); if (fora.length) await S.delete(fora.map(q => 'pfd:' + q));
+  return resp({ t: k, ap: chefe ? 1 : 0 });
+}
 async function anexo(o, buf) {
-  const u = new Uint8Array(buf), n = u.indexOf(10); if (n < 2 || n > 600) return resp({ erro: 'mal' }, 400);
+  const u = new Uint8Array(buf), n = u.indexOf(10); if (n < 2 || n > 2000) return resp({ erro: 'mal' }, 400);
   const c = JSON.parse(new TextDecoder().decode(u.subarray(0, n))), S = o.ctx.storage, agora = Date.now(); if (typeof c.k != 'string' || !/^[0-9a-f]{32}$/.test(c.k)) return resp({ erro: 'chave' }, 400);
   const id = sha('jog:' + c.k).slice(0, 12), chefe = typeof c.ad == 'string' && sha('na-banda:' + c.ad.trim().toUpperCase()) == CHEFE, L = await o.st.get('livro') || {}, E = await o.st.get('estado') || {}; if (!chefe && !L[id] || E.ban?.includes(id)) return resp({ erro: 'fora' }, 403);
+  if (c.pf) return perfilF(c, u.slice(n + 1), id, chefe, L, E, S, agora);
   // fotos para o ecra gigante da festa: so aparecem depois de o dono aprovar, e desaparecem 3 horas depois
   if (c.ecra || c.ecok) {
     let Q = await S.get('axq') || []; const velho = z => agora - (z.ap || z.t) > (z.ap ? 108e5 : 864e5), fora = Q.filter(velho); if (fora.length) { Q = Q.filter(z => !velho(z)); for (const z of fora) await S.delete(['axd:' + z.k, 'axm:' + z.k]) }
@@ -1078,8 +1107,9 @@ export class Banda extends DurableObject {
   async fetch(req) {
     if (req.headers.get('Upgrade') == 'websocket') { const [a, b] = Object.values(new WebSocketPair()); if (req.url.endsWith('?sala')) (this.sl ??= new Sala(() => this.m.get('estado'))).liga(b); else if (req.url.endsWith('?bet')) (this.bet ??= new Bet(this, () => this.m.get('estado'), () => this.st.get('livro'))).liga(b); else (this.voz ??= new Voz(() => this.m.get('estado'))).liga(b); return new Response(null, { status: 101, webSocket: a }) }
     try {
+      const pf = /[?]foto=([0-9a-f]{20})$/.exec(req.url); if (pf) { const b = await this.ctx.storage.get('pfd:' + pf[1]), q = b && await this.ctx.storage.get('pfq'); return !b || q?.some(w => w.k == pf[1]) ? new Response('Nao ha', { status: 404, headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } }) : new Response(b, { headers: { 'access-control-allow-origin': '*', 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=604800, s-maxage=86400, immutable' } }) }
       if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
-      const j = JSON.parse(await req.text()), r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) await this.ctx.storage.delete('bb:' + sha('jog:' + j.k).slice(0, 12));
+      const j = JSON.parse(await req.text()), r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) { const q = sha('jog:' + j.k).slice(0, 12); await this.ctx.storage.delete('bb:' + q); await pfTira(this.ctx.storage, q); await this.ctx.storage.delete('pfi:' + q) }
       if (j.falhas) try { this.onde ??= (await (await fetch('https://www.cloudflare.com/cdn-cgi/trace')).text()).match(/colo=(\w+)/)?.[1] || '?'; r.headers.set('x-onde', this.onde) } catch { } // em que cidade esta o servidor, para medir a demora das chamadas
       return r;
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
@@ -1093,6 +1123,9 @@ export default {
     if (req.method == 'OPTIONS') return new Response(null, { status: 204, headers: cab });
     if (req.headers.get('Upgrade') == 'websocket') { const o = req.headers.get('Origin') || ''; if (!/^https?:\/\/((www\.)?jogonabanda\.com|[a-z0-9.-]+\.(workers\.dev|github\.io|netlify\.app)|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/.test(o)) return new Response('Nao', { status: 403 }); return env.BANDA.get(env.BANDA.idFromName('luanda')).fetch(req) }
     if (req.method == 'POST' && req.url.endsWith('?anexo')) { if (+req.headers.get('content-length') > 16e5) return resp({ erro: 'grande' }, 413); const b = await req.arrayBuffer(); if (b.byteLength > 16e5) return resp({ erro: 'grande' }, 413); try { return await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/?anexo', { method: 'POST', body: b }) } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) } }
+    // fotos de perfil ja aprovadas: ficam na cache da Cloudflare, o servidor do jogo quase nao e chamado
+    const pf = req.method == 'GET' && /^[?]foto=([0-9a-f]{20})$/.exec(ur.search);
+    if (pf) try { const ca = globalThis.caches?.default, ch = new Request('https://jogonabanda.com/api/banda?foto=' + pf[1]); let r = await ca?.match(ch); if (!r) { r = await env.BANDA.get(env.BANDA.idFromName('luanda')).fetch('https://banda/?foto=' + pf[1]); if (r.ok && ca) { r = new Response(r.body, r); await ca.put(ch, r.clone()) } } return r } catch (e) { console.error(e); return new Response('Nao ha', { status: 404, headers: { 'cache-control': 'no-store' } }) }
     const ver = req.method != 'POST';
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
     const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > (t.startsWith('{"cp":') ? 51e4 : 14000)) return resp({ erro: 'grande' }, 413);
