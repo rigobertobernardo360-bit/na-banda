@@ -46,6 +46,9 @@ Falas que falham três vezes ficam **de fora** e o jogo usa a gravação anterio
 Abrir o jogo num navegador, confirmar que `vxTem('texto')` encontra a fala e que não há erros. Enviar ao dono 1 a 3 amostras montadas: o Claude mede, mas não ouve; a aprovação artística é dele.
 
 ## Regras fixas
+- **Sotaque:** o dono ouviu vozes a soar a espanhol. Português de Angola ou do Brasil serve; espanhol nunca. `scripts/sotaque.py` escreve os sons e dá uma nota (abaixo de 0.5 volta a gravar-se); `avaliar.py` já o aplica. A voz de referência manda mais do que o pedido: uma referência com nota baixa estraga todas as falas dela.
+- **Emoção:** cada parte da frase leva a sua (`k{emoção ;; emoção}: parte | parte`), nunca uma só para a fala inteira.
+- **Filmes:** `scripts/filme.py` tira as falas de `nova/o-*.js`.
 - **Direitos:** só motores com licença comercial livre. Ver `referencias/motores-licencas.md`. Não pagar nem criar contas sem autorização.
 - **Vozes:** todas inventadas por descrição. Nunca clonar uma pessoa real sem autorização escrita dela.
 - **Identidade:** a voz de cada personagem vem sempre do mesmo ficheiro em `vozes/`. Personagem nova: gerar 4 a 8 audições, medir, escolher, guardar e acrescentar ao `elenco.json`.

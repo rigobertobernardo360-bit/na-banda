@@ -46,5 +46,53 @@
   "ref": "kalunga-a.flac",
   "personalidade": "58 anos. Cérebro dos grandes golpes. Sedutor, cúmplice, meio sorriso. Endurece quando se fala de lealdade.",
   "nunca": "soar a vilão puro ou a locutor"
+ },
+ "teresa": {
+  "nome": "Dona Teresa (Cem Kwanzas)",
+  "ref": "teresa.flac",
+  "personalidade": "60 anos, dona de cantina. Calma, humor quente, manda sem levantar a voz.",
+  "nunca": "drama fácil"
+ },
+ "abilio": {
+  "nome": "Abílio Sacramento (Cem Kwanzas)",
+  "ref": "abilio.flac",
+  "personalidade": "68 anos, ex-topógrafo. Educado, culpado, doce.",
+  "nunca": "soar a vítima"
+ },
+ "norberto": {
+  "nome": "Dr. Norberto Vilar (Cem Kwanzas)",
+  "ref": "norberto.flac",
+  "personalidade": "Empresário. Sorri enquanto ameaça.",
+  "nunca": "gritar"
+ },
+ "zinha": {
+  "nome": "Zinha (Cem Kwanzas)",
+  "ref": "zinha.flac",
+  "personalidade": "23 anos, jornalista. Rápida, curiosa.",
+  "nunca": "voz de locutora"
+ },
+ "guarda": {
+  "nome": "O homem da porta",
+  "ref": "guarda.flac",
+  "personalidade": "Poucas palavras, frio.",
+  "nunca": "gritar"
+ },
+ "vizinha": {
+  "nome": "Vizinhas do beco",
+  "ref": "vizinha.flac",
+  "personalidade": "Orgulhosas, vivas.",
+  "nunca": ""
+ },
+ "simao": {
+  "nome": "Sargento Simão (Cem Kwanzas)",
+  "ref": "simao.flac",
+  "personalidade": "50 anos, cansado, humor seco, bom coração.",
+  "nunca": "autoridade de filme"
+ },
+ "jojo": {
+  "nome": "Kota Jojó",
+  "ref": "jojo.flac",
+  "personalidade": "Taxista alegre, brincalhão.",
+  "nunca": ""
  }
 }

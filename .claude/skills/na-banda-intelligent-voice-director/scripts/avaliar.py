@@ -7,6 +7,7 @@ warnings.filterwarnings("ignore")
 import librosa, numpy as np
 from faster_whisper import WhisperModel
 from comum import *
+from sotaque import nota as sotaque
 
 NUM = {"1": "um", "2": "dois", "3": "três", "4": "quatro", "5": "cinco", "6": "seis", "9": "nove", "11": "onze", "20": "vinte", "24": "vinte e quatro", "33": "trinta e três", "100": "cem", "200": "duzentos", "500": "quinhentos", "600": "seiscentos"}
 def limpa(t):
@@ -29,6 +30,9 @@ def mede(W, p, txt):
              corte=bool(db[-3:].max() > db.max() - 12))
     # frases muito curtas dão pouco contexto ao Whisper: aí basta metade
     r["passa"] = bool(ac >= (.55 if len(a) < 9 else .8) and 4 <= cps <= 24 and not r["corte"])
+    r["sotaque"] = sotaque(p)[0]
+    # uma fala curta tem poucos sons para decidir: só se recusa o que é mesmo espanhol
+    if r["sotaque"] < (.5 if len(a) > 14 else .25): r["passa"] = False
     return r
 
 def main():
@@ -41,7 +45,7 @@ def main():
                 if k in notas: continue
                 W = W or WhisperModel(f"{RAIZ}/m/whisper", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("NB_FIOS", 4)))
                 n = notas[k] = mede(W, s, p["t"]); novas += 1
-                if not n["passa"]: print("REPETIR", k, n["acerto"], n["cps"], "corte" if n["corte"] else "", "|", p["t"], "->", n["ouviu"], flush=True)
+                if not n["passa"]: print("REPETIR", k, n["acerto"], n["cps"], "sotaque", n["sotaque"], "corte" if n["corte"] else "", "|", p["t"], "->", n["ouviu"], flush=True)
                 if novas % 10 == 0: json.dump(notas, open(f"{OBRA}/notas.json", "w"), ensure_ascii=False, indent=0)
     json.dump(notas, open(f"{OBRA}/notas.json", "w"), ensure_ascii=False, indent=0)
     print(f"{novas} novas; {sum(n['passa'] for n in notas.values())}/{len(notas)} tomas passam")

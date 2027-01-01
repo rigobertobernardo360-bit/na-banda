@@ -389,5 +389,5 @@ document.head.append(h('style', {}, `
 .nbcp{position:absolute;inset:0;z-index:5;background:#05080f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 24px;animation:nbcp 3.1s both;pointer-events:none}.nbcp b{font-size:29px;line-height:1.15;font-weight:600;text-wrap:balance}.nbcp small{font-size:13.5px;color:#a9c6ec}@keyframes nbcp{0%{opacity:1}72%{opacity:1}100%{opacity:0}}.nbcp>*{animation:nbfe 1s .25s both}
 #fro.nb .frx p{font-size:15px;line-height:1.38;padding:9px 13px}#fro.nb .frx i{font-size:11.5px}#fro.nb .fro button{min-height:42px;font-size:14px;padding:8px 12px}@keyframes nbto2{50%{transform:scale(1.14);background:#ffffff52}}
 @media (prefers-reduced-motion:reduce){#nbk[data-r] .nbkf,.nbal i{animation:none}}`));
-return { passo, alvo, desenha, nomes, diario, liga, continua, msg, pinta, ativo: () => !!M().h, M, le, aberto, _: { corre, segue, comeca, certo, SOL, noDe, batidas, seguinte, efeito } };
+return { lugar, pista, toca, passo, alvo, desenha, nomes, diario, liga, continua, msg, pinta, ativo: () => !!M().h, M, le, aberto, _: { corre, segue, comeca, certo, SOL, noDe, batidas, seguinte, efeito } };
 };

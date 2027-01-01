@@ -1,0 +1,1990 @@
+{
+ "cena": "20-cem",
+ "contexto": "Filme",
+ "arco": [],
+ "falas": [
+  {
+   "id": "fkab4a7ad",
+   "quem": "kalungaA",
+   "texto": "Sete e nove da manhã. No Beco da Mulemba, há uma senhora à espera de ser assaltada.",
+   "intencao": "hushed and calm, setting the scene ;; slow, a smile hidden in the voice, savouring the last words",
+   "emocao": "hushed and calm, setting the scene ;; slow, a smile hidden in the voice, savouring the last words",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sete e nove da manhã.",
+     "como": "hushed and calm, setting the scene, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "No Beco da Mulemba, há uma senhora à espera de ser assaltada.",
+     "como": "slow, a smile hidden in the voice, savouring the last words, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fac0be17f",
+   "quem": "abilio",
+   "texto": "Bom dia, Dona Teresa.",
+   "intencao": "polite, soft",
+   "emocao": "polite, soft",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Bom dia, Dona Teresa.",
+     "como": "polite, soft, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft66add85",
+   "quem": "teresa",
+   "texto": "Bom dia, senhor Abílio. O cacimbo hoje está forte.",
+   "intencao": "warm, ordinary",
+   "emocao": "warm, ordinary",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Bom dia, senhor Abílio. O cacimbo hoje está forte.",
+     "como": "warm, ordinary, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fta619bf2",
+   "quem": "teresa",
+   "texto": "Leve o guarda-chuva. E leve pão, que o senhor está a ficar magro.",
+   "intencao": "practical, motherly",
+   "emocao": "practical, motherly",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Leve o guarda-chuva. E leve pão, que o senhor está a ficar magro.",
+     "como": "practical, motherly, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa2bc9b2d",
+   "quem": "abilio",
+   "texto": "Muito obrigado. Até amanhã.",
+   "intencao": "sincere",
+   "emocao": "sincere",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Muito obrigado.",
+     "como": "sincere, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Até amanhã.",
+     "como": "sincere, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft8bad215",
+   "quem": "teresa",
+   "texto": "Está, esquadra? Bom dia. É a Teresa. Fui assaltada.",
+   "intencao": "calm, routine phone call",
+   "emocao": "calm, routine phone call",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Está, esquadra? Bom dia. É a Teresa.",
+     "como": "calm, routine phone call, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Fui assaltada.",
+     "como": "calm, routine phone call, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk4091fd2",
+   "quem": "kalungaA",
+   "texto": "Como ontem. Como anteontem. Como em cada um dos últimos trezentos e sessenta e quatro dias.",
+   "intencao": "amused, shrugging ;; low, intimate, weighing each number, letting the last words fall",
+   "emocao": "amused, shrugging ;; low, intimate, weighing each number, letting the last words fall",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Como ontem. Como anteontem.",
+     "como": "amused, shrugging, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Como em cada um dos últimos trezentos e sessenta e quatro dias.",
+     "como": "low, intimate, weighing each number, letting the last words fall, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk608e6fa",
+   "quem": "kalungaA",
+   "texto": "Zinha tinha vinte e três anos, um caderno novo, e um chefe que só lhe dava notícias pequenas.",
+   "intencao": "warm, fond of her ;; wry, teasing",
+   "emocao": "warm, fond of her ;; wry, teasing",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Zinha tinha vinte e três anos, um caderno novo,",
+     "como": "warm, fond of her, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "e um chefe que só lhe dava notícias pequenas.",
+     "como": "wry, teasing, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk6fb2503",
+   "quem": "kalungaA",
+   "texto": "Foi aí que você entrou, com um caderno na mão e nenhuma pergunta feita. Ainda.",
+   "intencao": "warm, turning to the listener ;; wry, teasing, a pause before the last word",
+   "emocao": "warm, turning to the listener ;; wry, teasing, a pause before the last word",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Foi aí que você entrou, com um caderno na mão",
+     "como": "warm, turning to the listener, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "e nenhuma pergunta feita. Ainda.",
+     "como": "wry, teasing, a pause before the last word, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz1fc5c1c",
+   "quem": "zinha",
+   "texto": "Senhor Abílio, porque é que rouba sempre a mesma coisa?",
+   "intencao": "curious",
+   "emocao": "curious",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Senhor Abílio, porque é que rouba sempre a mesma coisa?",
+     "como": "curious, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fade1f7f7",
+   "quem": "abilio",
+   "texto": "Porque preciso.",
+   "intencao": "simple, honest",
+   "emocao": "simple, honest",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Porque preciso.",
+     "como": "simple, honest, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz7ae7bab",
+   "quem": "zinha",
+   "texto": "Precisa de cem kwanzas?",
+   "intencao": "disbelieving",
+   "emocao": "disbelieving",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Precisa de cem kwanzas?",
+     "como": "disbelieving, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa46e3499",
+   "quem": "abilio",
+   "texto": "Não, menina. Do papel.",
+   "intencao": "gentle",
+   "emocao": "gentle",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Não, menina.",
+     "como": "gentle, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Do papel.",
+     "como": "gentle, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa13d8aff",
+   "quem": "abilio",
+   "texto": "Não, rapaz. Do papel.",
+   "intencao": "gentle",
+   "emocao": "gentle",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Não, rapaz.",
+     "como": "gentle, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Do papel.",
+     "como": "gentle, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "faf3287ad",
+   "quem": "abilio",
+   "texto": "Obriga. Mas não é ninguém que se possa prender.",
+   "intencao": "after a pause",
+   "emocao": "after a pause",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Obriga.",
+     "como": "after a pause, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Mas não é ninguém que se possa prender.",
+     "como": "after a pause, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk2ed6554",
+   "quem": "kalungaA",
+   "texto": "Ele lê a queixa como quem lê uma carta. Com o dedo. Palavra por palavra.",
+   "intencao": "low, observant, tender, slowing down word by word",
+   "emocao": "low, observant, tender, slowing down word by word",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ele lê a queixa como quem lê uma carta. Com o dedo. Palavra por palavra.",
+     "como": "low, observant, tender, slowing down word by word, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "faa5feefd",
+   "quem": "abilio",
+   "texto": "Está errado, meu sargento. \"Beco Mulemba\". Falta o \"da\". Beco DA Mulemba, casa doze.",
+   "intencao": "firm, courteous",
+   "emocao": "firm, courteous",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Está errado, meu sargento. \"Beco Mulemba\".",
+     "como": "firm, courteous, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Falta o \"da\". Beco DA Mulemba, casa doze.",
+     "como": "firm, courteous, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk4092810",
+   "quem": "kalungaA",
+   "texto": "Você escreveu uma frase no caderno. \"Não perguntou pela pena. Perguntou pela morada.\"",
+   "intencao": "quiet, intrigued ;; slow, letting the last word hang in the air",
+   "emocao": "quiet, intrigued ;; slow, letting the last word hang in the air",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Você escreveu uma frase no caderno.",
+     "como": "quiet, intrigued, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "\"Não perguntou pela pena. Perguntou pela morada.\"",
+     "como": "slow, letting the last word hang in the air, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk6fca431",
+   "quem": "kalungaA",
+   "texto": "Zinha escreveu uma frase no caderno. \"Não perguntou pela pena. Perguntou pela morada.\"",
+   "intencao": "quiet, intrigued ;; slow, letting the last word hang in the air",
+   "emocao": "quiet, intrigued ;; slow, letting the last word hang in the air",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Zinha escreveu uma frase no caderno.",
+     "como": "quiet, intrigued, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "\"Não perguntou pela pena. Perguntou pela morada.\"",
+     "como": "slow, letting the last word hang in the air, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fzec5ab83",
+   "quem": "zinha",
+   "texto": "Dona Teresa, porque é que não fecha a caixa à chave?",
+   "intencao": "friendly",
+   "emocao": "friendly",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Dona Teresa, porque é que não fecha a caixa à chave?",
+     "como": "friendly, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft7fc8174",
+   "quem": "teresa",
+   "texto": "E ele abre com quê, coitado?",
+   "intencao": "laughing",
+   "emocao": "laughing",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E ele abre com quê, coitado?",
+     "como": "laughing, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fzab6bc84",
+   "quem": "zinha",
+   "texto": "Não tem medo dele?",
+   "intencao": "careful",
+   "emocao": "careful",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Não tem medo dele?",
+     "como": "careful, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fte1ea6b2",
+   "quem": "teresa",
+   "texto": "Tenho. Tenho medo do dia em que ele não vier.",
+   "intencao": "the smile fades",
+   "emocao": "the smile fades",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Tenho.",
+     "como": "the smile fades, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Tenho medo do dia em que ele não vier.",
+     "como": "the smile fades, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk56b025c",
+   "quem": "kalungaA",
+   "texto": "O sargento devolvia sempre a nota à tarde. A mesma nota. Dobrada num canto, com uma mancha de café em forma de coração.",
+   "intencao": "curious, sharing a secret ;; slow, tender, drawing the picture",
+   "emocao": "curious, sharing a secret ;; slow, tender, drawing the picture",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O sargento devolvia sempre a nota à tarde. A mesma nota.",
+     "como": "curious, sharing a secret, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Dobrada num canto, com uma mancha de café em forma de coração.",
+     "como": "slow, tender, drawing the picture, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft3ce95ef",
+   "quem": "teresa",
+   "texto": "Nesta casa, tudo o que está na caixa está à vista. Quem quiser ver, vê.",
+   "intencao": "sidestepping",
+   "emocao": "sidestepping",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Nesta casa, tudo o que está na caixa está à vista.",
+     "como": "sidestepping, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Quem quiser ver, vê.",
+     "como": "sidestepping, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft16e9906",
+   "quem": "teresa",
+   "texto": "Bebe café, paga bem e não fala. Já cá vinha antes de eu ter mesas.",
+   "intencao": "lowering her voice",
+   "emocao": "lowering her voice",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Bebe café, paga bem e não fala. Já cá vinha antes de eu ter mesas.",
+     "como": "lowering her voice, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fte15cbda",
+   "quem": "teresa",
+   "texto": "Está a ver? Nem toda a gente entra aqui para fazer perguntas.",
+   "intencao": "touched",
+   "emocao": "touched",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Está a ver? Nem toda a gente entra aqui para fazer perguntas.",
+     "como": "touched, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk1a84aa4",
+   "quem": "kalungaA",
+   "texto": "O carro que parou à porta valia mais do que a rua inteira.",
+   "intencao": "dark, slow, heavy, something bad has arrived",
+   "emocao": "dark, slow, heavy, something bad has arrived",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O carro que parou à porta valia mais do que a rua inteira.",
+     "como": "dark, slow, heavy, something bad has arrived, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fv200c18f",
+   "quem": "norberto",
+   "texto": "Dona Teresa. Vinte milhões. Por quatro paredes e um telhado de zinco.",
+   "intencao": "silky, smiling",
+   "emocao": "silky, smiling",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Dona Teresa. Vinte milhões.",
+     "como": "silky, smiling, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Por quatro paredes e um telhado de zinco.",
+     "como": "silky, smiling, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ftbe5fee5",
+   "quem": "teresa",
+   "texto": "E o doutor, quanto custa?",
+   "intencao": "unimpressed",
+   "emocao": "unimpressed",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E o doutor, quanto custa?",
+     "como": "unimpressed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fve07ede8",
+   "quem": "norberto",
+   "texto": "Só tenho uma condição. Amanhã de manhã, aconteça o que acontecer... não telefone à polícia.",
+   "intencao": "chuckles, then quiet",
+   "emocao": "chuckles, then quiet",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Só tenho uma condição.",
+     "como": "chuckles, then quiet, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Amanhã de manhã, aconteça o que acontecer... não telefone à polícia.",
+     "como": "chuckles, then quiet, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fkd9a4768",
+   "quem": "kalungaA",
+   "texto": "E foi aí que a notícia deixou de ser pequena. Porque é que um homem daqueles tem medo de um roubo de cem kwanzas?",
+   "intencao": "almost a whisper, suspense rising ;; tense, intrigued, asking a real question",
+   "emocao": "almost a whisper, suspense rising ;; tense, intrigued, asking a real question",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E foi aí que a notícia deixou de ser pequena.",
+     "como": "almost a whisper, suspense rising, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Porque é que um homem daqueles tem medo de um roubo de cem kwanzas?",
+     "como": "tense, intrigued, asking a real question, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fke59b3cc",
+   "quem": "kalungaA",
+   "texto": "Nessa noite, as queixas todas em cima de uma mesa. Trezentas e sessenta e quatro.",
+   "intencao": "storytelling, quiet night, a little awe at the number",
+   "emocao": "storytelling, quiet night, a little awe at the number",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Nessa noite, as queixas todas em cima de uma mesa. Trezentas e sessenta e quatro.",
+     "como": "storytelling, quiet night, a little awe at the number, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fza73b880",
+   "quem": "zinha",
+   "texto": "Sete e dez. Sete e dez. Sete e dez. Às sete e dez, a única patrulha do bairro está sempre na cantina!",
+   "intencao": "to herself, excited",
+   "emocao": "to herself, excited",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sete e dez. Sete e dez. Sete e dez.",
+     "como": "to herself, excited, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Às sete e dez, a única patrulha do bairro está sempre na cantina!",
+     "como": "to herself, excited, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz65d182d",
+   "quem": "zinha",
+   "texto": "É uma distracção. Enquanto ele rouba cem, alguém passa com milhões!",
+   "intencao": "the thrill of it",
+   "emocao": "the thrill of it",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "É uma distracção. Enquanto ele rouba cem, alguém passa com milhões!",
+     "como": "the thrill of it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fka3dc2f0",
+   "quem": "kalungaA",
+   "texto": "Era uma teoria bonita. Tinha só um problema.",
+   "intencao": "playful, teasing, dropping the last word",
+   "emocao": "playful, teasing, dropping the last word",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Era uma teoria bonita. Tinha só um problema.",
+     "como": "playful, teasing, dropping the last word, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fze400093",
+   "quem": "zinha",
+   "texto": "O senhor é a distracção! Para a patrulha não estar na avenida!",
+   "intencao": "accusing, breathless",
+   "emocao": "accusing, breathless",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O senhor é a distracção! Para a patrulha não estar na avenida!",
+     "como": "accusing, breathless, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fae908dd4",
+   "quem": "abilio",
+   "texto": "Minha filha... a patrulha é o sargento Simão. Ele distrai-se sozinho.",
+   "intencao": "laughing until he coughs",
+   "emocao": "laughing until he coughs",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Minha filha... a patrulha é o sargento Simão.",
+     "como": "laughing until he coughs, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Ele distrai-se sozinho.",
+     "como": "laughing until he coughs, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa7c303c6",
+   "quem": "abilio",
+   "texto": "Meu filho... a patrulha é o sargento Simão. Ele distrai-se sozinho.",
+   "intencao": "laughing until he coughs",
+   "emocao": "laughing until he coughs",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Meu filho... a patrulha é o sargento Simão.",
+     "como": "laughing until he coughs, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Ele distrai-se sozinho.",
+     "como": "laughing until he coughs, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "faa702b90",
+   "quem": "abilio",
+   "texto": "Esta árvore já cá estava quando a minha mãe chegou. Tinha eu três anos.",
+   "intencao": "the laugh dies, looking at the street",
+   "emocao": "the laugh dies, looking at the street",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Esta árvore já cá estava quando a minha mãe chegou.",
+     "como": "the laugh dies, looking at the street, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Tinha eu três anos.",
+     "como": "the laugh dies, looking at the street, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa0bc3a88",
+   "quem": "abilio",
+   "texto": "A si eu digo, porque ouve. Eu já tive secretária, carro e carimbo. Foi o carimbo que me estragou a vida.",
+   "intencao": "confiding",
+   "emocao": "confiding",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A si eu digo, porque ouve. Eu já tive secretária, carro e carimbo.",
+     "como": "confiding, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Foi o carimbo que me estragou a vida.",
+     "como": "confiding, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fkbb1db99",
+   "quem": "kalungaA",
+   "texto": "Ao fundo da rua, o carro preto abriu uma porta. E ficou à espera.",
+   "intencao": "dark, unhurried ;; menacing, very low",
+   "emocao": "dark, unhurried ;; menacing, very low",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ao fundo da rua, o carro preto abriu uma porta.",
+     "como": "dark, unhurried, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E ficou à espera.",
+     "como": "menacing, very low, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fvcd8d8d4",
+   "quem": "norberto",
+   "texto": "Olhe lá para fora, e diga-me o que vê.",
+   "intencao": "pleasant, a host",
+   "emocao": "pleasant, a host",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Olhe lá para fora, e diga-me o que vê.",
+     "como": "pleasant, a host, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz11467e4",
+   "quem": "zinha",
+   "texto": "Casas. Roupa a secar. Crianças. O Beco da Mulemba.",
+   "intencao": "puzzled",
+   "emocao": "puzzled",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Casas. Roupa a secar. Crianças.",
+     "como": "puzzled, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "O Beco da Mulemba.",
+     "como": "puzzled, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fvf6acb9f",
+   "quem": "norberto",
+   "texto": "Que engraçado. No mapa não está lá nada.",
+   "intencao": "enjoying himself",
+   "emocao": "enjoying himself",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Que engraçado.",
+     "como": "enjoying himself, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "No mapa não está lá nada.",
+     "como": "enjoying himself, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk22f2b2d",
+   "quem": "kalungaA",
+   "texto": "Era um mapa oficial. Com o rio, a avenida, a ponte. E no lugar da rua... um quadrado branco. \"Terreno vazio\".",
+   "intencao": "slow, describing a beautiful map ;; cold, shocked, each word placed",
+   "emocao": "slow, describing a beautiful map ;; cold, shocked, each word placed",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Era um mapa oficial. Com o rio, a avenida, a ponte.",
+     "como": "slow, describing a beautiful map, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E no lugar da rua... um quadrado branco. \"Terreno vazio\".",
+     "como": "cold, shocked, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk79529e3",
+   "quem": "kalungaA",
+   "texto": "Em baixo, duas assinaturas. Uma estava riscada. A outra dizia: Abílio Sacramento.",
+   "intencao": "quiet, leaning in ;; heavy, sorrowful, revealing a name",
+   "emocao": "quiet, leaning in ;; heavy, sorrowful, revealing a name",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Em baixo, duas assinaturas. Uma estava riscada.",
+     "como": "quiet, leaning in, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "A outra dizia: Abílio Sacramento.",
+     "como": "heavy, sorrowful, revealing a name, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fva917a3a",
+   "quem": "norberto",
+   "texto": "O seu ladrão era topógrafo. Foi ele que apagou aquela gente do mapa. Agora quer que eu lhe pague outra vez.",
+   "intencao": "confidential",
+   "emocao": "confidential",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O seu ladrão era topógrafo. Foi ele que apagou aquela gente do mapa.",
+     "como": "confidential, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Agora quer que eu lhe pague outra vez.",
+     "como": "confidential, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fvc4fa39b",
+   "quem": "norberto",
+   "texto": "Escreva que ele é um burlão. E amanhã, às sete e dez, fique a dormir.",
+   "intencao": "offering, smooth",
+   "emocao": "offering, smooth",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Escreva que ele é um burlão.",
+     "como": "offering, smooth, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E amanhã, às sete e dez, fique a dormir.",
+     "como": "offering, smooth, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fzde25ae7",
+   "quem": "zinha",
+   "texto": "Foi o senhor. O senhor apagou a rua.",
+   "intencao": "hurt, controlled",
+   "emocao": "hurt, controlled",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Foi o senhor.",
+     "como": "hurt, controlled, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "O senhor apagou a rua.",
+     "como": "hurt, controlled, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "faa279922",
+   "quem": "abilio",
+   "texto": "Era uma sexta-feira. Trezentas folhas para assinar antes do almoço.",
+   "intencao": "long silence, then plainly",
+   "emocao": "long silence, then plainly",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Era uma sexta-feira. Trezentas folhas para assinar antes do almoço.",
+     "como": "long silence, then plainly, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "faa8e54ee",
+   "quem": "abilio",
+   "texto": "A minha rua era a folha duzentas e doze. Eu não li.",
+   "intencao": "voice catching",
+   "emocao": "voice catching",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A minha rua era a folha duzentas e doze.",
+     "como": "voice catching, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Eu não li.",
+     "como": "voice catching, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa71916be",
+   "quem": "abilio",
+   "texto": "A minha mãe morreu nesta casa. E eu assinei que aqui nunca viveu ninguém.",
+   "intencao": "breaking, barely audible",
+   "emocao": "breaking, barely audible",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A minha mãe morreu nesta casa.",
+     "como": "breaking, barely audible, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E eu assinei que aqui nunca viveu ninguém.",
+     "como": "breaking, barely audible, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz5923c66",
+   "quem": "zinha",
+   "texto": "E os roubos? O que é que os roubos têm a ver com isso?",
+   "intencao": "softly",
+   "emocao": "softly",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E os roubos? O que é que os roubos têm a ver com isso?",
+     "como": "softly, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa887539a",
+   "quem": "abilio",
+   "texto": "Se eu lhe explicar, fica com culpa também. Amanhã às sete e dez. É o último.",
+   "intencao": "drying his eyes, resolute",
+   "emocao": "drying his eyes, resolute",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Se eu lhe explicar, fica com culpa também.",
+     "como": "drying his eyes, resolute, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Amanhã às sete e dez. É o último.",
+     "como": "drying his eyes, resolute, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk20e6321",
+   "quem": "kalungaA",
+   "texto": "Bateram à porta três vezes. Abílio não esperava ninguém.",
+   "intencao": "barely breathing, afraid ;; whisper, frozen",
+   "emocao": "barely breathing, afraid ;; whisper, frozen",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Bateram à porta três vezes.",
+     "como": "barely breathing, afraid, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Abílio não esperava ninguém.",
+     "como": "whisper, frozen, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk03b8a58",
+   "quem": "kalungaA",
+   "texto": "Do outro lado da cidade, alguém falava ao telefone.",
+   "intencao": "detached, cold",
+   "emocao": "detached, cold",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Do outro lado da cidade, alguém falava ao telefone.",
+     "como": "detached, cold, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fvbe35b8e",
+   "quem": "norberto",
+   "texto": "Não lhe toquem. É um senhor de idade. Dêem-lhe chá, e tirem-lhe o relógio.",
+   "intencao": "calm, which makes it worse",
+   "emocao": "calm, which makes it worse",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Não lhe toquem. É um senhor de idade.",
+     "como": "calm, which makes it worse, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Dêem-lhe chá, e tirem-lhe o relógio.",
+     "como": "calm, which makes it worse, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fv88e8400",
+   "quem": "norberto",
+   "texto": "Às oito já pode ir para casa. Às oito já não há casa.",
+   "intencao": "looking at the time",
+   "emocao": "looking at the time",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Às oito já pode ir para casa.",
+     "como": "looking at the time, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Às oito já não há casa.",
+     "como": "looking at the time, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk6437288",
+   "quem": "kalungaA",
+   "texto": "Sete e três. Dia trezentos e sessenta e cinco.",
+   "intencao": "hushed, tense, counting",
+   "emocao": "hushed, tense, counting",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sete e três. Dia trezentos e sessenta e cinco.",
+     "como": "hushed, tense, counting, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz5e37408",
+   "quem": "zinha",
+   "texto": "Levaram-no, Dona Teresa. Ele não vem.",
+   "intencao": "out of breath",
+   "emocao": "out of breath",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Levaram-no, Dona Teresa. Ele não vem.",
+     "como": "out of breath, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft1ca19d9",
+   "quem": "teresa",
+   "texto": "Ele vem. Ele vem sempre.",
+   "intencao": "refusing it",
+   "emocao": "refusing it",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ele vem.",
+     "como": "refusing it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Ele vem sempre.",
+     "como": "refusing it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk2030a36",
+   "quem": "kalungaA",
+   "texto": "Dentro de uma lata de bolachas, Dona Teresa guardava as cópias. Todas. Lidas assim, uma a seguir à outra, com o dedo, como ele as lia...",
+   "intencao": "tender, revealing a secret ;; quickening, something is about to be understood",
+   "emocao": "tender, revealing a secret ;; quickening, something is about to be understood",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Dentro de uma lata de bolachas, Dona Teresa guardava as cópias. Todas.",
+     "como": "tender, revealing a secret, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Lidas assim, uma a seguir à outra, com o dedo, como ele as lia...",
+     "como": "quickening, something is about to be understood, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz8a8c51f",
+   "quem": "zinha",
+   "texto": "\"Beco da Mulemba, casa doze.\" \"Beco da Mulemba, casa doze.\" Não era o dinheiro...",
+   "intencao": "discovering it, slowly",
+   "emocao": "discovering it, slowly",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "\"Beco da Mulemba, casa doze.\" \"Beco da Mulemba, casa doze.\"",
+     "como": "discovering it, slowly, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Não era o dinheiro...",
+     "como": "discovering it, slowly, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fzf045ad4",
+   "quem": "zinha",
+   "texto": "Nunca foi o dinheiro. Era a morada.",
+   "intencao": "the whole truth, stunned",
+   "emocao": "the whole truth, stunned",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Nunca foi o dinheiro.",
+     "como": "the whole truth, stunned, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Era a morada.",
+     "como": "the whole truth, stunned, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft4a20cfb",
+   "quem": "teresa",
+   "texto": "Um chão onde o Estado esteve trezentos e sessenta e cinco dias seguidos não é terreno vazio. É a lei. Ele descobriu-a depois de fazer o mal.",
+   "intencao": "proud, tears held back",
+   "emocao": "proud, tears held back",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Um chão onde o Estado esteve trezentos e sessenta e cinco dias seguidos não é terreno vazio.",
+     "como": "proud, tears held back, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "É a lei. Ele descobriu-a depois de fazer o mal.",
+     "como": "proud, tears held back, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft06f6e35",
+   "quem": "teresa",
+   "texto": "Cada roubo trazia a polícia. E cada polícia escrevia que esta rua existe.",
+   "intencao": "almost smiling",
+   "emocao": "almost smiling",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Cada roubo trazia a polícia. E cada polícia escrevia que esta rua existe.",
+     "como": "almost smiling, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk62d07e3",
+   "quem": "kalungaA",
+   "texto": "Faltava um dia. Faltavam três minutos. E faltava o ladrão.",
+   "intencao": "tight, urgent ;; breathless, then a dry smile",
+   "emocao": "tight, urgent ;; breathless, then a dry smile",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Faltava um dia. Faltavam três minutos.",
+     "como": "tight, urgent, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E faltava o ladrão.",
+     "como": "breathless, then a dry smile, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fg6b1083a",
+   "quem": "guarda",
+   "texto": "Hoje ninguém rouba nada.",
+   "intencao": "flat, blocking the way",
+   "emocao": "flat, blocking the way",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Hoje ninguém rouba nada.",
+     "como": "flat, blocking the way, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk897f0f2",
+   "quem": "kalungaA",
+   "texto": "Na mesa do canto, alguém deixou cair uma chávena.",
+   "intencao": "wry, pretending innocence",
+   "emocao": "wry, pretending innocence",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Na mesa do canto, alguém deixou cair uma chávena.",
+     "como": "wry, pretending innocence, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz481b20c",
+   "quem": "zinha",
+   "texto": "Dona Teresa... isto é um assalto.",
+   "intencao": "shaking, absurdly polite",
+   "emocao": "shaking, absurdly polite",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Dona Teresa...",
+     "como": "shaking, absurdly polite, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "isto é um assalto.",
+     "como": "shaking, absurdly polite, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ftae78088",
+   "quem": "teresa",
+   "texto": "Até que enfim, minha filha. Até que enfim!",
+   "intencao": "laughing and crying at once",
+   "emocao": "laughing and crying at once",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Até que enfim, minha filha.",
+     "como": "laughing and crying at once, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Até que enfim!",
+     "como": "laughing and crying at once, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft1d82c71",
+   "quem": "teresa",
+   "texto": "Até que enfim, meu filho. Até que enfim!",
+   "intencao": "laughing and crying at once",
+   "emocao": "laughing and crying at once",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Até que enfim, meu filho.",
+     "como": "laughing and crying at once, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Até que enfim!",
+     "como": "laughing and crying at once, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ftbf26bc9",
+   "quem": "teresa",
+   "texto": "Sargento, fui assaltada. Às sete e dez. Beco da Mulemba, casa doze. Com o \"da\".",
+   "intencao": "out of breath, dignified",
+   "emocao": "out of breath, dignified",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sargento, fui assaltada. Às sete e dez.",
+     "como": "out of breath, dignified, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Beco da Mulemba, casa doze. Com o \"da\".",
+     "como": "out of breath, dignified, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fv6f65c55",
+   "quem": "norberto",
+   "texto": "Foi um presente, não foi, Dona Teresa? Uma notinha de cem. Vinte milhões, Dona Teresa.",
+   "intencao": "pleasantly, for the room",
+   "emocao": "pleasantly, for the room",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Foi um presente, não foi, Dona Teresa? Uma notinha de cem.",
+     "como": "pleasantly, for the room, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Vinte milhões, Dona Teresa.",
+     "como": "pleasantly, for the room, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ftc1d0792",
+   "quem": "teresa",
+   "texto": "Fui assaltada, senhor doutor. E com muito má educação.",
+   "intencao": "slow, delighted with every word",
+   "emocao": "slow, delighted with every word",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Fui assaltada, senhor doutor.",
+     "como": "slow, delighted with every word, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E com muito má educação.",
+     "como": "slow, delighted with every word, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fv8010180",
+   "quem": "norberto",
+   "texto": "Sargento. Se carimbar esse papel, amanhã está a guardar cabras.",
+   "intencao": "the mask slips",
+   "emocao": "the mask slips",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sargento. Se carimbar esse papel, amanhã está a guardar cabras.",
+     "como": "the mask slips, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fv4161812",
+   "quem": "norberto",
+   "texto": "Foi combinado! Um roubo combinado não é roubo. Esse papel não vale nada!",
+   "intencao": "fast, lawyerly",
+   "emocao": "fast, lawyerly",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Foi combinado! Um roubo combinado não é roubo. Esse papel não vale nada!",
+     "como": "fast, lawyerly, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fm1f9a2a87",
+   "quem": "vizinha",
+   "texto": "Sargento, eu também roubei cem kwanzas à Dona Teresa.",
+   "intencao": "hand raised, solemn",
+   "emocao": "hand raised, solemn",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sargento, eu também roubei cem kwanzas à Dona Teresa.",
+     "como": "hand raised, solemn, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fm4a767669",
+   "quem": "vizinha",
+   "texto": "Casa quinze. Roubei e volto a roubar.",
+   "intencao": "defiant",
+   "emocao": "defiant",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Casa quinze. Roubei e volto a roubar.",
+     "como": "defiant, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk778593b",
+   "quem": "kalungaA",
+   "texto": "Vinte e três ladrões. Vinte e três queixas. E vinte e três moradas.",
+   "intencao": "amazed, smiling ;; voice swelling with pride and emotion",
+   "emocao": "amazed, smiling ;; voice swelling with pride and emotion",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Vinte e três ladrões. Vinte e três queixas.",
+     "como": "amazed, smiling, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E vinte e três moradas.",
+     "como": "voice swelling with pride and emotion, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk24f4d1f",
+   "quem": "kalungaA",
+   "texto": "Às oito e vinte, chegou um homem sem relógio, a pedir desculpa a toda a gente.",
+   "intencao": "gentle, compassionate",
+   "emocao": "gentle, compassionate",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Às oito e vinte, chegou um homem sem relógio, a pedir desculpa a toda a gente.",
+     "como": "gentle, compassionate, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa818b5da",
+   "quem": "abilio",
+   "texto": "Cheguei tarde. Perdoem-me.",
+   "intencao": "defeated",
+   "emocao": "defeated",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Cheguei tarde.",
+     "como": "defeated, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Perdoem-me.",
+     "como": "defeated, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk94840c8",
+   "quem": "kalungaA",
+   "texto": "Ele leu o papel com o dedo. Palavra por palavra.",
+   "intencao": "soft, holding his breath",
+   "emocao": "soft, holding his breath",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ele leu o papel com o dedo. Palavra por palavra.",
+     "como": "soft, holding his breath, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fa165fb23",
+   "quem": "abilio",
+   "texto": "Falta o \"da\".",
+   "intencao": "voice trembling, trying to be stern",
+   "emocao": "voice trembling, trying to be stern",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Falta o \"da\".",
+     "como": "voice trembling, trying to be stern, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk81d4a1b",
+   "quem": "kalungaA",
+   "texto": "O beco voltou ao mapa numa terça-feira. Ninguém fez discurso. Fizeram funge.",
+   "intencao": "warm, relieved, peaceful ;; laughing softly, happy",
+   "emocao": "warm, relieved, peaceful ;; laughing softly, happy",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O beco voltou ao mapa numa terça-feira. Ninguém fez discurso.",
+     "como": "warm, relieved, peaceful, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Fizeram funge.",
+     "como": "laughing softly, happy, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "ft02f4c96",
+   "quem": "teresa",
+   "texto": "Guarde-a. Foi esta que salvou a rua.",
+   "intencao": "offering it",
+   "emocao": "offering it",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Guarde-a.",
+     "como": "offering it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Foi esta que salvou a rua.",
+     "como": "offering it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk6b7c4f0",
+   "quem": "kalungaA",
+   "texto": "A nota tinha uma mancha de café. E atrás, a lápis, três palavras pequenas.",
+   "intencao": "casual, hiding something, then slowing down on the last words",
+   "emocao": "casual, hiding something, then slowing down on the last words",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A nota tinha uma mancha de café. E atrás, a lápis, três palavras pequenas.",
+     "como": "casual, hiding something, then slowing down on the last words, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz0af4638",
+   "quem": "zinha",
+   "texto": "\"Para o pão.\" E uma letra. K.",
+   "intencao": "reading",
+   "emocao": "reading",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "\"Para o pão.\"",
+     "como": "reading, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E uma letra. K.",
+     "como": "reading, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fz30a9ccf",
+   "quem": "zinha",
+   "texto": "O narrador... Como é que o Kota sabe o que se disse dentro da cantina?",
+   "intencao": "thinking back, cold",
+   "emocao": "thinking back, cold",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O narrador...",
+     "como": "thinking back, cold, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Como é que o Kota sabe o que se disse dentro da cantina?",
+     "como": "thinking back, cold, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fkba1d6ea",
+   "quem": "kalungaA",
+   "texto": "Porque eu estava na mesa do canto. Desde o primeiro dia.",
+   "intencao": "honest, bare voice, no performance ;; quiet, ashamed",
+   "emocao": "honest, bare voice, no performance ;; quiet, ashamed",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Porque eu estava na mesa do canto.",
+     "como": "honest, bare voice, no performance, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Desde o primeiro dia.",
+     "como": "quiet, ashamed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fka1dd110",
+   "quem": "kalungaA",
+   "texto": "Fui eu que lhe dei a primeira nota. E a ideia. Porque a assinatura riscada, naquele mapa, era a minha.",
+   "intencao": "confessing, heavy ;; voice almost breaking, guilty",
+   "emocao": "confessing, heavy ;; voice almost breaking, guilty",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Fui eu que lhe dei a primeira nota. E a ideia.",
+     "como": "confessing, heavy, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Porque a assinatura riscada, naquele mapa, era a minha.",
+     "como": "voice almost breaking, guilty, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fkdeaa7ef",
+   "quem": "kalungaA",
+   "texto": "Toda a gente devia ter uma maneira de devolver aquilo que assinou sem ler.",
+   "intencao": "soft, moved, final, slow",
+   "emocao": "soft, moved, final, slow",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Toda a gente devia ter uma maneira de devolver aquilo que assinou sem ler.",
+     "como": "soft, moved, final, slow, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk3f0e5f3",
+   "quem": "kalungaA",
+   "texto": "Todos os dias, às sete e dez, vem aqui um homem. Não rouba nada. Já não há a quem.",
+   "intencao": "empty, grieving ;; broken, almost no voice",
+   "emocao": "empty, grieving ;; broken, almost no voice",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Todos os dias, às sete e dez, vem aqui um homem. Não rouba nada.",
+     "como": "empty, grieving, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Já não há a quem.",
+     "como": "broken, almost no voice, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk03be537",
+   "quem": "kalungaA",
+   "texto": "Diga-me uma coisa: quanto vale, para si, uma nota de cem kwanzas?",
+   "intencao": "on the phone, low, mysterious, complicit, slow",
+   "emocao": "on the phone, low, mysterious, complicit, slow",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Diga-me uma coisa: quanto vale, para si, uma nota de cem kwanzas?",
+     "como": "on the phone, low, mysterious, complicit, slow, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fkc25b6dc",
+   "quem": "kalungaA",
+   "texto": "Há um homem que rouba uma por dia. Às sete e dez. Sempre à mesma senhora. Hoje faz trezentos e sessenta e quatro dias.",
+   "intencao": "on the phone, low, mysterious, complicit, slow",
+   "emocao": "on the phone, low, mysterious, complicit, slow",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Há um homem que rouba uma por dia. Às sete e dez. Sempre à mesma senhora. Hoje faz trezentos e sessenta e quatro dias.",
+     "como": "on the phone, low, mysterious, complicit, slow, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk6172ea7",
+   "quem": "kalungaA",
+   "texto": "E hoje, pela primeira vez, alguém com muito dinheiro quer que ele pare.",
+   "intencao": "on the phone, low, mysterious, complicit, slow",
+   "emocao": "on the phone, low, mysterious, complicit, slow",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "E hoje, pela primeira vez, alguém com muito dinheiro quer que ele pare.",
+     "como": "on the phone, low, mysterious, complicit, slow, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk06c8213",
+   "quem": "kalungaA",
+   "texto": "Não lhe digo mais nada. Veja com os seus olhos.",
+   "intencao": "on the phone, low, mysterious, complicit, slow",
+   "emocao": "on the phone, low, mysterious, complicit, slow",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Não lhe digo mais nada. Veja com os seus olhos.",
+     "como": "on the phone, low, mysterious, complicit, slow, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  },
+  {
+   "id": "fk63080ff",
+   "quem": "kalungaA",
+   "texto": "Ele rouba sempre a mesma coisa. Ela deixa. E ninguém faz a pergunta certa.",
+   "intencao": "film trailer, deep, suspenseful ;; tense",
+   "emocao": "film trailer, deep, suspenseful ;; tense",
+   "suspense": 3,
+   "intensidade": 3,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ele rouba sempre a mesma coisa.",
+     "como": "film trailer, deep, suspenseful, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "Ela deixa.",
+     "como": "tense, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    },
+    {
+     "t": "E ninguém faz a pergunta certa.",
+     "como": "tense, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 430
+    }
+   ]
+  }
+ ]
+}
