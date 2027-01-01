@@ -5,7 +5,7 @@ nome,out=sys.argv[1:3];a=sys.argv[3:]
 AQ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU'
-DUR=dict(telefone=90,contrato=96,logo=126)[nome];sc.frame_start=0;sc.frame_end=DUR-1;sc.render.fps=30
+DUR=dict(telefone=98,contrato=72,logo=126)[nome];sc.frame_start=0;sc.frame_end=DUR-1;sc.render.fps=30
 sc.render.resolution_x=1080;sc.render.resolution_y=1920;sc.render.resolution_percentage=int(a[3]) if len(a)>3 else 67
 sc.cycles.samples=int(a[4]) if len(a)>4 else 24;sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';sc.cycles.use_adaptive_sampling=True
 sc.cycles.max_bounces=5;sc.cycles.sample_clamp_indirect=4;sc.cycles.seed=3;sc.render.use_persistent_data=True;sc.render.use_motion_blur=nome!='logo';sc.render.motion_blur_shutter=.45
@@ -121,11 +121,11 @@ if nome=='contrato':
     area((-1.4,1.3,1.5),(0,-.4,0),64,.5,(1,.74,.46));area((1.8,.3,1.1),(.1,-.4,0),14,.8,(.35,.5,1));area((0,-2,2),(0,-.4,0),6,2,(1,.85,.7))
     cm=camara(58,1.1)
     def q(f):
-        t=f/30;k=suave((t-.3)/2.1);L=k*acc[-1];i=next((i for i,x in enumerate(acc) if x>=L),len(acc)-1);p,ob,_,_=CP[i];feito={};[feito.__setitem__(c[1].name,c[2]/c[3]) for c in CP[:i+1] if c[1]];up=.16*(1-suave(t/.35))+.22*suave((t-2.5)/.5)
+        t=f/30;k=suave((t-.15)/1.55);L=k*acc[-1];i=next((i for i,x in enumerate(acc) if x>=L),len(acc)-1);p,ob,_,_=CP[i];feito={};[feito.__setitem__(c[1].name,c[2]/c[3]) for c in CP[:i+1] if c[1]];up=.16*(1-suave(t/.2))+.22*suave((t-1.75)/.4)
         for o,_ in SEG:
             if o:o.hide_render=o.name not in feito;o.data.bevel_factor_end=max(.0001,feito.get(o.name,0))
         can.location=p+Vector((up*.5,0,up+.002));can.rotation_euler=(math.radians(-26),math.radians(36+4*math.sin(t*5)),0)
-        u=suave(t/4);ps=(-.66+.3*u,-1.75+.22*u,.95-.12*u);al=(-.09+.08*u,-.38,0);olha(cm,ps,al,math.radians(-5+3*u));cm.data.dof.focus_distance=(Vector(ps)-Vector((-.1,-.5,0))).length
+        u=suave(t/2.6);ps=(-.66+.3*u,-1.75+.22*u,.95-.12*u);al=(-.09+.08*u,-.38,0);olha(cm,ps,al,math.radians(-5+3*u));cm.data.dof.focus_distance=(Vector(ps)-Vector((-.1,-.5,0))).length
     Q.append(q)
 if nome=='logo':
     chao=mat('chao',(.010,.022,.06),.12,.2);caixa(0,0,-.05,(60,60,.1),chao)

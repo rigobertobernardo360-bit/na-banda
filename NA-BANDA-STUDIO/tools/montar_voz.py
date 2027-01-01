@@ -1,6 +1,7 @@
 # Escolhe a melhor tomada de cada fala, limpa, masteriza e monta a linha de tempo (voz.wav + tempo.json com palavras).
 # python montar_voz.py projects/001-a-chamada production/narration/001/tomadas
-import sys,json,glob,os,re,unicodedata,difflib,numpy as np,soundfile as sf,librosa,pyloudnorm as pl
+import warnings;warnings.filterwarnings('ignore')
+import subprocess as sp,sys,json,glob,os,re,unicodedata,difflib,numpy as np,soundfile as sf,librosa,pyloudnorm as pl
 from scipy.signal import butter,sosfilt
 from faster_whisper import WhisperModel
 pj,tk=sys.argv[1:3];G=json.load(open(pj+"/guiao.json"));SR=48000
@@ -11,8 +12,10 @@ def nota(f,t):
     k=os.path.basename(f)+str(os.path.getsize(f))
     if k not in C:
         y,_=librosa.load(f,sr=16000);s=list(m.transcribe(y,language="pt",beam_size=2,word_timestamps=True)[0]);tx=" ".join(x.text for x in s)
-        f0,v,_=librosa.pyin(y,fmin=50,fmax=300,sr=16000);q=f0[v]
+        f0,v,_=librosa.pyin(y,fmin=50,fmax=300,sr=16000);q=f0[v&np.isfinite(f0)]
+        if len(q)<5:q=np.array([60.]*5) # quase sussurro: penaliza
         C[k]={"tx":tx,"lp":float(np.mean([x.avg_logprob for x in s] or [-9])),"f0":float(np.median(q)),"var":float(np.std(12*np.log2(q/np.median(q)))),"pal":[[w.word.strip(),w.start,w.end] for x in s for w in x.words]}
+        json.dump(C,open(cf,"w"))
     o=C[k];o["sim"]=difflib.SequenceMatcher(None,N(o["tx"]),N(t)).ratio();return o
 def corta(y,sr):
     e=librosa.feature.rms(y=y,frame_length=1024,hop_length=256)[0];i=np.where(e>e.max()*.018)[0];a=max(0,i[0]*256-int(.03*sr));b=min(len(y),i[-1]*256+int(.14*sr));return y[a:b],a/sr
@@ -45,14 +48,14 @@ for f in G["falas"]:
     n=[(nota(x,f["t"]),x) for x in c];n=[(o["sim"]*3+o["lp"]*.6+min(o["var"],4)*.08-abs(12*np.log2(o["f0"]/alvo))*.07,o,x) for o,x in n]
     if f.get("tomada") is not None:n=[q for q in n if q[2].endswith(f"_{f['tomada']}.wav")]
     s,o,x=max(n,key=lambda q:q[0]);y,sr=sf.read(x);y=librosa.resample(y,orig_sr=sr,target_sr=SR);y,a=corta(y,SR)
-    y=sosfilt(butter(2,65,"high",fs=SR,output="sos"),y);v=f.get("vel",1.)
-    if v!=1:y=librosa.effects.time_stretch(y,rate=v,n_fft=2048,hop_length=256)
+    y=sosfilt(butter(2,65,"high",fs=SR,output="sos"),y);v=f.get("vel",G.get("vel",1.))
+    if v!=1:y=np.frombuffer(sp.run(["ffmpeg","-v","error","-f","f64le","-ar","48000","-ac","1","-i","-","-af",f"atempo={v}","-f","f64le","-"],input=y.tobytes(),capture_output=True).stdout)
     y=shelf(y,180,2.2,False);y=y-.22*sosfilt(butter(1,[260,480],"band",fs=SR,output="sos"),y);y=shelf(y,4800,2.5)
     y=comp(y/np.abs(y).max()*.8)
     if f["v"]=="c":y=sosfilt(butter(2,[190,5200],"band",fs=SR,output="sos"),y)*.55+y*.6;y=sala(np.tanh(y*1.6)/1.6,.22,.9)
     else:y=sala(y,.035,.35)
     y*=10**((-17-pl.Meter(SR).integrated_loudness(np.pad(y,(0,max(0,SR//2-len(y))))))/20)
-    dur=(len(y)/SR)-(.9 if f["v"]=="c" else .35);pos+=f.get("antes",.28);i=int(pos*SR);out[i:i+len(y)]+=y
+    dur=(len(y)/SR)-(.9 if f["v"]=="c" else .35);pos+=f.get("antes",.2);i=int(pos*SR);out[i:i+len(y)]+=y
     T.append({"id":f["id"],"v":f["v"],"t":f["t"],"a":round(pos,3),"b":round(pos+dur,3),"pal":alinha(f["t"],[[w,pos+max(0,p-a)/v,pos+max(0,q-a)/v] for w,p,q in o["pal"]],pos+dur)})
     print(f["id"],os.path.basename(x),"sim %.2f lp %.2f f0 %d var %.1f"%(o["sim"],o["lp"],o["f0"],o["var"]),"%.2f-%.2f"%(pos,pos+dur),o["tx"],flush=True);pos+=dur
 json.dump(C,open(cf,"w"));fim=pos+G.get("cauda",2.6);out=out[:int(fim*SR)];out=np.clip(out,-.97,.97)

@@ -6,8 +6,8 @@
 {"clip":"a5","em":["L03","Só",-0.08]},
 {"clip":"b1","em":["L04","Chamava-se",-0.12]},
 {"clip":"b2","em":["L05","Começou",-0.1]},
-{"clip":"b3","em":["L06","Fez",-0.06]},
-{"clip":"b4","em":["L06","Fez#2",-0.06]},
+{"clip":"b3","em":["L06","Conduziu",-0.06]},
+{"clip":"b4","em":["L06","Carregou",-0.06]},
 {"clip":"b2","de":2.6,"id":"b2b","em":["L06","Juntou,",-0.06]},
 {"clip":"b5","em":["L07","Até",-0.08]},
 {"clip":"telefone","em":["L08","Foi",-0.15]},
@@ -25,5 +25,5 @@
 {"clip":"g3","em":["L12","A",-0.08]},
 {"clip":"g2","em":["L13","Mas",-0.1]},
 {"clip":"logo","em":["L14","Na",-0.35]},
-{"clip":"telefone","de":1.2,"id":"tel2","em":["L15","E",-0.25]},
-{"clip":"cartao","em":["L15",null,0.25]}]}
+{"clip":"telefone","de":0,"id":"tel2","em":["L15","E",-0.25]},
+{"clip":"cartao","de":1.8,"em":["L15",null,0.25]}]}

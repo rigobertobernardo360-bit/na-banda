@@ -14,3 +14,4 @@ references/videos/*
 __pycache__
 references/instrucoes/imagens
 references/instrucoes/videos
+projects/*/out3d
