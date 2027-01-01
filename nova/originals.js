@@ -106,7 +106,7 @@ function gente(F, c, b, v, pul) {
     const x0 = a.px ?? a.x, z0 = a.pz ?? a.z, ds = Math.hypot(a.x1 - x0, a.z1 - z0), tw = ds / (a.f == 'corre' ? 92 : 50), p = ds < 2 ? 1 : cl(v.t / tw, 0, 1), mv = p < 1;
     if (!pul?.[k]) { L.x = x0 + (a.x1 - x0) * p; L.z = z0 + (a.z1 - z0) * p } const an = pul?.[k]?.a ?? (mv ? Math.atan2(a.z1 - z0, a.x1 - x0) : alvo(b, k, L.x, L.z)), df = Math.atan2(Math.sin(an - L.a), Math.cos(an - L.a)); L.a += df * .14;
     if (b.cp && Math.hypot(b.cp[0] - L.x, b.cp[1] - L.z) < 25) continue;
-    const at = b.w == k && v.t < (v.s?.d || 9) - .3, mo = pul?.[k]?.mv ?? (mv ? a.f == 'corre' ? 1 : .62 : 0), op = { longa: 1, fixo: S.v && X.tem(M[0]) ? 1 : 0, ...(mo ? {} : { vi: corpo(a.f, at, cl(v.t / 3, 0, 1), c.t, i) }), ...(a.sent ? { sent: 1, y: 11 } : {}), ...(k == 'k9' || k == 'g' || k == 'a' ? { chap: 1 } : {}) };
+    const at = b.w == k && v.t < (v.s?.d || 9) - .3, mo = pul?.[k]?.mv ?? (mv ? a.f == 'corre' ? 1 : .62 : 0), op = { longa: 1, fixo: S.v && X.tem(M[0]) ? 1 : 0, ...(mo ? {} : { vi: corpo(a.f, at, cl(v.t / 3, 0, 1), c.t, i) }), ...(a.sent ? { sent: 1, y: 11 } : {}), ...(k == 'k9' && c.id == 'j2' ? { chap: 4 } : k == 'k9' || k == 'g' || k == 'a' ? { chap: 1 } : {}) };
     if (a.sent) { F.b(L.x, 13, L.z - 2, 17, 3, 17, '#6b4a2e'); F.b(L.x, 24, L.z - 11, 17, 22, 2.5, '#5a3d26'); for (const s of [-1, 1]) F.b(L.x + s * 7, 6, L.z, 2, 12, 15, '#4a311f') }
     const eu = k == 'z' && !S.v; if (k == 's') F.pol(L.x, L.z, L.a, op, mo); else F.p(eu ? 'eu' : perto(M[0]), L.x, L.z, L.a, op, mo, M[3]) }
   for (const q in b.E.ob) coisa(F, q, b.E.ob[q], b);
