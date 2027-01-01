@@ -1,0 +1,44 @@
+{
+ "cifrao": {
+  "nome": "Kota Cifrão (Simão Kiala)",
+  "ref": "cifrao.flac",
+  "personalidade": "68 anos. Agiota que já foi contabilista. Calmo, educado, cruel por método. Nunca levanta a voz; quanto mais baixo fala, mais perigoso está. Por baixo, tem medo da mulher a quem obedece.",
+  "nunca": "gritar, rir alto, falar depressa (excepto em pânico, cap. 2)"
+ },
+ "kalunga": {
+  "nome": "Kota Kalunga",
+  "ref": "kalunga.flac",
+  "personalidade": "58 anos. Cérebro dos grandes golpes. Sedutor, cúmplice, meio sorriso. Endurece quando se fala de lealdade.",
+  "nunca": "soar a vilão puro ou a locutor"
+ },
+ "amelia": {
+  "nome": "Dona Amélia",
+  "ref": "amelia.flac",
+  "personalidade": "74 anos. Viúva doce, chá e bolinhos. É a dona do dono. O terror está na ternura.",
+  "nunca": "voz de bruxa; ameaça aberta"
+ },
+ "rato": {
+  "nome": "O homem das tampas",
+  "ref": "rato.flac",
+  "personalidade": "Ficou preso num esgoto aos nove anos. Voz partida de tanto gritar. Triste antes de ser perigoso.",
+  "nunca": "monstro genérico"
+ },
+ "sombra": {
+  "nome": "O pai das sombras",
+  "ref": "sombra.flac",
+  "personalidade": "Criatura que apaga tudo o que é claro. Paciente, enorme, frio. Fala como quem já ganhou.",
+  "nunca": "pressa"
+ },
+ "assassino": {
+  "nome": "Número desconhecido",
+  "ref": "sombra.flac",
+  "personalidade": "Mente para assustar e espera pela reacção. Sempre num sussurro.",
+  "nunca": "gritar"
+ },
+ "narrador": {
+  "nome": "Narrador das investigações",
+  "ref": "narrador.flac",
+  "personalidade": "Contador de histórias de Luanda. Sabe o fim e não quer contar. Começa calmo, aperta devagar, cala-se antes da revelação.",
+  "nunca": "voz de anúncio; a mesma cadência em duas frases seguidas"
+ }
+}

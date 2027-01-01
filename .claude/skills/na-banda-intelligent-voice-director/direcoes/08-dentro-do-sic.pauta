@@ -1,0 +1,83 @@
+cena: Ele está dentro do SIC
+contexto: O assassino pode ser um colega. Cada episódio aproxima-o: do corredor ao gabinete, do gabinete à casa.
+arco: vigília > presença > eco > traição > casa invadida > confronto
+we00|narrador|presença|8|4|plantar o vulto|à espera
+> No fundo do corredor, alguém estava à espera. {slow, hushed, dread building}
+we01|narrador|cerco|8|4|apagar em cadência|Uma a uma
+> As luzes começaram a apagar-se. {tense; 600}
+> Uma a uma... {slower, fading whisper}
+= As luzes começaram a apagar-se. Uma a uma.
+we02|narrador|sumiço|8|3|trocar o homem por um objecto|presente
+> Sumiu. {startled, short; 900}
+> No chão, ficou só um presente. {uneasy, slow}
+we03|narrador|intrusão|9|4|provar que foi agora|hoje
+> Lá dentro, uma fotografia. {careful, quiet; 900}
+> Tirada hoje. {cold realization}
+we04|narrador|vigília|3|2|abrir em paz cansada|só
+> Onze da noite. No SIC, só uma luz acesa. {tired, calm, intimate}
+we05|narrador|obsessão|6|4|ligar os rostos|mesmo
+> Tantos rostos. {weary sorrow; 700}
+> O mesmo desenho. O mesmo vermelho. {obsessive, tightening, low}
+we06|narrador|queda|8|6|tirar o chão|desapareceu
+> O chão desapareceu debaixo dos pés. {sudden vertigo, breathless}
+we07|narrador|estranheza|8|3|deixar tocar|não
+> O chefe saiu. {plain; 800}
+> O telefone da secretária, não. {eerie, slow}
+we08|narrador|choque|9|5|dar o nome à chamada|primeira vítima
+> O número era da primeira vítima. {shocked whisper, slow}
+we09|narrador|contagem|10|5|contar o coração|Três
+> Um... dois... três. {counting slowly, terrified, breath between numbers}
+= Um. Dois. Três.
+we10|narrador|proximidade|9|4|mostrar que foi há segundos|ainda quente
+> Na cadeira do chefe, ainda quente, um presente. {hushed, alarmed, slow}
+we11|narrador|eco|8|3|dar companhia aos passos|eco
+> Cada passo seu tinha um eco. {quiet, rhythmic, uneasy}
+we12|narrador|terror|10|5|o eco que não pára|continuou
+> Parou. {holding breath; 1200}
+> O eco continuou a andar. {terrified whisper, slow}
+we13|narrador|aperto|10|6|aproximar|mais perto
+> E estava cada vez mais perto. {panic rising, trembling whisper}
+we14|narrador|ausência|7|3|café quente|ainda
+> O chefe não veio trabalhar. {worried, plain; 800}
+> O café dele ainda fumegava. {uneasy, slow, low}
+we15|narrador|traição|8|4|mudar a culpa|chefe
+> Alguém mudou os fios. {suspicious; 800}
+> Agora, todos levavam ao chefe. {grave implication, slow}
+we16|narrador|transformação|9|5|perder o amigo|já não era
+> Era o chefe. {relieved; 900}
+> Depois, já não era. {relief turning to horror, whisper}
+we17|narrador|violação|8|4|chegar a casa|aberta
+> A sua rua. A sua casa. {familiar, warm; 800}
+> A porta aberta. {cold fear}
+we18|narrador|vazio|8|4|chamar em vão|Ninguém
+> Chamou. {anxious; 1100}
+> Ninguém respondeu. {hollow, scared}
+we19|narrador|convidado|9|4|contar os lugares|três
+> A mesa estava posta para três. {disturbed, slow, quiet}
+we20|narrador|decifração|6|4|juntar as peças|escondido
+> Seis noites. Seis desenhos. {methodical, tense; 700}
+> Um nome escondido. {intrigued, low}
+we21|narrador|clareza|7|5|ver finalmente|sempre
+> As letras estiveram sempre à sua frente. {dawning realization, slow}
+we22|narrador|confronto|9|6|parar a fuga|não fugiu
+> Desta vez, ele não fugiu. {steely tension, low}
+we23|narrador|duelo|10|6|encostar as caras|olhos
+> Olhos nos olhos. {intense, still, whisper}
+we24|narrador|falsa paz|8|3|estragar o sossego|demais
+> Em casa, tudo calmo. {relaxed exhale; 1000}
+> Calmo demais. {suspicion, darkening}
+we25|narrador|impossível|9|4|acrescentar uma cara|mais uma
+> Ninguém entrou. {certain; 800}
+> Mas havia mais uma fotografia no quadro. {disturbed, slow}
+we26|narrador|revelação|10|5|virar a fotografia|a sua
+> Era a sua. {devastating whisper, slow}
+we27|narrador|violação|9|4|aquecer os lençóis|sua cama
+> Alguém dormiu na sua cama. {violated, hushed, slow}
+we28|narrador|suspeita|8|4|sujar o amigo|vermelho
+> No bolso do chefe, um pedaço de pano vermelho. {reluctant discovery, grave}
+we29|narrador|revelação|9|5|multiplicar o inimigo|um
+> Não era um. {stunned; 1000}
+> Nunca foi só um. {dark revelation, slow whisper}
+we30|narrador|coragem|6|5|entregar a decisão|coragem
+> Agora já sabe. {calm, serious; 800}
+> Só falta ter coragem. {challenging, intimate, firm}

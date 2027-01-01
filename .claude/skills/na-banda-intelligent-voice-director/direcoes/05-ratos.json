@@ -1,0 +1,1044 @@
+{
+ "cena": "Ratos: a cidade por baixo da cidade",
+ "contexto": "Um menino bateu onze noites numa tampa de esgoto e ninguém abriu. Cresceu lá em baixo. O narrador sabe, desde a primeira frase, que o detetive também passou por cima.",
+ "arco": [
+  "calma nocturna",
+  "estranheza",
+  "claustrofobia",
+  "medo",
+  "tristeza",
+  "culpa revelada"
+ ],
+ "falas": [
+  {
+   "id": "rae01",
+   "quem": "narrador",
+   "texto": "Quatro da manhã. A cidade dormia por cima dele.",
+   "intencao": "pousar a câmara sobre a cidade",
+   "emocao": "calma nocturna",
+   "suspense": 3,
+   "intensidade": 2,
+   "enfase": [
+    "por cima"
+   ],
+   "partes": [
+    {
+     "t": "Quatro da manhã.",
+     "como": "calm, quiet, unhurried opening",
+     "pausa": 700
+    },
+    {
+     "t": "A cidade dormia por cima dele.",
+     "como": "soft, mysterious, hint of something below"
+    }
+   ]
+  },
+  {
+   "id": "rae02",
+   "quem": "narrador",
+   "texto": "Alguém estava a bater. Por baixo da estrada.",
+   "intencao": "fazer ouvir",
+   "emocao": "estranheza",
+   "suspense": 6,
+   "intensidade": 3,
+   "enfase": [
+    "Por baixo"
+   ],
+   "partes": [
+    {
+     "t": "Alguém estava a bater.",
+     "como": "listening closely, hushed",
+     "pausa": 800
+    },
+    {
+     "t": "Por baixo da estrada.",
+     "como": "darker, uneasy whisper"
+    }
+   ]
+  },
+  {
+   "id": "rae03",
+   "quem": "narrador",
+   "texto": "A tampa pesa cem quilos. Abriu-se sozinha.",
+   "intencao": "desmentir a lógica",
+   "emocao": "ameaça",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "sozinha"
+   ],
+   "partes": [
+    {
+     "t": "A tampa pesa cem quilos.",
+     "como": "factual, steady",
+     "pausa": 900
+    },
+    {
+     "t": "Abriu-se sozinha.",
+     "como": "chilled whisper, slow"
+    }
+   ]
+  },
+  {
+   "id": "rak01",
+   "quem": "rato",
+   "texto": "\"Ouviste-me? Finalmente. Bati durante onze dias.\"",
+   "intencao": "ser finalmente ouvido",
+   "emocao": "alívio doente",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "onze dias"
+   ],
+   "partes": [
+    {
+     "t": "Ouviste-me? Finalmente.",
+     "como": "hoarse, desperate relief, close",
+     "pausa": 700
+    },
+    {
+     "t": "Bati durante onze dias.",
+     "como": "broken, sad, exhausted whisper"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rak02",
+   "quem": "rato",
+   "texto": "\"Não acendas a luz. Eles não gostam. E eu também não.\"",
+   "intencao": "proteger o escuro",
+   "emocao": "súplica",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "também não"
+   ],
+   "partes": [
+    {
+     "t": "Não acendas a luz. Eles não gostam.",
+     "como": "nervous pleading whisper",
+     "pausa": 800
+    },
+    {
+     "t": "E eu também não.",
+     "como": "colder, hoarse, threatening"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rae04",
+   "quem": "narrador",
+   "texto": "Por baixo de Luanda há outra Luanda. Sem ruas. Sem luz. Sem saída.",
+   "intencao": "abrir o mapa do inferno",
+   "emocao": "vertigem",
+   "suspense": 6,
+   "intensidade": 4,
+   "enfase": [
+    "outra Luanda"
+   ],
+   "partes": [
+    {
+     "t": "Por baixo de Luanda há outra Luanda.",
+     "como": "wonder mixed with dread, slow",
+     "pausa": 600
+    },
+    {
+     "t": "Sem ruas. Sem luz. Sem saída.",
+     "como": "each phrase quieter and more claustrophobic"
+    }
+   ]
+  },
+  {
+   "id": "rae05",
+   "quem": "narrador",
+   "texto": "Os ratos não fugiam do detetive. Fugiam de outra coisa.",
+   "intencao": "trocar o predador",
+   "emocao": "suspeita",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "outra coisa"
+   ],
+   "partes": [
+    {
+     "t": "Os ratos não fugiam do detetive.",
+     "como": "puzzled, low",
+     "pausa": 800
+    },
+    {
+     "t": "Fugiam de outra coisa.",
+     "como": "ominous, slow, hushed"
+    }
+   ]
+  },
+  {
+   "id": "rae06",
+   "quem": "narrador",
+   "texto": "Subiu a escada e contou os seus passos. Havia passos a mais.",
+   "intencao": "contar e errar a conta",
+   "emocao": "arrepio",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "a mais"
+   ],
+   "partes": [
+    {
+     "t": "Subiu a escada e contou os seus passos.",
+     "como": "quiet, precise",
+     "pausa": 900
+    },
+    {
+     "t": "Havia passos a mais.",
+     "como": "frightened whisper, realizing"
+    }
+   ]
+  },
+  {
+   "id": "rae07",
+   "quem": "narrador",
+   "texto": "Em casa, o ralo da cozinha começou a respirar.",
+   "intencao": "levar o medo para casa",
+   "emocao": "intrusão",
+   "suspense": 8,
+   "intensidade": 3,
+   "enfase": [
+    "respirar"
+   ],
+   "partes": [
+    {
+     "t": "Em casa, o ralo da cozinha começou a respirar.",
+     "como": "intimate, disturbed, slow, breathy"
+    }
+   ]
+  },
+  {
+   "id": "rae08",
+   "quem": "narrador",
+   "texto": "Desceu outra vez. E a tampa fechou-se por cima da sua cabeça.",
+   "intencao": "fechar a saída",
+   "emocao": "aprisionamento",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [
+    "por cima"
+   ],
+   "partes": [
+    {
+     "t": "Desceu outra vez.",
+     "como": "tense, resigned",
+     "pausa": 600
+    },
+    {
+     "t": "E a tampa fechou-se por cima da sua cabeça.",
+     "como": "trapped, tight breath, heavy"
+    }
+   ]
+  },
+  {
+   "id": "rak03",
+   "quem": "rato",
+   "texto": "\"Sabes nadar às escuras? Eu aprendi aos nove anos.\"",
+   "intencao": "partilhar uma habilidade horrível",
+   "emocao": "ternura torta",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "nove anos"
+   ],
+   "partes": [
+    {
+     "t": "Sabes nadar às escuras?",
+     "como": "childlike curious whisper, hoarse",
+     "pausa": 900
+    },
+    {
+     "t": "Eu aprendi aos nove anos.",
+     "como": "sad, flat, damaged"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rae09",
+   "quem": "narrador",
+   "texto": "Lá fora, choveu o mês inteiro numa hora.",
+   "intencao": "fazer subir a água",
+   "emocao": "urgência",
+   "suspense": 7,
+   "intensidade": 7,
+   "enfase": [
+    "numa hora"
+   ],
+   "partes": [
+    {
+     "t": "Lá fora, choveu o mês inteiro numa hora.",
+     "como": "urgent, rising tension, alarmed",
+     "ritmo": 1.04
+    }
+   ]
+  },
+  {
+   "id": "rae10",
+   "quem": "narrador",
+   "texto": "Do lado de dentro da tampa, havia marcas de unhas. Eram pequenas. Eram de criança.",
+   "intencao": "revelar quem bateu",
+   "emocao": "horror triste",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "unhas",
+    "criança"
+   ],
+   "partes": [
+    {
+     "t": "Do lado de dentro da tampa, havia marcas de unhas.",
+     "como": "forensic, hushed",
+     "pausa": 800
+    },
+    {
+     "t": "Eram pequenas.",
+     "como": "voice faltering",
+     "pausa": 800
+    },
+    {
+     "t": "Eram de criança.",
+     "como": "devastated whisper, grief"
+    }
+   ]
+  },
+  {
+   "id": "rae11",
+   "quem": "narrador",
+   "texto": "Cinco tampas abertas na mesma rua. Cinco pessoas que não voltaram para jantar.",
+   "intencao": "contar os mortos com dignidade",
+   "emocao": "gravidade",
+   "suspense": 6,
+   "intensidade": 4,
+   "enfase": [
+    "não voltaram"
+   ],
+   "partes": [
+    {
+     "t": "Cinco tampas abertas na mesma rua.",
+     "como": "grave, report-like",
+     "pausa": 600
+    },
+    {
+     "t": "Cinco pessoas que não voltaram para jantar.",
+     "como": "sorrowful, human, quiet"
+    }
+   ]
+  },
+  {
+   "id": "rae12",
+   "quem": "narrador",
+   "texto": "Na parede, marcas de dentes. Algumas eram de rato.",
+   "intencao": "largar a frase errada no fim",
+   "emocao": "repulsa",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "Algumas"
+   ],
+   "partes": [
+    {
+     "t": "Na parede, marcas de dentes.",
+     "como": "disgusted, low",
+     "pausa": 800
+    },
+    {
+     "t": "Algumas eram de rato.",
+     "como": "sinister implication, slow"
+    }
+   ]
+  },
+  {
+   "id": "rae13",
+   "quem": "narrador",
+   "texto": "Centenas de olhos no escuro. Só um par é dele.",
+   "intencao": "isolar um olhar",
+   "emocao": "alerta",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "Só um par"
+   ],
+   "partes": [
+    {
+     "t": "Centenas de olhos no escuro.",
+     "como": "breathless, hushed",
+     "pausa": 800
+    },
+    {
+     "t": "Só um par é dele.",
+     "como": "terrified whisper"
+    }
+   ]
+  },
+  {
+   "id": "rae14",
+   "quem": "narrador",
+   "texto": "Os ratos pestanejam. Ele não.",
+   "intencao": "não deixar piscar",
+   "emocao": "paralisia",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "Ele não"
+   ],
+   "partes": [
+    {
+     "t": "Os ratos pestanejam.",
+     "como": "very quiet",
+     "pausa": 1100
+    },
+    {
+     "t": "Ele não.",
+     "como": "dead still, chilling"
+    }
+   ]
+  },
+  {
+   "id": "rae15",
+   "quem": "narrador",
+   "texto": "Apagou a lanterna. Os olhos continuaram lá.",
+   "intencao": "apagar e continuar a ver",
+   "emocao": "pânico mudo",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "continuaram"
+   ],
+   "partes": [
+    {
+     "t": "Apagou a lanterna.",
+     "como": "holding breath",
+     "pausa": 1100
+    },
+    {
+     "t": "Os olhos continuaram lá.",
+     "como": "horrified whisper, slow"
+    }
+   ]
+  },
+  {
+   "id": "rae16",
+   "quem": "narrador",
+   "texto": "Debaixo do mercado, encontrou um quarto. Uma mesa, uma vela e seis cadeiras.",
+   "intencao": "pôr a mesa",
+   "emocao": "descoberta",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "seis cadeiras"
+   ],
+   "partes": [
+    {
+     "t": "Debaixo do mercado, encontrou um quarto.",
+     "como": "cautious, exploring",
+     "pausa": 600
+    },
+    {
+     "t": "Uma mesa, uma vela e seis cadeiras.",
+     "como": "slow inventory, growing dread"
+    }
+   ]
+  },
+  {
+   "id": "rak04",
+   "quem": "rato",
+   "texto": "\"Os ratos comem juntos. É a única família que nunca me deixou.\"",
+   "intencao": "apresentar a família",
+   "emocao": "saudade",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "família"
+   ],
+   "partes": [
+    {
+     "t": "Os ratos comem juntos.",
+     "como": "gentle, hoarse, almost proud",
+     "pausa": 700
+    },
+    {
+     "t": "É a única família que nunca me deixou.",
+     "como": "lonely, broken, tender"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rae17",
+   "quem": "narrador",
+   "texto": "Cada cadeira tinha um nome. A última tinha o seu.",
+   "intencao": "dar o lugar ao jogador",
+   "emocao": "revelação",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "o seu"
+   ],
+   "partes": [
+    {
+     "t": "Cada cadeira tinha um nome.",
+     "como": "quiet, suspenseful",
+     "pausa": 1200
+    },
+    {
+     "t": "A última tinha o seu.",
+     "como": "disturbing revelation, barely whispered"
+    }
+   ]
+  },
+  {
+   "id": "rak05",
+   "quem": "rato",
+   "texto": "\"Senta-te. Já estamos todos à mesa.\"",
+   "intencao": "convidar",
+   "emocao": "hospitalidade sinistra",
+   "suspense": 10,
+   "intensidade": 4,
+   "enfase": [
+    "todos"
+   ],
+   "partes": [
+    {
+     "t": "Senta-te.",
+     "como": "soft hoarse invitation",
+     "pausa": 900
+    },
+    {
+     "t": "Já estamos todos à mesa.",
+     "como": "eerie warmth, smiling whisper"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rae18",
+   "quem": "narrador",
+   "texto": "A corrente levou o barco. Atrás, alguma coisa corria pelo teto.",
+   "intencao": "pôr alguém atrás",
+   "emocao": "perseguição",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [
+    "corria"
+   ],
+   "partes": [
+    {
+     "t": "A corrente levou o barco.",
+     "como": "tense, moving",
+     "pausa": 500
+    },
+    {
+     "t": "Atrás, alguma coisa corria pelo teto.",
+     "como": "frightened, faster breath",
+     "ritmo": 1.03
+    }
+   ]
+  },
+  {
+   "id": "rae19",
+   "quem": "narrador",
+   "texto": "Saiu ao nascer do sol. No fundo do barco, havia um sapato de criança.",
+   "intencao": "estragar o amanhecer",
+   "emocao": "falsa paz",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "sapato de criança"
+   ],
+   "partes": [
+    {
+     "t": "Saiu ao nascer do sol.",
+     "como": "relieved, warm exhale",
+     "pausa": 900
+    },
+    {
+     "t": "No fundo do barco, havia um sapato de criança.",
+     "como": "relief collapsing into sorrow, slow"
+    }
+   ]
+  },
+  {
+   "id": "rae20",
+   "quem": "narrador",
+   "texto": "Durante onze noites, uma criança bateu nesta tampa. Toda a gente ouviu.",
+   "intencao": "culpar a rua inteira",
+   "emocao": "acusação",
+   "suspense": 6,
+   "intensidade": 6,
+   "enfase": [
+    "Toda a gente"
+   ],
+   "partes": [
+    {
+     "t": "Durante onze noites, uma criança bateu nesta tampa.",
+     "como": "restrained grief, slow",
+     "pausa": 800
+    },
+    {
+     "t": "Toda a gente ouviu.",
+     "como": "quiet accusation, bitter"
+    }
+   ]
+  },
+  {
+   "id": "rae21",
+   "quem": "narrador",
+   "texto": "Ninguém abriu.",
+   "intencao": "deixar cair a sentença",
+   "emocao": "vergonha",
+   "suspense": 7,
+   "intensidade": 6,
+   "enfase": [
+    "Ninguém"
+   ],
+   "partes": [
+    {
+     "t": "Ninguém abriu.",
+     "como": "ashamed, hollow, almost silent, heavy"
+    }
+   ]
+  },
+  {
+   "id": "rak06",
+   "quem": "rato",
+   "texto": "\"Seis pessoas passaram por cima de mim. Contei-lhes os sapatos.\"",
+   "intencao": "mostrar a contagem",
+   "emocao": "acusação calma",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "sapatos"
+   ],
+   "partes": [
+    {
+     "t": "Seis pessoas passaram por cima de mim.",
+     "como": "hoarse, calm, hurt",
+     "pausa": 800
+    },
+    {
+     "t": "Contei-lhes os sapatos.",
+     "como": "obsessive whisper, precise"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rae22",
+   "quem": "narrador",
+   "texto": "Os ratos sabem onde ele está. E fogem sempre para o outro lado.",
+   "intencao": "ler os animais",
+   "emocao": "instinto",
+   "suspense": 7,
+   "intensidade": 4,
+   "enfase": [
+    "sempre"
+   ],
+   "partes": [
+    {
+     "t": "Os ratos sabem onde ele está.",
+     "como": "hushed guidance",
+     "pausa": 600
+    },
+    {
+     "t": "E fogem sempre para o outro lado.",
+     "como": "urgent hint, low"
+    }
+   ]
+  },
+  {
+   "id": "rae23",
+   "quem": "narrador",
+   "texto": "Encontrou a saída. Era a porta por onde tinha entrado.",
+   "intencao": "fechar o labirinto",
+   "emocao": "desorientação",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "entrado"
+   ],
+   "partes": [
+    {
+     "t": "Encontrou a saída.",
+     "como": "hopeful",
+     "pausa": 1000
+    },
+    {
+     "t": "Era a porta por onde tinha entrado.",
+     "como": "hope dying, slow dread"
+    }
+   ]
+  },
+  {
+   "id": "rae24",
+   "quem": "narrador",
+   "texto": "O ninho fica onde acabam todos os canos.",
+   "intencao": "apontar o centro",
+   "emocao": "descida",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "todos os canos"
+   ],
+   "partes": [
+    {
+     "t": "O ninho fica onde acabam todos os canos.",
+     "como": "deep, slow, ominous"
+    }
+   ]
+  },
+  {
+   "id": "rae25",
+   "quem": "narrador",
+   "texto": "Sapatos. Centenas de sapatos, arrumados aos pares.",
+   "intencao": "mostrar a colecção",
+   "emocao": "horror quieto",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "Centenas"
+   ],
+   "partes": [
+    {
+     "t": "Sapatos.",
+     "como": "stunned",
+     "pausa": 900
+    },
+    {
+     "t": "Centenas de sapatos, arrumados aos pares.",
+     "como": "horrified, slow, reverent"
+    }
+   ]
+  },
+  {
+   "id": "rak07",
+   "quem": "rato",
+   "texto": "\"Tu também passaste. Tinhas sapatos pretos, e muita pressa.\"",
+   "intencao": "acusar o detetive",
+   "emocao": "reconhecimento",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "Tu"
+   ],
+   "partes": [
+    {
+     "t": "Tu também passaste.",
+     "como": "hoarse accusation, intimate",
+     "pausa": 1000
+    },
+    {
+     "t": "Tinhas sapatos pretos, e muita pressa.",
+     "como": "hurt, remembering every detail"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rae26",
+   "quem": "narrador",
+   "texto": "Lembrou-se. Um passeio, uma tampa, um barulho que fingiu não ouvir.",
+   "intencao": "abrir a memória",
+   "emocao": "culpa",
+   "suspense": 9,
+   "intensidade": 7,
+   "enfase": [
+    "fingiu"
+   ],
+   "partes": [
+    {
+     "t": "Lembrou-se.",
+     "como": "guilt hitting, breath stops",
+     "pausa": 900
+    },
+    {
+     "t": "Um passeio, uma tampa,",
+     "como": "memory returning, fragile",
+     "pausa": 500
+    },
+    {
+     "t": "um barulho que fingiu não ouvir.",
+     "como": "deep shame, voice breaking"
+    }
+   ]
+  },
+  {
+   "id": "rak08",
+   "quem": "rato",
+   "texto": "\"Agora, quem fecha a tampa sou eu.\"",
+   "intencao": "inverter os papéis",
+   "emocao": "vingança",
+   "suspense": 10,
+   "intensidade": 7,
+   "enfase": [
+    "eu"
+   ],
+   "partes": [
+    {
+     "t": "Agora, quem fecha a tampa sou eu.",
+     "como": "hoarse, trembling rage under control, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rak09",
+   "quem": "rato",
+   "texto": "\"Ainda estou a bater. Ouves?\"",
+   "intencao": "nunca acabar",
+   "emocao": "assombração",
+   "suspense": 10,
+   "intensidade": 4,
+   "enfase": [
+    "Ouves"
+   ],
+   "partes": [
+    {
+     "t": "Ainda estou a bater.",
+     "como": "ghostly distant hoarse whisper",
+     "pausa": 1000
+    },
+    {
+     "t": "Ouves?",
+     "como": "childlike, hopeful, heartbreaking"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rak10",
+   "quem": "rato",
+   "texto": "\"Eu tinha nove anos. A tampa fechou-se, e a chuva começou.\"",
+   "intencao": "contar o dia",
+   "emocao": "memória",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "nove anos"
+   ],
+   "partes": [
+    {
+     "t": "Eu tinha nove anos.",
+     "como": "small sad voice, hoarse",
+     "pausa": 800
+    },
+    {
+     "t": "A tampa fechou-se, e a chuva começou.",
+     "como": "fear of a child returning, trembling"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rak11",
+   "quem": "rato",
+   "texto": "\"Gritei até perder a voz. Os ratos foram os únicos que vieram.\"",
+   "intencao": "explicar os ratos",
+   "emocao": "abandono",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [
+    "únicos"
+   ],
+   "partes": [
+    {
+     "t": "Gritei até perder a voz.",
+     "como": "almost no voice left, rasping",
+     "pausa": 800
+    },
+    {
+     "t": "Os ratos foram os únicos que vieram.",
+     "como": "grateful and desolate"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rak12",
+   "quem": "rato",
+   "texto": "\"Eu não matei ninguém, detetive. Só lhes mostrei onde eu morava.\"",
+   "intencao": "recusar a culpa",
+   "emocao": "defesa",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "mostrei"
+   ],
+   "partes": [
+    {
+     "t": "Eu não matei ninguém, detetive.",
+     "como": "calm, sincere, hoarse",
+     "pausa": 900
+    },
+    {
+     "t": "Só lhes mostrei onde eu morava.",
+     "como": "chilling innocence, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "rae27",
+   "quem": "narrador",
+   "texto": "A água levou-o. Os ratos ficaram a olhar.",
+   "intencao": "despedir",
+   "emocao": "luto",
+   "suspense": 5,
+   "intensidade": 4,
+   "enfase": [
+    "ficaram a olhar"
+   ],
+   "partes": [
+    {
+     "t": "A água levou-o.",
+     "como": "quiet mourning",
+     "pausa": 900
+    },
+    {
+     "t": "Os ratos ficaram a olhar.",
+     "como": "desolate, slow, fading"
+    }
+   ]
+  },
+  {
+   "id": "rae31",
+   "quem": "narrador",
+   "texto": "Em casa, alguém bateu três vezes. Por baixo do chão.",
+   "intencao": "bater em casa",
+   "emocao": "regresso do medo",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "três vezes"
+   ],
+   "partes": [
+    {
+     "t": "Em casa, alguém bateu três vezes.",
+     "como": "still, listening",
+     "pausa": 1000
+    },
+    {
+     "t": "Por baixo do chão.",
+     "como": "terrified whisper"
+    }
+   ]
+  },
+  {
+   "id": "rae32",
+   "quem": "narrador",
+   "texto": "Debaixo da cama, havia um ninho. Feito com a sua roupa.",
+   "intencao": "sujar o íntimo",
+   "emocao": "invasão",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "sua roupa"
+   ],
+   "partes": [
+    {
+     "t": "Debaixo da cama, havia um ninho.",
+     "como": "disturbed, slow",
+     "pausa": 900
+    },
+    {
+     "t": "Feito com a sua roupa.",
+     "como": "violated, whispering"
+    }
+   ]
+  },
+  {
+   "id": "rae33",
+   "quem": "narrador",
+   "texto": "Na cozinha, o pão estava roído. Com dentes de gente.",
+   "intencao": "dentes errados",
+   "emocao": "repulsa",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "gente"
+   ],
+   "partes": [
+    {
+     "t": "Na cozinha, o pão estava roído.",
+     "como": "ordinary, calm",
+     "pausa": 900
+    },
+    {
+     "t": "Com dentes de gente.",
+     "como": "revolted whisper"
+    }
+   ]
+  },
+  {
+   "id": "rae34",
+   "quem": "narrador",
+   "texto": "Levantou o tapete. Havia uma tampa. Nunca tinha havido uma tampa.",
+   "intencao": "negar a realidade",
+   "emocao": "impossível",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "Nunca"
+   ],
+   "partes": [
+    {
+     "t": "Levantou o tapete. Havia uma tampa.",
+     "como": "slow discovery",
+     "pausa": 1000
+    },
+    {
+     "t": "Nunca tinha havido uma tampa.",
+     "como": "disbelief turning to dread"
+    }
+   ]
+  },
+  {
+   "id": "rae35",
+   "quem": "narrador",
+   "texto": "Na noite seguinte, a tampa estava aberta.",
+   "intencao": "abrir",
+   "emocao": "inevitável",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "aberta"
+   ],
+   "partes": [
+    {
+     "t": "Na noite seguinte, a tampa estava aberta.",
+     "como": "fatalistic, hushed, very slow"
+    }
+   ]
+  },
+  {
+   "id": "rae36",
+   "quem": "narrador",
+   "texto": "De manhã, os seus sapatos estavam arrumados. Faltava um.",
+   "intencao": "deixar faltar um",
+   "emocao": "última picada",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "Faltava"
+   ],
+   "partes": [
+    {
+     "t": "De manhã, os seus sapatos estavam arrumados.",
+     "como": "deceptively peaceful",
+     "pausa": 1100
+    },
+    {
+     "t": "Faltava um.",
+     "como": "cold whisper"
+    }
+   ]
+  }
+ ]
+}

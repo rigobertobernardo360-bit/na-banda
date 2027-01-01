@@ -1,0 +1,122 @@
+cena: Maré vermelha: o pai das sombras
+contexto: Uma criatura apaga tudo o que é branco em Luanda. O medo chega de dia, com sol. O narrador começa quase a falar do tempo.
+arco: normalidade > presságio > caça > massacre > confronto no mar > contaminação da casa
+eve01|narrador|normalidade|2|1|enganar com bom tempo|Nem uma
+> Três da tarde. Sol. Nem uma nuvem no céu. {relaxed, sunny, unsuspecting}
+eve02|narrador|presságio|7|3|primeira gota|Ninguém
+> A água do copo ficou vermelha. {puzzled, quiet; 900}
+> Ninguém lhe tinha tocado. {uneasy whisper}
+eve03|narrador|chamamento|7|3|trocar quem chama|mar
+> Não foi o telefone que o chamou. {mysterious, low; 800}
+> Foi o mar. {deep, hypnotic, slow}
+eve04|narrador|beleza suspeita|4|2|mostrar o alvo|mais branca
+> Na praia, a casa mais branca de Luanda. {admiring, calm, slightly too slow}
+eve05|narrador|silêncio antes|9|4|suspender tudo|calaram-se
+> De repente, o mar recuou. {sudden hush; 900}
+> E os pássaros calaram-se. {breathless whisper, dread}
+evk01|sombra|apresentação|8|5|pesar com o parentesco|meu filho
+= "Conheces o Rei das Sombras? Foi meu filho."
+> Conheces o Rei das Sombras? {deep, slow, cold question; 1000}
+> Foi meu filho. {cavernous whisper, no love}
+evk02|sombra|soberba|10|7|confessar sem peso|eu
+= "Matei-o eu. Porque ninguém faz mais sombra do que eu."
+> Matei-o eu. {calm monstrous confession, deep; 1000}
+> Porque ninguém faz mais sombra do que eu. {proud, cruel, slow}
+eve06|narrador|agonia da luz|8|5|apagar o dia|morria
+> A cada passo dele, morria um bocado do dia. {solemn dread, slow, heavy}
+evk12|sombra|prazer da caça|10|7|dar avanço|Corre
+= "Corre. Eu gosto quando correm."
+> Corre. {deep whisper, sudden; 1100}
+> Eu gosto quando correm. {cruel pleasure, slow, smiling}
+eve07|narrador|choque|8|6|medir a velocidade do horror|onze segundos
+> Em onze segundos, a casa branca deixou de ser branca. {shaken, restrained horror}
+eve08|narrador|fascínio|6|3|atrair para longe|por si
+> No mar alto, o farol estava a chamar por si. {hypnotic, distant, beckoning}
+eve09|narrador|código|9|4|soletrar o socorro|nada
+> Três luzes curtas. Três compridas. Três curtas. {counting, tense, precise; 900}
+> Depois, nada. {voice falling into silence}
+evk06|sombra|obsessão|9|5|explicar o ódio|branco
+= "Não gosto do branco. O branco é luz que ficou presa na parede."
+> Não gosto do branco. {disgusted, deep, slow; 800}
+> O branco é luz que ficou presa na parede. {mad calm logic, whispering}
+eve10|narrador|aviso|9|4|dar a regra|ele
+> Onde não há luz, está ele. {warning whisper, grave}
+eve11|narrador|frieza|8|5|dizer o indizível|tubarões
+> O corpo fica na areia. {clinical, cold; 900}
+> O resto, ele leva para os tubarões. {grim, slow, sickened}
+eve12|narrador|lapso|8|5|acordar no perigo|joelhos
+> Adormeceu no carro. {drowsy, soft; 1000}
+> Acordou com o mar pelos joelhos. {sudden fear, awake, tight breath}
+evk03|sombra|visão|9|5|tirar o esconderijo|de dia
+= "Vejo de noite como se fosse de dia."
+> Vejo de noite como se fosse de dia. {deep, patient predator, slow}
+evk04|sombra|proximidade|10|5|estar perto demais|contar
+= "Consigo contar os fios de cabelo que tens na cabeça."
+> Consigo contar os fios de cabelo que tens na cabeça. {very close deep whisper, savouring}
+evk05|sombra|anatomia|10|6|abrir o corpo com a voz|tripas
+= "E sei o comprimento das tuas tripas. Basta olhar-te nos olhos."
+> E sei o comprimento das tuas tripas. {clear deep voice, calm cruelty; 900}
+> Basta olhar-te nos olhos. {intimate, hypnotic, slow}
+eve13|narrador|instrução de vida|10|5|parar o corpo do jogador|não respire
+> Quando ele olha, não respire. {urgent whisper; 600}
+> Não pisque. Não se mexa. {barely breathing, frozen}
+eve14|narrador|recado|8|3|mostrar que esteve ali|Vazia
+> Em cima da sua mesa, uma lata de tinta branca. {observing, calm; 1000}
+> Vazia. {cold realization, whisper}
+eve15|narrador|inocência em perigo|8|4|temer por eles|gente a dormir
+> Uma rua inteira de casas brancas. {wide, quiet; 800}
+> Todas com gente a dormir. {protective fear, tender}
+evk10|sombra|ameaça pessoal|10|5|apontar o próximo|tua casa
+= "A tua casa também é branca, detetive."
+> A tua casa também é branca... detetive. {deep slow threat, almost friendly}
+eve16|narrador|regra cruel|8|4|obrigar a olhar|vermelhas
+> As casas que deixa de ver ficam vermelhas. {tense, warning, low}
+eve17|narrador|impotência|8|5|contar a derrota|Nenhum
+> Duzentas casas pintadas numa noite. {stunned, grave; 800}
+> Nenhum morador ouviu nada. {haunted, quiet}
+eve18|narrador|perda|9|6|mudar o tempo do verbo|Era
+> O edifício do SIC era branco. {steady; 1200}
+> Era. {devastated, single word, hollow}
+= O edifício do S I C era branco. Era.
+evk07|sombra|contabilidade|10|6|somar mortos|ainda
+= "Seiscentos. E ainda não anoiteceu."
+> Seiscentos. {deep, satisfied, counting; 1000}
+> E ainda não anoiteceu. {cold anticipation, slow}
+eve19|narrador|luto|7|6|deixar só os objectos|chapéus
+> Seiscentas pessoas trabalhavam ali. {mourning, slow; 900}
+> Só ficaram os chapéus. {grief held back, voice breaking}
+eve20|narrador|perigo imediato|10|6|salvar o jogador|dentro
+> Ele ainda está cá dentro. {panicked whisper; 600}
+> Esconda-se. {urgent breath}
+eve21|narrador|devastação|6|6|amanhecer errado|vermelha
+> Às seis da manhã, Luanda acordou vermelha. {exhausted, tragic, slow}
+eve22|narrador|sentença|10|6|fechar a conta|A sua
+> Só faltava uma cabeça na conta dele. {ominous, slow; 1200}
+> A sua. {whispered verdict, chilling}
+evk08|sombra|autoria|10|6|ligar todos os casos|Fui eu
+= "As lágrimas, o capuz e os olhos. Fui eu que os ensinei aos três."
+> As lágrimas, o capuz e os olhos. {deep, listing trophies; 1000}
+> Fui eu que os ensinei aos três. {dark pride, grand revelation, slow}
+eve23|narrador|abismo|9|5|abrir o fundo|dois olhos
+> No fundo do mar, alguém acendeu dois olhos. {deep awe and dread, slow}
+evk09|sombra|domínio total|10|7|inverter o medo|de mim
+= "Tu tens medo do escuro. O escuro tem medo de mim."
+> Tu tens medo do escuro. {deep, understanding, soft; 1100}
+> O escuro tem medo de mim. {immense, terrifying, slow}
+eve24|narrador|esperança curta|7|5|dar a arma|dói-lhe
+> A luz não o mata. {grave; 700}
+> Mas dói-lhe. {fierce sudden hope, low}
+eve25|narrador|fecho|6|5|calar o mundo|calado
+> O mar fechou-se em cima dele. {heavy, final; 1000}
+> E ficou tudo calado. {stunned peace, fading whisper}
+evk11|sombra|eternidade|10|5|não morrer|escuridão
+= "Não se mata a escuridão."
+> Não se mata a escuridão. {distant deep echoing whisper, eternal, slow}
+eve26|narrador|contaminação|8|3|trazer para casa|torneira
+> Em casa, saiu água vermelha da torneira. {quiet, disbelieving, tired fear}
+eve27|narrador|contagem|9|4|começar outra conta|cinco
+> Na parede do seu quarto, uma mão vermelha. {cautious, slow; 1000}
+> Ainda faltam cinco. {dreadful whisper}
+eve28|narrador|estranheza|7|3|mostrar o método|deitou-a
+> Alguém comprou toda a tinta branca de Luanda. {curious, investigative; 800}
+> E deitou-a ao mar. {baffled, uneasy, low}

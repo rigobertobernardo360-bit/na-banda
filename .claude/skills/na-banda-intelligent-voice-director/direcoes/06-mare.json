@@ -1,0 +1,877 @@
+{
+ "cena": "Maré vermelha: o pai das sombras",
+ "contexto": "Uma criatura apaga tudo o que é branco em Luanda. O medo chega de dia, com sol. O narrador começa quase a falar do tempo.",
+ "arco": [
+  "normalidade",
+  "presságio",
+  "caça",
+  "massacre",
+  "confronto no mar",
+  "contaminação da casa"
+ ],
+ "falas": [
+  {
+   "id": "eve01",
+   "quem": "narrador",
+   "texto": "Três da tarde. Sol. Nem uma nuvem no céu.",
+   "intencao": "enganar com bom tempo",
+   "emocao": "normalidade",
+   "suspense": 2,
+   "intensidade": 1,
+   "enfase": [
+    "Nem uma"
+   ],
+   "partes": [
+    {
+     "t": "Três da tarde. Sol. Nem uma nuvem no céu.",
+     "como": "relaxed, sunny, unsuspecting"
+    }
+   ]
+  },
+  {
+   "id": "eve02",
+   "quem": "narrador",
+   "texto": "A água do copo ficou vermelha. Ninguém lhe tinha tocado.",
+   "intencao": "primeira gota",
+   "emocao": "presságio",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "Ninguém"
+   ],
+   "partes": [
+    {
+     "t": "A água do copo ficou vermelha.",
+     "como": "puzzled, quiet",
+     "pausa": 900
+    },
+    {
+     "t": "Ninguém lhe tinha tocado.",
+     "como": "uneasy whisper"
+    }
+   ]
+  },
+  {
+   "id": "eve03",
+   "quem": "narrador",
+   "texto": "Não foi o telefone que o chamou. Foi o mar.",
+   "intencao": "trocar quem chama",
+   "emocao": "chamamento",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "mar"
+   ],
+   "partes": [
+    {
+     "t": "Não foi o telefone que o chamou.",
+     "como": "mysterious, low",
+     "pausa": 800
+    },
+    {
+     "t": "Foi o mar.",
+     "como": "deep, hypnotic, slow"
+    }
+   ]
+  },
+  {
+   "id": "eve04",
+   "quem": "narrador",
+   "texto": "Na praia, a casa mais branca de Luanda.",
+   "intencao": "mostrar o alvo",
+   "emocao": "beleza suspeita",
+   "suspense": 4,
+   "intensidade": 2,
+   "enfase": [
+    "mais branca"
+   ],
+   "partes": [
+    {
+     "t": "Na praia, a casa mais branca de Luanda.",
+     "como": "admiring, calm, slightly too slow"
+    }
+   ]
+  },
+  {
+   "id": "eve05",
+   "quem": "narrador",
+   "texto": "De repente, o mar recuou. E os pássaros calaram-se.",
+   "intencao": "suspender tudo",
+   "emocao": "silêncio antes",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "calaram-se"
+   ],
+   "partes": [
+    {
+     "t": "De repente, o mar recuou.",
+     "como": "sudden hush",
+     "pausa": 900
+    },
+    {
+     "t": "E os pássaros calaram-se.",
+     "como": "breathless whisper, dread"
+    }
+   ]
+  },
+  {
+   "id": "evk01",
+   "quem": "sombra",
+   "texto": "\"Conheces o Rei das Sombras? Foi meu filho.\"",
+   "intencao": "pesar com o parentesco",
+   "emocao": "apresentação",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "meu filho"
+   ],
+   "partes": [
+    {
+     "t": "Conheces o Rei das Sombras?",
+     "como": "deep, slow, cold question",
+     "pausa": 1000
+    },
+    {
+     "t": "Foi meu filho.",
+     "como": "cavernous whisper, no love"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "evk02",
+   "quem": "sombra",
+   "texto": "\"Matei-o eu. Porque ninguém faz mais sombra do que eu.\"",
+   "intencao": "confessar sem peso",
+   "emocao": "soberba",
+   "suspense": 10,
+   "intensidade": 7,
+   "enfase": [
+    "eu"
+   ],
+   "partes": [
+    {
+     "t": "Matei-o eu.",
+     "como": "calm monstrous confession, deep",
+     "pausa": 1000
+    },
+    {
+     "t": "Porque ninguém faz mais sombra do que eu.",
+     "como": "proud, cruel, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve06",
+   "quem": "narrador",
+   "texto": "A cada passo dele, morria um bocado do dia.",
+   "intencao": "apagar o dia",
+   "emocao": "agonia da luz",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "morria"
+   ],
+   "partes": [
+    {
+     "t": "A cada passo dele, morria um bocado do dia.",
+     "como": "solemn dread, slow, heavy"
+    }
+   ]
+  },
+  {
+   "id": "evk12",
+   "quem": "sombra",
+   "texto": "\"Corre. Eu gosto quando correm.\"",
+   "intencao": "dar avanço",
+   "emocao": "prazer da caça",
+   "suspense": 10,
+   "intensidade": 7,
+   "enfase": [
+    "Corre"
+   ],
+   "partes": [
+    {
+     "t": "Corre.",
+     "como": "deep whisper, sudden",
+     "pausa": 1100
+    },
+    {
+     "t": "Eu gosto quando correm.",
+     "como": "cruel pleasure, slow, smiling"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve07",
+   "quem": "narrador",
+   "texto": "Em onze segundos, a casa branca deixou de ser branca.",
+   "intencao": "medir a velocidade do horror",
+   "emocao": "choque",
+   "suspense": 8,
+   "intensidade": 6,
+   "enfase": [
+    "onze segundos"
+   ],
+   "partes": [
+    {
+     "t": "Em onze segundos, a casa branca deixou de ser branca.",
+     "como": "shaken, restrained horror"
+    }
+   ]
+  },
+  {
+   "id": "eve08",
+   "quem": "narrador",
+   "texto": "No mar alto, o farol estava a chamar por si.",
+   "intencao": "atrair para longe",
+   "emocao": "fascínio",
+   "suspense": 6,
+   "intensidade": 3,
+   "enfase": [
+    "por si"
+   ],
+   "partes": [
+    {
+     "t": "No mar alto, o farol estava a chamar por si.",
+     "como": "hypnotic, distant, beckoning"
+    }
+   ]
+  },
+  {
+   "id": "eve09",
+   "quem": "narrador",
+   "texto": "Três luzes curtas. Três compridas. Três curtas. Depois, nada.",
+   "intencao": "soletrar o socorro",
+   "emocao": "código",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "nada"
+   ],
+   "partes": [
+    {
+     "t": "Três luzes curtas. Três compridas. Três curtas.",
+     "como": "counting, tense, precise",
+     "pausa": 900
+    },
+    {
+     "t": "Depois, nada.",
+     "como": "voice falling into silence"
+    }
+   ]
+  },
+  {
+   "id": "evk06",
+   "quem": "sombra",
+   "texto": "\"Não gosto do branco. O branco é luz que ficou presa na parede.\"",
+   "intencao": "explicar o ódio",
+   "emocao": "obsessão",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "branco"
+   ],
+   "partes": [
+    {
+     "t": "Não gosto do branco.",
+     "como": "disgusted, deep, slow",
+     "pausa": 800
+    },
+    {
+     "t": "O branco é luz que ficou presa na parede.",
+     "como": "mad calm logic, whispering"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve10",
+   "quem": "narrador",
+   "texto": "Onde não há luz, está ele.",
+   "intencao": "dar a regra",
+   "emocao": "aviso",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "ele"
+   ],
+   "partes": [
+    {
+     "t": "Onde não há luz, está ele.",
+     "como": "warning whisper, grave"
+    }
+   ]
+  },
+  {
+   "id": "eve11",
+   "quem": "narrador",
+   "texto": "O corpo fica na areia. O resto, ele leva para os tubarões.",
+   "intencao": "dizer o indizível",
+   "emocao": "frieza",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "tubarões"
+   ],
+   "partes": [
+    {
+     "t": "O corpo fica na areia.",
+     "como": "clinical, cold",
+     "pausa": 900
+    },
+    {
+     "t": "O resto, ele leva para os tubarões.",
+     "como": "grim, slow, sickened"
+    }
+   ]
+  },
+  {
+   "id": "eve12",
+   "quem": "narrador",
+   "texto": "Adormeceu no carro. Acordou com o mar pelos joelhos.",
+   "intencao": "acordar no perigo",
+   "emocao": "lapso",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "joelhos"
+   ],
+   "partes": [
+    {
+     "t": "Adormeceu no carro.",
+     "como": "drowsy, soft",
+     "pausa": 1000
+    },
+    {
+     "t": "Acordou com o mar pelos joelhos.",
+     "como": "sudden fear, awake, tight breath"
+    }
+   ]
+  },
+  {
+   "id": "evk03",
+   "quem": "sombra",
+   "texto": "\"Vejo de noite como se fosse de dia.\"",
+   "intencao": "tirar o esconderijo",
+   "emocao": "visão",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "de dia"
+   ],
+   "partes": [
+    {
+     "t": "Vejo de noite como se fosse de dia.",
+     "como": "deep, patient predator, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "evk04",
+   "quem": "sombra",
+   "texto": "\"Consigo contar os fios de cabelo que tens na cabeça.\"",
+   "intencao": "estar perto demais",
+   "emocao": "proximidade",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "contar"
+   ],
+   "partes": [
+    {
+     "t": "Consigo contar os fios de cabelo que tens na cabeça.",
+     "como": "very close deep whisper, savouring"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "evk05",
+   "quem": "sombra",
+   "texto": "\"E sei o comprimento das tuas tripas. Basta olhar-te nos olhos.\"",
+   "intencao": "abrir o corpo com a voz",
+   "emocao": "anatomia",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "tripas"
+   ],
+   "partes": [
+    {
+     "t": "E sei o comprimento das tuas tripas.",
+     "como": "clear deep voice, calm cruelty",
+     "pausa": 900
+    },
+    {
+     "t": "Basta olhar-te nos olhos.",
+     "como": "intimate, hypnotic, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve13",
+   "quem": "narrador",
+   "texto": "Quando ele olha, não respire. Não pisque. Não se mexa.",
+   "intencao": "parar o corpo do jogador",
+   "emocao": "instrução de vida",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "não respire"
+   ],
+   "partes": [
+    {
+     "t": "Quando ele olha, não respire.",
+     "como": "urgent whisper",
+     "pausa": 600
+    },
+    {
+     "t": "Não pisque. Não se mexa.",
+     "como": "barely breathing, frozen"
+    }
+   ]
+  },
+  {
+   "id": "eve14",
+   "quem": "narrador",
+   "texto": "Em cima da sua mesa, uma lata de tinta branca. Vazia.",
+   "intencao": "mostrar que esteve ali",
+   "emocao": "recado",
+   "suspense": 8,
+   "intensidade": 3,
+   "enfase": [
+    "Vazia"
+   ],
+   "partes": [
+    {
+     "t": "Em cima da sua mesa, uma lata de tinta branca.",
+     "como": "observing, calm",
+     "pausa": 1000
+    },
+    {
+     "t": "Vazia.",
+     "como": "cold realization, whisper"
+    }
+   ]
+  },
+  {
+   "id": "eve15",
+   "quem": "narrador",
+   "texto": "Uma rua inteira de casas brancas. Todas com gente a dormir.",
+   "intencao": "temer por eles",
+   "emocao": "inocência em perigo",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "gente a dormir"
+   ],
+   "partes": [
+    {
+     "t": "Uma rua inteira de casas brancas.",
+     "como": "wide, quiet",
+     "pausa": 800
+    },
+    {
+     "t": "Todas com gente a dormir.",
+     "como": "protective fear, tender"
+    }
+   ]
+  },
+  {
+   "id": "evk10",
+   "quem": "sombra",
+   "texto": "\"A tua casa também é branca, detetive.\"",
+   "intencao": "apontar o próximo",
+   "emocao": "ameaça pessoal",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "tua casa"
+   ],
+   "partes": [
+    {
+     "t": "A tua casa também é branca... detetive.",
+     "como": "deep slow threat, almost friendly"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve16",
+   "quem": "narrador",
+   "texto": "As casas que deixa de ver ficam vermelhas.",
+   "intencao": "obrigar a olhar",
+   "emocao": "regra cruel",
+   "suspense": 8,
+   "intensidade": 4,
+   "enfase": [
+    "vermelhas"
+   ],
+   "partes": [
+    {
+     "t": "As casas que deixa de ver ficam vermelhas.",
+     "como": "tense, warning, low"
+    }
+   ]
+  },
+  {
+   "id": "eve17",
+   "quem": "narrador",
+   "texto": "Duzentas casas pintadas numa noite. Nenhum morador ouviu nada.",
+   "intencao": "contar a derrota",
+   "emocao": "impotência",
+   "suspense": 8,
+   "intensidade": 5,
+   "enfase": [
+    "Nenhum"
+   ],
+   "partes": [
+    {
+     "t": "Duzentas casas pintadas numa noite.",
+     "como": "stunned, grave",
+     "pausa": 800
+    },
+    {
+     "t": "Nenhum morador ouviu nada.",
+     "como": "haunted, quiet"
+    }
+   ]
+  },
+  {
+   "id": "eve18",
+   "quem": "narrador",
+   "texto": "O edifício do S I C era branco. Era.",
+   "intencao": "mudar o tempo do verbo",
+   "emocao": "perda",
+   "suspense": 9,
+   "intensidade": 6,
+   "enfase": [
+    "Era"
+   ],
+   "partes": [
+    {
+     "t": "O edifício do SIC era branco.",
+     "como": "steady",
+     "pausa": 1200
+    },
+    {
+     "t": "Era.",
+     "como": "devastated, single word, hollow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "evk07",
+   "quem": "sombra",
+   "texto": "\"Seiscentos. E ainda não anoiteceu.\"",
+   "intencao": "somar mortos",
+   "emocao": "contabilidade",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "ainda"
+   ],
+   "partes": [
+    {
+     "t": "Seiscentos.",
+     "como": "deep, satisfied, counting",
+     "pausa": 1000
+    },
+    {
+     "t": "E ainda não anoiteceu.",
+     "como": "cold anticipation, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve19",
+   "quem": "narrador",
+   "texto": "Seiscentas pessoas trabalhavam ali. Só ficaram os chapéus.",
+   "intencao": "deixar só os objectos",
+   "emocao": "luto",
+   "suspense": 7,
+   "intensidade": 6,
+   "enfase": [
+    "chapéus"
+   ],
+   "partes": [
+    {
+     "t": "Seiscentas pessoas trabalhavam ali.",
+     "como": "mourning, slow",
+     "pausa": 900
+    },
+    {
+     "t": "Só ficaram os chapéus.",
+     "como": "grief held back, voice breaking"
+    }
+   ]
+  },
+  {
+   "id": "eve20",
+   "quem": "narrador",
+   "texto": "Ele ainda está cá dentro. Esconda-se.",
+   "intencao": "salvar o jogador",
+   "emocao": "perigo imediato",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "dentro"
+   ],
+   "partes": [
+    {
+     "t": "Ele ainda está cá dentro.",
+     "como": "panicked whisper",
+     "pausa": 600
+    },
+    {
+     "t": "Esconda-se.",
+     "como": "urgent breath"
+    }
+   ]
+  },
+  {
+   "id": "eve21",
+   "quem": "narrador",
+   "texto": "Às seis da manhã, Luanda acordou vermelha.",
+   "intencao": "amanhecer errado",
+   "emocao": "devastação",
+   "suspense": 6,
+   "intensidade": 6,
+   "enfase": [
+    "vermelha"
+   ],
+   "partes": [
+    {
+     "t": "Às seis da manhã, Luanda acordou vermelha.",
+     "como": "exhausted, tragic, slow"
+    }
+   ]
+  },
+  {
+   "id": "eve22",
+   "quem": "narrador",
+   "texto": "Só faltava uma cabeça na conta dele. A sua.",
+   "intencao": "fechar a conta",
+   "emocao": "sentença",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "A sua"
+   ],
+   "partes": [
+    {
+     "t": "Só faltava uma cabeça na conta dele.",
+     "como": "ominous, slow",
+     "pausa": 1200
+    },
+    {
+     "t": "A sua.",
+     "como": "whispered verdict, chilling"
+    }
+   ]
+  },
+  {
+   "id": "evk08",
+   "quem": "sombra",
+   "texto": "\"As lágrimas, o capuz e os olhos. Fui eu que os ensinei aos três.\"",
+   "intencao": "ligar todos os casos",
+   "emocao": "autoria",
+   "suspense": 10,
+   "intensidade": 6,
+   "enfase": [
+    "Fui eu"
+   ],
+   "partes": [
+    {
+     "t": "As lágrimas, o capuz e os olhos.",
+     "como": "deep, listing trophies",
+     "pausa": 1000
+    },
+    {
+     "t": "Fui eu que os ensinei aos três.",
+     "como": "dark pride, grand revelation, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve23",
+   "quem": "narrador",
+   "texto": "No fundo do mar, alguém acendeu dois olhos.",
+   "intencao": "abrir o fundo",
+   "emocao": "abismo",
+   "suspense": 9,
+   "intensidade": 5,
+   "enfase": [
+    "dois olhos"
+   ],
+   "partes": [
+    {
+     "t": "No fundo do mar, alguém acendeu dois olhos.",
+     "como": "deep awe and dread, slow"
+    }
+   ]
+  },
+  {
+   "id": "evk09",
+   "quem": "sombra",
+   "texto": "\"Tu tens medo do escuro. O escuro tem medo de mim.\"",
+   "intencao": "inverter o medo",
+   "emocao": "domínio total",
+   "suspense": 10,
+   "intensidade": 7,
+   "enfase": [
+    "de mim"
+   ],
+   "partes": [
+    {
+     "t": "Tu tens medo do escuro.",
+     "como": "deep, understanding, soft",
+     "pausa": 1100
+    },
+    {
+     "t": "O escuro tem medo de mim.",
+     "como": "immense, terrifying, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve24",
+   "quem": "narrador",
+   "texto": "A luz não o mata. Mas dói-lhe.",
+   "intencao": "dar a arma",
+   "emocao": "esperança curta",
+   "suspense": 7,
+   "intensidade": 5,
+   "enfase": [
+    "dói-lhe"
+   ],
+   "partes": [
+    {
+     "t": "A luz não o mata.",
+     "como": "grave",
+     "pausa": 700
+    },
+    {
+     "t": "Mas dói-lhe.",
+     "como": "fierce sudden hope, low"
+    }
+   ]
+  },
+  {
+   "id": "eve25",
+   "quem": "narrador",
+   "texto": "O mar fechou-se em cima dele. E ficou tudo calado.",
+   "intencao": "calar o mundo",
+   "emocao": "fecho",
+   "suspense": 6,
+   "intensidade": 5,
+   "enfase": [
+    "calado"
+   ],
+   "partes": [
+    {
+     "t": "O mar fechou-se em cima dele.",
+     "como": "heavy, final",
+     "pausa": 1000
+    },
+    {
+     "t": "E ficou tudo calado.",
+     "como": "stunned peace, fading whisper"
+    }
+   ]
+  },
+  {
+   "id": "evk11",
+   "quem": "sombra",
+   "texto": "\"Não se mata a escuridão.\"",
+   "intencao": "não morrer",
+   "emocao": "eternidade",
+   "suspense": 10,
+   "intensidade": 5,
+   "enfase": [
+    "escuridão"
+   ],
+   "partes": [
+    {
+     "t": "Não se mata a escuridão.",
+     "como": "distant deep echoing whisper, eternal, slow"
+    }
+   ],
+   "fala_diferente": true
+  },
+  {
+   "id": "eve26",
+   "quem": "narrador",
+   "texto": "Em casa, saiu água vermelha da torneira.",
+   "intencao": "trazer para casa",
+   "emocao": "contaminação",
+   "suspense": 8,
+   "intensidade": 3,
+   "enfase": [
+    "torneira"
+   ],
+   "partes": [
+    {
+     "t": "Em casa, saiu água vermelha da torneira.",
+     "como": "quiet, disbelieving, tired fear"
+    }
+   ]
+  },
+  {
+   "id": "eve27",
+   "quem": "narrador",
+   "texto": "Na parede do seu quarto, uma mão vermelha. Ainda faltam cinco.",
+   "intencao": "começar outra conta",
+   "emocao": "contagem",
+   "suspense": 9,
+   "intensidade": 4,
+   "enfase": [
+    "cinco"
+   ],
+   "partes": [
+    {
+     "t": "Na parede do seu quarto, uma mão vermelha.",
+     "como": "cautious, slow",
+     "pausa": 1000
+    },
+    {
+     "t": "Ainda faltam cinco.",
+     "como": "dreadful whisper"
+    }
+   ]
+  },
+  {
+   "id": "eve28",
+   "quem": "narrador",
+   "texto": "Alguém comprou toda a tinta branca de Luanda. E deitou-a ao mar.",
+   "intencao": "mostrar o método",
+   "emocao": "estranheza",
+   "suspense": 7,
+   "intensidade": 3,
+   "enfase": [
+    "deitou-a"
+   ],
+   "partes": [
+    {
+     "t": "Alguém comprou toda a tinta branca de Luanda.",
+     "como": "curious, investigative",
+     "pausa": 800
+    },
+    {
+     "t": "E deitou-a ao mar.",
+     "como": "baffled, uneasy, low"
+    }
+   ]
+  }
+ ]
+}

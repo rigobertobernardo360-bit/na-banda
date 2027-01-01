@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Prepara a lista de tomas que faltam e chama o motor.
+Uso: gravar.py [filtro...]   (NB_MAX=n limita quantas partes; repete até não faltar nada)
+Grava a toma 1 de tudo; avaliar.py marca as más e a passagem seguinte grava outra semente."""
+import json, os, subprocess, sys
+from comum import *
+E = elenco(); notas = {}
+if os.path.exists(f"{OBRA}/notas.json"): notas = json.load(open(f"{OBRA}/notas.json"))
+MAXT = int(os.environ.get("NB_TOMAS", 3)); L = []
+for x in falas(sys.argv[1:]):
+    v = E[x["quem"]]; ref = f"{AQUI}/vozes/{v['ref']}"
+    for i, p in enumerate(x["partes"]):
+        for n in range(1, MAXT + 1):
+            s = toma(x, i, v["ref"], n); k = os.path.basename(s)
+            if not os.path.exists(s):
+                L.append(dict(saida=s, texto=p["t"], estilo=p["como"], ref=ref, semente=100 * n + 7)); break
+            if k not in notas or notas[k]["passa"]: break
+L = L[: int(os.environ.get("NB_MAX", 10**6))]
+print(len(L), "tomas por gravar", flush=True)
+if L:
+    os.makedirs(f"{OBRA}/tomas", exist_ok=True)
+    json.dump(L, open(f"{OBRA}/fila.json", "w"), ensure_ascii=False)
+    subprocess.run([sys.executable, f"{AQUI}/scripts/motor.py", f"{OBRA}/fila.json"], check=True)
