@@ -82,7 +82,7 @@ class Boneco:
         kd=KDTree(len(uvq));[kd.insert((x,y,0),i) for i,(x,y) in enumerate(uvq)];kd.balance();n=len(b['v']);T=np.zeros((n,3));c=np.zeros(n);H=[[] for _ in range(n)]
         for t,uu in zip(b['tri'],s.uv):
             for v,w in zip(t,uu):
-                for co,i,d in kd.find_range((w[0],w[1],0),.0016): H[v].append((d,i))
+                if len(H[v])<60: H[v]+=[(d,i) for co,i,d in kd.find_range((w[0],w[1],0),.0016)[:30]]
         ok=np.zeros(n,bool)
         # escala: mesma altura de cabeca a maos; estima-se pelos pares unicos
         for v,h in enumerate(H):
