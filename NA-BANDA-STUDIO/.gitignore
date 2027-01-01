@@ -1,0 +1,14 @@
+node_modules
+clips
+production/narration/*/tomadas
+production/narration/*/velhas
+projects/*/public/clips
+projects/*/public/musica.wav
+projects/*/public/efeitos.wav
+projects/*/public/voz.wav
+projects/*/out
+previews/*
+!previews/.gitkeep
+references/videos/*
+!references/videos/.gitkeep
+__pycache__
