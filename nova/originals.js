@@ -38,6 +38,40 @@ const AC = { calmo: [[196, 294, 392], [175, 262, 349], 3.4, .022], leve: [[262, 
 let mus = 'nada', muT = 0, muN = 0;
 function musica(dt) { const a = AC[mus]; if (!a || (muT -= dt) > 0) return; const c = a[muN % 2], n = muN++; muT = a[2]; c.forEach((f, i) => nota(f, a[2] * 1.25, a[3], 'sine', f, mus == 'leve' ? i * .18 : 0)); if (mus == 'tema') nota([330, 392, 370, 247][n % 4], 2.4, .045, 'triangle', [330, 392, 370, 247][n % 4], .3); if (mus == 'emocao') nota(c[n % 3] * 2, 2, .03, 'triangle', c[n % 3] * 2, .5); if (mus == 'tenso') nota(55, .3, .09, 'sine', 42, a[2] / 2); if (mus == 'acao') [0, .32, .65, .97].forEach(t => nota(82, .12, .09, 'square', 78, t)) }
 
+// ======== os planos de cinema: fotografias feitas antes, com profundidade. A camara anda de verdade dentro delas e o telemovel quase nao trabalha ========
+// quem nao tiver a fotografia a tempo ve o plano em 3D, como antes
+let PEL = null, PF = {}, pelA = null;
+const pelTx = (k, F = S.F) => { const D = X.qd(), q = PF[k] ??= { n: 0 }; if (q.p || !D) return q; q.p = 1; const H = D.H, L = new H.TextureLoader(), b = X.base.replace(/nova\/$/, '') + 'filme/' + F.id + '/' + k, v = '.webp?v=' + F.fo.v; const er = () => { q.m = 1 };
+  q.a = L.load(b + v, t => { t.minFilter = H.LinearMipmapLinearFilter; q.n++ }, undefined, er); q.z = L.load(b + '-z' + v, () => q.n++, undefined, er); for (const t of [q.a, q.z]) { t.generateMipmaps = t == q.a; t.minFilter = H.LinearFilter; t.wrapS = t.wrapT = H.ClampToEdgeWrapping } return q };
+const pelFora = k => { const q = PF[k]; if (!q) return; q.a?.dispose(); q.z?.dispose(); delete PF[k] };
+function pelFim() { if (PEL) { PEL.parent?.remove(PEL); PEL.geometry.dispose(); PEL.material.dispose(); PEL = null } Object.keys(PF).forEach(pelFora); pelA = null }
+// pede ja os planos que vem a seguir, e larga os que ja passaram
+function pelSeg(k) { const U = Object.keys(S.F.fo.u), i = U.indexOf(k), q = U.slice(i, i + 4); q.forEach(n => pelTx(n)); for (const n in PF) if (!q.includes(n) && n != pelA) pelFora(n) }
+function pelComeca(s, c) { s.fo = 0; if (PEL) PEL.visible = false; if (!S?.F.fo || !S.v) return; if (s.ft) { pelA = s.ft; pelSeg(s.ft) } }
+function pelicula(s, k, v, c) {
+  if (!s.ft || s.fo < 0) return false; const q = PF[s.ft]; if (!s.fo) { if (q?.n == 2) s.fo = 1; else { if (q?.m || v.t > Math.min(2, s.d * .4)) s.fo = -1; return false } }
+  const D = X.qd(); if (!D) return false; const H = D.H;
+  if (!PEL) { PEL = new H.Mesh(new H.PlaneBufferGeometry(2, 2), new H.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, toneMapped: false, fog: false, uniforms: { a: { value: null }, z: { value: null }, r: { value: 1 }, u: { value: .5 }, k: { value: 0 }, t: { value: 0 }, m: { value: new H.Vector4 }, p: { value: 1 } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: PELF })); PEL.frustumCulled = false; PEL.renderOrder = 1e6; PEL.onBeforeRender = (re, sc, cm) => { PEL.material.uniforms.r.value = cm.aspect; PEL.material.uniformsNeedUpdate = true } }
+  if (PEL.parent != D.sc) D.sc.add(PEL); const u = PEL.material.uniforms, h = [...s.ft].reduce((a, x) => a * 31 + x.charCodeAt(0) | 0, 7) >>> 0, n = s.b.cam[0], g = h % 2 ? 1 : -1, calma = matchMedia('(prefers-reduced-motion: reduce)').matches ? .25 : 1;
+  PEL.visible = true; u.a.value = q.a; u.z.value = q.z; u.u.value = S.F.fo.u[s.ft]; u.k.value = k; u.t.value = T() % 1000;
+  const a = { geral: [.8, .35], segue: [.55, 1], dois: [.9, .25], costas: [.7, .5], baixo: [.35, .9], cara: [.3, .8], perto: [.55, .55], janela: [.7, .3] }[n] || [.4, .8]; u.m.value.set(g * a[0] * .03 * calma, (h >> 3) % 3 * .004 * calma, a[1] * .075 * calma, c.t >= 3 ? .0016 * calma : 0); u.p.value = DENTRO.includes(c.s) ? 1 : .35; return true }
+const PELF = `precision highp float;varying vec2 v;uniform sampler2D a,z;uniform float r,u,k,t,p;uniform vec4 m;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+// poeira no ar: pontos macios que flutuam devagar
+float po(vec2 q,float s,float n){q*=s;q+=vec2(t*.05*n,-t*.035);vec2 i=floor(q),f=fract(q);float e=h(i+n);vec2 c=.5+.34*vec2(sin(t*.3+e*40.),cos(t*.24+e*70.));float d=length(f-c);return step(.55,e)*smoothstep(.03+.03*e,.0,d)*(.45+.55*sin(t*(.5+e)+e*30.));}
+void main(){const float A=16./9.;vec2 q=v;float b=1.,al=r;
+ if(r<1.1){float w=.88,y=r/w;float c=.56;q.y=(v.y-c)/y+.5;b=smoothstep(-.004,.004,q.y)*smoothstep(1.004,.996,q.y);al=w;}
+ vec2 e=al<A?vec2(al/A,1.):vec2(1.,A/al);float x0=al<A?clamp(u,e.x*.5,1.-e.x*.5):.5;
+ vec2 o=(q-.5)*e;float ee=k*k*(3.-2.*k);
+ if(b<.01){vec2 g=vec2(x0,.5)+(v-.5)*vec2(.5,.9);vec3 s=vec3(0.);for(int i=0;i<12;i++){float n=float(i)*.5236;s+=texture2D(a,g+vec2(cos(n),sin(n))*(.03+.05*mod(float(i),3.))).rgb;}float l=1.-abs(v.y-.56)*1.35;gl_FragColor=vec4(s/12.*.26*clamp(l,0.,1.),1.);return;}
+ vec2 c=vec2(x0,.5)+o*(.945-.02*ee),f=vec2(x0,.54);vec2 tr=m.xy*(ee*2.-1.)+m.w*vec2(sin(t*1.7)+.5*sin(t*3.1),sin(t*2.3));
+ vec2 s=c;for(int i=0;i<4;i++){float d=texture2D(z,s).r-.45;s=c+tr*d-(c-f)*d*m.z*ee;}
+ float d=texture2D(z,s).r;s.y+=sin(t*1.9)*.0009*smoothstep(.45,.8,d);
+ vec3 g=texture2D(a,clamp(s,.002,.998)).rgb;
+ vec2 j=vec2(q.x*al,q.y);float w=(po(j+tr*2.,5.,1.)+po(j+tr*4.,3.,2.)*.8+po(j+tr,9.,3.)*.6)*p;g+=w*vec3(.2,.16,.1)*(.25+dot(g,vec3(.6)));
+ vec2 n=(q-.5)*vec2(min(al,1.5),1.);g*=1.-.42*smoothstep(.35,1.05,length(n));g*=1.+.012*sin(t*7.)*sin(t*2.3);g+=(h(v*917.+fract(t))-.5)*.028;
+ gl_FragColor=vec4(g,1.);}`;
+
 // ======== montar uma cena: cada fala vira um plano com pessoas que se mexem ========
 function monta(c) {
   const fl = flags(), A = {}, E = { hora: '', ob: {}, lz: c.lz, porta: 0 }, B = []; let cam = ['geral'];
@@ -56,8 +90,8 @@ function plano(c, b, i) {
   const [lz, it] = LZ[b.E.lz] || [b.E.lz, 1], dn = DENTRO.includes(c.s), pt = b.x ? b.x.split('|').map(s => s.trim()) : [], tt = pt.join(' '), nm = nome(b.w), D0 = b.x ? 1.5 + tt.length * .06 + (pt.length - 1) * .4 : b.d, seg = b.cam[0] == 'segue' ? b.A[b.cam[1]] : null, d = Math.max(D0, seg ? Math.min(5, anda(seg)) : 0);
   const ritmo = (t0, du) => { let a = t0; return pt.map(s => { const r = [a, s, nm]; a += du * s.length / tt.length; return r }) };
   const s = { se: () => !X.tx() || !!b.x, pul: 1, g: 'ceu', l: lz, int: dn || it && c.s != 'beco' ? 1 : 0, d, med: cl((c.t - 1) / 4, 0, 1), sr: 1, lei: 1, ch: c.s == 'casa' ? 1 : 0, b, tx: b.x ? ritmo(.15, d - .6) : [[0, '']],
-    cam: (k, v) => camara(b, k, v, c), at: (F, k, v) => cena(F, c, b, v),
-    n: v => { if (i == 0) for (const k in VV) delete VV[k]; for (const k in b.A) { const a = b.A[k], o = VV[k] && Math.hypot(VV[k].x - a.x, VV[k].z - a.z) < 40 ? VV[k] : null; a.px = o ? o.x : a.x; a.pz = o ? o.z : a.z; if (!o) VV[k] = { x: a.x, z: a.z, a: alvo(b, k, a.x, a.z) } }
+    cam: (k, v) => camara(b, k, v, c), at: (F, k, v) => { if (!pelicula(s, k, v, c)) cena(F, c, b, v) }, ft: S.v && S.F.fo?.u?.[c.id + '-' + i] != null ? c.id + '-' + i : '',
+    n: v => { pelComeca(s, c); if (i == 0) for (const k in VV) delete VV[k]; for (const k in b.A) { const a = b.A[k], o = VV[k] && Math.hypot(VV[k].x - a.x, VV[k].z - a.z) < 40 ? VV[k] : null; a.px = o ? o.x : a.x; a.pz = o ? o.z : a.z; if (!o) VV[k] = { x: a.x, z: a.z, a: alvo(b, k, a.x, a.z) } }
       veu(c.t, i == 0); if (i == 0) abre(c); if (b.E.lz == 'noi') X.O('nbfa');
       for (const q of b.sm) if (q[0] == 'mus') { if (mus != q[1]) { mus = q[1]; muT = 0; muN = 0 } } else SOM[q[1]]?.(); s.vz = 0; if (!b.x || b.w == 'z' && !S.v || !X.vxFala(tt)) X.vxPara(); b.pi?.forEach((p, j) => setTimeout(() => K.pista(p), 900 + j * 900)) },
     step: (dt, v) => { musica(dt); if (b.x && !s.vz) { const q = X.vxDur(); if (q) { s.vz = 1; s.d = v.t + q + .55; s.tx = ritmo(v.t, q); v.u.k = -1 } } } };
@@ -155,11 +189,11 @@ function cenas(id) { const c = S.F.C[id]; S.no = id; guarda(); const L = monta(c
 const segue = d => { if (!S) return; if (d.startsWith('fim')) { S.fim = d; S.feito = 1; return X.fim(1) } vai(d) };
 function vai(d) { if (!S) return; const L = cenas(d); X.corta(); X.mete(L); X.seg(); S.cine?.no?.(d); if (S.sala?.dono) manda('S', d) }
 const mod = F => [...new Set(Object.entries(F.el).map(([k, q]) => X.leve() || !/^v$/.test(k) ? q[0] : 'f-' + q[0]))];
-function prepara(F, f) { if (!X.tres()) return f(); const L = mod(F); L.forEach(k => X.pede(k)); let n = 0; const d = h('div', { class: 'orw', role: 'status' }, 'A preparar o filme'); document.body.append(d); const t = setInterval(() => { if (L.every(k => X.tem(k)) || ++n > 40) { clearInterval(t); d.remove(); f() } }, 200) }
+function prepara(F, f) { if (!X.tres()) return f(); const L = mod(F); L.forEach(k => X.pede(k)); if (F.fo) Object.keys(F.fo.u).slice(0, 3).forEach(k => pelTx(k, F)); let n = 0; const d = h('div', { class: 'orw', role: 'status' }, 'A preparar o filme'); document.body.append(d); const t = setInterval(() => { if (L.every(k => X.tem(k)) || ++n > 40) { clearInterval(t); d.remove(); f() } }, 200) }
 function corre(...a) { const F = le(a[0]); if (F && porEst(a[0]) && !a[2] && !a[5]) { fecha(); return X.cine() } if (!F || S || X.ocup() || K.aberto() || el('orw')) return; if (X.can()) return toast('Os filmes estão em Luanda'); if (!X.pronto()) return; fecha(); prepara(F, () => corre2(...a)) }
 function corre2(id, v, no, pap, sala, cine) { const F = le(id); if (!F || S || X.ocup() || K.aberto() || !X.pronto()) return; if (no && !F.C._o.includes(no)) no = ''; const z = fi(id); fecha(); X.limpa(); X.fecha();
   S = { id, F, v, fl: no ? [...(gd(z, v).fl || [])] : [], no: no || F.C._o[0], pap: pap || (no ? gd(z, v).pap : ''), sala, so: sala && !sala.dono }; mus = 'nada'; X.cala(1); S.cine = cine || null; salaUI(); let L; try { L = cenas(S.no) } catch (e) { console.error(e); S = null; X.cala(0); el('ors')?.remove(); return toast('Este filme não abriu. Tente outra vez') }
-  X.roda(L, () => F.n, () => { const s = S; S = null; mus = 'nada'; X.vxPara(); X.cala(0); el('ors')?.remove(); el('orf')?.remove(); if (s.cine) { if (s.feito) { const z = fi(s.id); gd(z, 1).no = ''; z.viu = 1; save() } return s.cine.fim(s.feito) } if (s.feito) acaba(s); else { toast('Guardado. Continua em Na Banda Originals', 4000); if (s.sala?.dono) for (const q of s.sala.g) X.envia(q.id, 'NBS#' + s.id + '#sai'); SALA = null } }); X.gd('Fica guardado neste ponto. Continua quando quiser.'); if (S?.sala?.dono) manda('S', S.no) }
+  X.roda(L, () => F.n, () => { const s = S; S = null; pelFim(); mus = 'nada'; X.vxPara(); X.cala(0); el('ors')?.remove(); el('orf')?.remove(); if (s.cine) { if (s.feito) { const z = fi(s.id); gd(z, 1).no = ''; z.viu = 1; save() } return s.cine.fim(s.feito) } if (s.feito) acaba(s); else { toast('Guardado. Continua em Na Banda Originals', 4000); if (s.sala?.dono) for (const q of s.sala.g) X.envia(q.id, 'NBS#' + s.id + '#sai'); SALA = null } }); X.gd('Fica guardado neste ponto. Continua quando quiser.'); if (S?.sala?.dono) manda('S', S.no) }
 function acaba(s) { const z = fi(s.id), F = s.F, q = F.fins[s.fim], novo = !s.v && !z.fim.includes(s.fim); if (!s.so) { gd(z, s.v).no = ''; z[s.v ? 'viu' : 'jogou'] = 1; if (!s.v && !z.fim.includes(s.fim)) z.fim.push(s.fim) } const pri = !s.v && !z.pg; if (pri) { z.pg = 1; P().kz += 250100 } save(); SALA = null; if (pri) toast('+250 100 Kz. Os cem são a nota');
   janela(h('div', { class: 'orfi' }, cartaz(F), h('h2', {}, q[0]), h('p', {}, q[1]), s.v ? h('button', { type: 'button', class: 'v', onclick: () => papel(s.id) }, 'E se fosse você? Participar') : h('p', { class: 'orm' }, 'Finais vistos: ' + z.fim.length + ' de ' + Object.keys(F.fins).length), h('button', { type: 'button', onclick: () => convida(s.id) }, 'Ver com um amigo'), h('button', { type: 'button', onclick: fecha }, 'Voltar à rua')), 'Fim') }
 // trailer: seis planos do proprio filme, sem contar o fim
