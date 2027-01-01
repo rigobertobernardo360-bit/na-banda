@@ -21,7 +21,7 @@ const s = p => Math.random() < p, EV = {
   insp: [2, c => c.mn > 50 ? ['a', 0, 3] : ['b', -3, -4], () => s(.5) ? ['c', -1, 0] : ['d', -5, -8], () => ['e', -.6, 0]],
   caix: [1, () => s(.7) ? ['a', 1, 0] : ['b', -2, 0], () => s(.5) ? ['c', 0, 1] : ['d', -3, 0], () => s(.5) ? ['e', 1.5, 2, 0, 0, 0, 0, -1] : ['f', 0, -5]],
   quei: [0, () => ['a', -.6, 5], () => s(.5) ? ['b', 0, 0] : ['c', 0, -10], () => s(.3) ? ['d', 0, 6, 0, 0, 1.3, 10] : ['e', 0, -13]],
-  gran: [2, () => s(.58) ? ['a', 7, 2, -4] : ['b', 0, 0, -4], () => s(.4) ? ['c', 3, 1, -2] : ['d', 0, 0], () => ['e', 0, 0]],
+  gran: [2, c => { const k = Math.min(1, c.sk / (4 * U(c))); return s(.58) ? ['a', 7 * k, 2, -4] : ['b', 0, 0, -4] }, c => s(.4) ? ['c', 3 * Math.min(1, c.sk / (2 * U(c))), 1, -2] : ['d', 0, 0], () => ['e', 0, 0]],
   luz: [0, () => ['a', -1.2, 0], () => s(.5) ? ['b', 0, 0] : ['c', 0, -3, -2, 3]],
   guer: [1, () => ['a', -1.5, 1], () => s(.5) ? ['b', 0, 2] : ['c', 0, 0, 0, 0, .7, 12], () => s(.65) ? ['d', -2, 3, 0, 0, 1.3, 14] : ['e', -2, 0]],
   lote: [1, () => s(.6) ? ['a', -4, 0, 7] : ['b', -4, -2, 1.5], () => ['c', 0, 0]]
@@ -43,12 +43,15 @@ const passa = (c, t, conc) => {
 };
 const vira = (D, agora, G, id) => {
   let m = false;
-  for (const i in D.e) { const c = D.e[i], conc = rivais(G, c, id + ':' + i, agora); if (agora - c.tu > MAXH * HR && agora - c.tv > MAXH * HR) { const lim9 = c.tv + MAXH * HR; c.pa = agora - Math.max(lim9, c.tu) > 2 * HR ? 1 : 0; if (c.tu < lim9) m = corre(D, i, c, lim9, conc) || m; if (D.e[i]) c.tu = agora - (agora - c.tu) % HR; m = true; continue }
+  for (const i in D.e) { const c = D.e[i], conc = rivais(G, c, id + ':' + i, agora); if (agora - c.tu > MAXH * HR && agora - c.tv > MAXH * HR) { const lim9 = c.tv + MAXH * HR; if (c.tu < lim9) m = corre(D, i, c, lim9, conc) || m; c.pa = 1; if (D.e[i]) c.tu = agora - (agora - c.tu) % HR; m = true; continue }
     m = corre(D, i, c, agora, conc) || m }
   return m;
 };
 const corre = (D, i, c, ate, conc) => { let m = false;
-  while (ate - c.tu >= HR) { c.tu += HR; m = true;
+  c.pa = 0; while (ate - c.tu >= HR) { m = true;
+    // dono ausente e caixa a dever: a empresa fecha as portas e espera por ele, sem falir
+    if (c.cx < 0 && c.tu - c.tv > 12 * HR) { c.pa = 1; c.tu = ate - (ate - c.tu) % HR; break }
+    c.tu += HR;
     if (c.ev && c.tu > c.ev.t + 12 * HR) { c.ul = { ...aplica(c, c.ev.k, EV[c.ev.k][0], c.tu), au: 1 }; c.ev = null; c.pe = c.tu + R(8, 15) * HR }
     if (passa(c, c.tu, conc)) { D.h = [...(D.h || []), [c.tu, c.n, c.t, 'fal', Math.round(c.lt), c.lg]].slice(-12); D.fa = [...(D.fa || []), c.n].slice(-3); delete D.e[i]; break }
     if (!c.ev && c.tu >= c.pe) { const L = Object.keys(EV).filter(k => k != c.ult); c.ev = { k: L[Math.random() * L.length | 0], t: c.tu }; c.ult = c.ev.k }
@@ -56,12 +59,12 @@ const corre = (D, i, c, ate, conc) => { let m = false;
 const rivais = (G, c, eu, agora) => { let a = 0, b = 0; for (const k in G?.e) { const z = G.e[k]; if (k == eu || z[1] != c.t || agora - z[9] > 7 * 24 * HR) continue; a++; if (z[2] == c.b) b++ } return [a, b] };
 const conta = c => { const k = K[c.lv], cb = CB(c) * k; return { dia: Math.round(BS(c)), teto: Math.round(TETO(c)), wn: W[c.lv], wm: Math.ceil(W[c.lv] * 1.5), sal: Math.round(cb * .0043 * 3 / W[c.lv] * SL[c.sl][0]), ren: Math.round(cb * .007 * EMZ[c.b][0]), pub: PUB.map(p => Math.round(cb * p[1])), ger: Math.round(cb * .003), rep: rd((100 - c.mn) / 100 * cb * .12), sob: c.lv < 5 ? rd(CB(c) * SOBE[c.lv]) : 0, val: valor(c) } };
 const valor = c => rd(Math.max(0, CB(c) * (.5 + .5 * [0, 0, .9, 2.4, 4.8, 8.8][c.lv]) * (.6 + .4 * c.mn / 100) * .8 + c.sk * .6 + c.cx));
-export async function emxSinal(st, id) { const D = await st.get('empx:' + id, LE); let n = ''; for (const i in D?.e) { const c = D.e[i]; if (c.ev) n += i + c.ev.k; else if (c.pe <= Date.now()) n += i + 'e' + c.pe; if (c.cx < 0) n += i + 'neg' } return n + (D?.fa?.length || '') }
+export async function emxSinal(st, id) { const D = await st.get('empx:' + id, LE); let n = ''; for (const i in D?.e) { const c = D.e[i]; if (c.ev) n += i + c.ev.k; else if (c.pe <= c.tu + HR * Math.floor((Date.now() - c.tu) / HR)) n += i + 'e' + c.pe; if (c.cx < 0) n += i + 'neg' } return n + (D?.fa?.length || '') }
 export async function emxApaga(muda, st, id) { await muda(st, 'empx:' + id, D => D.n ? (Object.assign(D, i0()), D.fa = [], true) : false, i0); await muda(st, 'empi', G => { let m = false; for (const k in G.e) if (k.startsWith(id + ':')) { delete G.e[k]; m = true } if (G.i[id]) { delete G.i[id]; m = true } return m }, g0) }
 export async function emxCarga(muda, st, id, n) { await muda(st, 'empi', G => { const z = Object.hasOwn(G.i, id) ? G.i[id] : [0, 0]; G.i[id] = [z[0] + n, z[1] + 1]; const K9 = Object.keys(G.i); if (K9.length > 400) K9.sort((a, b) => G.i[a][0] - G.i[b][0]).slice(0, 50).forEach(k => delete G.i[k]); return true }, g0) }
 // uma importacao que vai direta para a empresa: diz quanto vale e se cabe
 export const emxCabe = (D, i, q) => { const c = Object.hasOwn(D?.e || {}, i) ? D.e[i] : null; if (!c) return 0; const k = PR.findIndex(o => Object.hasOwn(o, q)); return k >= 0 && EMT[c.t][3].includes(k) ? Math.floor((TETO(c) - c.sk) / (PR[k][q] * .66)) : 0 };
-export async function emxMete(muda, st, id, G9) { await muda(st, 'empx:' + id, D => { let m = 0; for (const [o, q, n, i] of G9) { if (D.op.some(z => z[0] == 'g' + o)) continue; m = 1; D.op = [...D.op, ['g' + o, 0, null]].slice(-60); const c = D.e[i], k = PR.findIndex(x => Object.hasOwn(x, q)); if (!c || k < 0) continue; const v = PR[k][q] * .66 * n; c.sq = (c.sq * c.sk + .5 * v) / (c.sk + v); c.sk += v } return m > 0 }, i0) }
+export async function emxMete(muda, st, id, G9) { let F = []; await muda(st, 'empx:' + id, D => { let m = 0; F = []; for (const [o, q, n, i] of G9) { if (D.op.some(z => z[0] == 'g' + o)) continue; m = 1; D.op = [...D.op, ['g' + o, 0, null]].slice(-60); const c = D.e[i], k = PR.findIndex(x => Object.hasOwn(x, q)); if (!c || k < 0) { D.op.pop(); F.push(o); continue } const v = PR[k][q] * .66 * n; c.sq = (c.sq * c.sk + .5 * v) / (c.sk + v); c.sk += v } return m > 0 }, i0); return F }
 // L: livro dos jogadores; bom(nome): diz se o nome se pode mostrar
 export async function empresa(muda, st, id, m, agora, L, ban, bom) {
   const a = String(m?.a || ''), o = /^[a-z0-9]{6,14}$/.test(m?.o) ? m.o : '', v = Math.max(0, +m?.v || 0), i = String(m?.i || ''), q = Math.max(0, Math.min(1e13, Math.floor(+m?.q || 0))), nj = (+m?.n | 0); let r = 'nao', x = 0, d = null, novo = '', fal = [];
@@ -74,12 +77,12 @@ export async function empresa(muda, st, id, m, agora, L, ban, bom) {
     const c = Object.hasOwn(D.e, i) ? D.e[i] : null, paga = k => { if (k > v) { r = 'falta'; d = { c: k }; return false } return true }, cx = k => { if (!c || c.cx < k) { r = 'caixa'; d = { c: k }; return false } return true }, fecha = () => { r = 'ok'; D.op = [...D.op, [o, x, d]].slice(-60); return true };
     if (a == 'abre') {
       const t = m.t | 0, T = EMT[t]; if (!T || !Object.hasOwn(EMZ, m.b)) return mu; if (Object.keys(D.e).length >= 3) { r = 'tres'; return mu } if (nome.length < 3 || !bom(nome)) { r = 'nome'; return mu } if (igual(nome)) { r = 'igual'; return mu }
-      const C = T[0] * 1e6; if (!paga(C)) return mu; D.n++; i9(D, { t, n: nome, lg, b: m.b, lv: 1, w: 2, sl: 1, ad: 0, pm: 1, ge: 0, sk: C * .05 / T[1] * 8, sq: 0, cx: Math.round(C * .1), mn: 100, rp: 50, lt: 0, vt: 0, it: 0, h: [], t0: agora, tu: agora, tv: agora, pe: agora + R(3, 7) * HR, ev: null }); x = -C; d = { i: 'e' + D.n }; novo = nome; return fecha();
+      const C = T[0] * 1e6; if (!paga(C)) return mu; D.n++; i9(D, { t, n: nome, lg, b: m.b, lv: 1, w: 2, sl: 1, ad: 0, pm: 1, ge: 0, sk: C * .15, sq: 0, cx: Math.round(C * .1), mn: 100, rp: 50, lt: 0, vt: 0, it: 0, h: [], t0: agora, tu: agora, tv: agora, pe: agora + R(3, 7) * HR, ev: null }); x = -C; d = { i: 'e' + D.n }; novo = nome; return fecha();
     }
     if (!c) { r = 'foi'; return mu }
     if (a == 'mete') { if (!q || !paga(q)) return mu; c.cx += q; x = -q; return fecha() }
     if (a == 'tira') { if (!q || !cx(q)) return mu; c.cx -= q; x = q; return fecha() }
-    if (a == 'compra') { const f = FO[m.f | 0], h = lim(nj, 1, 60); if (!f) return mu; const cabe = TETO(c) - c.sk, qt = Math.min(BS(c) * h, cabe), k = rd(qt * f[0] * infl(agora)); if (qt < BS(c) * .5) { r = 'cheio'; return mu } if (!cx(k)) return mu; c.cx -= k; c.sq = (c.sq * c.sk + f[1] * qt) / (c.sk + qt); c.sk += qt; d = { k }; return fecha() }
+    if (a == 'compra') { const f = FO[m.f | 0], h = lim(+m.n || 0, .5, 60); if (!f) return mu; const cabe = TETO(c) - c.sk, qt = Math.min(BS(c) * h, cabe), k = rd(qt * f[0] * infl(agora)); if (qt < BS(c) * .5) { r = 'cheio'; return mu } if (!cx(k)) return mu; c.cx -= k; c.sq = (c.sq * c.sk + f[1] * qt) / (c.sk + qt); c.sk += qt; d = { k }; return fecha() }
     if (a == 'gente') { const w = lim(nj, 1, Math.ceil(W[c.lv] * 1.5)); if (w < c.w) { const k = rd((c.w - w) * conta(c).sal * 4); if (!cx(k)) return mu; c.cx -= k; c.rp = Math.max(0, c.rp - 2); d = { k } } c.w = w; return fecha() }
     if (a == 'muda') { const T9 = { pm: 3, ad: 3, sl: 2, ge: 1 }, k = String(m.k); if (!Object.hasOwn(T9, k) || nj < 0 || nj > T9[k]) return mu; c[k] = nj; return fecha() }
     if (a == 'nome') { if (nome.length < 3 || !bom(nome)) { r = 'nome'; return mu } if (igual(nome)) { r = 'igual'; return mu } c.n = nome; c.lg = lg; return fecha() }
@@ -98,6 +101,6 @@ export async function empresa(muda, st, id, m, agora, L, ban, bom) {
   const S = {}; for (const [, z] of V) S[z[0]] = (S[z[0]] || 0) + z[7];
   const rk = a == 'ver' ? { lu: V.slice().sort((p, q) => q[1][7] - p[1][7]).filter(z => z[1][7] > 0).slice(0, 10).map(lin), po: V.slice().sort((p, q) => q[1][6] * (1 + q[1][5] * .2) - p[1][6] * (1 + p[1][5] * .2)).slice(0, 10).map(lin), em: Object.entries(S).sort((p, q) => q[1] - p[1]).filter(z => z[1] > 0).slice(0, 10).map(([k, l]) => ({ d: gn(k), pp: gp(k), id: k, l, n: V.filter(z => z[1][0] == k).length, eu: k == id ? 1 : 0 })), im: Object.entries(G2.i).filter(([k]) => !ban.includes(k) && L[k]).sort((p, q) => q[1][0] - p[1][0]).slice(0, 10).map(([k, z]) => ({ d: gn(k), pp: gp(k), id: k, u: z[0], n: z[1], eu: k == id ? 1 : 0 })) } : undefined;
   const ct = {}; for (const [, z] of V) { const k = z[1] + z[2]; ct[k] = (ct[k] || 0) + 1 }
-  return { id, r, x, d, t: agora, novo, fal, e: Object.entries(D.e).map(([k, c]) => ({ i: k, t: c.t, n: c.n, lg: c.lg, b: c.b, lv: c.lv, w: c.w, sl: c.sl, ad: c.ad, pm: c.pm, ge: c.ge, sk: Math.round(c.sk), sq: Math.round(c.sq * 100) / 100, cx: Math.round(c.cx), mn: Math.round(c.mn), rp: Math.round(c.rp), lt: Math.round(c.lt), vt: Math.round(c.vt), it: Math.round(c.it), h: c.h, t0: c.t0, nx: c.tu + HR, ev: c.ev, ul: c.ul || null, fe: c.fe > agora ? c.fe : 0, pa: c.pa || 0, mu: c.mt > agora ? c.mu : 0, nv: c.nv || 0, ri: rivais(G2, c, id + ':' + k, agora), ...conta(c) })), h: (D.h || []).slice().reverse(), c: EMT.map(t => t[0] * 1e6), eco: EMT.map((_, t) => Math.round(eco(t, agora) * 100)), inf: Math.round(infl(agora) * 100), ct, rk };
+  return { id, r, x, d, t: agora, novo, fal, e: Object.entries(D.e).map(([k, c]) => ({ i: k, t: c.t, n: c.n, lg: c.lg, b: c.b, lv: c.lv, w: c.w, sl: c.sl, ad: c.ad, pm: c.pm, ge: c.ge, sk: Math.floor(c.sk), sq: Math.round(c.sq * 100) / 100, cx: Math.floor(c.cx), mn: Math.round(c.mn), rp: Math.round(c.rp), lt: Math.round(c.lt), vt: Math.round(c.vt), it: Math.round(c.it), h: c.h, t0: c.t0, nx: c.tu + HR, ev: c.ev, ul: c.ul || null, fe: c.fe > agora ? c.fe : 0, pa: c.pa || 0, mu: c.mt > agora ? c.mu : 0, nv: c.nv || 0, ri: rivais(G2, c, id + ':' + k, agora), ...conta(c) })), h: (D.h || []).slice().reverse(), c: EMT.map(t => t[0] * 1e6), eco: EMT.map((_, t) => Math.round(eco(t, agora) * 100)), inf: Math.round(infl(agora) * 100), inx: infl(agora), ct, rk };
 }
 const i9 = (D, c) => { D.e['e' + D.n] = c };
