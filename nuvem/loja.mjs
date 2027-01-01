@@ -14,6 +14,11 @@ export async function ljPassa(muda, st, de, para, q) {
   let ok = false; await muda(st, 'lji:' + de, D => { ok = (D.i[q] || 0) > 0; if (!ok) return false; if (--D.i[q] < 1) delete D.i[q]; return true }, i0);
   if (ok) await muda(st, 'lji:' + para, D => { D.i[q] = (D.i[q] || 0) + 1; return true }, i0); return ok;
 }
+// quem apaga o perfil devolve as pecas raras ao stock do mundo
+export async function ljApaga(muda, st, id) {
+  let R = null; await muda(st, 'lji:' + id, D => { R = D.i; if (!Object.keys(D.i).length) return false; D.i = {}; return true }, i0);
+  if (Object.keys(R || {}).some(q => RA[q])) await muda(st, 'loja', D => { for (const q in R) if (RA[q]) D.r[q] = Math.max(0, (D.r[q] || 0) - R[q]); return true }, l0);
+}
 export const ljConta = async (st, id, q) => (await st.get('lji:' + id, LE))?.i?.[q] || 0;
 export async function loja(muda, st, id, m, agora) {
   const a = String(m?.a || ''), q = String(m?.q || ''), n = Math.max(1, Math.min(20, m?.n | 0)), v = +m?.v || 0, o = /^[a-z0-9]{6,14}$/.test(m?.o) ? m.o : '', d = dia(agora);
@@ -28,7 +33,7 @@ export async function loja(muda, st, id, m, agora) {
         if (r == 'ok') { let dup = 0; await muda(st, 'lji:' + id, D => { dup = D.o.some(z => z[0] == o) ? 1 : 0; if (dup) return false; D.i[q] = (D.i[q] || 0) + n; D.o = [...D.o, [o, x]].slice(-30); return true }, i0); if (dup && RA[q]) await muda(st, 'loja', D => { D.r[q] = Math.max(0, (D.r[q] || 0) - n); return true }, l0) }
       }
     } else if (a == 'vende' || a == 'usa') {
-      const M = await st.get('merc', LE), pr = Object.values(M?.l || {}).filter(z => z.de == id && !z.vd && z.t == 'prod' && z.q == q).length, L = await st.get('loja', LE) || l0(), val = a == 'vende' ? ar(ljPr(q, ljF(L, q, agora), d, 1) * .5) * n : 0;
+      const M = await st.get('merc', LE), pr = Object.values(M?.l || {}).filter(z => z.de == id && !z.vd && z.t == 'prod' && z.q == q).length, L = await st.get('loja', LE) || l0(), g = ljF(L, q, agora), g2 = Math.max(.65, g - .05 * (n - 1)), val = a == 'vende' ? ar(Math.min(ljPr(q, g2, d, 1) * .5, ljPr(q, g2, d) * .6)) * n : 0;
       await muda(st, 'lji:' + id, D => { r = 'nao'; if (D.o.some(z => z[0] == o)) { r = 'ok'; x = D.o.find(z => z[0] == o)[1]; return false } if ((D.i[q] || 0) - pr < n) { r = pr ? 'anun' : 'nao'; return false } D.i[q] -= n; if (D.i[q] < 1) delete D.i[q]; D.o = [...D.o, [o, val]].slice(-30); r = 'ok'; x = val; return true }, i0);
       if (r == 'ok' && a == 'vende' && x) await muda(st, 'loja', D => { if (RA[q]) D.r[q] = Math.max(0, (D.r[q] || 0) - n); mexe(D, q, -n, agora); return true }, l0);
     }

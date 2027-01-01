@@ -1,7 +1,7 @@
 // Servidor do Na Banda: quem esta online, conversas, chamadas e ofertas do gestor.
 import { DurableObject } from 'cloudflare:workers';
 import { createHash } from 'node:crypto';
-import { loja, ljTem, ljPassa, ljConta } from './loja.mjs';
+import { loja, ljTem, ljPassa, ljConta, ljApaga } from './loja.mjs';
 
 const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122';
 const BAIRROS = ['Cazenga','Viana','Sambizanga','Maianga','Rangel','Kilamba','Cacuaco','Bengo','Benguela','Bié','Cabinda','Cuando','Cuanza Norte','Cuanza Sul','Cubango','Cunene','Huambo','Huíla','Icolo e Bengo','Luanda','Lunda Norte','Lunda Sul','Malanje','Moxico','Moxico Leste','Namibe','Uíge','Zaire','Lubango'];
@@ -386,7 +386,7 @@ async function merc(st, id, m, eu, ban, agora) {
     }
     const z = Object.hasOwn(D.l, i) ? D.l[i] : null; if (!z) { r = 'foi'; return false }
     if (a == 'ok') { if (!z.vd) return false; if (z.vd.id == id) z.vd.a = 1; else if (z.de == id) z.vd.s = 1; else return false; if (z.vd.a && z.vd.s) delete D.l[i]; r = 'ok'; return true }
-    if (a == 'compra' && z.vd) { r = z.vd.id == id ? 'ok' : 'foi'; return false }
+    if (a == 'compra' && z.vd) { r = z.vd.id == id ? 'ok' : 'foi'; if (r == 'ok' && z.vd.p) ps = [z.de, z.q]; return false }
     if (z.vd) { r = 'foi'; return false }
     if (a == 'coment') { // perguntas e comentarios no anuncio, a vista de todos
       const s = txt(m.s, 120).trim(), C = z.cm ??= [], M = C.filter(c => c.id == id); if (!s || LIGA.test(s) || ban.includes(z.de)) return false; if (M.length && agora - M.at(-1).t < 4e3 || M.length >= 15) { r = 'calma'; return false }
@@ -401,10 +401,10 @@ async function merc(st, id, m, eu, ban, agora) {
     }
     if (ban.includes(z.de)) { r = 'foi'; return false }
     if (a == 'oferta' && v >= 1000) { if (z.rs) { r = 'res'; return false } z.of = z.of.filter(o => o.id != id); if (z.of.length >= 25) { r = 'cheio'; return false } z.of.push({ id, n: nome, pp, v, st: 0 }); r = 'ok'; return true }
-    if (a == 'compra') { if (z.rs && z.rs.id != id) { r = 'res'; return false } const o = z.of.find(o => o.id == id), p = z.rs ? z.rs.v : o?.st == 3 ? Math.min(o.cv, z.v) : z.v; if (v != p) { r = 'preco'; return false } z.vd = { id, n: nome, v: p, t: agora, a: 0, s: 0 }; z.of = []; z.rs = 0; if (z.t == 'prod') ps = [z.de, z.q]; r = 'ok'; return true }
+    if (a == 'compra') { if (z.rs && z.rs.id != id) { r = 'res'; return false } const o = z.of.find(o => o.id == id), p = z.rs ? z.rs.v : o?.st == 3 ? Math.min(o.cv, z.v) : z.v; if (v != p) { r = 'preco'; return false } z.vd = { id, n: nome, v: p, t: agora, a: 0, s: 0 }; z.of = []; z.rs = 0; if (z.t == 'prod') { ps = [z.de, z.q]; z.vd.p = 1 } r = 'ok'; return true }
     return false;
   }, mk0);
-  if (r == 'ok' && ps) await ljPassa(muda, st, ps[0], id, ps[1]);
+  if (r == 'ok' && ps) { const foi = await ljPassa(muda, st, ps[0], id, ps[1]); await muda(st, 'merc', D => { const z = D.l[i]; if (!z?.vd?.p) return false; if (foi) delete z.vd.p; else delete D.l[i]; return true }, mk0); if (!foi) r = 'foi' }
   const D = await st.get('merc', LE) || mk0();
   return { id, r, ...mkVer(D, id, ban, agora, i), sn: mkSinal(D, id), xt: await mkOut(st, id, ban, agora) };
 }
@@ -824,6 +824,7 @@ export async function trata(st, b, agora = Date.now()) {
     await muda(st, 'tvb', D => D.l[id] ? delete D.l[id] : false, tv0);
     await muda(st, 'flay', D => { if (!D.l[id] && !D.sel[id] && D.ld?.id != id) return false; if (D.ld?.id == id) D.ld = null; delete D.l[id]; delete D.sel[id]; D.m = D.m.filter(z => z.id != id); return true }, fp0);
     await muda(st, 'merc', D => { let m = false; for (const i in D.l) { const z = D.l[i]; if (z.de == id && !z.vd) { delete D.l[i]; m = true } else { if (z.de == id && z.vd) { z.vd.s = 1; z.n = 'Jogador'; m = true } if (z.vd?.id == id) { z.vd.a = 1; z.vd.n = 'Jogador'; m = true } if (z.of.some(o => o.id == id)) { z.of = z.of.filter(o => o.id != id); m = true } if (z.rs?.id == id) z.rs = 0; if (z.vd?.a && z.vd.s) delete D.l[i] } } return m }, mk0);
+    await ljApaga(muda, st, id);
     await muda(st, 'repub', D => rpTira(D, id), rp0);
     await muda(st, 'surp', D => { const q = D.l.find(q => q[0] == id); if (q) q[1] = 'Jogador'; return !!q }, () => ({ s: 0, l: [] }));
     await muda(st, 'desa', D => { const a = D.ant?.l.find(q => q[0] == id); if (a) { a[0] = ''; a[1] = 'Jogador'; a[2] = ''; a[3] = 'eu' } if (D.gi == id) D.g = D.gi = ''; return D.l[id] ? delete D.l[id] : !!a }, d0);
