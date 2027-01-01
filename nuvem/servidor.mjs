@@ -9,6 +9,7 @@ import { empresa, emxSinal, emxApaga, emxVe, emxQuantas, emxPassa } from './empr
 import { nuGuarda, nuVisita, nuVer, nuFala, nuApaga } from './numeros.mjs';
 import { silencio, slSinal, slTem, slApaga, slVaga, SLN, HMN, HOM } from './silencio.mjs';
 import { fpRobo, fpDoa, fpRb, fpMeta, fpDiz } from './podcast.mjs';
+import { Cerebro } from './cerebro.mjs';
 import { loja, ljTem, ljPassa, ljConta, ljApaga } from './loja.mjs';
 
 const CHEFE = '9281fe3c1dd1cd5b36317a76145b2ce423da7e1d2f4fca789985c14e46eec122';
@@ -447,8 +448,8 @@ const fpCartas = async (st, L, agora) => { if (L.length) await entrega(st, 'gest
 export const FPV = { v: 0, c: '', f: new Set(), t: new Map() };
 const fpVoz = (D, agora, ban = []) => { const v = fpVivo(D || fp0(), agora) ? 1 : 0, c0 = [...FPV.f].join(); FPV.v = v; FPV.c = v && D?.au !== 0 && D?.rb?.c || ''; FPV.f = new Set(v ? [D?.rb?.c, D?.ld?.ok ? D.ld.id : '', D?.fg?.id, ...(D?.au === 0 ? Object.keys(D.sel) : [])].filter(i => i && !ban.includes(i)) : []); if ([...FPV.f].join() != c0) FPV.muda?.() };
 const fpVe = new Map(); // quem esta a ver o programa agora
-const fpPasso = async (st, ban, agora, fg) => { const D0 = await st.get('flay', LE); if (!fpVivo(D0 || fp0(), agora) || D0?.au === 0 || D0?.rb?.f == 9 || !fg && D0?.rb && agora - D0.rb.t < 7000) return; const A = await st.get('flapoio', LE), ap = {}; for (const k in A?.l || {}) ap[k] = Object.keys(A.l[k].v || {}).filter(i => !ban.includes(i)).length; let C = [];
-  await muda(st, 'flay', D => { C = []; fpVira(D, agora); if (!fpVivo(D, agora)) return false; const h = agora + 36e5, fim = Math.max(D.ab - agora || 0, new Date(h).getUTCDay() == 5 && new Date(h).getUTCHours() == 20 ? 36e5 - h % 36e5 : 0); let x = false; if (fg && !D.sel[fg.id] && D.fg?.id != fg.id) { D.fg = fg; x = true } return fpRobo(D, agora, { ban, ap, cartas: C, fimEm: fim, voz: FPV.t.get(D.rb?.c) || 0 }) || x }, fp0); fpVoz(await st.get('flay', LE), agora, ban); await fpCartas(st, C, agora) };
+const fpPasso = async (st, ban, agora, fg) => { const D0 = await st.get('flay', LE); if (!fpVivo(D0 || fp0(), agora) || D0?.au === 0 || D0?.rb?.f == 9 || !fg && D0?.rb && agora - D0.rb.t < (FPV.ce?.pronto ? 4000 : 7000)) return; const A = await st.get('flapoio', LE), ap = {}; for (const k in A?.l || {}) ap[k] = Object.keys(A.l[k].v || {}).filter(i => !ban.includes(i)).length; let C = [];
+  await muda(st, 'flay', D => { C = []; fpVira(D, agora); if (!fpVivo(D, agora)) return false; const h = agora + 36e5, fim = Math.max(D.ab - agora || 0, new Date(h).getUTCDay() == 5 && new Date(h).getUTCHours() == 20 ? 36e5 - h % 36e5 : 0); let x = false; if (fg && !D.sel[fg.id] && D.fg?.id != fg.id) { D.fg = fg; x = true } return fpRobo(D, agora, { ban, ap, cartas: C, fimEm: fim, voz: FPV.t.get(D.rb?.c) || 0, ia: FPV.ce?.pronto ? 1 : 0, ouvindo: FPV.ce?.ouvindo ? 1 : 0 }) || x }, fp0); if (FPV.ce && (await st.get('flay', LE))?.rb?.pd) FPV.ce.vai(); fpVoz(await st.get('flay', LE), agora, ban); await fpCartas(st, C, agora) };
 // quem joga mais: so o dono ve esta lista, para convidar quem vai liderar o programa
 const fpTop = async (st, ban, agora) => { const lim = dia(agora - 6 * DIA); return Object.entries((await st.get('horas', LE))?.l || {}).filter(([i, q]) => !ban.includes(i) && q.n && !PROIB.test(q.n) && !RESERV.test(q.n)).map(([i, q]) => ({ id: i, n: q.n, b: q.b, pp: q.pp, m: Object.entries(q.d).reduce((a, [k, v]) => k >= lim ? a + v : a, 0) })).filter(q => q.m >= 10).sort((x, y) => y.m - x.m).slice(0, 5) };
 // a banda apoia, reage e comenta quem se candidatou: um apoio e uma reacao por pessoa
@@ -989,7 +990,7 @@ class Voz {
   som(c, b) {
     if (c.par) return this.parPassa(c, b);
     const s = c.s; if (!(b instanceof ArrayBuffer) || !s || s.w.get(c.id) !== c || b.byteLength > 900 || b.byteLength < 8) return;
-    if (s.pod) { if (!FPV.f.has(c.id)) return; FPV.t.set(c.id, Date.now()); if (FPV.t.size > 200) FPV.t.clear() }
+    if (s.pod) { if (!FPV.f.has(c.id)) return; FPV.t.set(c.id, Date.now()); FPV.ce?.som(c.id, b); if (FPV.t.size > 200) FPV.t.clear() }
     const a = Date.now(); if (a - c.tq > 1000) { c.tq = a; c.q = 0 } if (++c.q > 16) return;
     const o = new Uint8Array(b.byteLength + 1); o[0] = c.i; o.set(new Uint8Array(b), 1); for (const w of s.w.values()) if (w !== c) try { w.ws.send(o.buffer) } catch { }
   }
@@ -1204,8 +1205,8 @@ export class Banda extends DurableObject {
     try {
       const pf = /[?]foto=([0-9a-f]{20})$/.exec(req.url); if (pf) { const b = await this.ctx.storage.get('pfd:' + pf[1]); return !b ? new Response('Nao ha', { status: 404, headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } }) : new Response(b, { headers: { 'access-control-allow-origin': '*', 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=604800, s-maxage=86400, immutable' } }) }
       if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
-      const j = JSON.parse(await req.text()), r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) { const q = sha('jog:' + j.k).slice(0, 12); await this.ctx.storage.delete('bb:' + q); await pfTira(this.ctx.storage, q); await this.ctx.storage.delete('pfi:' + q) }
-      if (j.falhas) try { this.onde ??= (await (await fetch('https://www.cloudflare.com/cdn-cgi/trace')).text()).match(/colo=(\w+)/)?.[1] || '?'; r.headers.set('x-onde', this.onde) } catch { } // em que cidade esta o servidor, para medir a demora das chamadas
+      const j = JSON.parse(await req.text()); if (this.env.AI && !j.cp && !j.cr) FPV.ce = this.ce ??= new Cerebro(this.ctx, this.env, this.st, FPV); const r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) { const q = sha('jog:' + j.k).slice(0, 12); await this.ctx.storage.delete('bb:' + q); await pfTira(this.ctx.storage, q); await this.ctx.storage.delete('pfi:' + q) }
+      if (j.falhas) try { this.onde ??= (await (await fetch('https://www.cloudflare.com/cdn-cgi/trace')).text()).match(/colo=(\w+)/)?.[1] || '?'; r.headers.set('x-onde', this.onde); if (this.ce) r.headers.set('x-cerebro', this.ce.sinal + ' ' + Math.round(this.ce.g?.n || 0)) } catch { } // em que cidade esta o servidor, para medir a demora das chamadas
       return r;
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }

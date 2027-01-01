@@ -25,10 +25,13 @@ export const fpDiz = (D, s, agora) => { D.m.push({ id: 'robo', n: 'Apresentador'
 // escolhe sem repetir, ate acabar a lista
 const tira = (R, k, L) => { const u = R.us[k] ??= []; if (u.length >= L.length) u.length = 0; const l = L.map((_, i) => i).filter(i => !u.includes(i)), i = l[Math.random() * l.length | 0]; u.push(i); return L[i] };
 // devolve true se falou. cartas = [{ p, x }] para entregar; fimEm = ms que faltam para acabar; ap = apoios de cada inscrito
-export function fpRobo(D, agora, { ban = [], ap = {}, cartas = [], fimEm = 36e5, voz = 0 } = {}) {
+export function fpRobo(D, agora, { ban = [], ap = {}, cartas = [], fimEm = 36e5, voz = 0, ia = 0, ouvindo = 0 } = {}) {
   if (D.au === 0) return false; const R = fpRb(D); if (R.f == 9) return false;
   const d = agora - R.t, diz = s => { fpDiz(D, s, agora); return true }, quem = p => D.sel[p], hum = D.m.filter(z => z.id != 'robo' && !ban.includes(z.id));
-  if (d < 7000) return false;
+  // a fala esta a ser pensada; se demorar, diz-se a que ja estava escrita. Com `ia`, as falas soltas sao pensadas na hora
+  if (R.pd) { if (agora - R.pd.t < 14e3 && ia) return false; const s = R.pd.s; R.pd = null; return diz(s) }
+  const pensa = (k, s) => { if (!ia) return diz(s); R.pd = { k, s, t: agora }; return 'pensa' };
+  if (d < (ia ? 4000 : 7000)) return false;
   // quem foi convidado para liderar tem a palavra enquanto falar
   const li = D.ld?.ok ? D.m.filter(z => z.k == 3).at(-1) : null; if (li && agora - li.t < 15e4 && fimEm > 15e4) return false;
   const paga = (p, v) => { v = Math.min(v, 1e8 - (D.pr[p] || 0)); if (v < 1000) return 0; D.pr[p] = (D.pr[p] || 0) + v; cartas.push({ p, x: 'PRD#' + JSON.stringify({ t: 'din', v }) }); return v };
@@ -48,22 +51,22 @@ export function fpRobo(D, agora, { ban = [], ap = {}, cartas = [], fimEm = 36e5,
   if (D.fg && !R.fg && !R.c) { R.fg = 1; return diz('Atenção, que entrou uma visita especial: @' + D.fg.n + '! Uma salva de palmas 👏 @' + D.fg.n + ', diga boa noite à banda e conte-nos: como é que correu o seu dia?') }
   // ---- com alguem no palco
   if (R.c) { const z = quem(R.c); if (!z || ban.includes(R.c)) { R.c = ''; return false }
-    const esc = R.ut?.t >= R.ci ? R.ut : null, fala = voz > R.ci ? voz : 0, u = esc || fala ? { s: esc?.s || '', t: Math.max(esc?.t || 0, fala) } : null, novo = u && u.t > (R.pt || 0);
+    const esc = R.ut?.t >= R.ci ? R.ut : null, fala = voz > R.ci ? voz : 0, MX = ia ? 6 : 4, cala = ia ? 3200 : 5000, u = esc || fala ? { s: esc?.s || '', t: Math.max(esc?.t || 0, fala) } : null, novo = u && u.t > (R.pt || 0);
     // enquanto fala ao microfone ninguem interrompe; ao fim de um minuto vem outra pergunta
-    if (fala && agora - fala < 5000 && agora - Math.max(R.pt || 0, R.ci) < 6e4) return false;
+    if (ia && fala && ouvindo && agora - fala < 15e3) return false; if (fala && agora - fala < cala && agora - Math.max(R.pt || 0, R.ci) < 6e4) return false;
     if (!u) { if (agora - R.ci > 1e5) return acaba(); if (agora - R.ci > 4e4 && !R.a) { R.a = 1; return diz('@' + z.n + ', o microfone é seu! Toque em 🎤 Falar, ou escreva em baixo. A banda está à espera.') } }
-    else if (novo && d > 9000 && (agora - u.t > 6000 || fala && agora - fala < 5000)) { if (R.q >= 4 || agora - R.ci > 33e4) return acaba(); const T = TEMAS.filter(q => q[0].test(z.h + ' ' + u.s)); R.q++; R.pt = agora; R.a = 1; const P = T.length && R.q < 4 ? tira(R, 't' + TEMAS.indexOf(T[0]), T[0][1]) : tira(R, 'g', GERAL); return diz('@' + z.n + ', ' + P[0].toLowerCase() + P.slice(1)) }
+    else if (novo && d > (ia ? 4000 : 9000) && (agora - u.t > (ia ? 3000 : 6000) || fala && agora - fala < cala)) { if (R.q >= MX || agora - R.ci > 33e4) return acaba(); const T = TEMAS.filter(q => q[0].test(z.h + ' ' + u.s)); R.q++; R.pt = agora; R.a = 1; const P = T.length && R.q < 4 ? tira(R, 't' + TEMAS.indexOf(T[0]), T[0][1]) : tira(R, 'g', GERAL); return pensa(R.q >= MX ? 'ult' : 'perg', '@' + z.n + ', ' + P[0].toLowerCase() + P.slice(1)) }
     else if (!novo && agora - Math.max(R.pt || 0, R.ci) > 11e4) return acaba();
-    if (u && d > 3e4 && R.a < 4) { R.a++; return diz(tira(R, 'p', PLATEIA)) } }
+    if (u && d > 3e4 && R.a < 4) { R.a++; return pensa('plat', tira(R, 'p', PLATEIA)) } }
   // ---- entre convidados, uma pergunta rapida
   else if (agora - (R.rt || 0) > 42e4 && hum.some(m => agora - m.t < 9e4)) { if (!R.rt) { R.rt = agora - 3e5 } else { const P = tira(R, 'q', RAPIDAS); R.rp = { i: RAPIDAS.indexOf(P), t: agora }; return diz('⚡ PERGUNTA RÁPIDA! As ' + RPN + ' primeiras pessoas ganham ' + mil(RPV) + ' de kwanzas: ' + P[0]) } }
   // ---- o proximo
   else { const F = Object.keys(D.sel).filter(p => !R.fe[p] && !ban.includes(p)), volta = Object.keys(D.sel).find(p => R.fe[p] == 2 && hum.some(m => m.id == p && m.t > R.ci + 1e5)), L = Object.keys(D.l).filter(p => !D.sel[p] && !R.fe[p] && !ban.includes(p) && String(D.l[p].h || '').length > 2), ord = (a, b) => (ap[b] || 0) - (ap[a] || 0) || (D.l[a]?.t || 0) - (D.l[b]?.t || 0);
     const aqui = p => hum.some(m => m.id == p && agora - m.t < 3e5) ? 1 : 0, p = volta || [...F].sort((a, b) => aqui(b) - aqui(a) || ord(a, b))[0] || (Object.keys(D.sel).filter(q => R.fe[q] != 2).length < 14 ? [...L].sort((a, b) => aqui(b) - aqui(a) || ord(a, b))[0] : '');
-    if (p && d > 12e3) { if (!D.sel[p]) { const z = D.l[p]; D.sel[p] = { n: z.n, b: z.b, pp: z.pp, h: z.h } } const z = D.sel[p]; Object.assign(R, { c: p, ut: null, ci: agora, pt: agora, q: 0, a: 0 }); R.fe[p] = 0; cartas.push({ p, x: '🎙️ É a sua vez! O FLAY PodCast está a chamar por si, em direto. Abra o Menu, toque em FLAY PodCast e conte a sua história.' }); const s = String(z.h || '').slice(0, 130); return diz('Ao palco, @' + z.n + '! 🎤 ' + (s ? 'A história começa assim: "' + s + (String(z.h).length > 130 ? '...' : '') + '" ' : '') + 'Toque em 🎤 Falar, ou escreva. Conte à banda!') } }
+    if (p && d > 12e3) { if (!D.sel[p]) { const z = D.l[p]; D.sel[p] = { n: z.n, b: z.b, pp: z.pp, h: z.h } } const z = D.sel[p]; Object.assign(R, { c: p, ut: null, tr: [], ci: agora, pt: agora, q: 0, a: 0 }); R.fe[p] = 0; cartas.push({ p, x: '🎙️ É a sua vez! O FLAY PodCast está a chamar por si, em direto. Abra o Menu, toque em FLAY PodCast e conte a sua história.' }); const s = String(z.h || '').slice(0, 130); return diz('Ao palco, @' + z.n + '! 🎤 ' + (s ? 'A história começa assim: "' + s + (String(z.h).length > 130 ? '...' : '') + '" ' : '') + 'Toque em 🎤 Falar, ou escreva. ' + (ia ? 'Eu oiço e respondo na hora!' : 'Conte à banda!')) } }
   // ---- responder a quem comenta
-  const c = hum.filter(m => m.id != R.c && m.t > R.r && !m.k).at(-1); if (c && d > 22e3) { R.r = agora; const q = RESP.find(x => x[0].test(c.s)), s = q ? tira(R, 'r' + RESP.indexOf(q), q[1]) : tira(R, 'rg', RGERAL); return diz(s.replace(/@N/g, '@' + c.n)) }
-  if (!R.c && d > 4e4) return diz(tira(R, 'v', VAZIO));
+  const c = hum.filter(m => m.id != R.c && m.t > R.r && !m.k).at(-1); if (c && d > (!ia ? 22e3 : R.c ? 13e3 : 9000)) { R.r = agora; const q = RESP.find(x => x[0].test(c.s)), s = q ? tira(R, 'r' + RESP.indexOf(q), q[1]) : tira(R, 'rg', RGERAL); return pensa('com', s.replace(/@N/g, '@' + c.n)) }
+  if (!R.c && d > 4e4) return pensa('vaz', tira(R, 'v', VAZIO));
   return false;
 }
 // apoios em kwanzas do jogo, de quem ve para quem esta no palco. So vale com o programa no ar

@@ -80,7 +80,7 @@ function recado(L, fim, sub) {
 // ======== o ajudante: na primeira noite o Kota Jojo diz o que fazer, um passo de cada vez ========
 const PASSOS = [['1', 'Procure pistas', 'Entre em cada sítio e fale com cada pessoa. O que importa fica guardado sozinho.'], ['2', 'Junte as que combinam', 'No quadro, escolha duas pistas que, juntas, mostram alguma coisa.'], ['3', 'Desconfie', 'No fim de cada noite, diga de quem desconfia. Pode mudar de ideias.'], ['4', 'Acuse', () => 'A partir da noite ' + C.cedo + ', diga quem foi e mostre as provas. Ganha ' + X.premio() / 1e6 + ' milhões.']];
 const passos = () => h('div', { class: 'slps' }, ...PASSOS.map(([n, t, x]) => h('div', {}, h('i', {}, n), h('span', {}, h('b', {}, t), h('small', {}, typeof x == 'function' ? x() : x)))));
-const guiar = () => { const s = S(); return !s.gx && !s.gd && (!s.a[1]?.f || !!s.gu) && !s.ok };
+const guiar = () => { const s = S(); return !s.gx && !s.gd && !(C.dia && P().sil?.a?.[1]?.f) && (!s.a[1]?.f || !!s.gu) && !s.ok };
 function ajuda(t, ...alvos) {
   if (!R) return; R.d.querySelectorAll('.slaj').forEach(q => q.remove()); R.d.querySelectorAll('.gui').forEach(q => q.classList.remove('gui')); if (!guiar() || !t) return; S().gu = 1;
   const e = h('div', { class: 'slaj', role: 'status' }, h('span', { class: 'slr' }, foto('jojo')), h('p', {}, t), h('button', { type: 'button', 'aria-label': 'Dispensar o ajudante', onclick: () => { S().gx = 1; save(); ajuda('') } }, '×'));

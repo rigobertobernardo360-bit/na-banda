@@ -5,6 +5,7 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "." },
+  "ai": { "binding": "AI" }, // a voz pensada do apresentador do FLAY PodCast
   "workers_dev": true,
   "routes": [{ "pattern": "jogonabanda.com", "custom_domain": true }, { "pattern": "www.jogonabanda.com", "custom_domain": true }],
   "durable_objects": { "bindings": [{ "name": "BANDA", "class_name": "Banda" }] },
