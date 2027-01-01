@@ -94,5 +94,65 @@
   "ref": "jojo.flac",
   "personalidade": "Taxista alegre, brincalhão.",
   "nunca": ""
+ },
+ "ondina": {
+  "nome": "Ondina",
+  "ref": "ondina.flac",
+  "personalidade": "27 anos. Elegante, controlada, fria por fora e ferida por dentro.",
+  "nunca": "chorar alto"
+ },
+ "lemba": {
+  "nome": "Dr. Lemba",
+  "ref": "lemba.flac",
+  "personalidade": "55 anos. Advogado. Voz de veludo, educado, medido.",
+  "nunca": "gritar"
+ },
+ "valdemar": {
+  "nome": "Valdemar",
+  "ref": "valdemar.flac",
+  "personalidade": "62 anos. Gasto, cansado, digno, devagar.",
+  "nunca": "pressa"
+ },
+ "laura": {
+  "nome": "Inspectora Laura",
+  "ref": "laura.flac",
+  "personalidade": "40 anos. Seca, firme, com humor cansado.",
+  "nunca": "melodrama"
+ },
+ "paulo": {
+  "nome": "Paulo",
+  "ref": "paulo.flac",
+  "personalidade": "45 anos. Mestre de obras. Forte, zangado e justo.",
+  "nunca": "soar a vilão"
+ },
+ "horacio": {
+  "nome": "Velho Horácio",
+  "ref": "horacio.flac",
+  "personalidade": "75 anos. Pescador. Lento, quente, sorridente.",
+  "nunca": "pressa"
+ },
+ "tomas": {
+  "nome": "Tomás",
+  "ref": "tomas.flac",
+  "personalidade": "42 anos. Voz de rádio, funda, macia, triste.",
+  "nunca": "voz de anúncio"
+ },
+ "bia": {
+  "nome": "Avó Bia",
+  "ref": "bia.flac",
+  "personalidade": "74 anos. Cega. Calma, terna, clara.",
+  "nunca": "voz de bruxa"
+ },
+ "lurdes": {
+  "nome": "Lurdes",
+  "ref": "lurdes.flac",
+  "personalidade": "38 anos. Cansada, terna, trémula.",
+  "nunca": "gritar"
+ },
+ "bento": {
+  "nome": "Bento",
+  "ref": "bento.flac",
+  "personalidade": "50 anos. Empreiteiro. Generoso, um pouco alto de mais.",
+  "nunca": "sussurro de vilão"
  }
 }
