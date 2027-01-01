@@ -2,6 +2,7 @@
 // "= id cenario luz tensao" abre uma cena. "$" poe alguem em cena. ">" sao indicacoes para a fala seguinte: o que se faz, a camara, o som.
 // z e o protagonista: a Zinha quando se assiste, o proprio jogador quando se participa. k e o Kalunga, que narra.
 (window.nbOrig??={}).cem={
+ vdx:{f:'cem-trailer',v:1,p:[[0,42],[4.2,50],[7.4,86],[10.6,46],[13.2,42],[16.6,62],[20.6,84],[24,-1]]},
  n:'Cem Kwanzas',g:['Mistério','Drama'],min:12,ep:['O ladrão','O dono do chão','O dia 365'],
  si:'Um homem rouba cem kwanzas por dia. Sempre à mesma hora, sempre à mesma senhora. Ela já lhe diz bom dia.',
  tel:['Diga-me uma coisa: quanto vale, para si, uma nota de cem kwanzas?','Há um homem que rouba uma por dia. Às sete e dez. Sempre à mesma senhora. Hoje faz trezentos e sessenta e quatro dias.','E hoje, pela primeira vez, alguém com muito dinheiro quer que ele pare.','Não lhe digo mais nada. Veja com os seus olhos.'],
