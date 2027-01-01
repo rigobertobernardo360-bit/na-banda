@@ -33,7 +33,7 @@ export function fpRobo(D, agora, { ban = [], ap = {}, cartas = [], fimEm = 36e5,
   const pensa = (k, s, q = '') => { if (!ia) return diz(s); R.pd = { k, s, q, c: R.c, t: agora }; return 'pensa' };
   if (d < (ia ? 4000 : 7000)) return false;
   // quem foi convidado para liderar tem a palavra enquanto falar
-  const li = D.ld?.ok ? D.m.filter(z => z.k == 3).at(-1) : null; if (li && agora - li.t < 15e4 && fimEm > 15e4) return false;
+  const li = D.ld?.ok ? D.m.filter(z => z.k == 3).at(-1) : null; if (li && agora - li.t < (ia ? 9000 : 15e4) && fimEm > 15e4) return false; // com o cerebro ligado e colega de quem lidera: so espera que acabe a frase
   const paga = (p, v) => { v = Math.min(v, 1e8 - (D.pr[p] || 0)); if (v < 1000) return 0; D.pr[p] = (D.pr[p] || 0) + v; cartas.push({ p, x: 'PRD#' + JSON.stringify({ t: 'din', v }) }); return v };
   const palmas = p => Object.values(D.vt).filter(x => x == p).length;
   const acaba = () => { const p = R.c, z = quem(p); R.fe[p] = 1; R.c = ''; if (!z) return diz('Seguimos, que a noite é curta!'); if (!(R.ut?.t >= R.ci) && voz < R.ci) { R.fe[p] = 2; return diz('@' + z.n + ' não chegou a tempo. A porta fica aberta: se aparecer, escreva e volta ao palco!') }
