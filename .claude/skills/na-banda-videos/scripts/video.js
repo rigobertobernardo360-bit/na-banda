@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Guião (JSON) -> vídeo vertical 1080x1920 com cenas reais do jogo, narração, legendas, sons e fecho.
 // Uso: node video.js roteiros/x.json [--prova] [--vozes pasta-do-jogo] [--sai ficheiro.mp4]
+//  --som: refaz só o som e a montagem, com as imagens já filmadas (a duração dos planos tem de ser a mesma)
 //  --prova: só uma folha com uma imagem por plano (segundos em vez de minutos)
 const fs = require('fs'), path = require('path'), os = require('os'), { spawn, spawnSync } = require('child_process');
 const { abre, RAIZ } = require(path.resolve(__dirname, '../../../ferramentas/jogo.js'));
@@ -83,14 +84,17 @@ function mistura(total) {
   const som = s => { if (SOM[s.s]) { const d = s.d || (s.s === 'impacto' ? 2.5 : 1.4), y = new Float32Array(d * SR | 0); for (let i = 0; i < y.length; i++) y[i] = SOM[s.s](i / SR, d) * Math.min(1, (y.length - i) / 900); return y; } return cache[s.s] ||= pcm(path.join(RAIZ, 'sons', s.s + '.mp3')); };
   for (let i = 0; i < M.length; i++) { const t = i / SR, e = Math.min(1, t / 2, (total - t) / 1.5) * (R.fundo ?? .05); M[i] += (Math.sin(2 * Math.PI * 55 * t) + Math.sin(2 * Math.PI * 58.3 * t) * .8 + Math.sin(2 * Math.PI * 82.6 * t) * .35 * (1 + Math.sin(t * .7))) * e * (.8 + .2 * Math.sin(t * .43)); }
   for (const a of R.ambiente || []) { const y = som(a); for (let t = 0; t < total; t += y.length / SR - .05) poe(y, t, a.v ?? .15); }
-  let t = 0; for (const p of R.planos) { for (const s of p.sons || []) poe(som(s), t + (s.t || 0), s.v ?? .5); if (p.y) poe(p.y, t + p.at, 1); t += p.dur; }
+  let t = 0; for (const p of R.planos) { for (const s of p.sons || []) poe(som(s), t + (s.t || 0), s.v ?? .5); t += p.dur; }
+  t = 0; for (const p of R.planos) {                                           // os efeitos baixam enquanto alguém fala
+    if (p.y) { const o = Math.round((t + p.at) * SR); let e = 0, g = 1; for (let i = -SR * .1 | 0; i < p.y.length + SR * .3 && o + i < M.length; i++) { if (o + i < 0) continue; e = Math.max(Math.abs(p.y[i + (SR * .1 | 0)] || 0), e * .99985); g += ((e > .03 ? .3 : 1) - g) * .0008; M[o + i] *= g; } poe(p.y, t + p.at, 1); }
+    t += p.dur; }
   const w = path.join(TMP, 'som.f32'); fs.writeFileSync(w, Buffer.from(M.buffer)); return w;
 }
 (async () => {
   const t0 = Date.now(); R.planos.forEach((p, i) => { p.i = i; prepara(p); }); const total = R.planos.reduce((a, p) => a + p.dur, 0);
   const N = PROVA ? 2 : Math.min(+process.env.NB_TRAB || 2, R.planos.length), C = [...Array(N)].map(() => [0, []]);
   for (const p of [...R.planos].sort((a, b) => b.dur - a.dur)) { C.sort((a, b) => a[0] - b[0]); C[0][0] += p.dur; C[0][1].push(p); }
-  await Promise.all(C.map((c, k) => filma(c[1], k)));
+  if (!process.argv.includes('--som')) await Promise.all(C.map((c, k) => filma(c[1], k)));
   if (PROVA) { const s = path.join(TMP, 'prova.jpg'); ff([...R.planos.flatMap(p => ['-i', path.join(TMP, `p${p.i}.jpg`)]), '-filter_complex', R.planos.map((p, i) => `[${i}]scale=300:-1[a${i}]`).join(';') + ';' + R.planos.map((p, i) => `[a${i}]`).join('') + `hstack=${R.planos.length}`, s]); return console.log('prova', s, total.toFixed(1) + ' s'); }
   const l = path.join(TMP, 'lista.txt'); fs.writeFileSync(l, R.planos.map(p => `file 'p${p.i}.mp4'`).join('\n'));
   ff(['-f', 'concat', '-safe', '0', '-i', l, '-f', 'f32le', '-ar', '' + SR, '-ac', '1', '-i', mistura(total), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', '30', '-af', 'acompressor=threshold=-18dB:ratio=3:attack=6:release=180:makeup=2,loudnorm=I=-14:TP=-2:LRA=9,aresample=192000,alimiter=limit=0.76:level=0', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', SAI]);

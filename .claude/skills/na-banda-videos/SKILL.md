@@ -10,7 +10,8 @@ Um guião curto em JSON dá o vídeo completo. As imagens são as do próprio jo
 ```
 S=.claude/skills/na-banda-videos
 node $S/scripts/video.js $S/roteiros/ratos-1.json --prova   # folha com uma imagem por plano, 15 s. Ver SEMPRE primeiro
-node $S/scripts/video.js $S/roteiros/ratos-1.json --sai x.mp4   # completo, em segundo plano: ~20 min por 40 s de vídeo
+node $S/scripts/video.js $S/roteiros/ratos-1.json --sai x.mp4   # completo, em segundo plano: ~8 min por 40 s de vídeo
+# --som: refaz só o som e a montagem com as imagens já filmadas (~40 s)
 ```
 Saída: 1080×1920, 30 fps, H.264 + AAC, −14 LUFS. `--vozes pasta` usa as gravações de outra cópia do jogo (por exemplo um ramo ainda não publicado).
 
