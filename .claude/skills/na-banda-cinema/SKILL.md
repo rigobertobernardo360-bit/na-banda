@@ -43,3 +43,13 @@ Se a fotografia não chegar a tempo, o filme mostra a cena em 3D de sempre. Nunc
 ## Avisos da máquina
 - As vozes gastam 12 GB de memória. Com elas a gravar, só **um** Blender e com `LEVE=1`; dois fazem cair tudo.
 - `d2-0` é feito primeiro: serve de paisagem na janela do carro.
+
+## Quem fala mexe-se (regra do dono)
+Ou só o narrador conta, ou a personagem que fala abre a boca, gesticula e mostra emoção. Nunca voz por cima de uma cara parada.
+As ferramentas estão em `falas/` (trabalham em `/tmp/lab`):
+1. Bonecos com boca e gestos: Microsoft Rocketbox, licença MIT (já nos créditos). Pôr os `_facial.fbx` em `/tmp/lab/rb` e os gestos `.max.fbx` em `/tmp/lab/an`. `boneco.py` encaixa o esqueleto no corpo do jogo; se as mãos saírem deformadas, o corpo está ligado ao boneco errado.
+2. `boca.py <lista.json>` tira da gravação a forma da boca, 24 vezes por segundo.
+3. `dir-<filme>.json`: a emoção de cada fala (`em`: calmo, riso, triste, duvida, zanga, medo, vivo). Dar à mão, a ler a cena.
+4. `corre.sh <filme> $(python3 lista.py <filme>)`: cenário limpo, luz em cada ponto do corpo, e o filme. Cerca de minuto e meio por fala. Máximo 4 planos por vez, senão falta memória.
+5. `poe.py <filme>` leva tudo para o jogo: um `.mp4` por fala, a primeira imagem e a lista `fo.mv` no guião. O leitor mostra a fotografia se o telemóvel não tocar o vídeo.
+Ver sempre imagens a meio da fala: câmara tapada por um objecto, mãos à frente da cara, mãos escuras.
