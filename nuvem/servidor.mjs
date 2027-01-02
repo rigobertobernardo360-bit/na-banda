@@ -1087,8 +1087,8 @@ async function anexo(o, buf) {
 const RECP = `<!DOCTYPE html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Na Banda</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#1a43a8;color:#fff;font:700 20px sans-serif;text-align:center"><p>A recuperar o seu jogo...</p><script>
 (function(){var S=localStorage,o={},i,k,t='';try{for(i=0;i<S.length;i++){k=S.key(i);if(k.indexOf('banda')==0&&k!='bandaMg'&&k!='bandaAnt'&&k!='bandaMi')o[k]=S.getItem(k)}
 if(o.banda)for(;;){t=encodeURIComponent(JSON.stringify(o));if(t.length<18e5)break;var g=Object.keys(o).filter(function(k){return k!='banda'&&k!='bandaK'}).sort(function(a,b){return o[b].length-o[a].length})[0];if(!g)break;delete o[g]}}catch(e){}
-location.replace('https://'+location.host+'/'+(t?'#trz='+t:'#trz0'))})()</script></body></html>`;
-const recupera = u => { const c = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }; if (u.protocol == 'https:') return new Response(null, { status: 307, headers: { ...c, 'strict-transport-security': 'max-age=0', location: 'http://' + u.host + '/recupera' } }); return new Response(RECP, { headers: { ...c, 'content-type': 'text/html; charset=utf-8' } }) };
+location.replace('https://'+location.host+'/'+(/^[?]rc=[0-9a-f]{32}$/.test(location.search)?location.search:'')+(t?'#trz='+t:'#trz0'))})()</script></body></html>`;
+const recupera = u => { const c = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }; if (u.protocol == 'https:') return new Response(null, { status: 307, headers: { ...c, 'strict-transport-security': 'max-age=0', location: 'http://' + u.host + '/recupera' + (/^[?]rc=[0-9a-f]{32}$/.test(u.search) ? u.search : '') } }); return new Response(RECP, { headers: { ...c, 'content-type': 'text/html; charset=utf-8' } }) };
 // BANDA BET: o aviao. So dinheiro do jogo. A mesma ronda para todos; o resultado sai de um segredo sorteado uma vez, e ninguem o pode mudar nem espreitar.
 const BTK = 8e-5, BTE = 5000, BTF = 3500, BTX = 1000, BTM = 1e15, BTP = 8e15, BTC = 90, BTV = 97; // subida, contagem, pausa, maximo do voo, maior aposta, maior premio, quanto volta aos jogadores em cada 100, e quanto voltava antes da mudanca
 const btMult = (s, c = BTC) => Math.max(1, Math.min(BTX, Math.floor(c / (1 - parseInt(s.slice(0, 13), 16) / 2 ** 52)) / 100));
@@ -1219,7 +1219,7 @@ export class Banda extends DurableObject {
     try {
       const pf = /[?]foto=([0-9a-f]{20})$/.exec(req.url); if (pf) { const b = await this.ctx.storage.get('pfd:' + pf[1]); return !b ? new Response('Nao ha', { status: 404, headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } }) : new Response(b, { headers: { 'access-control-allow-origin': '*', 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=604800, s-maxage=86400, immutable' } }) }
       if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
-      const j = JSON.parse(await req.text()); if (j.jjo && typeof j.jjo == 'object') j.jjo.lg = req.headers.get('x-lig') || ''; if (this.env.AI && !j.cp && !j.cr) FPV.ce = this.ce ??= new Cerebro(this.ctx, this.env, this.st, FPV); const r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) { const q = sha('jog:' + j.k).slice(0, 12); await this.ctx.storage.delete('bb:' + q); await pfTira(this.ctx.storage, q); await this.ctx.storage.delete('pfi:' + q) }
+      const j = JSON.parse(await req.text()), cop = req.url.endsWith('?copia'); if (cop && ![j.cp, j.cr].some(q => typeof q == 'string' && /^[0-9a-f]{32}$/.test(q))) return resp({ r: 'nao' }, 400); if (j.jjo && typeof j.jjo == 'object') j.jjo.lg = req.headers.get('x-lig') || ''; if (this.env.AI && !cop && !j.cp && !j.cr) FPV.ce = this.ce ??= new Cerebro(this.ctx, this.env, this.st, FPV); const r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) { const q = sha('jog:' + j.k).slice(0, 12); await this.ctx.storage.delete('bb:' + q); await pfTira(this.ctx.storage, q); await this.ctx.storage.delete('pfi:' + q) }
       if (j.falhas) try { this.onde ??= (await (await fetch('https://www.cloudflare.com/cdn-cgi/trace')).text()).match(/colo=(\w+)/)?.[1] || '?'; r.headers.set('x-onde', this.onde); r.headers.set('x-cerebro', this.ce?.sinal || 'sem ligacao') } catch { } // em que cidade esta o servidor, para medir a demora das chamadas
       return r;
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
@@ -1242,7 +1242,7 @@ export default {
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
     const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > (t.startsWith('{"cp":') ? 51e4 : 14000)) return resp({ erro: 'grande' }, 413);
     const cop = /^\{"c[pr]":"([0-9a-f])/.exec(t); // as copias dos jogos vivem a parte da rua
-    try { return await env.BANDA.get(env.BANDA.idFromName(cop ? 'copias-' + cop[1] : 'luanda')).fetch('https://banda/', { method: 'POST', body: t, headers: t.includes('"jjo"') ? { 'x-lig': liga9(req.headers.get('cf-connecting-ip')) } : {} }) }
+    try { return await env.BANDA.get(env.BANDA.idFromName(cop ? 'copias-' + cop[1] : 'luanda')).fetch('https://banda/' + (cop ? '?copia' : ''), { method: 'POST', body: t, headers: t.includes('"jjo"') ? { 'x-lig': liga9(req.headers.get('cf-connecting-ip')) } : {} }) }
     catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
 };
