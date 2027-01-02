@@ -1,0 +1,167 @@
+cena: 61-kiesse-resto
+contexto: A Kiesse sugere o que fazer na caixa Ir. Frases menos frequentes: gravar depois das 60.
+arco: sorriso > conselho > convite
+
+kiect2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Antes de gastar, vamos pagar as contas? {gentle heads-up, calm; 240}
+> Assim não há surpresas. {reassuring, light; 0}
+kiedp2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Boa notícia: há um depósito pronto para levantar no banco. {pleased to bring good news; 0}
+kieiv1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O seu investimento chegou ao fim. {curious, upbeat; 240}
+> Vamos ver como correu? {inviting question; 0}
+kiere1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> A renda está quase a vencer. {gentle heads-up, calm; 240}
+> Convém guardar já esse dinheiro. {practical, caring; 0}
+kieln1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O prazo do empréstimo está a chegar. {serious but kind; 240}
+> Vale a pena resolver isso já. {practical, caring; 0}
+kiebb1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Chegou o grande dia: o bebé vai nascer. {joyful, moved, big smile; 240}
+> Vamos ao hospital? {tender, urgent invitation; 0}
+kiepv1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O PodCast está no ar agora mesmo. {excited, lively news; 240}
+> Ainda vai a tempo de ouvir. {quick, inviting; 0}
+kievg1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> A sua viagem de compras ao Dubai ficou a meio. Vamos acabar? {light reminder; 0}
+kiems2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Há conversas à sua espera. {warm, a little intriguing; 240}
+> Uma resposta curta já faz a diferença. {soft smile; 0}
+kieca2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Deixou uma investigação em aberto. {low, intrigued, a mystery; 240}
+> Voltamos a ela? {eager, inviting; 0}
+kiepr2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Dá aulas, mas ainda não escolheu a sua disciplina. {admiring, sincere smile; 240}
+> Vamos à escola? {encouraging, light; 0}
+kieam1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Na ambulância, cada minuto conta. {relaxed, friendly; 240}
+> Vamos a mais um turno? {curious, smiling invitation; 0}
+kiead1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Alguém precisa de uma boa defesa. {confident, warm, helpful; 240}
+> O tribunal espera por si. {bright, inviting question; 0}
+kietx1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Os passageiros contam consigo. {admiring, sincere smile; 240}
+> Fazemos mais umas corridas? {encouraging, light; 0}
+kiemo1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> As entregas contam com a sua mota. {relaxed, friendly; 240}
+> Fazemos mais umas? {curious, smiling invitation; 0}
+kiert1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> A cozinha está acesa e o restaurante conta consigo. Vamos? {confident, warm, helpful; 0}
+kievo1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O avião está na pista. {admiring, sincere smile; 240}
+> Só falta quem o saiba levar. {encouraging, light; 0}
+kietr2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O seu trabalho é o que faz crescer tudo o resto. {relaxed, friendly; 240}
+> Mais um turno? {curious, smiling invitation; 0}
+kiefa1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Tem faltado ao trabalho. {honest, kind concern; 240}
+> Ainda vai a tempo de compor isso. {encouraging; 0}
+kiesu1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O trabalho está em pausa por uns dias. {kind, reassuring; 240}
+> É bom momento para descansar. {soft, caring; 0}
+kiecd1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Cada dia de trabalho limpa um pouco o seu registo. {relaxed, friendly; 240}
+> Vamos a isso? {curious, smiling invitation; 0}
+kieps1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O país conta com as suas decisões. {confident, warm, helpful; 240}
+> O palácio espera por si. {bright, inviting question; 0}
+kiecp1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> A sua candidatura está em andamento. {admiring, sincere smile; 240}
+> Vamos falar com o povo? {encouraging, light; 0}
+kiees2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Já dá aulas aos outros. {relaxed, friendly; 240}
+> Com mais um curso, vai ainda mais longe. {curious, smiling invitation; 0}
+kiees3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Com a sua licenciatura e a sua experiência, já pode trabalhar em engenharia. {confident, warm, helpful; 0}
+kieng4|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Tem dinheiro parado. Um negócio seu rende todos os dias. Vamos ver? {admiring, sincere smile; 0}
+kieng2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O seu negócio já pode crescer. {relaxed, friendly; 240}
+> Tem dinheiro para o próximo passo. {curious, smiling invitation; 0}
+kieen1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Vem uma encomenda a caminho da sua loja. {confident, warm, helpful; 240}
+> Vamos arranjar espaço? {bright, inviting question; 0}
+kiesv1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> A sua loja de tecnologia está sem produtos. {admiring, sincere smile; 240}
+> Vamos encher as prateleiras? {encouraging, light; 0}
+kielv1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> A sua loja está sem produtos. {relaxed, friendly; 240}
+> Com a montra cheia, vende-se melhor. {curious, smiling invitation; 0}
+kielj2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Quem tem loja precisa de ser visto. {confident, warm, helpful; 240}
+> Já pensou num anúncio na TV Banda? {bright, inviting question; 0}
+kielj3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Comprar barato e vender bem. {admiring, sincere smile; 240}
+> Já pensou em ter a sua própria loja? {encouraging, light; 0}
+kiecs1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Vive em casa da tia. {relaxed, friendly; 240}
+> Um quarto só seu seria um bom começo. {curious, smiling invitation; 0}
+kiecs3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O seu dinheiro já chega para uma casa maior. Vamos espreitar? {confident, warm, helpful; 0}
+kiecr3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> O seu carro está pronto para sair. {admiring, sincere smile; 240}
+> Vamos dar uma volta? {encouraging, light; 0}
+kienm1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Há alguém especial na sua vida. {tender, discreet smile; 240}
+> Já pensaram no próximo passo? {warm, curious; 0}
+kienm2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Um casamento também se cuida. {tender, discreet smile; 240}
+> Um tempo a dois faz sempre bem. {warm, curious; 0}
+kienm3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> As crianças gostam de companhia. {tender, smiling; 240}
+> Vamos passar por casa? {soft invitation; 0}
+kiegr1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Vem aí um bebé. {delighted, tender; 240}
+> Vamos ver como está a família? {soft invitation; 0}
+kieon1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Tem amigos no jogo agora. {confident, warm, helpful; 240}
+> Vamos dizer olá? {bright, inviting question; 0}
+kieci1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Gosta de boas histórias. {like sharing a small secret, smiling; 240}
+> O Cine Banda tem sempre uma para si. {light, inviting; 0}
+kiepd1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Hoje é sexta-feira. O PodCast começa às vinte horas, não perca. {relaxed, friendly; 0}
+kiepd2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Gosta de uma boa conversa. {confident, warm, helpful; 240}
+> Vamos ver o que há no PodCast? {bright, inviting question; 0}
+kieft2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Já marcou golos aqui. {lively, amused; 240}
+> Hoje cabe mais um, não cabe? {playful challenge; 0}
+kieft3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Quem gosta tanto de futebol merece um clube. {lively, amused; 240}
+> Vamos ver o seu? {playful challenge; 0}
+kiers1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Gosta de praia, já reparei. {confident, warm, helpful; 240}
+> O Resort está mesmo a pedir visita. {bright, inviting question; 0}
+kievi1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Viajar combina consigo. Qual é o próximo destino? {admiring, sincere smile; 0}
+kieno1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Gosta de dançar, e faz muito bem. {relaxed, friendly; 240}
+> Vamos ver onde há música? {curious, smiling invitation; 0}
+kiemc1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Tem olho para boas compras. {confident, warm, helpful; 240}
+> Vamos ver o que há no mercado? {bright, inviting question; 0}
+kiecd2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Já conhece bem a Cidade Nova. {admiring, sincere smile; 240}
+> Vamos ver o que mudou por lá? {encouraging, light; 0}
+kieqk1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> No Quartel ganha quem pensa bem, e você gosta disso. Vamos? {relaxed, friendly; 0}
+kieh1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Bom dia! Quem começa cedo ganha o dia. {bright, fresh good morning; 240}
+> Vamos ao trabalho? {energetic, smiling; 0}
+kieh2|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> É hora de almoço. {admiring, sincere smile; 240}
+> Uma boa refeição dá força para a tarde. {encouraging, light; 0}
+kieh3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Já é tarde. Uma noite bem dormida também é progresso. {soft, low, end of the day; 0}
+kieor1|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Um momento de calma faz bem. {soft, peaceful; 240}
+> Quer fazer a sua oração de hoje? {gentle question; 0}
+kien3|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Há mistérios por resolver na banda. {hushed, mysterious; 240}
+> Quer pôr o seu olhar à prova? {daring, smiling; 0}
+kien7|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Uma partida rápida de futebol anima qualquer dia. Vamos jogar? {lively, amused; 0}
+kien9|kiesse|simpatia segura|1|4|dar um conselho de amiga, com um sorriso|
+> Está longe de casa. {confident, warm, helpful; 240}
+> No Cantinho de Angola matam-se as saudades. {bright, inviting question; 0}
