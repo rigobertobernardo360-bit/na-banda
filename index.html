@@ -452,7 +452,7 @@ html:has(#vzp) :is(#frz,#bola,#tunb,#ola,#ptos,#aov,#act),html:has(#vzp) body>:n
 .blq{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:6px;align-items:stretch}.blq>*{grid-column:1/-1;min-width:0}.blq>p:empty,.blq>.hd:empty{display:none}
 #jgd .blq>h2,#cena h2{font:700 17px/1.25 Rubik,sans-serif;letter-spacing:0;color:#10243d;margin:0 0 2px;overflow-wrap:anywhere}#jgd .blqk>h2{padding-right:40px;min-height:30px;display:flex;align-items:center}
 #jgd .blq>p,#cena .blq>p{font-size:13.5px;line-height:1.4;color:#33475f;margin:0 0 4px}
-#jgd .blqh{padding-top:14px}#jgd .blqh .jgf{position:absolute;left:14px;top:12px;width:52px;height:52px}#jgd .blqh .jgf :is(img,svg){width:52px;height:52px;border-radius:50%;border:2.5px solid #fff;margin:0;box-sizing:border-box;box-shadow:0 2px 8px #10243d26}#jgd .blqh>h2{padding-left:62px;min-height:28px;align-content:end}#jgd .blqh>h2+p{padding-left:62px;min-height:24px;margin-bottom:8px}
+#jgd .blqh{padding-top:14px}#jgd .blqh .jgf{position:absolute;left:0;top:-2px;width:52px;height:52px}#jgd .blqh .jgf :is(img,svg){width:52px;height:52px;border-radius:50%;border:2.5px solid #fff;margin:0;box-sizing:border-box;box-shadow:0 2px 8px #10243d26}#jgd .blqh>h2{padding-left:62px;min-height:28px;align-content:end}#jgd .blqh>h2+p{padding-left:62px;min-height:24px;margin-bottom:8px}
 body :is(.jgb,.op).blql,body :is(.jgb,.op).blqp,body :is(.jgb,.op).blqt,body :is(.jgb,.op).blqc,.blqt{margin:0;width:auto;min-width:0;min-height:42px;box-sizing:border-box;border:0!important;box-shadow:none;border-radius:13px;background:#fff!important;color:#10243d!important;font:600 13.5px/1.25 Rubik,sans-serif;letter-spacing:0;padding:7px 12px;text-align:left}
 body #cena#cena .blq .op:not(.blqv,.blqr),body #cena .blqt{background:#fff!important}
 body .blq button small{display:block;font:400 12px/1.3 Rubik,sans-serif;color:#45597a!important;margin-top:1px}
@@ -469,7 +469,7 @@ body :is(button,.jgb,.op).blqc{position:relative;grid-column:auto;display:grid;g
 .blq button:focus-visible{outline:2px solid #1259c0;outline-offset:1px}body .blq :is(.jgb,.op):disabled{opacity:1;background:#e6edf6!important;color:#4a5b73!important}body .blq :is(.jgb,.op):disabled .hni{color:#6c7f99}
 /* o × faz o mesmo que o "Voltar" ou "Fechar" que lá estava */
 body #jgd .jgb.blqx{grid-column:-2/-1;grid-row:1;justify-self:end;align-self:start;position:sticky;top:0;z-index:3;width:32px;height:32px;min-height:0;margin:-2px -2px 0 0;padding:0;border-radius:50%;background:#fff!important;color:#14407c!important;font-size:0;box-shadow:0 1px 4px #10243d1f}.blqx::before{content:'×';display:block;width:32px;text-align:center;font:400 22px/32px Rubik,sans-serif}.blqx::after{content:'';position:absolute;inset:-5px}#jgd .blqk>h2{grid-row:1}
-#jgd .blqh.blqk .jgf{grid-row:1}
+#jgd .blqh:not(.blqk) .jgf{top:12px}#jgd .blqh.blqk .jgf{grid-row:1}
 /* folhas da rua */
 body #cena{left:8px;right:8px;bottom:var(--vvu,0px);margin:0 auto max(8px,env(safe-area-inset-bottom));max-width:440px;max-height:min(76%,max(62%,330px));border-radius:22px;padding:14px;background:linear-gradient(#e3f0ff,#eef6ff 130px);box-shadow:0 14px 40px #10243d40;box-sizing:border-box;scrollbar-width:none;font-family:Rubik,sans-serif}#cena::-webkit-scrollbar{display:none}
 #cena #cx{max-width:none}#cena .hd{margin:0;gap:10px;min-height:28px}#cena .hd svg{width:42px;height:40px;border-radius:12px}#cena .hd h2{margin:0!important}
@@ -492,7 +492,8 @@ body #cena{left:8px;right:8px;bottom:var(--vvu,0px);margin:0 auto max(8px,env(sa
 body .pess .pick.sx button{min-height:42px;padding:8px 12px;border:0;border-radius:13px;font:600 14px/1.2 Rubik,sans-serif;background:#d9e9fc;color:#14407c}body .pess .pick.sx button[aria-pressed=true]{background:#1259c0!important;color:#fff!important}body .pess .fts button{border-width:2.5px}body .pess .fts button[aria-pressed=true]{border-color:#1259c0}
 #cena .jan{background:#fff;border-radius:13px;padding:8px 10px;margin:0;font:500 13px/1.35 Rubik,sans-serif}#cena .jan img{width:38px;height:38px;border-radius:50%}#cena .jan b{font-size:12.5px;font-weight:700}#cena .jap{margin:0}#cena .jap li{font-size:13px;padding:3px 0;gap:8px}#cena .jap li:before{width:22px;height:22px;font-size:12px;background:#d9e9fc}#cena .jap .on:before{background:#1259c0;color:#fff}
 #cena #jjq~button{min-height:42px;height:42px;border-radius:13px;background:#1259c0;color:#fff;font:600 13.5px Rubik,sans-serif;padding:0 14px;margin:0}#cena :has(>#jjq){margin:2px 0 0;align-items:start}
-#cena textarea{border:1.5px solid #c4d8ee!important;border-radius:13px!important;padding:10px 12px!important;font:500 15px/1.4 Rubik,sans-serif!important;color:#10243d;background:#fff}.blqt,.blqc{text-wrap:balance}
+#cena textarea{border:1.5px solid #c4d8ee!important;border-radius:13px!important;padding:10px 12px!important;font:500 15px/1.4 Rubik,sans-serif!important;color:#10243d;background:#fff}.blqt{text-wrap:balance}body #jgd#jgd .blq .jgb.b:not(.blqv,.blqr){background:#fff!important}body #jgd#jgd .blq .blql.blqr{background:#fff!important;color:#b3261e!important}
+#cena .blqq{display:flex!important;gap:6px}#cena .blqq .btn{flex:1 1 0;min-width:0;padding-inline:4px;white-space:nowrap}
 </style></head><body>
 <div id="carga" role="status"><b>Na Banda</b><p>A preparar a cidade...</p><i></i></div>
 <canvas id="g" aria-hidden="true"></canvas><canvas id="c" aria-label="Cidade do jogo"></canvas>
@@ -3234,7 +3235,7 @@ const BLQE=/^((?:\p{Extended_Pictographic}|\p{RI}{2}|[\u{1F000}-\u{1F0FF}])(?:\u
  BLQD=/\d|Kz|%|só para|maiores|perde|sem volta|não volta|falta|grátis|de graça|dívida|deve|risco|recebe|paga|a dormir|a acontecer|no ar|livre|online|já (fez|tem)|agora|acaba/i;
 function blqIc(n){const q=BLQT.find(q=>q[0].test(n));return q&&q[1]||''}
 function blqDes(k){if(!BLQS[k])return hnI(k);const e=svg(BLQS[k],'0 0 24 24');e.setAttribute('class','hni');e.setAttribute('aria-hidden','true');return e}
-function blqLe(n,d){n=''+n;const a=BLQE.exec(n),b=a?null:BLQF.exec(n),t=a?a[2]:b?b[1]:n;return{n,d:d?''+d:'',t,e:a?a[1]:b?b[2]:'',a:!!a&&!blqIc(n)&&/^(\p{RI}|[\u{1F600}-\u{1F64F}\u{1F910}-\u{1F92F}\u{1F970}-\u{1F97A}])/u.test(n),ic:blqIc(n),per:BLQP.test(t),fr:/^["“«]/.test(t)||t.length>31||t.length>20&&!blqIc(n)&&/[.!?]["”]?$/.test(t)}}
+function blqLe(n,d){n=''+n;const a=BLQE.exec(n),b=a?null:BLQF.exec(n),t=a?a[2]:b?b[1]:n;return{n,d:d?''+d:'',t,e:a?a[1]:b?b[2]:'',a:!!a&&(!blqIc(n)||/^\p{RI}/u.test(n))&&/^(\p{RI}|[\u{1F600}-\u{1F64F}\u{1F910}-\u{1F92F}\u{1F970}-\u{1F97A}])/u.test(n),ic:blqIc(n),per:BLQP.test(t),fr:/^["“«]/.test(t)||t.length>31||t.length>20&&!blqIc(n)&&/[.!?]["”]?$/.test(t)}}
 // L=[[nome,explicação]], p=pergunta, jg=caixa do meio. Devolve a forma e, para cada botão, a sua classe
 function blqPl(L,p,jg,ex){const R=L.map(q=>blqLe(q[0],q[1])),fi=jg?R.findLastIndex(q=>/^(Voltar|Fechar)$/.test(q.t)):-1,T=R.filter((q,i)=>i!=fi),n=T.length,ok=T.filter(q=>!q.fr&&!q.per),fala=/^["“]/.test(p||''),cu=q=>q.t.length<=24&&!(q.d.length>44);let m='l',c=2;
  if(n<2&&R.every(q=>cu(q)||n==1&&q.t.length<37&&R.length<2)||n==2&&fi<0&&T.every(cu)&&(jg||!T.some(q=>q.d)||T.some(q=>BLQV.test(q.t))))m='p';
@@ -3243,7 +3244,7 @@ function blqPl(L,p,jg,ex){const R=L.map(q=>blqLe(q[0],q[1])),fi=jg?R.findLastInd
  const um=T.filter((q,i)=>/(^| )v( |$)/.test(L[R.indexOf(q)][2]||'')).length==1;
  return{m,c,R,cl:R.map((q,i)=>{const v=/(^| )v( |$)/.test(L[i][2]||'')&&um||n==1&&!ex&&i!=fi;if(i==fi&&m!='p')return'blqx';if(m=='p')return'blqp'+(BLQV.test(q.t)&&i!=fi?' blqr':v?' blqv':'');if(m=='l'||q.fr||q.per)return'blql'+(q.per?' blqr':v&&m=='l'?' blqv':'');return(m=='g'?'blqt':'blqc')+(v&&m=='g'&&ok.length<7?' blqv':'')+(q.ic||q.a?'':' blqn')})}}
 // o miolo do botão. O texto fica sempre inteiro e primeiro, o desenho vem depois e só sobe no ecrã
-function blqMi(q,cl){const ti=/blq[tc]\b/.test(cl),d=q.d?h('small',ti&&(!BLQD.test(q.d)||/blqt/.test(cl)&&q.d.length>40&&!/Kz|%|perde|sem volta|não volta/i.test(q.d))?{class:'blqs'}:{},q.d):null,e=q.e?h('span',{class:q.a?'blqe':'blqo','aria-hidden':'true'},q.e):null,z=BLQE.test(q.n);return[...(!e?[q.n]:z?[e,' '+q.t]:[q.n.slice(0,q.n.length-q.e.length),e]),ti&&q.ic?blqDes(q.ic):null,d]}
+function blqMi(q,cl){const ti=/blq[tc]\b/.test(cl),d=q.d?h('small',ti&&(!BLQD.test(q.d)||/blqt/.test(cl)&&q.d.length>40&&!/Kz|%|perde|sem volta|não volta/i.test(q.d))?{class:'blqs'}:{},q.d):null,e=q.e?h('span',{class:q.a?'blqe':'blqo','aria-hidden':'true'},q.e):null,z=BLQE.test(q.n);return[...(!e?[q.n]:z?[e,' '+q.t]:[q.n.slice(0,q.n.length-q.e.length),e]),ti&&q.ic&&!q.a?blqDes(q.ic):null,d]}
 // quadradinhos à parte, para ecrãs que os montam sozinhos
 function blqBt(n,f,d,p={}){const q=blqLe(n,d),c='blqt'+(q.ic||q.a?'':' blqn');return h('button',{type:'button',class:c,onclick:f,...p},...blqMi(q,c))}
 function blqFit(e){if(!e?.isConnected||!e._bq)return;const L=[...e.querySelectorAll('.blqt')],la=innerHeight<480&&innerWidth>innerHeight;let c=e._bq+(la&&e._bq>2?2:0);const o=()=>L.some(b=>b.scrollWidth>b.clientWidth+1||b.offsetHeight>110&&c>3);e.style.setProperty('--c',c);while(c>2&&o()){c=c==4&&L.length==4?2:c-1;e.style.setProperty('--c',c)}}
