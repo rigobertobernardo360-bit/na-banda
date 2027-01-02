@@ -1,0 +1,714 @@
+{
+ "cena": "60-kiesse",
+ "contexto": "A Kiesse sugere o que fazer na caixa Ir. Estas são as frases que mais se ouvem: gravar primeiro.",
+ "arco": [
+  "sorriso",
+  "conselho",
+  "convite"
+ ],
+ "falas": [
+  {
+   "id": "kie00",
+   "quem": "kiesse",
+   "texto": "Sou a Kiesse. Vou ajudar a escolher o que fazer.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Sou a Kiesse. Vou ajudar a escolher o que fazer.",
+     "como": "greeting a friend with a bright smile",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiect1",
+   "quem": "kiesse",
+   "texto": "Tem contas por pagar. Se tratar disso agora, fica com o dia livre.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Tem contas por pagar.",
+     "como": "gentle heads-up, calm",
+     "pausa": 240
+    },
+    {
+     "t": "Se tratar disso agora, fica com o dia livre.",
+     "como": "reassuring, light",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiedp1",
+   "quem": "kiesse",
+   "texto": "O seu depósito chegou ao fim do prazo. O dinheiro já está à espera.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O seu depósito chegou ao fim do prazo.",
+     "como": "pleased to bring good news",
+     "pausa": 240
+    },
+    {
+     "t": "O dinheiro já está à espera.",
+     "como": "smiling, inviting",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiems1",
+   "quem": "kiesse",
+   "texto": "Tem mensagens por ler. Alguém quer falar consigo.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Tem mensagens por ler.",
+     "como": "warm, a little intriguing",
+     "pausa": 240
+    },
+    {
+     "t": "Alguém quer falar consigo.",
+     "como": "soft smile",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieem1",
+   "quem": "kiesse",
+   "texto": "O primeiro passo é um trabalho. Há vagas abertas agora mesmo.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O primeiro passo é um trabalho.",
+     "como": "encouraging, sure of her advice",
+     "pausa": 240
+    },
+    {
+     "t": "Há vagas abertas agora mesmo.",
+     "como": "bright, inviting",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieem2",
+   "quem": "kiesse",
+   "texto": "Com um salário certo, tudo o resto fica mais fácil. Vamos procurar?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Com um salário certo, tudo o resto fica mais fácil. Vamos procurar?",
+     "como": "encouraging, sure of her advice",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieem3",
+   "quem": "kiesse",
+   "texto": "Os concursos do Estado estão sempre abertos. Quer tentar uma prova?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Os concursos do Estado estão sempre abertos.",
+     "como": "confident, informative",
+     "pausa": 240
+    },
+    {
+     "t": "Quer tentar uma prova?",
+     "como": "encouraging question",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieca1",
+   "quem": "kiesse",
+   "texto": "O seu caso ficou a meio. As pistas continuam à sua espera.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O seu caso ficou a meio.",
+     "como": "low, intrigued, a mystery",
+     "pausa": 240
+    },
+    {
+     "t": "As pistas continuam à sua espera.",
+     "como": "eager, inviting",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiede1",
+   "quem": "kiesse",
+   "texto": "Como detetive, tem um olhar que faz falta. Vamos a mais um caso?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Como detetive, tem um olhar que faz falta.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "Vamos a mais um caso?",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiepm1",
+   "quem": "kiesse",
+   "texto": "A banda fica mais segura consigo na rua. Vamos à patrulha?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A banda fica mais segura consigo na rua.",
+     "como": "confident, warm, helpful",
+     "pausa": 240
+    },
+    {
+     "t": "Vamos à patrulha?",
+     "como": "bright, inviting question",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiepr1",
+   "quem": "kiesse",
+   "texto": "A sua turma está à espera. Uma boa aula muda o dia de alguém.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A sua turma está à espera.",
+     "como": "admiring, sincere smile",
+     "pausa": 240
+    },
+    {
+     "t": "Uma boa aula muda o dia de alguém.",
+     "como": "encouraging, light",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieob1",
+   "quem": "kiesse",
+   "texto": "A Cidade Nova cresce com as suas mãos. Vamos à obra?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A Cidade Nova cresce com as suas mãos.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "Vamos à obra?",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kietr1",
+   "quem": "kiesse",
+   "texto": "Um turno agora deixa o bolso mais composto. Vamos trabalhar?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Um turno agora deixa o bolso mais composto. Vamos trabalhar?",
+     "como": "confident, warm, helpful",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiees1",
+   "quem": "kiesse",
+   "texto": "Já tem dinheiro para o próximo curso. Estudar abre vagas melhores.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Já tem dinheiro para o próximo curso.",
+     "como": "admiring, sincere smile",
+     "pausa": 240
+    },
+    {
+     "t": "Estudar abre vagas melhores.",
+     "como": "encouraging, light",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiebc1",
+   "quem": "kiesse",
+   "texto": "Anda com dinheiro na mão e ainda não tem conta. No banco fica seguro.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Anda com dinheiro na mão e ainda não tem conta.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "No banco fica seguro.",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiemk1",
+   "quem": "kiesse",
+   "texto": "Tem muito dinheiro no bolso. No banco, ele rende todos os dias.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Tem muito dinheiro no bolso.",
+     "como": "confident, warm, helpful",
+     "pausa": 240
+    },
+    {
+     "t": "No banco, ele rende todos os dias.",
+     "como": "bright, inviting question",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiedz1",
+   "quem": "kiesse",
+   "texto": "O seu dinheiro pode render mais num depósito a prazo. Quer ver?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O seu dinheiro pode render mais num depósito a prazo. Quer ver?",
+     "como": "admiring, sincere smile",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieng1",
+   "quem": "kiesse",
+   "texto": "Já tem dinheiro para abrir a sua primeira cantina. Vamos ver como?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Já tem dinheiro para abrir a sua primeira cantina.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "Vamos ver como?",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kielj1",
+   "quem": "kiesse",
+   "texto": "A sua loja tem produtos à venda. Vamos ver como correm as vendas?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A sua loja tem produtos à venda.",
+     "como": "confident, warm, helpful",
+     "pausa": 240
+    },
+    {
+     "t": "Vamos ver como correm as vendas?",
+     "como": "bright, inviting question",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiecs2",
+   "quem": "kiesse",
+   "texto": "Paga renda, mas já tem dinheiro para uma casa própria. Quer ver?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Paga renda, mas já tem dinheiro para uma casa própria. Quer ver?",
+     "como": "admiring, sincere smile",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiecs4",
+   "quem": "kiesse",
+   "texto": "Tem uma casa só sua. Sabe bem passar lá um bocado.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Tem uma casa só sua.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "Sabe bem passar lá um bocado.",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiecr1",
+   "quem": "kiesse",
+   "texto": "Já pode ter o seu próprio carro. Vamos ver o que há no stand?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Já pode ter o seu próprio carro.",
+     "como": "confident, warm, helpful",
+     "pausa": 240
+    },
+    {
+     "t": "Vamos ver o que há no stand?",
+     "como": "bright, inviting question",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiecr2",
+   "quem": "kiesse",
+   "texto": "Tem carro na garagem. Que tal uma volta pela Cidade Nova?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Tem carro na garagem.",
+     "como": "admiring, sincere smile",
+     "pausa": 240
+    },
+    {
+     "t": "Que tal uma volta pela Cidade Nova?",
+     "como": "encouraging, light",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieam0",
+   "quem": "kiesse",
+   "texto": "Ainda tem poucos contactos. Conhecer gente abre portas.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ainda tem poucos contactos.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "Conhecer gente abre portas.",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kietl1",
+   "quem": "kiesse",
+   "texto": "Uma chamada curta vale mais do que dez mensagens. Ligamos a alguém?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Uma chamada curta vale mais do que dez mensagens.",
+     "como": "confident, warm, helpful",
+     "pausa": 240
+    },
+    {
+     "t": "Ligamos a alguém?",
+     "como": "bright, inviting question",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiefm1",
+   "quem": "kiesse",
+   "texto": "Deixou um filme a meio. Vamos ver como acaba?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Deixou um filme a meio.",
+     "como": "light, playful reminder",
+     "pausa": 240
+    },
+    {
+     "t": "Vamos ver como acaba?",
+     "como": "curious, smiling",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kiefn1",
+   "quem": "kiesse",
+   "texto": "Há uma novela que ainda não viu. É grátis, no Cine Banda.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Há uma novela que ainda não viu.",
+     "como": "like sharing a small secret, smiling",
+     "pausa": 240
+    },
+    {
+     "t": "É grátis, no Cine Banda.",
+     "como": "light, inviting",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kieft1",
+   "quem": "kiesse",
+   "texto": "Vejo que gosta de bola. Fazemos mais um jogo?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Vejo que gosta de bola.",
+     "como": "lively, amused",
+     "pausa": 240
+    },
+    {
+     "t": "Fazemos mais um jogo?",
+     "como": "playful challenge",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kien1",
+   "quem": "kiesse",
+   "texto": "Ainda não viajou. Que tal conhecer outro país?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ainda não viajou. Que tal conhecer outro país?",
+     "como": "admiring, sincere smile",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kien2",
+   "quem": "kiesse",
+   "texto": "O Resort tem sol, mar e sossego. Uma pausa também faz parte.",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O Resort tem sol, mar e sossego.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "Uma pausa também faz parte.",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kien4",
+   "quem": "kiesse",
+   "texto": "O Quartel procura quem saiba pensar. Quer conhecer?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O Quartel procura quem saiba pensar. Quer conhecer?",
+     "como": "confident, warm, helpful",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kien5",
+   "quem": "kiesse",
+   "texto": "No mercado, os jogadores compram e vendem entre si. Vamos espreitar?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "No mercado, os jogadores compram e vendem entre si. Vamos espreitar?",
+     "como": "admiring, sincere smile",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kien6",
+   "quem": "kiesse",
+   "texto": "A Cidade Nova tem muito para ver. Fazemos um passeio?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A Cidade Nova tem muito para ver.",
+     "como": "relaxed, friendly",
+     "pausa": 240
+    },
+    {
+     "t": "Fazemos um passeio?",
+     "como": "curious, smiling invitation",
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "kien8",
+   "quem": "kiesse",
+   "texto": "Há sempre uma missão à sua medida, e com prémio. Quer ver?",
+   "intencao": "dar um conselho de amiga, com um sorriso",
+   "emocao": "simpatia segura",
+   "suspense": 1,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Há sempre uma missão à sua medida, e com prémio. Quer ver?",
+     "como": "confident, warm, helpful",
+     "pausa": 0
+    }
+   ]
+  }
+ ]
+}
