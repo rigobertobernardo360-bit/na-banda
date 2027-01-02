@@ -164,7 +164,7 @@
   const cena = (A, d, k0, cam, at, q = {}) => ({ d, cer: 'det', luz: q.luz || LV[k0], cam: k => { const c = cam(k); return [c[0], c[1], c[2] + DZ, c[3], c[4], c[5] + DZ, c[6]] }, at: (k, b, X) => { const P = palco(A); (k0 == 'rua' ? rua : SAL)(P); S0(P).aum.visible = false; P.abre(k0); const G = A.G; if (G && G.ev == 'chuva') { G.ev = null; requestAnimationFrame(() => { if (A.G == G) G.ev ??= 'chuva' }) } at(k, k * d, P, (w, x, z, ...r) => b(w, x, z + DZ, ...r), X) }, n: q.n, txt: q.txt, preto: 2 }); // preto 2: nunca escurece, e tira a chuva e os relampagos do motor
 
   // ======== NOITE 1: a rua dos candeeiros ========
-  NOITES[0] = A => { const S = som(A), vi = A.vitP || 'h4', vib = A.vibra || (() => { }), rp = f => { try { f?.() } catch { } }, depois = (f, ms) => { const fi = A.G?.fi; setTimeout(() => { if (A.G?.fi == fi) f() }, ms) }, per = () => !!(typeof A.calm == 'function' ? A.calm() : A.calm);
+  NOITES[0] = (A, nn = 0) => { const S = som(A), vi = A.vitP || 'h4', vib = A.vibra || (() => { }), rp = f => { try { f?.() } catch { } }, depois = (f, ms) => { const fi = A.G?.fi; setTimeout(() => { if (A.G?.fi == fi) f() }, ms) }, per = () => !!(typeof A.calm == 'function' ? A.calm() : A.calm);
     const zA = t => -452 + t * 62, LIG = CAND, quando = z => (z + 34 + 452) / 62; // a hora a que ela passa por cada candeeiro
     const nevoa = (q, t, al = 1, zf = 99) => q.nv.poe(t + 40, (tb, r, i) => [Math.sin(i * 3.1) * 95, 5, 40 - i * 21, 40 - i * 21 > zf ? .18 : 1], { al, v: [3, 0, 2] });
     return [
@@ -189,11 +189,11 @@
         P.luz(0, -66, 24, 22, '#ffb060', (per() ? 1 : 1 + Math.sin(t * 31) * .05) * 26 * (t < 3.9 ? 1 : Math.max(0, 1 - (t - 3.9) * 5)), 130); sentado(P).poe(18, 4, -Math.PI / 2 + .06, .8);
         q.a.poe(mis(44, 6, g), mis(46, 27, g) - fe * 5, -Math.PI / 2, { so: 1, mv: .3, ph: t * 2, inc: fe * 14, e: mis(.66, .74, g), br: [mis(.2, 1.7, ent(t, 1, 2.8)) - fe * .4, mis(.1, .25, g), mis(.2, 2.5, ent(t, 1, 2.8)) - fe * 1.1, mis(.1, .3, g)] }); q.pr.poe(t + 9, (tb, r, i) => [104 - r * 14, 4, -40 + i * 4], { al: ent(t, 1.6, 4), v: [0, 9, 0] }); P.sombra(110, 50, 16, 78, lz) },
         { n: () => { S.cresce(3.3); S.peito(6, .54); depois(() => { rp(A.baque); rp(A.susto); vib([700]) }, 3450) } }),
-      { d: 2.4, cer: 'det', preto: .0001, cont: ['O SILÊNCIO', 'Primeira noite'], luz: LV.sala, n: () => { rp(A.baque); S.grave(2.2, 1.3) } },
+      { d: 2.4, cer: 'det', preto: .0001, cont: ['O SILÊNCIO', ['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta'][nn] + ' noite'], luz: LV.sala, n: () => { rp(A.baque); S.grave(2.2, 1.3) } },
       // 6. a casa em silencio: a luz apaga-se, o fumo sai pela porta, ela vai-se embora
       cena(A, 5.6, 'rua', k => [mis(22, 30, sua(k)), mis(22, 34, k), mis(20, 36, sua(k)), mis(-34, -20, k), mis(36, 36, k), mis(-110, -150, k), 52], (k, t, P) => { const c = rua(P), q = S0(P), z = -84 - t * 27, x = u => mis(-62, -6, ent(u, 0, 2.6)); noiteRua(P, 1.3); c.casa(t < 1.1 ? 1 : t < 1.5 && !per() ? (Math.sin(t * 60) > 0 ? .7 : 0) : 0, 1); c.luzes(i => i == 3 ? (per() ? .6 : Math.sin(t * 9) * Math.sin(t * 23) > .3 ? .2 : .7) : 0, 1.6);
         aura(P, 0, 46, z - 130, 330, 260, [.15, .25, .46]); q.a.poe(x(t), z, -Math.PI / 2 + .3 * (1 - ent(t, 1, 2.8)), { ph: t * 2.9, mv: 1, lua: 1.1, op: 1 - ent(t, 4.3, 5.6) * .7 }); q.f.poe(t + 9, (tb, r, i) => i % 3 ? [x(tb - 9), 4, -84 - (tb - 9) * 27 + 6] : [-82, 4, -80 + (r - .5) * 18], { v: [2, 0, 2] }); q.pr.poe(t + 9, (tb, r) => [x(tb - 9) + (r - .5) * 20, 2, -84 - (tb - 9) * 27], { al: .6 }); nevoa(q, t, 1.2); P.luz(0, 10, 200, -760, '#8fb4ff', 12, 400); P.sombra(-20, 10, z + 50, 40, .9) },
         { txt: 'E a casa ficou em silêncio.', n: () => { S.passos(6, .7); S.apaga(1.1); vib([40]) } })
     ] };
-  window.sbCrime = (n, A) => (NOITES[n] || NOITES[0])(A);
+  window.sbCrime = (n, A) => (NOITES[n] || NOITES[0])(A, n | 0);
 })();
