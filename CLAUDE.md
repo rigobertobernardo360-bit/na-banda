@@ -39,3 +39,6 @@ Ao vivo há gravações do Cifrão, do Kalunga e dos assassinos (versão A). O r
 
 ## Ao acabar
 Rever com o agente `code-reviewer` o que mexeu no código do jogo (e com o `security-reviewer` o que mexeu no servidor). Dizer o que foi testado e o que não foi. Este repositório pode ser lido por outras pessoas: nada de chaves, emails nem dados de jogadores.
+
+## A seguir, pedido pelo dono (2 de Janeiro), depois de publicar o crime d'O Silêncio
+**Cada coisa no seu lugar, para os telefones não aquecerem.** Quem está no cinema só tem o cinema ligado; nas mensagens ou no menu, só o menu; num caso, só a investigação; a conduzir, só a cidade e a condução. O resto pára e sai da memória, e volta onde estava. Medir antes e depois num telefone fraco, um lugar de cada vez.
