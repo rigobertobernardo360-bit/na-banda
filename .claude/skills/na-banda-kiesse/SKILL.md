@@ -71,7 +71,7 @@ Cada frase em `FR`: `[id, assunto, sítio, nível, botão, frase, quando é verd
 ## Legenda e voz
 - **Legenda sempre**, com ou sem voz. Com voz, as palavras aparecem ao ritmo; se o som não arrancar em 2,5s, aparece tudo.
 - **Voz só gravada**, nunca a do telefone. Não fala por cima de chamadas, PodCast, Kota Jojó ou outra fala.
-- **Botão de som só quando a frase tem gravação.** Atenção: quando esta skill foi escrita não havia gravações e o código mostrava o botão sempre (`som`, em `diz`). Ao copiar ou mexer, esconder se não houver voz.
+- **Botão de som só quando a frase tem gravação.** O código já o esconde quando a frase não tem gravação (`temVoz`): manter assim.
 - Gravar com a skill de voz: direcções `60-kiesse` e `61-kiesse-resto`. Outra pessoa precisa de voz própria no elenco e do "sim" do dono.
 
 ## Ecrãs pequenos (função `mede`; conta o espaço livre por cima da caixa)
