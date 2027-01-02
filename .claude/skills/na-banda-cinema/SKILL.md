@@ -33,7 +33,7 @@ Se a fotografia não chegar a tempo, o filme mostra a cena em 3D de sempre. Nunc
 - As horas dos relógios, o texto das notas e as roupas têm de bater com a história.
 
 ## Trailer
-`trailer/`: planos em movimento (`s1`…`s8`), cartaz animado (`k7`, `k8`), música e efeitos feitos aqui (`som.py`), mistura, letras e montagem (`final.sh`), versão ao alto (`vertical.py`). Abrir com uma pergunta, nunca com o logótipo. Acabar com título, data e jogonabanda.com.
+Skill `na-banda-trailer` (receita, comandos e modelo; usa os ficheiros de `trailer/` e `falas/trailer.py` desta).
 
 ## Limites
 - **Honestidade:** estas imagens são do filme. Nunca as mostrar como se fossem os gráficos da rua do jogo.

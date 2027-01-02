@@ -1,7 +1,7 @@
 # trailer.py <filme> : trailer de qualquer filme, dos planos ja feitos. A voz manda nos cortes; a musica acompanha.
 # tr-<filme>.json : {"dir":"30-mil","titulo":"OS 850 MILHÕES","sub":"...","q":[{"p":"a2-2","f":"texto da fala","i":[2],"a":.6,"d":.5,"x":50}|{"p":..,"s":1.1}],"rap":[...]}
 import sys,json,os,re,subprocess,numpy as np,cv2
-F=sys.argv[1];J='/home/user/jogo/';B='/tmp/lab/tr/';Q=json.load(open(f'/tmp/lab/tr-{F}.json'));os.chdir(J+'.claude/skills/na-banda-intelligent-voice-director/scripts');sys.path.insert(0,'.')
+F=sys.argv[1];_a=os.path.abspath(__file__);J=_a.split('/.claude/')[0]+'/' if '/.claude/' in _a else '/home/user/jogo/';B='/tmp/lab/tr/';Q=json.load(open(f'/tmp/lab/tr-{F}.json'));os.chdir(J+'.claude/skills/na-banda-intelligent-voice-director/scripts');sys.path.insert(0,'.')
 from montar import *
 from PIL import Image,ImageDraw,ImageFont
 E=elenco();N=json.load(open(f'{OBRA}/notas.json'));X={chave(x['texto']):x for x in falas([Q['dir']])};FPS=24;W,H=1280,536;SA=44100
@@ -23,7 +23,7 @@ for q in Q['q']:
     t+=q.get('d',.35)-.22;S9.append((t0,q['p'],max(0,off+.25-q.get('a',.4)) if os.path.exists(f'/tmp/lab/c/{F}/{q["p"]}.mp4') else 0,q.get('x',50)))
 TI=t;D=TI+5.4;n=int(D*SA);corte=[s[0] for s in S9]+[TI]
 # --- musica: a mesma escrita do trailer de Cem Kwanzas, com os cortes deste
-so=open('/home/user/jogo/.claude/skills/na-banda-cinema/trailer/som.py').read();fr=Q.get('acto',[0,.14,.28,.42,.55,.7,.86]);cc=[min(corte,key=lambda z:abs(z-f*TI)) for f in fr]+[TI]
+so=open(J+'.claude/skills/na-banda-cinema/trailer/som.py').read();fr=Q.get('acto',[0,.14,.28,.42,.55,.7,.86]);cc=[min(corte,key=lambda z:abs(z-f*TI)) for f in fr]+[TI]
 so=so.replace('D=29.2',f'D={D}').replace('C=[0,4.2,7.4,10.6,13.2,16.6,20.6,24.0]',f'C={cc}').replace('/tmp/blen/musica.wav',B+'musica.wav').replace('default_rng(7)',f"default_rng({Q.get('sem',11)})").replace('i*2.05',f'i*{TI/11.7:.3f}')
 if Q.get('tom'): so=so.replace('M=[146.8,174.6,164.8,220,207.7,174.6,164.8,138.6]',f"M={Q['tom']}")
 open(B+'som.py','w').write(so);subprocess.run([sys.executable,B+'som.py'],check=True);m,_=sf.read(B+'musica.wav');m=m[:n];voz=np.zeros(n)
