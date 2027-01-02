@@ -2,7 +2,7 @@
 // Parte da historia interactiva nova/h-mil.js, na versao em que o advogado e o culpado e o Kalunga tem um remorso.
 // EM PRODUCAO: ainda nao esta ligado ao jogo (ver OUT em nova/originals.js). Formato explicado em nova/o-cem.js.
 (window.nbOrig??={}).mil={
- n:'Os 850 milhões',g:['Conspiração','Poder e dinheiro'],min:14,ep:['A conta de um morto','Três portas','Quatro cadeiras','O barco azul'],
+ n:'Os 850 milhões',fi:['z','o','v','w','l'],g:['Conspiração','Poder e dinheiro'],min:14,ep:['A conta de um morto','Três portas','Quatro cadeiras','O barco azul'],
  si:'Um empresário morto há três anos levanta quarenta milhões. Com a assinatura dele.',
  tel:['Se encontrasse dinheiro de um homem morto, devolvia?','Há três anos desapareceu um homem, e oitocentos e cinquenta milhões com ele. Ontem de manhã, alguém levantou quarenta. Com a assinatura dele.','O banco abre às oito. Ele entrou às sete e doze.','Não lhe digo mais nada. Veja com os seus olhos.'],
  el:{z:['m2','Zinha','Jornalista','#7a3b2a'],o:['m6','Ondina Kissanga','Filha de Valdemar','#17181d'],v:['f-h6','Dr. Faustino Lemba','Advogado da família','#20242f'],w:['qb','Valdemar Kissanga','O homem que desapareceu','#c9b78f',1],l:['m1','Inspetora Laura','Polícia','#3a4660'],p:['obr','Paulo Ngunza','Capataz','#b5622c'],e:['h2','Mestre Horácio','Pescador','#4d6b72'],c:['q2','O homem do café','Ninguém repara nele','#f1ece0'],k9:['kal','','','#1b1f29',4],m1:['m4','Mulher de um operário','','#c05a8a'],h3:['h4','Operário','','#5d6b3f']},
