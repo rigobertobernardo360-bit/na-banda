@@ -1,7 +1,7 @@
 // O Silêncio: leitor do filme de abertura. Não toca no progresso do caso: recebe o que precisa em X e chama X.fim(visto) uma só vez.
 // Ficheiros em anuncios/: rua.webp (1.ª imagem), rua.mp4 (normal), rua-lv.mp4 (rede ou telefone fraco), rua-sv.mp4 (som suave)
 (() => {
-  const ESPERA = 6e3, FALAS = [[34.3, 38.9, 'Quando o medo se calar… é porque eu cheguei.'], [39.7, 44.5, 'Reza para que o próximo silêncio não seja o teu.']];
+  const ESPERA = 6e3, FALAS = [[34.3, 39.3, [[34.3, 'Quando'], [34.82, 'o'], [34.98, 'medo'], [35.35, 'se'], [35.58, 'calar…'], [37.2, 'é', 1], [37.33, 'porque'], [37.78, 'eu'], [37.97, 'cheguei.']]], [39.7, 45, [[39.85, 'Reza'], [40.9, 'para'], [41.19, 'que'], [41.43, 'o'], [41.55, 'próximo'], [42.02, 'silêncio'], [43.06, 'não', 1], [43.33, 'seja'], [43.67, 'o'], [43.81, 'teu.']]]];
   // efeitos suaves: um véu preto que sobe e desce devagar. Os apagões e o golpe do título chegam já cobertos
   const VEU = [[0, .24], [6, .24], [7.5, .42], [11, .42], [13.5, .26], [21.5, .26], [23.3, .84], [26.5, .84], [29.5, .36], [33, .24], [44.3, .3], [45.1, .7], [46.7, .2], [50, .2]];
   const veu = t => { for (let i = 1; i < VEU.length; i++) if (t < VEU[i][0]) { const [a, x] = VEU[i - 1], [b, y] = VEU[i], k = (t - a) / (b - a); return x + (y - x) * k * k * (3 - 2 * k); } return .2; };
@@ -14,7 +14,7 @@
 #rff button::after{content:'';position:absolute;inset:-7px}#rff button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #rff .rfs i{width:22px;height:12px;border-radius:6px;background:#ffffff40;position:relative;transition:background .2s}#rff .rfs i::after{content:'';position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:50%;background:#fff;transition:transform .2s}
 #rff .rfs[aria-pressed=true] i{background:#2f6fc4}#rff .rfs[aria-pressed=true] i::after{transform:translateX(10px)}
-#rff .rfl{position:absolute;left:22px;right:22px;bottom:calc(11% + env(safe-area-inset-bottom));margin:0;text-align:center;color:#fff;font:400 15px/1.4 Rubik,sans-serif;text-shadow:0 1px 3px #000,0 0 10px #000;opacity:0;transition:opacity .4s;pointer-events:none}#rff .rfl.on{opacity:1}
+#rff .rfl{position:absolute;left:22px;right:22px;bottom:calc(20% + env(safe-area-inset-bottom));margin:0;text-align:center;color:#fff;font:500 20px/1.45 Rubik,sans-serif;letter-spacing:.01em;text-shadow:0 1px 3px #000,0 0 10px #000;opacity:0;transition:opacity .4s;pointer-events:none}#rff .rfl.on{opacity:1}#rff .rfl span{opacity:0;transition:opacity .22s}#rff .rfl span.on{opacity:1}
 #rff .rfp{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);height:42px;padding:0 20px;border-radius:21px;font-size:13.5px}#rff .rfp[hidden]{display:none}
 #rff .rfc{position:absolute;left:50%;bottom:8%;width:64px;height:2px;margin-left:-32px;border-radius:1px;background:#ffffff26;overflow:hidden;opacity:0;animation:rfa .4s 1s forwards}#rff .rfc::after{content:'';position:absolute;inset:0;width:40%;background:#ffffffb0;animation:rfb 1.4s infinite ease-in-out}#rff .rfc[hidden]{display:none}
 @keyframes rfa{to{opacity:1}}@keyframes rfb{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
@@ -75,7 +75,9 @@
       raf = requestAnimationFrame(passo); const t = v.currentTime;
       if (!comecou && t > 0 && v.readyState > 1 && !v.paused) { comecou = 1; v.classList.add('on'); C.hidden = true; ult = performance.now(); calmo(); }
       const a = comecou ? t : 0; V.style.opacity = suave ? veu(a).toFixed(3) : 0;
-      const f = comecou && FALAS.find(q => a >= q[0] && a < q[1]); if (f && L.textContent != f[2]) L.textContent = f[2]; L.classList.toggle('on', !!f);
+      const f = comecou && FALAS.find(q => a >= q[0] && a < q[1]); // cada palavra aparece quando ele a diz
+      if (f && L.f != f) { L.f = f; L.replaceChildren(...f[2].flatMap(w => [...(w[2] ? [document.createElement('br')] : []), el('span', '', w[1]), ' '])); }
+      if (f) f[2].forEach((w, k) => L.querySelectorAll('span')[k].classList.toggle('on', a >= w[0] - .05)); L.classList.toggle('on', !!f);
     };
     // vigia: 6 s para arrancar, 8 s parado a meio. Nunca prende ninguém
     const vigia = () => {
