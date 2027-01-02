@@ -36,12 +36,16 @@ const LIGA9 = /https?:|www\.|\w\.(com|net|org|ao|me|pt|br|co|io|app|xyz|info|sit
 export const serve = (s, ulti = []) => { s = String(s || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim().replace(/^(TU|Apresentador)\s*:\s*/i, '').replace(/^["“«]+|["”»]+$/g, '').replace(/\*+/g, '').replace(/\s+/g, ' ').trim(); if (s.length > 290) { const i = Math.max(s.lastIndexOf('. ', 285), s.lastIndexOf('? ', 285), s.lastIndexOf('! ', 285)); s = i > 60 ? s.slice(0, i + 1) : '' } if (s.length < 4 || LIGA9.test(s) || /milh[ãa]o|milh[õo]es|kwanzas?\b|\d\s*mil\b|(cem|cinquenta|(duz|trez)entos|quinhentos|vinte|trinta|dez)\s+mil\b|[<>]|modelo de linguagem|intelig[êe]ncia artificial|instru[çc][õo]es|como posso ajudar/i.test(s) || /(ofere[çc]o|dou-?lhe|vai ganhar|ganha|leva|pr[ée]mio|recebe)[^.!?]{0,40}(\d|mil|kwanza)/i.test(s) || ulti.includes(s)) return ''; return s };
 // ======== O KOTA JOJO: responde a quem pergunta, em qualquer ecra ========
 // Para muito antes do apresentador (4500 dos 7500) e nunca o atrasa: tem a sua propria conta de falhas.
-const JJ_TECTO = 4500, JJ_DIA = 25, JJ_PRAZO = 7000, JJ_IR = ['emp', 'banco', 'casa', 'esc', 'imob', 'stand', 'merc', 'neg', 'det', 'cine', 'pod', 'msg', 'pres', 'rest', 'hosp', 'cond', 'largo', 'conc', 'emb'];
+// a sexta ha podcast, e so o microfone gasta uns 2800 por hora: nesse dia o Jojo para aos 1500. O dia e o mesmo do contador (UTC):
+// as 20h de Luanda sao 19h UTC, e a conta que o podcast usa e a dessa sexta, ate a 1h da manha de sabado em Luanda
+export const jjTecto = d => new Date(d + 'T12:00:00Z').getUTCDay() == 5 ? 1500 : 4500;
+// por ligacao (e nao so por jogador): quem inventa dez contas nao gasta as perguntas da banda. Folgado, porque nos telemoveis muita gente sai pela mesma ligacao
+const JJ_LIG = 75, JJ_DIA = 25, JJ_PRAZO = 7000, JJ_IR = ['emp', 'banco', 'casa', 'esc', 'imob', 'stand', 'merc', 'neg', 'det', 'cine', 'pod', 'msg', 'pres', 'rest', 'hosp', 'cond', 'largo', 'conc', 'emb'];
 const JOJO = `És o Kota Jojó, taxista de candongueiro em Luanda e guia do jogo Na Banda. Mais velho, paciente, brincalhão, bom coração. Falas português de Angola, tratas a pessoa sempre por "você", nunca por "tu". Respondes em 1 a 3 frases curtas, no máximo 260 letras, sem listas nem aspas. Nunca te irritas: se a pessoa não percebeu, explicas de outra maneira.
 O JOGO: vida em Luanda. Anda-se arrastando o dedo; botão "Ir" escolhe o sítio; "Menu" tem Mensagens, Assassinos, Perfil e o resto. Começa-se com 40.000 Kz.
-Trabalho: Centro de Emprego (garçom, pedreiro, candongueiro, pescador, estafeta...). Cada turno paga logo e 4 turnos fazem um mês de salário. Estudar na Escola (curso básico 15.000 Kz, técnico 60.000, licenciatura 250.000) abre vagas melhores: geólogo, engenheiro, piloto. Concursos públicos grátis: detetive, polícia, professor, saúde.
+Trabalho: Centro de Emprego (garçom, pedreiro, candongueiro, pescador, estafeta...). Cada turno dá logo gorjetas, e de 5 em 5 turnos cai o salário do mês. Estudar na Escola (curso básico 15.000 Kz, técnico 60.000, licenciatura 250.000) abre vagas melhores: geólogo, engenheiro, piloto. Concursos públicos grátis: detetive, polícia, professor, saúde.
 Dinheiro: no bolso o gatuno rouba; no banco está seguro e rende. Investir pode dar ganho ou perda. Cantina 300.000 Kz rende por segundo e cresce até torre. Mercado: comprar e vender com outros jogadores. Express: enviar dinheiro.
-Casas: Imobiliária, a mais barata 1.500.000 Kz no Kilamba. Carros: Stand, mota desde 60.000 Kz; ou chamar motorista em Ir, Carros. Em casa come-se e dorme-se, de 1 a 7 dias de uma vez. As rendas caem no banco a cada segundo. Nenhuma conta sai sem o sim da pessoa: estão em Negócios, Contas para pagar; no banco há um extrato.
+Casas: Imobiliária, a mais barata 1.500.000 Kz no Kilamba. Carros: Stand, mota desde 60.000 Kz; ou chamar motorista em Ir, Carros. Em casa come-se e dorme-se, de 1 a 7 dias de uma vez. As rendas caem no banco a cada segundo. Nenhuma conta sai sem o sim da pessoa: estão em Negócios, Contas para pagar. Tocar no dinheiro, em cima, abre o Extrato: o que entrou e saiu. Dormir não tira dinheiro.
 Mais: investigações em Assassinos (ler provas, ouvir testemunhas, acusar). Cine Banda: novelas grátis a qualquer hora (Cem Kwanzas, Os 850 Milhões), ou na sala com lugar marcado. FLAY PodCast: sextas às 20h, conta-se a própria história. Namorar só maiores de 18. Emigrar: visto na Embaixada. Presidente: criar partido na Sede, juntar 5.000 assinaturas, campanha, eleições. Festa no Largo todos os dias às 20h.
 ENQUANTO GUIAS: ajudas quem é novo. Quando a pessoa tocar em "Já estou preparado", vais-te embora e ela segue sozinha; volta a chamar-te em Ir, Ajuda. Em provas e entrevistas não dás a resposta: dás uma pista.
 PERGUNTAS NADA A VER (futebol, comida, contas, amor, vida): responde na mesma, certo e com humor. Contas de matemática têm de estar certas.
@@ -56,7 +60,9 @@ export function jjServe(s) {
   s = s.replace(/\[[^\]]*(\]|$)/g, ' ').replace(/^\s*(Kota )?Joj[óo]\s*:\s*/i, '').replace(/[*#_`]+/g, '').replace(/\s+/g, ' ').trim().replace(/^["“«]+|["”»]+$/g, '').trim();
   if (s.length > 290) { const i = Math.max(s.lastIndexOf('. ', 285), s.lastIndexOf('? ', 285), s.lastIndexOf('! ', 285)); s = i > 50 ? s.slice(0, i + 1) : '' }
   if (s.length < 2 || LIGA9.test(s.replace(/\d{1,3}(\.\d{3})+/g, '0')) || /[<>{}]|modelo de linguagem|intelig[êe]ncia artificial|language model|minhas (regras|instru)|instru[çc][õo]es (que|internas|do sistema)|como posso ajudar/i.test(s)) return ['', ''];
-  if (/\b(ofere[çc]o|prometo|garanto|dou|mando|deposito|envio|transfiro|vou[- ](lhe )?(dar|mandar|oferecer|depositar|enviar)|pode levantar|acabou de ganhar|ganhou)\b[^.!?]{0,40}(\d|\bmil\b|milh[ãõ]|kwanza|\bkz\b|dinheiro|kumbu|pr[ée]mio)/i.test(s) || /\bcaralh|\bfod[ae-]|\bputa|\bmerda/i.test(s)) return ['', ''];
+  // promessas dele, na primeira pessoa, com dinheiro logo a seguir. Explicar o jogo ("pode levantar dinheiro no banco") passa
+  const DIN = "(\\d|(dez|cem|vinte|trinta|cinquenta|duzentos|quinhentos|muitos?|uns)?\\s*(mil|milh[ãõ]\\S*|kwanzas?|kz|dinheiro|kumbu|pr[ée]mios?)(?![\\p{L}]))", MEIO = "(-?\\s*(lhe|te|vos))?\\s+((já|hoje|agora|amanhã|um|uns|o|os|seus?|algum|mais|de|aqui|logo|que|lhe|dou|vai|ganhar|receber|dar(-lhe)?)\\s+){0,4}";
+  if (RegExp("(^|[^\\p{L}])(eu )?(ofere[çc]o|prometo|garanto|dou|mando|deposito|envio|transfiro|vou[- ](lhe )?(dar|mandar|oferecer|depositar|enviar))" + MEIO + DIN, 'iu').test(s) || RegExp("(parab[ée]ns|acabou de|voc[êe]|já)[,!]?\\s+(ganhar|ganhou|recebeu)\\s+((já|um|uns|o|os|de|seu)\\s+){0,2}" + DIN, 'iu').test(s) || /pode levantar[^.!?]{0,20}(pr[ée]mio|comigo|aqui comigo)/i.test(s) || /(^|[^\p{L}])(caralh|fod[ae-]|puta|merda)/iu.test(s)) return ['', ''];
   return [s, ir];
 }
 export class Cerebro {
@@ -88,19 +94,21 @@ export class Cerebro {
     const geral = !h.length && !/\b(eu|me|meu|minha|meus|minhas|tenho|estou|sou|agora|aqui|isto|isso|este|esta|hoje|amanha|ontem|horas?)\b/.test(jjChave(q)) && !ec, k = b.x === 1 && ec && !h.length ? 'e:' + jjChave(ec) : geral ? jjChave(q) : '', ja = k && J.ca.get(k);
     if (ja && a - ja.t < 864e5) return { r: 'ok', s: ja.s, ir: ja.ir };
     if (J.oc.has(id)) return { r: 'calma' }; if (!this.env?.AI || a < J.ate || J.oc.size >= 4) return { r: 'nao' };
-    J.oc.add(id);
+    J.oc.add(id); let U, pg = 0; const volta = async () => { if (pg && U.u[id] > 0) { pg = 0; U.u[id]--; await this.ctx.storage.put('jojo', U) } }; // sem resposta, a pergunta nao conta para a pessoa
     try {
-      let U = J.u ??= await this.ctx.storage.get('jojo') || { d, u: {} }; if (U.d != d) U = J.u = { d, u: {} }; if ((U.u[id] | 0) >= JJ_DIA) return { r: 'max' };
+      U = J.u ??= await this.ctx.storage.get('jojo') || { d, u: {} }; if (U.d != d) U = J.u = { d, u: {} }; if ((U.u[id] | 0) >= JJ_DIA) return { r: 'max' };
+      // a ligacao guarda-se baralhada com um segredo que muda todos os dias: nao se consegue voltar ao endereco
+      let li = ''; if (b.lg) { U.sal ??= crypto.randomUUID(); li = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(U.sal + b.lg)))].slice(0, 8).map(z => z.toString(16).padStart(2, '0')).join(''); if (((U.l ??= {})[li] | 0) >= JJ_LIG) return { r: 'cheio' } }
       const es = k ? '' : [['Dia', e.d], ['trabalho', e.w], ['dinheiro', e.m], ['no banco', e.b], ['lição', e.l]].map(([n, v]) => v || v === 0 ? n + ': ' + jjLimpa(v, 40) : '').filter(Boolean).join('; ');
       const txt = b.x === 1 && ec ? 'A pessoa abriu um ecrã do jogo e não percebe. O que se vê: ' + ec + '. Diga em duas frases para que serve e onde tocar. Não invente botões.' : [es ? 'COMO ESTÁ A PESSOA NO JOGO: ' + es : '', ec ? 'ECRÃ ABERTO: ' + ec : '', 'A PESSOA DIZ: ' + q].filter(Boolean).join('\n');
       const M = [{ role: 'system', content: JOJO }, ...h.flatMap(z => [{ role: 'user', content: z[0] }, { role: 'assistant', content: z[1] || '...' }]), { role: 'user', content: txt }], c = CUSTO[MODELO], est = M.reduce((n, z) => n + z.content.length, 0) / 3 * c[0] / 1e6 + 110 * c[1] / 1e6;
-      if (await this.gasto() + est > JJ_TECTO) return { r: 'cheio' }; await this.gasto(est); // conta antes de gastar: assim, varias ao mesmo tempo nunca passam do limite
-      U.u[id] = (U.u[id] | 0) + 1; await this.ctx.storage.put('jojo', U); let tm;
+      if (await this.gasto() + est > jjTecto(d)) return { r: 'cheio' }; await this.gasto(est); // conta antes de gastar: assim, varias ao mesmo tempo nunca passam do limite
+      U.u[id] = (U.u[id] | 0) + 1; pg = 1; if (li) U.l[li] = (U.l[li] | 0) + 1; await this.ctx.storage.put('jojo', U); let tm;
       const r = await Promise.race([this.env.AI.run(MODELO, { messages: M, temperature: .7, max_completion_tokens: 110, chat_template_kwargs: { enable_thinking: false } }), new Promise((_, n) => { tm = setTimeout(() => n(new Error('jojo demorou')), JJ_PRAZO) })]).finally(() => clearTimeout(tm));
       const u = r?.usage; if (u) { const v = (u.prompt_tokens || 0) * c[0] / 1e6 + (u.completion_tokens || 0) * c[1] / 1e6; if (v > est) await this.gasto(v - est) }
-      const [s, ir] = jjServe(r?.response ?? r?.choices?.[0]?.message?.content); if (!s) return { r: 'nao' }; J.er = 0;
+      const [s, ir] = jjServe(r?.response ?? r?.choices?.[0]?.message?.content); J.er = 0; if (!s) { await volta(); return { r: 'nao' } }
       if (k) { J.ca.delete(k); J.ca.set(k, { s, ir, t: a }); if (J.ca.size > 300) J.ca.delete(J.ca.keys().next().value) } return { r: 'ok', s, ir };
-    } catch (x) { console.error('jojo', x?.message == 'jojo demorou' ? 'demorou' : 'falhou'); if (++J.er >= 3) { J.er = 0; J.ate = Date.now() + 9e4 } return { r: 'nao' } } finally { J.oc.delete(id) }
+    } catch (x) { console.error('jojo', x?.message == 'jojo demorou' ? 'demorou' : 'falhou'); await volta().catch(() => { }); if (++J.er >= 3) { J.er = 0; J.ate = Date.now() + 9e4 } return { r: 'nao' } } finally { J.oc.delete(id) }
   }
   // o microfone de quem esta no palco: junta a fala e passa-a a texto quando a pessoa respira
   som(id, b) { if (!this.pronto || id != this.FPV.c) return; if (this.de != id) { this.F = []; this.de = id } this.F.push(new Uint8Array(b.slice(0))); clearTimeout(this.tm); if (this.F.length >= 220) this.ouve(); else this.tm = setTimeout(() => this.ouve(), 1300) }
