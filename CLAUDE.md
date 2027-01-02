@@ -20,6 +20,7 @@ Publicar no jogo ou nas redes sociais · mudar vozes, personagens ou história �
 - `index.html`: o jogo inteiro (linhas muito compridas: procurar com `grep -o`, não ler o ficheiro todo). `nuvem/servidor.mjs`: servidor na Cloudflare. `netlify/`: servidor antigo.
 - `sons/x/mapa.json`: liga cada frase à sua gravação. Mudar uma frase falada obriga a regravá-la. A tabela `VOZ` no `index.html` faz o mesmo para as vozes antigas.
 - **Vozes e narração:** skill `na-banda-intelligent-voice-director`. **Vídeos para publicar:** skill `na-banda-videos`. **Novelas, filmes e trailers com imagem de cinema:** skill `na-banda-cinema`. **ECC:** `.claude/ECC.md`.
+- **Aspecto de qualquer ecrã, janela, menu ou botão:** skill `na-banda-estilo` (o gosto aprovado pelo dono); para desenhar ou rever, agente `na-banda-designer`.
 - Testar sem internet: `.claude/ferramentas/jogo.js` abre uma cópia local e corta o acesso ao servidor. Nunca testar com jogadores falsos no jogo verdadeiro.
 
 ## Vozes: estado
