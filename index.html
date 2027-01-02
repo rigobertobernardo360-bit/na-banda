@@ -5253,7 +5253,7 @@ const PREMC=[0,130000,200000,259000],numC=()=>P.cn||(P.cn=1+([...P.n+P.b].reduce
 const detStart=()=>{G.del=0;Object.assign(car,{x:SL.det.x+14,y:SL.det.z+120,a:-Math.PI/2,sp:0});abreCaso()},
 abreCaso=()=>{const f=P.casos,t=P.res||0,L=CASOS.map((_,i)=>i).filter(i=>!f.includes(i)),i=(classico?t%3!=2:t%5==0)&&L.length?P.casU!=null&&L.includes(P.casU)&&L.length>1?L.find(k=>k!=P.casU):L[0]:-1,k=SBJ&&sbOn()&&P.sb.n>5?cenaSK(6):skVez()?cenaSK(cSK().n+1):i>=0?CASOS[i]:classico?t%4==2?casoL()||casoN(numC()):casoN(numC()):t%5==3?casoL()||casoV(numC()):t%5?casoV(numC()):casoN(numC());G.su=null;G.cs={...k,id:k.sk?-1:i,nt:[],vi:new Set(),vd:3,ini:0};const sbR=sbVolta();G.cs.dia=classico||k.sk?'':(P.res||0)%2?'t':'m';G.cs.med=classico||G.cs.dia&&!k.ch?0:1;G.cs.gui1=!classico&&!(P.res>0)&&!k.sk;G.cs.gui=jdGui(k);G.t=999;G.ev=k.ch?'chuva':null;Object.assign(car,{x:SL.det.x+14,y:SL.det.z+120,a:-Math.PI/2,sp:0});snap3=true;$('ent').hidden=$('ent2').hidden=true;V3?.local?.(detK());V3?.corCasa?.(k.cor||0);V3?.marca?.(k.sk?k.c[1].bn:null);if(sbR)setTimeout(()=>{if(job('det'))sbR()},80);else if(semF())setTimeout(()=>{if(job('det')&&!G.cs.ini)introC()},60);else sbCine(introC)},
 seguinte=m=>{SBM=m==1?1:0;$('cena').hidden=true;play();abreCaso()},proxNum=()=>{if(G.cs.num)P.cn=G.cs.num%NCASOS+1},
-fimCaso=()=>[['Próximo caso',seguinte,'Há sempre processos à espera'],cSK()?.n&&!skPar()?['Dossiê: '+nk(),()=>dossie(()=>cena('E agora?','O que quer fazer?',fimCaso())),'24 suspeitos · captura vale '+kz(preS())]:null,sbOn()&&P.sb.n<6?['Noite '+(P.sb.n+1)+': O Silêncio',()=>{P.sb.px=0;seguinte(1)},'Ir já para lá']:null,['Fechar o dia',()=>finish(),'Hoje já ganhou '+kz(G.kz)+' em prémios, fora o salário']];
+fimCaso=()=>[['Próximo caso',seguinte,'Há sempre processos à espera'],cSK()?.n&&!skPar()?['Dossiê: '+nk(),()=>dossie(()=>cena('E agora?','O que quer fazer?',fimCaso())),'24 suspeitos · captura vale '+kz(preS())]:null,sbOn()&&P.sb.n<SBNOI?['Noite '+(P.sb.n+1)+': O Silêncio',()=>{P.sb.px=0;seguinte(1)},'Ir já para lá']:null,['Fechar o dia',()=>finish(),'Hoje já ganhou '+kz(G.kz)+' em prémios, fora o salário']];
 const introC=()=>{avatar='';const c=G.cs;c.ini=1;cena(c.t,c.i,[['Começar a investigar',volC,c.lg?'Fale com todos':'Fale com todos e procure as pistas']],h('div',{class:'say',style:'margin-bottom:10px'},(c.num?'Processo n.º '+mil(c.num)+' · ':'')+(c.sk?'De noite · ':c.dia=='t'?'À tarde · ':c.dia?'De manhã · ':'')+(c.sk?'Prémio pela captura: '+kz(preS()):'Prémio até '+kz(PREMC[3]))))};
 const arquiva=()=>{const c=G.cs;P.casU=c.id>=0?c.id:null;proxNum();if(!G.del)G.falhou=1;P.en=Math.max(5,P.en-3);save();cena('Caso arquivado','O comandante fechou o processo por agora. "'+c.d+'"'+(c.id>=0?' Este caso vai voltar à sua mesa.':''),fimCaso())},
 resolv=()=>{const c=G.cs,v=PREMC[c.vd];if(c.id>=0)P.casos.push(c.id);else if(c.lg)P.casL=(P.casL||0)+1;proxNum();P.casU=null;P.res=(P.res||0)+1;G.del++;G.falhou=0;G.est0=Math.max(G.est0||0,c.vd);G.kz+=v;P.en=Math.max(5,P.en-3);save();[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.22),k*120));avatar='';cena('Caso resolvido!',c.fim,fimCaso(),estrelas(c.vd),h('div',{class:'stats'},h('div',{},h('b',{},'+'+kz(v)),'prémio deste caso'),h('div',{},h('b',{},''+P.res),P.res==1?'caso resolvido':'casos resolvidos')),h('div',{class:'say',style:'margin-bottom:10px'},c.s[c.r].n+' confessou.'))};
@@ -10186,6 +10186,8 @@ function silOk(){return !!(P?.sil?.ok||P?.sb?.ok)}
 // O SILENCIO no motor dos assassinos em serie. O progresso vive em P.sb; P.sk (o caso de cada um) e P.sil (o processo antigo) ficam como estao
 // SBM: quem ainda nao chegou ao n.º 11 abriu-o por vontade propria. SBJ: acabou de entrar pelo processo
 var SBM=0,SBJ=0,SBW=null;
+// quantas noites já se podem jogar (6 = todas)
+const SBNOI=6;
 function sbOn(){return !!P?.sb&&!silOk()&&!slObra()&&!!(SBM||(P.skq|0)==10)}
 function cSK(){return sbOn()?P.sb:P?.sk}
 function sbV(){return sbOn()}
@@ -10196,6 +10198,7 @@ function sbNovo(){const k=P.sb=P.sb?.s?P.sb:{s:5081+([...P.n+P.b].reduce((a,c)=>
 // guarda o que ja se viu na cena, para voltar ao mesmo sitio
 function sbG(){setTimeout(()=>{const c=G?.cs;if(!sbOn()||!c?.sk||c.sk!=P.sb.n+1)return;P.sb.m={n:c.sk,vi:[...c.vi],nt:c.nt.slice(-40)};save()},0)}
 function sbVolta(){const j=SBJ,k=P.sb;SBJ=0;if(!sbOn()||!G.cs.sk)return null;const fim=()=>cena('E agora?','O Silêncio continua à solta.',fimCaso());if(k.n>5){G.cs.ini=1;return()=>dossie(fim)}
+ if(k.n>=SBNOI){G.cs.ini=1;const ja=()=>{avatar='';cena('O Silêncio volta em breve','A noite '+(k.n+1)+' está quase a chegar. Tudo o que já descobriu fica guardado.',fimCaso())};return ja}
  const m=k.m?.n==G.cs.sk?k.m:null;if(m){G.cs.vi=new Set(m.vi);G.cs.nt=[...m.nt]}
  const vai=()=>{$('cena').hidden=true;play();if(m){G.cs.ini=1;G.fv=1;return volC()}if(semF())return introC();sbCine(introC)};if(!j||!k.n&&!m)return m?vai:null;
  return()=>{G.cs.ini=1;avatar='';cena('O Silêncio',k.n?'Noite '+(k.n+1)+' de 6.':'A cena do crime está como a deixou.',[[m?'Voltar à cena do crime':'Ir para a noite '+(k.n+1),()=>{if(!m)G.cs.ini=0;vai()}],k.n?['Abrir o dossiê',()=>dossie(()=>sbMenu(vai,m,k))]:null])}}

@@ -138,7 +138,7 @@
   };
   // os filmes de um caso numa noite: [crime, chegada], [crime] se não houver chegada que sirva, ou null. v = caso (1 a 11), n = noite, mu = vítima mulher, lo = lugar do corpo
   ruaFilme.par = (v, n, mu, lo) => {
-    const ha = l => l.find(f => FILMES[f]), c = ha(v == 11 ? [n == 1 ? mu ? 'c11-1f' : 'c11-1' : 'c11-' + lo] : ['c' + v + '-' + n, 'c' + v]);
+    const ha = l => l.find(f => FILMES[f]), c = ha(v == 11 ? n == 1 ? [mu ? 'c11-1f' : 'c11-1'] : ['c11-' + n, 'c11-' + lo] : ['c' + v + '-' + n, 'c' + v]);
     const h = ha(['h' + v + '-' + n, ...(v == 4 || v == 5 || v == 3 && n == 1 ? [] : ['h0'])]); return c ? h ? [c, h] : [c] : null;
   };
   ruaFilme.solta = () => preso?.solta();
