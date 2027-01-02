@@ -2,6 +2,7 @@
 // Não sabe nada do caso: recebe tudo em X. Se faltar o filme da sala chama X.falha(), e o jogo fica com a investigação de sempre.
 // Cada filme F vive em anuncios/: F.webp (1.ª imagem), F.mp4 e F-lv.mp4 (rede ou telefone fraco), todos mudos. Descarrega-se inteiro (o iPhone precisa) e só quando faz falta.
 (() => {
+  if (window.provaFilme) return;
   // A LISTA. Só se usa o que estiver aqui. Sem 'p11-sala' isto fica todo desligado.
   const TEM = new Set([]); // 'p11-sala','p11-cadeirao','p11-janela','p11-radio','p11-porta','p11-chao','p11-o-cadeirao','p11-o-fuligem',...
   // centro e raio de cada sítio, em fracções do filme ao alto (provas/sitios.json). fuligem: centro e largura do vulto dentro de p11-o-fuligem
@@ -12,11 +13,11 @@
     'tra:candongueiro': [CH, 'bilhete'], tra: [['porta'], 'pneu'], 'of:padaria': [CH, 'po'], 'of:obra': [CH, 'po', 1], 'of:carpintaria': [CH, 'aparas'], 'of:pesca': [CH, 'escamas'], 'of:oficina': [PO, 'tinta'], 'of:gráfica': [PO, 'tinta']
   };
   const tipo = q => TIPO[q.tp ? q.tp[0] + ':' + q.tp[1] : q.p] || TIPO[q.tp?.[0]] || [CH, ''];
-  // um sítio para cada prova, nunca dois no mesmo
-  const arruma = l => { const t = l.map(tipo), anda = (i, u) => { if (i == l.length) return []; for (const s of t[i][0]) if (!u.includes(s)) { const r = anda(i + 1, [...u, s]); if (r) return [s, ...r]; } return null; }, r = anda(0, []) || l.map((_, i) => ['cadeirao', 'janela', 'chao', 'porta', 'radio'][i % 5]); return l.map((q, i) => ({ q, s: r[i], f: t[i][1] && 'p11-o-' + t[i][1], esc: t[i][2], dese: q.p == 'desenho' })); };
+  // um sítio para cada prova, nunca dois no mesmo. Se duas usam o mesmo filme de perto, a segunda vai ao espelho (vira)
+  const arruma = l => { const t = l.map(tipo), anda = (i, u) => { if (i == l.length) return []; for (const s of t[i][0]) if (!u.includes(s)) { const r = anda(i + 1, [...u, s]); if (r) return [s, ...r]; } return null; }, r = anda(0, []) || l.map((_, i) => ['cadeirao', 'janela', 'chao', 'porta', 'radio'][i % 5]); return l.map((q, i) => ({ q, s: r[i], vira: t.findIndex(z => z[1] == t[i][1]) < i, f: t[i][1] && 'p11-o-' + t[i][1], esc: t[i][2], dese: q.p == 'desenho' })); };
   const CSS = `#pvf{position:fixed;inset:0;background:#000;overflow:hidden;font-family:Rubik,sans-serif;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}#pvf[hidden]{display:none}
 #pvf .pvq{position:absolute;inset:0;pointer-events:none}#pvf .pvq>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(min-aspect-ratio:3/4){#pvf .pvq>*{object-fit:contain}}
-#pvf video{opacity:0;transition:opacity .35s}#pvf video.on{opacity:1}#pvf video.esc{filter:brightness(.55) grayscale(.6)}
+#pvf video{opacity:0;transition:opacity .35s}#pvf video.on{opacity:1}#pvf video.vira{transform:scaleX(-1)}#pvf video.esc{filter:brightness(.55) grayscale(.6)}
 #pvf .pvs{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,#000000a8);pointer-events:none}#pvf .pvu{position:absolute;inset:0;background:#000;opacity:.3;pointer-events:none}
 #pvf canvas{position:absolute;opacity:0;transition:opacity .9s .25s;pointer-events:none}#pvf canvas.on{opacity:.86}
 #pvf button{min-height:0;margin:0;padding:0;border:0;box-shadow:none;background:none;color:#fff;font-family:inherit}#pvf button:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -31,15 +32,15 @@
 #pvf .pvc{position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));max-width:420px;margin:0 auto;box-sizing:border-box;max-height:44%;overflow:auto;padding:13px 14px;border:1px solid #ffffff2e;border-radius:22px;background:#0c1f3fd9;box-shadow:0 10px 30px #06122a59;animation:pve .22s cubic-bezier(.2,.8,.3,1);scrollbar-width:none}@keyframes pve{from{opacity:0;transform:translateY(14px)}}
 #pvf .pvc b{display:block;font:700 16px/1.25 Rubik,sans-serif;margin:0 0 5px}#pvf .pvc p{margin:0;font:400 13.5px/1.42 Rubik,sans-serif}#pvf .pvc small{display:block;margin-top:7px;font:500 12px/1.35 Rubik,sans-serif;color:#ffd98a}#pvf .pvc button{display:block;width:100%;height:42px;margin-top:10px;border-radius:13px;background:#1259c0;font:600 13.5px Rubik,sans-serif}
 #pvf .pvz{position:absolute;left:50%;bottom:22%;width:64px;height:2px;margin-left:-32px;border-radius:1px;background:#ffffff26;overflow:hidden;pointer-events:none}#pvf .pvz::after{content:'';position:absolute;inset:0;width:40%;background:#ffffffb0;animation:pvz 1.4s infinite ease-in-out}@keyframes pvz{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
-#pvf [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){#pvf .pvp::before,#pvf .pvz::after,#pvf .pvc{animation:none}}`;
+#pvf [hidden],#pvf:not([hidden])~#fsb{display:none!important}@media(prefers-reduced-motion:reduce){#pvf .pvp::before,#pvf .pvz::after,#pvf .pvc{animation:none}}`;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   const c = navigator.connection || {}, leve = X => !!(X.fraco || c.saveData || /2g|3g/.test(c.effectiveType || '') || c.downlink && c.downlink < 1.6);
-  // filmes em memória: nome -> {p, url, ctl}. Ficam só a sala, o que está a passar e o que se segue
-  const M = new Map(), larga = f => { const q = M.get(f); if (!q) return; M.delete(f); q.ctl.abort(); if (q.url) URL.revokeObjectURL(q.url); };
+  // filmes em memória: nome -> {p, url, ctl}. Ficam só a sala, o que está a passar e o que se segue. MAU: o que falhou duas vezes não se pede mais
+  const M = new Map(), MAU = {}, larga = f => { const q = M.get(f); if (!q) return; M.delete(f); q.ctl.abort(); if (q.url) URL.revokeObjectURL(q.url); };
   const traz = (X, f) => {
-    if (!f || !TEM.has(f)) return { p: Promise.resolve(null) }; let q = M.get(f); if (q) return q; q = { ctl: new AbortController() }; M.set(f, q); const lv = leve(X);
+    if (!f || !TEM.has(f) || MAU[f] > 1) return { p: Promise.resolve(null) }; let q = M.get(f); if (q) return q; q = { ctl: new AbortController() }; M.set(f, q); const lv = leve(X);
     const um = n => fetch(X.base + n + '.mp4?v=' + X.v, { signal: q.ctl.signal }).then(r => r.ok ? r.blob() : Promise.reject(Error(n)));
-    q.p = um(f + (lv ? '-lv' : '')).catch(e => q.ctl.signal.aborted ? Promise.reject(e) : um(f + (lv ? '' : '-lv'))).then(b => M.get(f) == q ? q.url = URL.createObjectURL(b) : null).catch(() => { if (M.get(f) == q) M.delete(f); return null; }); return q;
+    q.p = um(f + (lv ? '-lv' : '')).catch(e => q.ctl.signal.aborted ? Promise.reject(e) : um(f + (lv ? '' : '-lv'))).then(b => M.get(f) == q ? q.url = URL.createObjectURL(b) : null).catch(() => { if (M.get(f) == q) { M.delete(f); MAU[f] = (MAU[f] || 0) + 1; } return null; }); return q;
   };
   const ate = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
   let S = null; // a sessão aberta
@@ -62,7 +63,7 @@
   const tira = v => { if (!v) return; try { v.pause(); v.removeAttribute('src'); v.load(); } catch { } v.remove(); };
   // troca a imagem: a antiga só sai quando a nova já anda. Nunca há mais de dois vídeos ao mesmo tempo
   const poeV = (s, url, o = {}) => new Promise(ok => {
-    const v = el('video', o.esc ? 'esc' : ''), a = s.vid; let feito = 0; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.disablePictureInPicture = true; v.loop = !!o.loop; v.preload = 'auto';
+    const v = el('video', (o.esc ? 'esc ' : '') + (o.vira ? 'vira' : '')), a = s.vid; let feito = 0; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.disablePictureInPicture = true; v.loop = !!o.loop; v.preload = 'auto';
     for (const q of s.Q.querySelectorAll('video')) if (q != a) tira(q); s.vid = v;
     const fim = r => { if (feito) return; feito = 1; clearTimeout(t); if (r) { v.classList.add('on'); setTimeout(() => a != s.vid && tira(a), 380); } else if (s.vid == v) { s.vid = a; tira(v); } else tira(v); ok(r ? v : null); }, t = setTimeout(() => fim(v.paused && v.readyState > 1), 4e3);
     v.onplaying = () => 'requestVideoFrameCallback' in v ? v.requestVideoFrameCallback(() => fim(1)) : fim(1); v.onerror = () => fim(0); s.Q.append(v); v.src = url;
@@ -89,7 +90,7 @@
     const vivo = () => S == s && s.vez == vez; s.est = 'perto'; s.ini = performance.now(); const novo = !o.q.v; if (novo) { o.q.v = true; try { s.X.ve(o.q); } catch (e) { console.error(e); } }
     const C = el('div', 'pvc'), b = el('button', '', 'Voltar à sala'); C.append(el('b', '', o.q.n), el('p', '', o.q.t), el('small', '', 'No caderno: ' + o.q.o), b); b.onclick = e => { e.stopPropagation(); volta(s); }; s.C = C;
     const q = traz(s.X, o.f), u = q.url || await ate(q.p, 1200); if (!vivo()) return; s.D.append(C); C.setAttribute('role', 'status'); s.ini = performance.now();
-    const w = u || await ate(q.p, 9e3); if (!vivo()) return; const v = w && await poeV(s, w, { loop: 1, esc: o.esc }); if (!vivo()) return;
+    const w = u || await ate(q.p, 9e3); if (!vivo()) return; const v = w && await poeV(s, w, { loop: 1, esc: o.esc, vira: o.vira }); if (!vivo()) return;
     if (o.dese) { s.des = s.X.desenho(); s.des.dataset.l = v ? '' : '1'; s.Q.after(s.des); poe(); requestAnimationFrame(() => s.des?.classList.add('on')); }
     larga('p11-' + o.s); prepara(s, s.l.find(z => !z.q.v)); // enquanto se lê, vem a prova seguinte
   }
