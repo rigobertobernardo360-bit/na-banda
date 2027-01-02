@@ -59,6 +59,40 @@ As cores vivem num só sítio do `index.html` (`:root`, no bloco "BLOCOS"). Usar
 
 Não desenhar botões à mão: `jgCaixa`, `cena` e `blqBt` já escolhem a forma e o ícone. Palavra nova sem ícone certo: juntar uma linha à tabela `BLQT`.
 
+## Amor: rosa e vermelho
+
+O dono viu estes ecrãs em azul e disse: "Nos namorar, encontros, etc mantém cores rosas e vermelhas, corações, n precisa seguir." A **disposição é a mesma** das outras caixas; só mudam as cores e os corações.
+
+- **Onde:** Namorar, contacto com quem se namora, pedidos (namoro, casamento, viver juntos, beijo, passear), encontros, visita a dois, conversa e avisos dessa pessoa. Amigos, família e listas de contactos ficam azuis.
+- **Como:** `amCx(jgCaixa(...))`, ou `amQ(id,jgCaixa(...))` se só for rosa quando há namoro; depois de `cena(...)`, `amCe(condição)`; aviso com `am:1`. A classe `.amor` vai na própria caixa, nunca no `body` nem em `:root`, para a caixa seguinte voltar a ser azul.
+- **Sério** (terminar, divórcio, sair a meio): segundo valor `1`, que junta `.ams`. Mesma cor, sem corações, e "Terminar" em vermelho sobre fundo claro, nunca cheio.
+
+| Peça | Valor |
+|---|---|
+| Fundo da caixa / opção / escolhida / neutra | `#fff8fa` / `#fde6ee` / `#f9cddc` / `#fbf1f4` |
+| Letra da opção e ícone (6,2) / título e texto / legenda | `#a8124e` / `#3d1226` / `#6b4555` |
+| Acção principal, letra branca (5,9) | `#c2185b`, uma só por caixa |
+| Corações do canto | 3, traço fino, 32px de largura ao todo, à direita do título; não há se o × da folha da rua lá estiver |
+| Coração que bate | 13px antes do nome (10px no canto do quadradinho), só na acção principal, 2,2s; parado com movimento reduzido |
+| Aviso em vidro | `rgba(82,12,42,.66)` |
+
+Nada de corações grandes, chuva de corações nem rosa-choque. Testar sempre uma caixa normal a seguir: tem de sair azul.
+
+## Lugares com alma própria guardam as suas cores
+O dono viu as discotecas em caixas brancas e pediu: "Nas discotecas, mais cor amarela como aquela, azul escuro, etc". Regra geral: a **disposição** é sempre a mesma (quadradinhos, tamanhos, × no canto), mas um lugar com ambiente forte muda as **cores**, e só enquanto se está lá. Uma classe na caixa troca as variáveis `--bx*`; a caixa seguinte, na rua, nasce branca e azul. Nunca mexer em `:root` nem no texto.
+
+**Noite** (`.noite`: Kuia Clube, Império da Noite, casas noturnas; `.vdq` do porto e da obra usa as mesmas variáveis)
+
+| Variável | Valor | Para quê |
+|---|---|---|
+| `--bxf` / `--bxt` | `#12203a` / `#f3f7ff` | caixa azul escura / texto |
+| `--bxq` / `--bxl` | `#2a4166` / `#fff` | quadradinho / letra |
+| `--bxs` / `--bxn` | `#c9d8ee` / `#1c2e4e` | legenda / neutro |
+| `--bxv` / `--bxw` | `#f0ad1c` / `#17120a` | acção principal amarela / letra por cima |
+| ícone · preço · perigo | `#ffc94d` · `#ffd166` · `#ffaba3` | pequenos pormenores |
+
+Amarelo cheio só numa acção por caixa. No cimo, um risco de 1,5px e um brilho leve (84px), parado com movimento reduzido. Na folha da rua a classe entra e sai sozinha (`onde=='disco'`); nas casas noturnas usar `nnCx(...)` em vez de `jgCaixa(...)`.
+
 ## Grelha ou linhas?
 - **Grelha com ícone:** escolher um sítio ou uma acção, nome de uma ou duas palavras, 3 ou mais opções. 5 por linha se os nomes forem curtos, 3 ou 4 se não.
 - **Blocos de 2 colunas:** dado com título e legenda, ou opção com preço. Números curtos: 3 colunas.

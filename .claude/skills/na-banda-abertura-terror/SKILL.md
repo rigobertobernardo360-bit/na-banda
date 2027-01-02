@@ -58,3 +58,34 @@ Precisa de python com numpy, opencv-python-headless e pillow, e de ffmpeg. Copia
 
 ## Regras
 Nada de clarões rápidos nem gore; a cara nunca se vê. Nada de fora sem licença livre. Não publicar sem o "sim" do dono.
+
+## Crime e chegada
+Receita da noite 1 d'O Silêncio, para as outras noites e assassinos. Dois filmes mudos, 1080×1920, 25 imagens/s: `crime.mp4` (planos 1–7, 27 s) e `chegada.mp4` (planos 8–10, 12 s); se a vítima mudar, `crime-f.mp4` com os MESMOS tempos. Os sons seguem `tempos.json` (passos, relâmpagos, gritos, ratos, gato, porta).
+
+| Plano | O que se vê | O que mexe |
+|---|---|---|
+| 1 rua (5 s) | ele vem do nevoeiro; gato no telhado, rato | passos pesados, capa, vira a cabeça no relâmpago |
+| 2 sala (4 s) | vítima junto ao rádio | respira, pisca, dedos a bater, cortina |
+| 3 janela (4 s) | ele atrás do vidro e já não está | inclina a cabeça; 0,4 s depois o grito; a vítima vira-se |
+| 4 rádio (3 s) | a mão vai ao botão | a luz morre antes de lhe tocar |
+| 5 porta (4 s) | abre aos solavancos, ele entra | fumo abre-se, dois ratos fogem |
+| 6 olhos (3 s) | a sombra sobe pela cara | olhar que procura, pisca, recua |
+| 7 parede (4 s) | só sombras | avança passo a passo, ergue os braços; negro |
+| 8–10 (12 s) | carro, detective, lanterna no cadeirão vazio | trava e balança; chapéu; empurra a porta |
+
+**Como se faz**
+1. Cada cenário é filmado uma só vez no Blender, uma imagem por grupo de luz (lua, lâmpada, relâmpago), com a distância de cada ponto. Assim a luz muda sem filmar outra vez.
+2. As pessoas filmam-se à parte, a 12,5 imagens/s, com a mesma câmara e luz e fundo transparente; as imagens do meio calculam-se pelo movimento.
+3. Junta-se tudo com chuva, fumo, pó, ratos, reflexo no chão e a mesma cor, directo para o vídeo.
+4. Antes de cada plano: 5 imagens de prova. Depois: uma tira com uma imagem em cada cinco.
+
+**Regras:** o dono pediu movimento e vida: nenhum plano pode parecer uma fotografia com a câmara a andar. Relâmpago sobe depressa e morre em 0,4 a 0,8 s, com segundo pico mais fraco; nunca mais de 2 mudanças de luz por segundo nem ecrã todo branco. A criança só se ouve. O crime nunca se vê: só a sombra.
+
+**Erros já vividos**
+- Pele de plástico ou couro: baixar o relevo da pele e suavizar os poros, menos nos olhos e na boca.
+- Pés que flutuam: capa até ao fumo e fumo à frente dos pés; quem anda na rua leva reflexo.
+- Pó parado agarrado ao cenário: filmar o cenário sem pó e pô-lo a mexer na junção.
+- Sombra na parede: filmar a pessoa do lugar da luz e projectá-la; braços com manga larga e mão aberta.
+- Objecto com luz própria (rádio): apagar também o mostrador, não só a luz.
+
+**Noutra noite muda:** rua, sala, objecto que ouve a vítima, silhueta do assassino, animal que avisa. Ficam os tempos e a ordem.
