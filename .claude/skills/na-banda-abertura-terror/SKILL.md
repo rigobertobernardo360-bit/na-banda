@@ -60,24 +60,25 @@ Precisa de python com numpy, opencv-python-headless e pillow, e de ffmpeg. Copia
 Nada de clarões rápidos nem gore; a cara nunca se vê. Nada de fora sem licença livre. Não publicar sem o "sim" do dono.
 
 ## Crime e chegada
-**O dono disse "Gostei bué" da versão de 2 de Janeiro: `anuncios/c11-1.mp4` (33,4 s) é a medida.** O que mudou em relação à tabela: sem chuva; um grito de criança ao longe no princípio, a diminuir aos poucos; aos 12 s o vidro racha em estrela, como batido por martelo, depois de a vítima se virar; entram com ele uns 10 ratos, uns de olhos brancos e outros azuis; ele entra curvado, endireita-se e enche a porta; contornos de luz finos, nunca um recorte liso; no fim um plano só dele, quase invisível no fumo, a dizer a frase com as letras a aparecer, e o capuz a saltar para a câmara antes do negro.
-Receita da noite 1 d'O Silêncio, para as outras noites e assassinos. Dois filmes mudos, 1080×1920, 25 imagens/s: `crime.mp4` (planos 1–7, 27 s) e `chegada.mp4` (planos 8–10, 12 s); se a vítima mudar, `crime-f.mp4` com os MESMOS tempos. Os sons seguem `tempos.json` (passos, relâmpagos, gritos, ratos, gato, porta).
+**O dono disse "Gostei bué" da versão de 2 de Janeiro: `anuncios/c11-1.mp4` (33,4 s) é a medida.** Sem chuva; um grito de criança ao longe no princípio, a diminuir aos poucos; aos 12 s o vidro racha em estrela, como batido por martelo, depois de a vítima se virar; entram com ele uns 10 ratos, uns de olhos brancos e outros azuis; ele entra curvado, endireita-se e enche a porta; contornos de luz finos, nunca um recorte liso; no fim um plano só dele, quase invisível no fumo, a dizer a frase com as letras a aparecer, e o capuz a saltar para a câmara antes do negro.
+Receita da noite 1 d'O Silêncio, para as outras noites e assassinos. Dois filmes mudos, 1080×1920, 25 imagens/s: `crime.mp4` (planos 1–7 e fim escuro, 33,4 s) e `chegada.mp4` (planos 8–10, 12 s). Os sons seguem `tempos.json` (passos, relâmpagos, gritos, ratos, gato, porta).
 
 | Plano | O que se vê | O que mexe |
 |---|---|---|
 | 1 rua (5 s) | ele vem do nevoeiro; gato no telhado, rato | passos pesados, capa, vira a cabeça no relâmpago |
-| 2 sala (4 s) | vítima junto ao rádio | respira, pisca, dedos a bater, cortina |
-| 3 janela (4 s) | ele atrás do vidro e já não está | inclina a cabeça; 0,4 s depois o grito; a vítima vira-se |
+| 2 sala (4 s) | vítima junto ao rádio | respira, pisca, dedos a bater; a sombra dele passa na janela |
+| 3 janela (4 s) | ele atrás do vidro e já não está | a vítima vira-se; o vidro racha sozinho, duas pancadas; cai um caco |
 | 4 rádio (3 s) | a mão vai ao botão | a luz morre antes de lhe tocar |
-| 5 porta (4 s) | abre aos solavancos, ele entra | fumo abre-se, dois ratos fogem |
+| 5 porta (4 s) | abre aos solavancos, ele entra | baixa a cabeça, endireita-se e pára; uns 10 ratos entram com ele, dois vêm a nós |
 | 6 olhos (3 s) | a sombra sobe pela cara | olhar que procura, pisca, recua |
 | 7 parede (4 s) | só sombras | avança passo a passo, ergue os braços; negro |
+| fim (6,5 s) | negro com fumo, ele quase invisível; as letras são do jogo | aos 32,4 s um só relâmpago de lado, capuz a encher o ecrã; 0,5 s depois negro seco |
 | 8–10 (12 s) | carro, detective, lanterna no cadeirão vazio | trava e balança; chapéu; empurra a porta |
 
 **Como se faz**
 1. Cada cenário é filmado uma só vez no Blender, uma imagem por grupo de luz (lua, lâmpada, relâmpago), com a distância de cada ponto. Assim a luz muda sem filmar outra vez.
 2. As pessoas filmam-se à parte, a 12,5 imagens/s, com a mesma câmara e luz e fundo transparente; as imagens do meio calculam-se pelo movimento.
-3. Junta-se tudo com chuva, fumo, pó, ratos, reflexo no chão e a mesma cor, directo para o vídeo.
+3. Junta-se tudo com fumo, pó, ratos, reflexo no chão e a mesma cor, directo para o vídeo.
 4. Antes de cada plano: 5 imagens de prova. Depois: uma tira com uma imagem em cada cinco.
 
 **Regras:** o dono pediu movimento e vida: nenhum plano pode parecer uma fotografia com a câmara a andar. Relâmpago sobe depressa e morre em 0,4 a 0,8 s, com segundo pico mais fraco; nunca mais de 2 mudanças de luz por segundo nem ecrã todo branco. A criança só se ouve. O crime nunca se vê: só a sombra.
@@ -87,6 +88,9 @@ Receita da noite 1 d'O Silêncio, para as outras noites e assassinos. Dois filme
 - Pés que flutuam: capa até ao fumo e fumo à frente dos pés; quem anda na rua leva reflexo.
 - Pó parado agarrado ao cenário: filmar o cenário sem pó e pô-lo a mexer na junção.
 - Sombra na parede: filmar a pessoa do lugar da luz e projectá-la; braços com manga larga e mão aberta.
+- Homem com riscos brancos à volta das dobras (parece desenho): luz larga e suave só nos ombros e no alto do capuz, a morrer para baixo; interior do capuz negro, sem segundo contorno.
+- Rua lavada, quase branca: claridade só atrás dele, céu e cantos escuros como na abertura.
+- Falta de tempo: filmar a pessoa a 5–6 imagens/s e mais juntas só nos gestos rápidos (susto, piscar).
 - Objecto com luz própria (rádio): apagar também o mostrador, não só a luz.
 
 **Noutra noite muda:** rua, sala, objecto que ouve a vítima, silhueta do assassino, animal que avisa. Ficam os tempos e a ordem.
