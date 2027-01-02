@@ -42,6 +42,23 @@ Origem: `nova/perfil.js` (`#pfp`), `.zax` e `#roda` no `index.html`. Se o códig
 
 Toque: 40px ou mais em pelo menos uma direcção, e 6px entre botões perigosos e os outros. Os × aprovados têm 32px a 36px: nos novos, alargar a zona de toque com `::after{content:'';position:absolute;inset:-6px}`.
 
+## Cores das caixas de escolha (jgCaixa e folha da rua `#cena`)
+
+O dono viu o antes e o depois e juntou os dois: "No lado esquerdo eu gosto mesmo e do lado direito também, vamos juntar. No segundo é só copiar do primeiro: cor de fundo da caixa, fundo e cor da letra." Ou seja: **disposição nova** (quadradinhos, ícones, × no canto, caixa baixa) com as **cores dos botões antigos**. Isto vale só para as caixas de escolha; perfil, anexos, caixa "Ir", avisos e chamadas ficam com as cores deles.
+
+As cores vivem num só sítio do `index.html` (`:root`, no bloco "BLOCOS"). Usar as variáveis, nunca repetir o valor:
+
+| Variável | Valor | Para quê |
+|---|---|---|
+| `--bxf` | `#fff` | fundo da caixa, sem gradiente |
+| `--bxq` / `--bxl` | `#E8F2FF` / `#0560D9` | quadradinho / letra a negrito e ícone (contraste 5,05) |
+| `--bxs` | `#4a5b73` | legenda pequena |
+| `--bxv` | `#0560D9` com branco | acção principal: a primeira com `'v'`, uma só por caixa |
+| `--bxn` / `--bxt` | `#F4F6F9` / `#10243D` | opção neutra (`'b'`) e fichas só de ler / título e texto |
+| `--bxo` | `#DAE9FE` com risco azul | opção escolhida |
+
+Não desenhar botões à mão: `jgCaixa`, `cena` e `blqBt` já escolhem a forma e o ícone. Palavra nova sem ícone certo: juntar uma linha à tabela `BLQT`.
+
 ## Grelha ou linhas?
 - **Grelha com ícone:** escolher um sítio ou uma acção, nome de uma ou duas palavras, 3 ou mais opções. 5 por linha se os nomes forem curtos, 3 ou 4 se não.
 - **Blocos de 2 colunas:** dado com título e legenda, ou opção com preço. Números curtos: 3 colunas.

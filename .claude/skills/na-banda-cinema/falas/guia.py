@@ -18,13 +18,13 @@ G={
 ],
 'mil':[
 ('a1','O dono dela é que estava morto','a1-4',C,'Como é que um morto levanta dinheiro? | Ou não está morto. Ou alguém sabe fazer a letra dele. Vamos descobrir qual das duas.',None),
-('b2','Só quem copia','b2-0',E,'Ponto da situação. O Valdemar desapareceu há três anos, e enterraram um caixão vazio. Ontem, alguém assinou por ele e levou quarenta milhões. | Quem é que ganha, se ele continuar morto?','O que já sabemos|Valdemar desapareceu há 3 anos|O caixão foi vazio|Ontem levaram 40 milhões com a assinatura dele'),
+('b2','Só quem copia','a1-2',E,'Ponto da situação. O Valdemar desapareceu há três anos, e enterraram um caixão vazio. Ontem, alguém assinou por ele e levou quarenta milhões. | Quem é que ganha, se ele continuar morto?','O que já sabemos|Valdemar desapareceu há 3 anos|O caixão estava vazio|Ontem levaram 40 milhões em nome dele'),
 ('c2','Mas naquela sala só tinham estado dois','c2-2',E,'Então a assinatura é falsa. Foi treinada aqui, no escritório do advogado, o Doutor Lemba. | Sobra a pergunta grande: o Valdemar morreu, ou está escondido?',None),
-('d2','É assim que se começa','d2-0',C,'Siga o dinheiro comigo. O Valdemar deu os salários ao advogado. O advogado ficou com eles. E depois pediu à polícia para não procurar mais. | De que é que ele tem medo?','Siga o dinheiro|Valdemar pagou os salários ao advogado|Os trabalhadores nunca os receberam|O Dr. Lemba pediu para fechar o caso'),
+('d2','É assim que se começa','d1-3',C,'Siga o dinheiro comigo. O Valdemar deu os salários ao advogado. O advogado ficou com eles. E depois pediu à polícia para não procurar mais. | De que é que ele tem medo?','Siga o dinheiro|Valdemar pagou os salários ao advogado|Os trabalhadores nunca os receberam|O Dr. Lemba pediu para fechar o caso'),
 ('e2','Ele está vivo','e2-4',C,'Agora já sabemos porque é que o caixão ia vazio. O Valdemar está vivo, escondido num barco. | Mas porque é que um pai deixa a filha chorar por ele durante três anos?',None),
 ('f1','E a filha. Pela primeira vez','f1-0',E,'Este jantar é uma armadilha. Quem levou os quarenta milhões está sentado àquela mesa. | Repare em quem fica sem fome.',None),
-('f2','também queria sentar-me','f2-6',E,'Apanhado. Foi o Doutor Lemba que copiou a assinatura e levou os quarenta milhões. Agora quer encontrar o Valdemar antes de nós. | Porque o resto do dinheiro, só o Valdemar sabe onde está.','O que já sabemos|O Dr. Lemba copiou a assinatura|Foi ele que levou os 40 milhões|Só Valdemar sabe onde está o resto'),
-('h1','e depois já não soube voltar','h1-2',E,'Ora aí está. O Valdemar não fugiu com o dinheiro para ele. Escondeu-o, para o advogado não roubar os salários de quatrocentas pessoas. | Só que esconder custou-lhe a filha.',None),
+('f2','também queria sentar-me','f2-0',E,'Apanhado. Foi o Doutor Lemba que copiou a assinatura e levou os quarenta milhões. Agora quer encontrar o Valdemar antes de nós. | Porque o resto do dinheiro, só o Valdemar sabe onde está.','O que já sabemos|O Dr. Lemba copiou a assinatura|Foi ele que levou os 40 milhões|Só Valdemar sabe onde está o resto'),
+('h1','e depois já não soube voltar','h1-2',E,'Ora aí está. O Valdemar não roubou ninguém. Viu que o advogado ficava com os salários, e escondeu o resto do dinheiro, para um dia pagar a quatrocentas pessoas. | Só que esconder custou-lhe a filha.',None),
 ('k1','Nós não tínhamos pedido nada','k1-6',C,'A história do Valdemar acaba aqui. Mas lembra-se do homem que servia o café? | Estava no banco. Estava no escritório. Estava no jantar. Alguém lhe perguntou o nome?',None),
 ],
 }

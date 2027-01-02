@@ -16,6 +16,13 @@ Jogo de vida passado em Luanda. O dono escreve em português; responder sempre e
 ## Precisa sempre do "sim" do dono
 Publicar no jogo ou nas redes sociais · mudar vozes, personagens ou história · apagar dados, perfis ou ficheiros dele · tudo o que custe dinheiro ou crie contas.
 
+## Como o dono quer que se trabalhe
+- **Dividir sempre.** Um pedido que leve mais de 20 segundos reparte-se logo por vários agentes ao mesmo tempo (os que forem precisos, mesmo muitos); a sessão principal reparte, revê, junta e publica. Cada tarefa vai até ao fim: nunca se mata.
+- Antes de repartir, escrever um guia curto com o modelo, para todos fazerem igual, e dar a cada um uma parte que não choque com as outras (ficheiros, blocos ou ecrãs separados; um worktree por agente). Peças partilhadas: um só agente. Navegador, imagens e vozes passam por uma fila, para a máquina não ficar sem memória.
+- **Gostou, vira skill.** Quando ele disser que amou ou gostou muito de algo, criar ou actualizar logo a skill disso, com as medidas exactas e uma imagem de exemplo.
+- **Procurar a skill primeiro.** Em cada pedido, ver se já há uma skill que o resolva e usá-la sem ele ter de dizer; passar o nome dela aos agentes.
+- Respostas curtas e em português simples; mostrar imagens do antes e do depois.
+
 ## Onde está cada coisa
 - `index.html`: o jogo inteiro (linhas muito compridas: procurar com `grep -o`, não ler o ficheiro todo). `nuvem/servidor.mjs`: servidor na Cloudflare. `netlify/`: servidor antigo.
 - `sons/x/mapa.json`: liga cada frase à sua gravação. Mudar uma frase falada obriga a regravá-la. A tabela `VOZ` no `index.html` faz o mesmo para as vozes antigas.

@@ -1,7 +1,8 @@
 // NA BANDA ORIGINALS · OS 850 MILHOES. Historia original, pessoas, bancos e empresas inventados.
 // Parte da historia interactiva nova/h-mil.js, na versao em que o advogado e o culpado e o Kalunga tem um remorso.
+// "#" e um cartao com o ponto da situacao; "> foto x" diz que a fala seguinte usa a imagem do plano x e nao conta como plano novo.
 (window.nbOrig??={}).mil={
- n:'Os 850 milhões',fi:['z','o','v','w','l'],g:['Conspiração','Poder e dinheiro'],min:14,ep:['A conta de um morto','Três portas','Quatro cadeiras','O barco azul'],
+ n:'Os 850 milhões',fi:['z','o','v','w','l'],g:['Conspiração','Poder e dinheiro'],min:16,ep:['A conta de um morto','Três portas','Quatro cadeiras','O barco azul'],
  si:'Um empresário morto há três anos levanta quarenta milhões. Com a assinatura dele.',
  tel:['Se encontrasse dinheiro de um homem morto, devolvia?','Há três anos desapareceu um homem, e oitocentos e cinquenta milhões com ele. Ontem de manhã, alguém levantou quarenta. Com a assinatura dele.','O banco abre às oito. Ele entrou às sete e doze.','Não lhe digo mais nada. Veja com os seus olhos.'],
  el:{z:['m2','Zinha','Jornalista','#7a3b2a'],o:['m6','Ondina Kissanga','Filha de Valdemar','#17181d'],v:['f-h6','Dr. Faustino Lemba','Advogado da família','#20242f'],w:['qb','Valdemar Kissanga','O homem que desapareceu','#c9b78f',1],l:['m1','Inspetora Laura','Polícia','#3a4660'],p:['obr','Paulo Ngunza','Capataz','#b5622c'],e:['h2','Mestre Horácio','Pescador','#4d6b72'],c:['q2','O homem do café','Ninguém repara nele','#f1ece0'],k9:['kal','','','#1b1f29',4],m1:['m4','Mulher de um operário','','#c05a8a'],h3:['h4','Operário','','#5d6b3f']},
@@ -25,6 +26,8 @@ k{low, precise, enjoying each word ;; cold}: Alguém pousou um papel no balcão.
 ~ 2.6
 > cam obj 0 90 -250 200; som coracao
 k{very quiet, slow, chilling}: O funcionário conferiu a assinatura. Estava perfeita. | O dono dela é que estava morto há três anos.
+> foto a1-4
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: Como é que um morto levanta dinheiro? | Ou não está morto. Ou alguém sabe fazer a letra dele. Vamos descobrir qual das duas.
 -> a2
 
 = a2 casa noite 3
@@ -83,6 +86,9 @@ $ o 24 -140 c
 $ z 66 -116 e
 > o faz entrega; obj papel z; z faz le; cam coisa z; som papel
 k{low, intrigued, slowing down}: A assinatura era perfeita. Nenhuma linha tremia. Nenhuma acelerava. | Ninguém assina assim. Só quem copia.
+# O que já sabemos|Valdemar desapareceu há 3 anos|O caixão estava vazio|Ontem levaram 40 milhões em nome dele
+> foto a1-2
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Ponto da situação. O Valdemar desapareceu há três anos, e enterraram um caixão vazio. Ontem, alguém assinou por ele e levou quarenta milhões. | Quem é que ganha, se ele continuar morto?
 [p viuass]+M2 Assinatura desenhada :: Foi copiada por cima de outra. Só quem tem um original pode fazer isso.
 > cam dois o z; o olha z
 o{flat, practical}: Enquanto não houver corpo, o Dr. Lemba guarda tudo. | Ele é como um tio.
@@ -129,6 +135,8 @@ k{reading, flat and deadly}: Na agenda, a letra era pequena e certinha. | "Terç
 > cam obj -40 27 -138 40; mus nada; som silencio
 k{puzzled, a chill ;; whispering}: O café ainda fumegava. Três chávenas. | Mas naquela sala só tinham estado dois.
 [p]+M5 O café :: Alguém serviu café no escritório do Dr. Lemba, e ninguém se lembra dele.
+> foto c2-2
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Então a assinatura é falsa. Foi treinada aqui, no escritório do advogado, o Doutor Lemba. | Sobra a pergunta grande: o Valdemar morreu, ou está escondido?
 > z olha porta; som porta; cam cara z
 ~ 1.8
 -> d1
@@ -169,6 +177,9 @@ z{quiet}: Quem pediu?
 > cam perto l
 l{lower, ashamed}: O advogado. | E eu assinei, porque o chefe tinha pressa. É assim que se começa.
 [p]+M7 Dois dias :: Foi o Dr. Lemba que pediu para fechar o caso em dois dias.
+# Siga o dinheiro|Valdemar pagou os salários ao advogado|Os trabalhadores nunca os receberam|O Dr. Lemba pediu para fechar o caso
+> foto d1-3
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: Siga o dinheiro comigo. O Valdemar deu os salários ao advogado. O advogado ficou com eles. E depois pediu à polícia para não procurar mais. | De que é que ele tem medo?
 -> e1
 
 = e1 carro noite 4
@@ -206,6 +217,8 @@ e{whispering, imitating a frightened man}: "O Lemba não. O Lemba não."
 [p]+M8 O homem do barco azul :: Um homem escondido no porto tem medo do Dr. Lemba.
 > cam cara z; mus tema; som coracao
 z{barely audible}: Ele está vivo.
+> foto e2-4
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: Agora já sabemos porque é que o caixão ia vazio. O Valdemar está vivo, escondido num barco. | Mas porque é que um pai deixa a filha chorar por ele durante três anos?
 > cam obj 190 40 -250 160; som carro
 k{urgent hush}: Ao longe, uns faróis acenderam-se. | Não há estrada daquele lado.
 -> f0
@@ -239,6 +252,8 @@ $ c -170 -250 d
 k{savouring the setup}: Quatro cadeiras. Um advogado, uma polícia, uma jornalista. | E um telefone no meio da mesa, ligado.
 > o vai 20 -66; cam baixo o; mus tema; som porta; v olha o; l olha o
 k{stunned, admiring, slow}: E a filha. Pela primeira vez em três anos, sem o preto.
+> foto f1-0
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Este jantar é uma armadilha. Quem levou os quarenta milhões está sentado àquela mesa. | Repare em quem fica sem fome.
 > cam perto v; v faz ri; o faz senta
 v{light, covering his nerves}: Uma filha, um advogado e uma polícia. | Parece o princípio de uma anedota.
 > cam cara o; mus nada
@@ -275,6 +290,9 @@ l{cold, professional, awake for the first time}: Às sete e doze da manhã, dout
 o{trembling, each word harder}: O senhor levou o caixão ao ombro. | O senhor sabia que ia vazio.
 > v faz levanta; v vai 180 170; cam costas o v; som copo
 v{backing away, breaking}: Trinta anos... | Ninguém me perguntou uma única vez se eu também queria sentar-me.
+# O que já sabemos|O Dr. Lemba copiou a assinatura|Foi ele que levou os 40 milhões|Só Valdemar sabe onde está o resto
+> foto f2-0
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Apanhado. Foi o Doutor Lemba que copiou a assinatura e levou os quarenta milhões. Agora quer encontrar o Valdemar antes de nós. | Porque o resto do dinheiro, só o Valdemar sabe onde está.
 > cam obj 0 31 -124 34; mus acao
 k{on the phone, urgent, breathless}: Ele já sabe onde está o barco. | Corram.
 -> g1
@@ -310,6 +328,8 @@ o{a child's voice in a grown woman}: Pai?
 l{quiet, final}: Doutor Lemba. | Desta vez, leio-lhe tudo antes de assinar.
 > cam dois w o; w olha o
 w{ashamed, hardly daring to look at her}: O dinheiro não é meu. É dos quatrocentos. | Escondi-o do Lemba, e depois já não soube voltar.
+> foto h1-2
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Ora aí está. O Valdemar não roubou ninguém. Viu que o advogado ficava com os salários, e escondeu o resto do dinheiro, para um dia pagar a quatrocentas pessoas. | Só que esconder custou-lhe a filha.
 > cam perto w; mus triste
 w{torn, slow}: Se eu voltar, sento-me ao lado dele no tribunal. | Se eu for, tu continuas a pôr flores num fato.
 [p]? "Volte, e conte tudo." -> i1 ; f:volta cor+1
@@ -379,6 +399,8 @@ z{kind, steady}: Este é melhor.
 > obj cafe 40,26,-170; cam obj 40 27 -170 34; som marca; mus tenso
 k{slowly noticing, dread}: No muro do cais estavam duas chávenas de café. Ainda quentes. | Nós não tínhamos pedido nada.
 [p]+M0 Quem serve o café :: O homem do café esteve à porta do banco, no escritório, no restaurante. E agora aqui.
+> foto k1-6
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: A história do Valdemar acaba aqui. Mas lembra-se do homem que servia o café? | Estava no banco. Estava no escritório. Estava no jantar. Alguém lhe perguntou o nome?
 $ c -160 -240 f
 > cam obj -160 40 -240 120; c vai -200 -120; som passaros
 ~ 3
