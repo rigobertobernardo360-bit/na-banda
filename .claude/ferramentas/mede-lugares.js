@@ -26,7 +26,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 const MSG = () => { CXM.t1 = { n: 'Teste', b: 0, pp: 'h1', m: [] }; for (let i = 0; i < 20; i++) CXM.t1.m.push([i % 2, 'Mensagem de teste ' + i, Date.now() - i * 6e4, 1]); abreDM('t1', { n: 'Teste', b: 0, pp: 'h1' }) };
 // cada lugar: [cena de teste, como se entra, como se sai, segundos a assentar]
 const LUG = {
-  parado: ['rua', null, null, 12],
+  parado: ['rua', null, null, 11],
   conduzir: ['rua', () => { P.carro = P.carro || Object.keys(CARROS)[0]; entraCarro(); window.__anda = setInterval(() => { keys.u = 1; keys.r = Date.now() % 9000 > 8300 ? 1 : 0 }, 200) }, () => { clearInterval(window.__anda); for (const k in keys) keys[k] = 0; saiCarro() }, 3],
   menu: ['rua', () => pause(), () => play(), 20],
   mensagens: ['rua', MSG, () => fechaDM(), 3],
@@ -34,7 +34,7 @@ const LUG = {
   mercado: ['rua', () => { TST = ''; mkAbre(); TST = 'rua' }, () => mkFecha(), 3],
   cinema: ['rua', async () => { TST = ''; try { await cnLer(); CNK.c.meu = () => null } catch { } await cnEntra(); TST = 'rua' }, () => CNS?.fim(), 6],
   trailer: ['rua', async () => { await orLer(); NBK.o.trailer('cem') }, () => document.querySelector('#ortv .ortx')?.click(), 4],
-  filme: ['rua', async () => { await orLer(); NBK.o.corre('cem', 1, '') }, null, 8],
+  filme: ['rua', async () => { window.nbFilme = 1; await orLer(); NBK.o.corre('cem', 1, '') }, null, 8],
   caso: ['sk0', null, null, 10],
   investigar: ['manha', null, null, 12],
 };
@@ -43,7 +43,7 @@ async function mede(k, { seg = 6, mudo = true } = {}) {
   const [cena, entra, , assenta] = LUG[k], j = await abre({ w: 360, h: 740, dsf: 2, teste: cena, fraco: 4, antes: `(${CONTA})(${mudo})` });
   try {
     await espera(9000); await j.ev(() => { if (!V3.__c) { V3.__c = 1; const r = V3.re.render; V3.re.render = function (...a) { __m.cena++; return r.apply(this, a) } } });
-    if (cena == 'rua') await j.ev(() => { $('jgd')?.remove(); if (!$('cena').hidden) sair(); P.bv = 1; });
+    if (cena == 'rua') await j.ev(() => { P.tour = P.bv = 1; $('jgd')?.remove(); if (!$('cena').hidden) sair(); });
     if (entra) await j.ev(entra); await espera(assenta * 1000);
     const c = await j.p.context().newCDPSession(j.p); await c.send('Performance.enable'); await c.send('HeapProfiler.collectGarbage');
     const a = await METR(c), m0 = await j.p.evaluate(() => ({ ...__m })); await espera(seg * 1000); const b = await METR(c), m1 = await j.p.evaluate(() => ({ ...__m })), s = b.Timestamp - a.Timestamp;
