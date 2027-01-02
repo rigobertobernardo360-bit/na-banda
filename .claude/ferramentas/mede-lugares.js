@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Mede quanto trabalho o jogo dá ao telefone em cada lugar. Só numa cópia local, com o servidor cortado.
-// Uso: node .claude/ferramentas/mede-lugares.js [lugar...]   Ex.: node .claude/ferramentas/mede-lugares.js parado menu
+// Uso: node .claude/ferramentas/mede-lugares.js [lugar...]   Ex.: node .claude/ferramentas/mede-lugares.js parado menu   (com SEM=1 à frente: gestor de lugares desligado, para comparar)
 // Telefone simulado: 360x740, toque, processador 4x mais lento. A placa gráfica é fingida (conta, não pinta): mede-se o trabalho do processador e a memória pedida.
 const { abre } = require('./jogo.js');
 const CONTA = mudo => {
@@ -36,11 +36,12 @@ const LUG = {
   trailer: ['rua', async () => { await orLer(); NBK.o.trailer('cem') }, () => document.querySelector('#ortv .ortx')?.click(), 4],
   filme: ['rua', async () => { window.nbFilme = 1; await orLer(); NBK.o.corre('cem', 1, '') }, null, 8],
   caso: ['sk0', null, null, 10],
+  casodarua: ['rua', () => begin('det'), null, 8],
   investigar: ['manha', null, null, 12],
 };
 const METR = async c => Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
 async function mede(k, { seg = 6, mudo = true } = {}) {
-  const [cena, entra, , assenta] = LUG[k], j = await abre({ w: 360, h: 740, dsf: 2, teste: cena, fraco: 4, antes: `(${CONTA})(${mudo})` });
+  const [cena, entra, , assenta] = LUG[k], j = await abre({ w: 360, h: 740, dsf: 2, teste: cena, fraco: 4, antes: `window.nbSemLugares=${process.env.SEM ? 1 : 0};(${CONTA})(${mudo})` });
   try {
     await espera(9000); await j.ev(() => { if (!V3.__c) { V3.__c = 1; const r = V3.re.render; V3.re.render = function (...a) { __m.cena++; return r.apply(this, a) } } });
     if (cena == 'rua') await j.ev(() => { P.tour = P.bv = 1; $('jgd')?.remove(); if (!$('cena').hidden) sair(); });
