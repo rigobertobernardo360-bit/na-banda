@@ -1,9 +1,11 @@
 // CONDUZIR LEVE, parte "ruas". Guia: .claude/CONDUZIR.md
 // quadro() corre antes de cada desenho da cidade; desfaz() repõe tudo como dantes. Interruptor: window.nbLig={ruas:0}
 // 1) O chão, as ruas e o mar passam a ser pintados DEPOIS das casas, e o céu em último: só se pinta o que fica mesmo à vista (medido: quase metade dos pontos).
+//    Na Cidade Nova só o céu: lá, adiar o chão pintava MAIS pontos (medido).
 // 2) O avião parado no aeroporto (28 peças que só diferem na cor) passa a um só desenho, com a cor em cada vértice.
 (window.novoLeve ??= {}).ruas = X => {
-const CEU = 1e4, EST = new Map();   // uma ficha por cena (cidade e Cidade Nova)
+// ordem: 0 (casas, peças, carros) < chão .5 < céu .9 < o que o jogo já põe em 1, 2 e 3; os transparentes são outra lista e não mudam
+const CHAO = .5, CEU = .9, EST = new Map();   // uma ficha por cena (cidade e Cidade Nova)
 const ficha = sc => { let e = EST.get(sc); if (!e) EST.set(sc, e = { ord: new Map(), ceu: null, juntas: new Map(), n: -1, t: 0 }); return e };
 // céu da cidade: não escreve profundidade, por isso tudo o pintava por cima; em último, tem de ficar no fundo de tudo
 const poeCeu = (e, c) => {
@@ -50,7 +52,7 @@ const ve = (sc, e, nova) => {
     const m = o.material; if (!m || Array.isArray(m)) return;
     if (nova && !ceu && o.parent === sc && o.isMesh && m.side === THREE.BackSide && o.geometry.parameters?.radius > 3000) ceu = o;
     if (o !== ceu && !m.transparent && (!m.depthWrite || !m.depthTest)) mau = true;
-    if (!e.ord.has(o) && o !== ceu && chaoDe(o)) { e.ord.set(o, o.renderOrder); o.renderOrder = 1 }
+    if (!nova && !e.ord.has(o) && o !== ceu && chaoDe(o)) { e.ord.set(o, o.renderOrder); o.renderOrder = CHAO }
   });
   if (!nova) for (const g of sc.children) if (g.isGroup) junta(e, g);
   // um opaco que não escreva profundidade seria tapado pelo céu em último: nesse caso o céu fica onde estava
