@@ -270,16 +270,18 @@ function provas(N) {
 }
 
 // ======== telefone ========
+let fila = 0; // outra chamada no ecra: esta espera pela vez
 function toca(nome, atende, nao) {
-  fechaTudo(); X.cala(1); X.para(); const t = () => { [0, 420].forEach(a => setTimeout(() => el('nbk')?.dataset.r && X.beep(440, .3, 'sine', .09), a)); vibra([250, 120, 250]) }; t(); const iv = setInterval(t, 2300); let to; const fe = () => { clearInterval(iv); clearTimeout(to); el('nbk')?.remove(); X.cala(0) };
-  const rj = () => { fe(); window.nbTel?.(0); nao?.() }; const d = h('div', { id: 'nbk', role: 'dialog', 'aria-label': 'Chamada de ' + nome }, h('div', { class: 'nbkf' }, foto('kal')), h('small', {}, 'Chamada recebida'), h('h2', {}, nome), h('div', { class: 'nbkb' }, h('button', { type: 'button', onclick: rj }, 'Agora não'), h('button', { type: 'button', class: 's', onclick: () => { fe(); window.nbTel?.(1); atende() } }, 'Atender'))); d.dataset.r = 1; document.body.append(d); to = setTimeout(rj, 22e3);
+  clearTimeout(fila); if (!el('nbk') && window.nbChv.oc()) { fila = setTimeout(() => toca(nome, atende, nao), 900); return }
+  fila = 0; fechaTudo(); X.cala(1); X.para(); const t = () => { [0, 420].forEach(a => setTimeout(() => el('nbk')?.dataset.r && X.beep(440, .3, 'sine', .09), a)); vibra([250, 120, 250]) }; t(); const iv = setInterval(t, 2300); let to; const fe = () => { clearInterval(iv); clearTimeout(to); el('nbk')?.remove(); X.cala(0) };
+  const rj = () => { fe(); window.nbTel?.(0); nao?.() }; const d = h('div', { id: 'nbk', class: 'chv-v', role: 'dialog', 'aria-label': 'Chamada de ' + nome }, window.nbChv.In({ n: nome, pp: 'kal', tn: 'Agora não', nao: rj, sim: () => { fe(); window.nbTel?.(1); atende() } })); d.dataset.r = 1; document.body.append(d); to = setTimeout(rj, 22e3);
 }
 function contexto(H) { const s = X.sit(), L = abre(window.nbHist?.aberturas || ''), R = abre(window.nbHist?.regressos || ''), m = M(); if (m.rj0) { m.rj0 = 0; return R.find(q => q[0] == 'recusou')[1] } if (m.zg) { m.zg = 0; return R.find(q => q[0] == 'zangado')[1] } const k = ['festa', 'fora', 'pres', 'dir', 'det', 'div', 'emp', 'rico', 'noite', 'casa', 'pobre'].filter(q => s[q]); const u = k.find(q => !(m.ab || []).includes(q)) || ''; m.ab = [...(m.ab || []), u].slice(-5); return L.find(q => q[0] == u)[1] }
 let chamada = function (N, dentro) {
   const H = M().h; if (!dentro) return toca('Kota Kalunga', () => chamada(N, 1), () => { H.es = Date.now() + 6 * 6e4; save(); pinta(); toast('Sem problema. Ele volta a ligar') });
   H.es = 0; const ja = H.ap.includes(N.id); if (!ja) H.ap.push(N.id); const B = batidas(N.l, H, ja); if (N.id == le(H.id).N._o[0]) { H.ctx ??= contexto(H); B.unshift({ w: 'k', x: H.ctx }) } save();
   fechaTudo(); X.cala(1); X.para(); som(N.t);
-  const tx = h('div', { class: 'nbkt', 'aria-live': 'polite' }), op = h('div', { class: 'nbko' }), re = h('small', {}, '00:00'), t0 = Date.now(), d = h('div', { id: 'nbk', class: 'on', role: 'dialog', 'aria-label': 'Chamada com o Kota Kalunga' }, h('div', { class: 'nbkf' }, foto('kal')), h('h2', {}, 'Kota Kalunga'), re, tx, op);
+  const tx = h('div', { class: 'chv-p', 'aria-live': 'polite' }), op = h('div', { class: 'chv-o' }), re = h('small', {}, '00:00'), t0 = Date.now(), d = window.nbChv.On({ id: 'nbk', n: 'Kota Kalunga', pp: 'kal', re, k: [tx, op] });
   document.body.append(d); let tm = 0, i = -1, j = 0, pt = [], viv = true; const rl = setInterval(() => { if (!d.isConnected) return clearInterval(rl); const s = (Date.now() - t0) / 1e3 | 0; re.textContent = String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') }, 500);
   const fe = () => { viv = false; clearTimeout(tm); clearInterval(rl); X.vxPara(); d.remove(); X.cala(0) };
   const parte = () => { if (!viv) return; clearTimeout(tm); if (j >= pt.length) return tm = setTimeout(prox, 900); const p = pt[j++]; tx.append(h('p', {}, p)); tx.scrollTop = 9e9; const T0 = pt.join(' ').length, du = d.du ? d.du * p.length / T0 * 1e3 : 900 + p.length * 62; tm = setTimeout(parte, du) };
@@ -292,8 +294,8 @@ let chamada = function (N, dentro) {
 }
 function sms(N) {
   const H = M().h, ja = H.ap.includes(N.id); if (!ja) H.ap.push(N.id); const B = batidas(N.l, H, ja), de = B.find(b => b.w == 'd')?.x || 'Mensagem', L = N.o.filter(o => certo(o.c, H)); save(); fechaTudo(); vibra([90, 60, 90]); X.beep(1320, .09, 'sine', .07); som(N.t);
-  const b = h('div', { class: 'nbko' }, ...(L.length ? L.map(o => h('button', { type: 'button', onclick: () => { d.remove(); opta(N, o) } }, o.t)) : [h('button', { type: 'button', onclick: () => { d.remove(); segue(depois(N)) } }, 'Guardar o telefone')]));
-  const d = h('div', { id: 'nbk', class: 'sms', role: 'dialog', 'aria-label': de }, h('div', { class: 'nbtl' }, h('header', {}, h('b', {}, de)), ...B.filter(q => q.w == 'm').map((q, i) => h('p', { style: 'animation-delay:' + (.5 + i * 1.5) + 's' }, q.x))), b); document.body.append(d);
+  const b = h('div', { class: 'chv-o' }, ...(L.length ? L.map(o => h('button', { type: 'button', onclick: () => { d.remove(); opta(N, o) } }, o.t)) : [h('button', { type: 'button', onclick: () => { d.remove(); segue(depois(N)) } }, 'Guardar o telefone')]));
+  const d = window.nbChv.On({ id: 'nbk', n: de, pp: /kalunga/i.test(de) ? 'kal' : 'msg', l: 'Mensagem nova', k: [h('div', { class: 'chv-p chv-g' }, ...B.filter(q => q.w == 'm').map((q, i) => h('p', { style: 'animation-delay:' + (.5 + i * 1.5) + 's' }, q.x))), b] }); document.body.append(d);
 }
 
 // ======== a cidade: objectivos, gente a espera, escolhas ========
@@ -360,14 +362,6 @@ let toca0 = 0; const ch0 = chamada; chamada = (N, d) => ch0(N, d || toca0); // j
 
 // ======== aspecto ========
 document.head.append(h('style', {}, `
-#nbk{position:fixed;inset:0;z-index:72;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(46px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 18%,#1d3f73,#0a1629 70%);color:#fff;font-family:Rubik,sans-serif;text-align:center;animation:nbfe .35s}
-#nbk h2{font-size:22px;margin:8px 0 0}#nbk>small{font-size:13.5px;color:#a9c6ec;font-variant-numeric:tabular-nums}
-.nbkf{width:104px;height:104px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #ffffff1f,0 0 0 13px #ffffff0d;flex:none}.nbkf>*{width:100%!important;height:100%!important;object-fit:cover;display:block;border-radius:50%}
-#nbk[data-r] .nbkf{animation:nbto 1.15s infinite}@keyframes nbto{50%{box-shadow:0 0 0 12px #ffffff26,0 0 0 26px #ffffff0f}}
-.nbkb{margin-top:auto;display:flex;gap:12px;width:100%;max-width:340px}#nbk button{border:0;border-radius:15px;min-height:46px;padding:9px 14px;font:600 14.5px/1.25 Rubik,sans-serif;color:#fff;background:#ffffff24}.nbkb button{flex:1}#nbk .nbkb .s{background:#17935a}
-.nbkt{flex:1;width:100%;max-width:400px;display:flex;flex-direction:column;justify-content:center;gap:9px;overflow:auto}.nbkt p{margin:0;font-size:18px;line-height:1.42;font-weight:500;animation:nbfe .5s;text-wrap:balance}.nbkt p.n{font-style:italic;color:#c8daf3;font-weight:400}
-.nbko{display:grid;gap:8px;width:100%;max-width:360px}#nbk .nbko button{background:#eaf3ff;color:#0b2c57;animation:nbfe .4s}
-#nbk.sms{justify-content:center;gap:18px}.nbtl{width:100%;max-width:330px;background:#dcebff;border-radius:22px;padding:0 12px 14px;color:#10243f;text-align:left;overflow:hidden}.nbtl header{margin:0 -12px 12px;padding:12px 16px;background:#1b3f74;color:#fff;font-size:14.5px}.nbtl p{margin:0 0 7px;background:#fff;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:15px;line-height:1.35;width:fit-content;max-width:92%;opacity:0;animation:nbfe .4s forwards}
 @keyframes nbfe{from{opacity:0}to{opacity:1}}
 #nbd{position:fixed;inset:0;z-index:74;display:grid;place-items:center;padding:14px;background:#06101fa8;animation:nbfe .2s}#nbd>div{width:100%;max-width:390px;max-height:min(82vh,620px);display:flex;flex-direction:column;background:linear-gradient(#e8f2ff,#d6e7ff);border-radius:20px;color:#10243f;overflow:hidden}
 #nbd header{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 16px}#nbd h2{font-size:17px;margin:0}#nbd header button{width:34px;height:34px;border:0;border-radius:50%;background:#fff;font-size:20px;line-height:1;color:#10243f}
@@ -389,6 +383,6 @@ document.head.append(h('style', {}, `
 .nbgr.c5{background:linear-gradient(0deg,#0a0002e6 8%,#0a000299 28%,#0000 50%),radial-gradient(75% 58% at 50% 42%,#0000 38%,#14000ad9 100%);animation:nbpu 2.2s infinite}@keyframes nbpu{50%{opacity:.84}}
 .nbcp{position:absolute;inset:0;z-index:5;background:#05080f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 24px;animation:nbcp 3.1s both;pointer-events:none}.nbcp b{font-size:29px;line-height:1.15;font-weight:600;text-wrap:balance}.nbcp small{font-size:13.5px;color:#a9c6ec}@keyframes nbcp{0%{opacity:1}72%{opacity:1}100%{opacity:0}}.nbcp>*{animation:nbfe 1s .25s both}
 #fro.nb .frx p{font-size:15px;line-height:1.38;padding:9px 13px}#fro.nb .frx i{font-size:11.5px}#fro.nb .fro button{min-height:42px;font-size:14px;padding:8px 12px}@keyframes nbto2{50%{transform:scale(1.14);background:#ffffff52}}
-@media (prefers-reduced-motion:reduce){#nbk[data-r] .nbkf,.nbal i{animation:none}}`));
+@media (prefers-reduced-motion:reduce){.nbal i{animation:none}}`));
 return { lugar, pista, toca, passo, alvo, desenha, nomes, diario, liga, continua, msg, pinta, ativo: () => !!M().h, M, le, aberto, _: { corre, segue, comeca, certo, SOL, noDe, batidas, seguinte, efeito } };
 };

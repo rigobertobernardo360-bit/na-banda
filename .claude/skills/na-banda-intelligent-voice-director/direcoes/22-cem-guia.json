@@ -1,0 +1,227 @@
+{
+ "cena": "22-cem-guia",
+ "contexto": "Kalunga explica ao publico",
+ "arco": [],
+ "falas": [
+  {
+   "id": "kag0b4cd0b",
+   "quem": "kalungaA",
+   "texto": "Se calhar está a perguntar o mesmo que eu perguntei. Porque é que ela não tranca a porta? E porque é que ele só leva cem kwanzas?",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Se calhar está a perguntar o mesmo que eu perguntei.",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Porque é que ela não tranca a porta? E porque é que ele só leva cem kwanzas?",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag90587fa",
+   "quem": "kalungaA",
+   "texto": "Vamos ao ponto da situação. Ele rouba cem kwanzas por dia. A polícia escreve um papel. E ele só quer saber se a rua está bem escrita. Porque é que a rua é mais importante do que o dinheiro?",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Vamos ao ponto da situação. Ele rouba cem kwanzas por dia. A polícia escreve um papel. E ele só quer saber se a rua está bem escrita.",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Porque é que a rua é mais importante do que o dinheiro?",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kagc8c2a91",
+   "quem": "kalungaA",
+   "texto": "Este homem chama-se Doutor Norberto, e quer comprar a rua inteira. E quer que amanhã ninguém faça queixa. Então aquele papel da polícia vale alguma coisa. Vale o quê?",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Este homem chama-se Doutor Norberto, e quer comprar a rua inteira.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "E quer que amanhã ninguém faça queixa. Então aquele papel da polícia vale alguma coisa. Vale o quê?",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag9d1f6ef",
+   "quem": "kalungaA",
+   "texto": "Vamos devagar. No mapa do Estado, aquela rua não existe. E numa rua que não existe, não mora ninguém. O doutor pode deitar tudo abaixo, sem pagar a ninguém.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Vamos devagar. No mapa do Estado, aquela rua não existe.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "E numa rua que não existe, não mora ninguém. O doutor pode deitar tudo abaixo, sem pagar a ninguém.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kagcf0c4e4",
+   "quem": "kalungaA",
+   "texto": "O último de quê? Faça a conta comigo. Já houve trezentos e sessenta e quatro roubos. Amanhã são trezentos e sessenta e cinco. Um ano inteiro. O que é que acontece ao fim de um ano?",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O último de quê? Faça a conta comigo. Já houve trezentos e sessenta e quatro roubos. Amanhã são trezentos e sessenta e cinco.",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Um ano inteiro. O que é que acontece ao fim de um ano?",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag5f04c14",
+   "quem": "kalungaA",
+   "texto": "Ponto da situação. O doutor mandou levar o Abílio, para amanhã não haver roubo. Sem roubo não há queixa. Sem queixa, a rua vai abaixo. E só faltava um dia.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ponto da situação. O doutor mandou levar o Abílio, para amanhã não haver roubo.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Sem roubo não há queixa. Sem queixa, a rua vai abaixo. E só faltava um dia.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kaga7536db",
+   "quem": "kalungaA",
+   "texto": "Percebeu? Eu digo de outra maneira. Se a polícia vai a uma rua todos os dias, durante um ano, o Estado já não pode dizer que essa rua não existe. Ele não andava a roubar. Andava a juntar provas.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Percebeu? Eu digo de outra maneira. Se a polícia vai a uma rua todos os dias, durante um ano, o Estado já não pode dizer que essa rua não existe.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Ele não andava a roubar. Andava a juntar provas.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag827afbd",
+   "quem": "kalungaA",
+   "texto": "Se ela disser que foi um presente, não houve roubo. E sem este roubo, falta um dia, e a rua perde-se. Vinte milhões, para dizer uma mentira pequena. O que é que você fazia?",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Se ela disser que foi um presente, não houve roubo. E sem este roubo, falta um dia, e a rua perde-se.",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Vinte milhões, para dizer uma mentira pequena. O que é que você fazia?",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag44df8ce",
+   "quem": "kalungaA",
+   "texto": "O doutor disse que o roubo era combinado. Então a rua inteira veio dizer que também roubou. Um roubo ainda se apaga. Vinte e três, já não. Está feita a conta: trezentos e sessenta e cinco dias seguidos. Pela lei, aquela rua existe.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "O doutor disse que o roubo era combinado. Então a rua inteira veio dizer que também roubou. Um roubo ainda se apaga. Vinte e três, já não.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Está feita a conta: trezentos e sessenta e cinco dias seguidos. Pela lei, aquela rua existe.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kaga581929",
+   "quem": "kalungaA",
+   "texto": "Agora já sabe tudo. Eu e o Abílio assinámos o papel que apagou a rua. Ele passou um ano a roubar para a trazer de volta. Eu passei esse ano sentado, a beber café e a ficar calado.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Agora já sabe tudo. Eu e o Abílio assinámos o papel que apagou a rua.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Ele passou um ano a roubar para a trazer de volta. Eu passei esse ano sentado, a beber café e a ficar calado.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  }
+ ]
+}

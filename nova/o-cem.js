@@ -1,10 +1,11 @@
 // NA BANDA ORIGINALS · CEM KWANZAS. Historia original, pessoas, ruas e leis inventadas.
 // "= id cenario luz tensao" abre uma cena. "$" poe alguem em cena. ">" sao indicacoes para a fala seguinte: o que se faz, a camara, o som.
 // z e o protagonista: a Zinha quando se assiste, o proprio jogador quando se participa. k e o Kalunga, que narra.
+// "#" e um cartao com o ponto da situacao; "> foto x" diz que a fala seguinte usa a imagem do plano x e nao conta como plano novo.
 (window.nbOrig??={}).cem={
  vd:{f:'cem-trailer',v:1,p:[[0,50],[4.2,55],[7.4,69],[10.6,44],[13.2,50],[16.6,70],[20.6,62],[24,-1]],l:[[.85,6.5,'Diga-me uma coisa: quanto vale, para si, uma nota de cem kwanzas?'],[7.85,10.1,'Ele rouba sempre a mesma coisa.'],[11.05,12.6,'Ela deixa.'],[13.35,18,'E hoje, pela primeira vez, alguém com muito dinheiro quer que ele pare.'],[18.15,20.3,'E ninguém faz a pergunta certa.'],[20.35,23.95,'Não lhe digo mais nada. Veja com os seus olhos.']]},
  fo:{v:2,mv:["a1-3","a1-4","a1-6","a1-7","a1-9","b1-1","b1-2","b1-3","b1-4","b1-5","b2-0","b2-2","b2-3","c1-1","c1-2","c1-3","c1-4","c2-1","c2-2","c2-3","d1-1","d1-2","d2-1","d2-2","d2-4","e1-1","e1-2","e1-3","e1-6","e1-7","f1-1","f1-2","f1-3","f1-4","f1-5","f1-6","f2-1","f2-2","g1-11","g1-2","g1-3","g1-6","g1-7","g1-8","g1-9","g2-3","g2-4","h1-0","h1-1","h1-3","h1-4","h1-5","h2-0","h2-2","h2-3","h2-4","h2-5","i1-1","i1-4","i1-5","j1-1","j1-3","j1-4"],u:{"a1-0":0.82,"a1-1":0.45,"a1-2":0.33,"a1-3":0.14,"a1-4":0.81,"a1-5":0.48,"a1-6":0.59,"a1-7":0.59,"a1-8":0.55,"a1-9":0.59,"a1-10":0.46,"b1-0":0.62,"b1-1":0.59,"b1-2":0.64,"b1-3":0.59,"b1-4":0.59,"b1-5":0.59,"b2-0":0.17,"b2-1":0.5,"b2-2":0.59,"b2-3":0.59,"b2-4":0.59,"c1-0":0.82,"c1-1":0.88,"c1-2":0.59,"c1-3":0.59,"c1-4":0.59,"c1-5":0.5,"c2-0":0.5,"c2-1":0.59,"c2-2":0.59,"c2-3":0.55,"c2-4":0.59,"d1-0":0.48,"d1-1":0.59,"d1-2":0.59,"d1-3":0.55,"d2-0":0.45,"d2-1":0.18,"d2-2":0.59,"d2-3":0.59,"d2-4":0.59,"d2-5":0.54,"e1-0":0.62,"e1-1":0.53,"e1-2":0.48,"e1-3":0.53,"e1-4":0.64,"e1-5":0.6,"e1-6":0.53,"e1-7":0.53,"f1-0":0.52,"f1-1":0.86,"f1-2":0.59,"f1-3":0.59,"f1-4":0.59,"f1-5":0.59,"f1-6":0.59,"f1-7":0.49,"f1-8":0.59,"f2-0":0.49,"f2-1":0.59,"f2-2":0.59,"g1-0":0.55,"g1-1":0.5,"g1-2":0.88,"g1-3":0.59,"g1-4":0.53,"g1-5":0.57,"g1-6":0.59,"g1-7":0.59,"g1-8":0.59,"g1-9":0.59,"g1-10":0.47,"g1-11":0.54,"g2-0":0.59,"g2-1":0.19,"g2-2":0.48,"g2-3":0.59,"g2-4":0.59,"h1-0":0.58,"h1-1":0.5,"h1-2":0.59,"h1-3":0.59,"h1-4":0.59,"h1-5":0.59,"h2-0":0.59,"h2-1":0.5,"h2-2":0.59,"h2-3":0.59,"h2-4":0.59,"h2-5":0.59,"h2-6":0.67,"h2-7":0.54,"i1-0":0.5,"i1-1":0.59,"i1-2":0.88,"i1-3":0.59,"i1-4":0.59,"i1-5":0.59,"i1-6":0.76,"j1-0":0.67,"j1-1":0.5,"j1-2":0.59,"j1-3":0.5,"j1-4":0.59,"j2-0":0.33,"j2-1":0.46,"j2-2":0.51,"j2-3":0.5}},
- n:'Cem Kwanzas',g:['Mistério','Drama'],min:12,ep:['O ladrão','O dono do chão','O dia 365'],
+ n:'Cem Kwanzas',g:['Mistério','Drama'],min:14,ep:['O ladrão','O dono do chão','O dia 365'],
  si:'Um homem rouba cem kwanzas por dia. Sempre à mesma hora, sempre à mesma senhora. Ela já lhe diz bom dia.',
  tel:['Diga-me uma coisa: quanto vale, para si, uma nota de cem kwanzas?','Há um homem que rouba uma por dia. Às sete e dez. Sempre à mesma senhora. Hoje faz trezentos e sessenta e quatro dias.','E hoje, pela primeira vez, alguém com muito dinheiro quer que ele pare.','Não lhe digo mais nada. Veja com os seus olhos.'],
  el:{z:['m2','Zinha','Jornalista estagiária','#7a3b2a'],t:['m3','Dona Teresa','Dona da cantina','#8c5a2b'],a:['h8','Abílio','O ladrão','#f1ece0'],s:['pol','Sargento Simão','Polícia do bairro','#24324f'],v:['h3','Dr. Norberto Vilar','Dono da Horizonte Azul','#2b2f3a'],g:['h1','O homem da porta','Trabalha para o Dr. Norberto','#15171d'],j:['h7','Kota Jojó','Taxista','#1673d1'],k9:['kal','','','#1b1f29'],m1:['m6','Dona Linda','Vizinha','#5b7fa6'],m4:['m4','Mila','Vizinha','#c05a8a'],h6:['h6','Beto','Vizinho','#3f6b4f']},
@@ -39,6 +40,8 @@ a{sincere}: Muito obrigado. | Até amanhã.
 t{calm, routine phone call}: Está, esquadra? Bom dia. É a Teresa. | Fui assaltada.
 > cam obj 150 128 -290 60; mus tema
 k{amused, shrugging ;; low, intimate, weighing each number, letting the last words fall}: Como ontem. Como anteontem. | Como em cada um dos últimos trezentos e sessenta e quatro dias.
+> foto a1-10
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: Se calhar está a perguntar o mesmo que eu perguntei. | Porque é que ela não tranca a porta? E porque é que ele só leva cem kwanzas?
 -> b1
 
 = b1 esquadra dia 1
@@ -80,6 +83,9 @@ s{exasperated, almost laughing}: Um ladrão que me corrige a gramática. | Já v
 [p] k{quiet, intrigued ;; slow, letting the last word hang in the air}: Você escreveu uma frase no caderno. | "Não perguntou pela pena. Perguntou pela morada."
 [v] k{quiet, intrigued ;; slow, letting the last word hang in the air}: Zinha escreveu uma frase no caderno. | "Não perguntou pela pena. Perguntou pela morada."
 [p papel ou p queixa] +C1 O "da" que faltava :: Abílio não quis saber da pena. Só quis a morada certa no papel.
+# O que já sabemos|Abílio rouba 100 Kz por dia, às 7h10|A polícia escreve sempre uma queixa|Ele só se importa com a morada. Porquê?
+> foto b2-1
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: Vamos ao ponto da situação. Ele rouba cem kwanzas por dia. A polícia escreve um papel. E ele só quer saber se a rua está bem escrita. | Porque é que a rua é mais importante do que o dinheiro?
 -> c1
 
 = c1 cantina dia 2
@@ -127,6 +133,8 @@ t{unimpressed}: E o doutor, quanto custa?
 v{chuckles, then quiet}: Só tenho uma condição. | Amanhã de manhã, aconteça o que acontecer... não telefone à polícia.
 > cam cara z; mus nada; som coracao
 k{almost a whisper, suspense rising ;; tense, intrigued, asking a real question}: E foi aí que a notícia deixou de ser pequena. | Porque é que um homem daqueles tem medo de um roubo de cem kwanzas?
+> foto c2-0
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Este homem chama-se Doutor Norberto, e quer comprar a rua inteira. | E quer que amanhã ninguém faça queixa. Então aquele papel da polícia vale alguma coisa. Vale o quê?
 -> d1
 
 = d1 arquivo noite 2 |2|O dono do chão
@@ -182,6 +190,9 @@ k{slow, describing a beautiful map ;; cold, shocked, each word placed}: Era um m
 > cam mapa2; som coracao
 k{quiet, leaning in ;; heavy, sorrowful, revealing a name}: Em baixo, duas assinaturas. Uma estava riscada. | A outra dizia: Abílio Sacramento.
 [p]+C4 Duas assinaturas :: O mapa diz que o beco não existe. Assinaram dois homens. Um nome foi riscado.
+# O que diz o mapa|O Beco da Mulemba não existe|Logo, não mora lá ninguém|O Dr. Norberto pode deitar tudo abaixo
+> foto e1-4
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Vamos devagar. No mapa do Estado, aquela rua não existe. | E numa rua que não existe, não mora ninguém. O doutor pode deitar tudo abaixo, sem pagar a ninguém.
 > cam janela v; mus tenso
 v{confidential}: O seu ladrão era topógrafo. Foi ele que apagou aquela gente do mapa. | Agora quer que eu lhe pague outra vez.
 v{offering, smooth}: Escreva que ele é um burlão. | E amanhã, às sete e dez, fique a dormir.
@@ -209,6 +220,8 @@ a{breaking, barely audible}: A minha mãe morreu nesta casa. | E eu assinei que 
 z{softly}: E os roubos? O que é que os roubos têm a ver com isso?
 > a faz levanta; cam perto a; a olha z
 a{drying his eyes, resolute}: Se eu lhe explicar, fica com culpa também. | Amanhã às sete e dez. É o último.
+> foto f1-0
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: O último de quê? Faça a conta comigo. Já houve trezentos e sessenta e quatro roubos. Amanhã são trezentos e sessenta e cinco. | Um ano inteiro. O que é que acontece ao fim de um ano?
 > som batem; cam obj -150 60 -120 110; mus nada; a olha e; z olha e
 ~ 2.2
 > luz apaga; som estalo; cam cara a; mus tenso
@@ -222,6 +235,9 @@ k{detached, cold}: Do outro lado da cidade, alguém falava ao telefone.
 v{calm, which makes it worse}: Não lhe toquem. É um senhor de idade. | Dêem-lhe chá, e tirem-lhe o relógio.
 > cam cara v
 v{looking at the time}: Às oito já pode ir para casa. | Às oito já não há casa.
+# O que está em jogo|O Dr. Norberto levou o Abílio|Sem roubo, não há queixa|Falta 1 dia para fazer um ano
+> foto f2-0
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Ponto da situação. O doutor mandou levar o Abílio, para amanhã não haver roubo. | Sem roubo não há queixa. Sem queixa, a rua vai abaixo. E só faltava um dia.
 -> g1
 
 = g1 cantina ama 4 |3|O dia 365
@@ -249,6 +265,9 @@ z{the whole truth, stunned}: Nunca foi o dinheiro. | Era a morada.
 > cam perto t; mus emocao; t olha z
 t{proud, tears held back}: Um chão onde o Estado esteve trezentos e sessenta e cinco dias seguidos não é terreno vazio. | É a lei. Ele descobriu-a depois de fazer o mal.
 t{almost smiling}: Cada roubo trazia a polícia. E cada polícia escrevia que esta rua existe.
+# Para que serviam os roubos|Cada roubo traz a polícia|Cada queixa prova que a rua existe|365 provas seguidas salvam a rua
+> foto g1-5
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Percebeu? Eu digo de outra maneira. Se a polícia vai a uma rua todos os dias, durante um ano, o Estado já não pode dizer que essa rua não existe. | Ele não andava a roubar. Andava a juntar provas.
 > hora 7:07; cam obj 150 128 -290 40; som relogio; mus tenso
 k{tight, urgent ;; breathless, then a dry smile}: Faltava um dia. Faltavam três minutos. | E faltava o ladrão.
 > cam costas z g; g olha z
@@ -307,6 +326,8 @@ $ v 230 120 f
 t{out of breath, dignified}: Sargento, fui assaltada. Às sete e dez. | Beco da Mulemba, casa doze. Com o "da".
 > v vai 104 -84; cam baixo v
 v{pleasantly, for the room}: Foi um presente, não foi, Dona Teresa? Uma notinha de cem. | Vinte milhões, Dona Teresa.
+> foto h1-2
+k{warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it}: Se ela disser que foi um presente, não houve roubo. E sem este roubo, falta um dia, e a rua perde-se. | Vinte milhões, para dizer uma mentira pequena. O que é que você fazia?
 > cam cara t; mus nada; som silencio; t olha v
 ~ 3
 > cam cara t
@@ -348,6 +369,8 @@ m4{defiant}: Casa quinze. Roubei e volto a roubar.
 j{confessing with a grin}: Eu roubei duzentos. | Mas posso devolver cem.
 > cam geral; mus emocao; s faz carimba; som carimbo
 k{amazed, smiling ;; voice swelling with pride and emotion}: Vinte e três ladrões. Vinte e três queixas. | E vinte e três moradas.
+> foto h2-6
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: O doutor disse que o roubo era combinado. Então a rua inteira veio dizer que também roubou. Um roubo ainda se apaga. Vinte e três, já não. | Está feita a conta: trezentos e sessenta e cinco dias seguidos. Pela lei, aquela rua existe.
 > s faz carimba; som carimbo; cam obj 0 34 -140 46; v vai 230 200
 ~ 3
 -> i1
@@ -401,6 +424,9 @@ $ k9 -176 -226 d senta
 k{honest, bare voice, no performance ;; quiet, ashamed}: Porque eu estava na mesa do canto. | Desde o primeiro dia.
 > cam obj -150 34 -196 50; obj mapa m; som papel
 k{confessing, heavy ;; voice almost breaking, guilty}: Fui eu que lhe dei a primeira nota. E a ideia. | Porque a assinatura riscada, naquele mapa, era a minha.
+# Agora já sabe tudo|Kalunga e Abílio apagaram a rua do mapa|Abílio roubou um ano inteiro para a salvar|Kalunga deu-lhe a ideia, e calou-se
+> foto j2-2
+k{warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed}: Agora já sabe tudo. Eu e o Abílio assinámos o papel que apagou a rua. | Ele passou um ano a roubar para a trazer de volta. Eu passei esse ano sentado, a beber café e a ficar calado.
 > cam cara k9; mus tema
 k{soft, moved, final, slow}: Toda a gente devia ter uma maneira de devolver aquilo que assinou sem ler.
 [p]? Guardar o segredo dele -> fim1 ; f:segredo conf+2
