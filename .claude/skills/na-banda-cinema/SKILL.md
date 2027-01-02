@@ -53,3 +53,10 @@ As ferramentas estão em `falas/` (trabalham em `/tmp/lab`):
 4. `corre.sh <filme> $(python3 lista.py <filme>)`: cenário limpo, luz em cada ponto do corpo, e o filme. Cerca de minuto e meio por fala. Máximo 4 planos por vez, senão falta memória.
 5. `poe.py <filme>` leva tudo para o jogo: um `.mp4` por fala, a primeira imagem e a lista `fo.mv` no guião. O leitor mostra a fotografia se o telemóvel não tocar o vídeo.
 Ver sempre imagens a meio da fala: câmara tapada por um objecto, mãos à frente da cara, mãos escuras.
+
+## Ninguém se pode perder (pedido do dono)
+O dono viu o Cem Kwanzas e não percebeu. Por isso, em todos os filmes, o Kalunga:
+- faz em voz alta a pergunta que quem assiste está a fazer, no fim das cenas que abrem um mistério;
+- faz o ponto da situação uma vez por parte: quem é quem, o que já se sabe, o que está em jogo;
+- explica a ideia central duas vezes, com palavras diferentes, e nunca adianta uma revelação.
+No guião: `# Título|linha|linha` mostra um cartão pequeno; `> foto a1-5` faz a fala seguinte usar uma imagem parada que já existe, sem mudar a numeração dos planos. `falas/guia.py` guarda as falas e põe-nas no sítio.
