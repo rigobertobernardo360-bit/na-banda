@@ -4,7 +4,7 @@
 (() => {
   if (window.provaFilme) return;
   // A LISTA. Só se usa o que estiver aqui. Sem 'p11-sala' isto fica todo desligado.
-  const TEM = new Set(['p11-sala', 'p11-cadeirao', 'p11-janela']); // 'p11-sala','p11-cadeirao','p11-janela','p11-radio','p11-porta','p11-chao','p11-o-cadeirao','p11-o-fuligem',...
+  const TEM = new Set(['p11-sala', 'p11-cadeirao', 'p11-janela', 'p11-porta']); // 'p11-sala','p11-cadeirao','p11-janela','p11-radio','p11-porta','p11-chao','p11-o-cadeirao','p11-o-fuligem',...
   // centro e raio de cada sítio, em fracções do filme ao alto (provas/sitios.json). fuligem: centro e largura do vulto dentro de p11-o-fuligem
   const SIT = { cadeirao: [.441, .576, .161], janela: [.369, .352, .146], radio: [.718, .518, .106], porta: [.853, .457, .122], chao: [.737, .692, .147], fuligem: [.5, .36, .46] };
   // rasto -> [sítios que servem, filme de perto, escurecer]
