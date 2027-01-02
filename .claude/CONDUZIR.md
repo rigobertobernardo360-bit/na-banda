@@ -14,6 +14,21 @@ Objectivo: o telefone aquecer menos a conduzir. **O aspecto não pode mudar**: n
 A andar no bairro: cerca de 340 a 370 ms por quadro, sombras refeitas 6 vezes em 24 quadros.
 **Cerca de 90% é preço por ponto pintado**: pintar a mesma zona várias vezes, e materiais e sombras caros em cada ponto. Refazer as sombras custa 10 a 40 ms. Chamadas quase não contam aqui, mas contam num telefone verdadeiro (processador), e os triângulos também. Por isso conta tudo: pontos primeiro, depois sombra, chamadas e triângulos.
 
+## A cidade em várias zonas: compensa?
+Contas feitas com tudo o que está fixo ou repetido, em grelhas de 1 a 64 zonas (o que fica à vista atrás do carro, 12h):
+| Sítio | 1 zona | 9 zonas | 16 zonas | 64 zonas |
+|---|---|---|---|---|
+| bairro | 221 chamadas, 238 mil triângulos | 342, 160 mil | 393, 178 mil | 638, 106 mil |
+| largo | 215, 186 mil | 237, 91 mil | 331, 90 mil | 528, 75 mil |
+| marginal | 238, 323 mil | 122, 217 mil | 177, 183 mil | 301, 175 mil |
+| prédios | 225, 255 mil | 209, 200 mil | 180, 170 mil | 255, 159 mil |
+
+- **9 zonas (3 por 3, com linhas de corte a cerca de 1187 e 2373)** é o melhor ponto: 20 a 50% menos triângulos, chamadas entre metade e mais 55%. Acima de 16, as chamadas sobem mais do que se poupa.
+- O ganho é limitado: o que está atrás de nós já não pinta pontos, e triângulos e chamadas juntos são só cerca de 8% do quadro no telefone simulado.
+- Adormecer também o que está longe e à vista daria mais (até cerca de um quarto do quadro), mas muda o que se vê. Fica de fora.
+- As peças repetidas já se escolhem uma a uma em `corta`, mais fino do que por zona. Zonas servem para as malhas grandes que cobrem a cidade toda.
+- Trânsito, polícia, missões e jogadores não pertencem a zonas: as zonas só decidem o que se desenha do que está fixo.
+
 ## Ferramenta
 `node .claude/ferramentas/mede-conduzir.js --parte=ruas --sitios=bairro,marginal --horas=12,20 --modos=tras,dentro,pe --fotos=PASTA --anda=24`
 Congela o jogo e alterna ligado/desligado no mesmo instante. Com as duas versões iguais, a diferença de imagem é exactamente 0. Os ms têm barulho (até 30%) quando há dois navegadores: confiar em chamadas, triângulos e `sem_pontos`, e repetir com `--n=5`. Fila própria de 2 navegadores: não abrir outros por fora dela (usar `fila()`). Um sítio demora cerca de 25 s: dividir em comandos pequenos. Sítio `nova` = Cidade Nova.
