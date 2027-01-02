@@ -23,11 +23,29 @@ Contas feitas com tudo o que está fixo ou repetido, em grelhas de 1 a 64 zonas 
 | marginal | 238, 323 mil | 122, 217 mil | 177, 183 mil | 301, 175 mil |
 | prédios | 225, 255 mil | 209, 200 mil | 180, 170 mil | 255, 159 mil |
 
-- **9 zonas (3 por 3, com linhas de corte a cerca de 1187 e 2373)** é o melhor ponto: 20 a 50% menos triângulos, chamadas entre metade e mais 55%. Acima de 16, as chamadas sobem mais do que se poupa.
+- **9 zonas (3 por 3, ver abaixo as linhas de corte escolhidas)** é o melhor ponto: 20 a 50% menos triângulos, chamadas entre metade e mais 55%. Acima de 16, as chamadas sobem mais do que se poupa.
 - O ganho é limitado: o que está atrás de nós já não pinta pontos, e triângulos e chamadas juntos são só cerca de 8% do quadro no telefone simulado.
 - Adormecer também o que está longe e à vista daria mais (até cerca de um quarto do quadro), mas muda o que se vê. Fica de fora.
 - As peças repetidas já se escolhem uma a uma em `corta`, mais fino do que por zona. Zonas servem para as malhas grandes que cobrem a cidade toda.
 - Trânsito, polícia, missões e jogadores não pertencem a zonas: as zonas só decidem o que se desenha do que está fixo.
+
+### Entre 5 e 9 zonas (pedido do dono)
+Média de 5 sítios, a olhar para as 4 direcções (`mede-zonas.js`); cidade inteira: 236 chamadas, 263 mil triângulos.
+| Divisão | chamadas | mil triângulos |
+|---|---|---|
+| 5 faixas | 267 | 220 |
+| 5 (2+1+2) | 257 | 212 |
+| 6 (2x3 / 3x2) | 254 / 256 | 203 / 204 |
+| 7 (2+3+2) | 246 | 185 |
+| 8 (4x2 / 2x4 / 3+2+3) | 273 / 284 / 256 | 197 / 201 / 196 |
+| 9 (3x3 igual) | 248 | 178 |
+| **9 (cortada pelas ruas)** | **247** | **176** |
+
+Escolha: **9 zonas cortadas pelo meio das avenidas**: x = 1240 e 2280, z = 1300 e 2340 (`XS[2]`, `XS[4]`, `YS[2]`, `YS[4]`). 7 zonas ficam quase iguais.
+
+### Cores diferentes pesam mais?
+- Peças repetidas (casas, prédios e árvores simples): não. Já têm cor por peça, com 102 a 129 cores num só desenho por forma. Com tudo da mesma cor: mesmas chamadas, e tempos dentro do barulho (353 e 350, 281 e 280, 268 e 269, 361 e 360, 376 e 355 ms).
+- Malhas soltas à vista: aí a cor separa materiais. Se a cor passasse para cada ponto, os materiais à vista desciam de 99 para 55 no bairro, 53 para 36 no largo, 51 para 43 na Marginal. É um limite teórico: inclui carros e coisas que mexem, que não se podem juntar.
 
 ## Ferramenta
 `node .claude/ferramentas/mede-conduzir.js --parte=ruas --sitios=bairro,marginal --horas=12,20 --modos=tras,dentro,pe --fotos=PASTA --anda=24`
