@@ -1,0 +1,205 @@
+{
+ "cena": "32-mil-guia",
+ "contexto": "Kalunga explica ao publico",
+ "arco": [],
+ "falas": [
+  {
+   "id": "kag6f1e04f",
+   "quem": "kalungaA",
+   "texto": "Como é que um morto levanta dinheiro? Ou não está morto. Ou alguém sabe fazer a letra dele. Vamos descobrir qual das duas.",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Como é que um morto levanta dinheiro?",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Ou não está morto. Ou alguém sabe fazer a letra dele. Vamos descobrir qual das duas.",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag7d30261",
+   "quem": "kalungaA",
+   "texto": "Ponto da situação. O Valdemar desapareceu há três anos, e enterraram um caixão vazio. Ontem, alguém assinou por ele e levou quarenta milhões. Quem é que ganha, se ele continuar morto?",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ponto da situação. O Valdemar desapareceu há três anos, e enterraram um caixão vazio. Ontem, alguém assinou por ele e levou quarenta milhões.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Quem é que ganha, se ele continuar morto?",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag7c56b4c",
+   "quem": "kalungaA",
+   "texto": "Então a assinatura é falsa. Foi treinada aqui, no escritório do advogado, o Doutor Lemba. Sobra a pergunta grande: o Valdemar morreu, ou está escondido?",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Então a assinatura é falsa. Foi treinada aqui, no escritório do advogado, o Doutor Lemba.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Sobra a pergunta grande: o Valdemar morreu, ou está escondido?",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kaga5361f7",
+   "quem": "kalungaA",
+   "texto": "Siga o dinheiro comigo. O Valdemar deu os salários ao advogado. O advogado ficou com eles. E depois pediu à polícia para não procurar mais. De que é que ele tem medo?",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Siga o dinheiro comigo. O Valdemar deu os salários ao advogado. O advogado ficou com eles. E depois pediu à polícia para não procurar mais.",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "De que é que ele tem medo?",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag7df174d",
+   "quem": "kalungaA",
+   "texto": "Agora já sabemos porque é que o caixão ia vazio. O Valdemar está vivo, escondido num barco. Mas porque é que um pai deixa a filha chorar por ele durante três anos?",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Agora já sabemos porque é que o caixão ia vazio. O Valdemar está vivo, escondido num barco.",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Mas porque é que um pai deixa a filha chorar por ele durante três anos?",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kage271619",
+   "quem": "kalungaA",
+   "texto": "Este jantar é uma armadilha. Quem levou os quarenta milhões está sentado àquela mesa. Repare em quem fica sem fome.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Este jantar é uma armadilha. Quem levou os quarenta milhões está sentado àquela mesa.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Repare em quem fica sem fome.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kagdf63f59",
+   "quem": "kalungaA",
+   "texto": "Apanhado. Foi o Doutor Lemba que copiou a assinatura e levou os quarenta milhões. Agora quer encontrar o Valdemar antes de nós. Porque o resto do dinheiro, só o Valdemar sabe onde está.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Apanhado. Foi o Doutor Lemba que copiou a assinatura e levou os quarenta milhões. Agora quer encontrar o Valdemar antes de nós.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Porque o resto do dinheiro, só o Valdemar sabe onde está.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kag3b841ec",
+   "quem": "kalungaA",
+   "texto": "Ora aí está. O Valdemar não roubou ninguém. Viu que o advogado ficava com os salários, e escondeu o resto do dinheiro, para um dia pagar a quatrocentas pessoas. Só que esconder custou-lhe a filha.",
+   "intencao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "emocao": "warm, clear, slow, explaining simply so that nobody gets lost ;; calm certainty, each word placed",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "Ora aí está. O Valdemar não roubou ninguém. Viu que o advogado ficava com os salários, e escondeu o resto do dinheiro, para um dia pagar a quatrocentas pessoas.",
+     "como": "warm, clear, slow, explaining simply so that nobody gets lost, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Só que esconder custou-lhe a filha.",
+     "como": "calm certainty, each word placed, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  },
+  {
+   "id": "kagd07bb62",
+   "quem": "kalungaA",
+   "texto": "A história do Valdemar acaba aqui. Mas lembra-se do homem que servia o café? Estava no banco. Estava no escritório. Estava no jantar. Alguém lhe perguntou o nome?",
+   "intencao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "emocao": "warm, clear, patient storyteller, speaking simply to a friend ;; curious, asking a real question, leaving a silence after it",
+   "suspense": 4,
+   "intensidade": 4,
+   "enfase": [],
+   "partes": [
+    {
+     "t": "A história do Valdemar acaba aqui. Mas lembra-se do homem que servia o café?",
+     "como": "warm, clear, patient storyteller, speaking simply to a friend, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    },
+    {
+     "t": "Estava no banco. Estava no escritório. Estava no jantar. Alguém lhe perguntou o nome?",
+     "como": "curious, asking a real question, leaving a silence after it, native Brazilian Portuguese pronunciation, never Spanish",
+     "pausa": 560
+    }
+   ]
+  }
+ ]
+}
