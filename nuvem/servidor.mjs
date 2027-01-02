@@ -1215,7 +1215,7 @@ export class Banda extends DurableObject {
     try {
       const pf = /[?]foto=([0-9a-f]{20})$/.exec(req.url); if (pf) { const b = await this.ctx.storage.get('pfd:' + pf[1]); return !b ? new Response('Nao ha', { status: 404, headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } }) : new Response(b, { headers: { 'access-control-allow-origin': '*', 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=604800, s-maxage=86400, immutable' } }) }
       if (req.url.endsWith('?anexo')) return await anexo(this, await req.arrayBuffer());
-      const j = JSON.parse(await req.text()); if (j.jjo && typeof j.jjo == 'object') j.jjo.lg = req.headers.get('x-lig') || ''; if (this.env.AI && !j.cp && !j.cr) FPV.ce = this.ce ??= new Cerebro(this.ctx, this.env, this.st, FPV); const r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) { const q = sha('jog:' + j.k).slice(0, 12); await this.ctx.storage.delete('bb:' + q); await pfTira(this.ctx.storage, q); await this.ctx.storage.delete('pfi:' + q) }
+      const j = JSON.parse(await req.text()), cop = req.url.endsWith('?copia'); if (cop && ![j.cp, j.cr].some(q => typeof q == 'string' && /^[0-9a-f]{32}$/.test(q))) return resp({ r: 'nao' }, 400); if (j.jjo && typeof j.jjo == 'object') j.jjo.lg = req.headers.get('x-lig') || ''; if (this.env.AI && !cop && !j.cp && !j.cr) FPV.ce = this.ce ??= new Cerebro(this.ctx, this.env, this.st, FPV); const r = await trata(this.st, j); if (j.apaga && /^[0-9a-f]{32}$/.test(j.k)) { const q = sha('jog:' + j.k).slice(0, 12); await this.ctx.storage.delete('bb:' + q); await pfTira(this.ctx.storage, q); await this.ctx.storage.delete('pfi:' + q) }
       if (j.falhas) try { this.onde ??= (await (await fetch('https://www.cloudflare.com/cdn-cgi/trace')).text()).match(/colo=(\w+)/)?.[1] || '?'; r.headers.set('x-onde', this.onde); r.headers.set('x-cerebro', this.ce?.sinal || 'sem ligacao') } catch { } // em que cidade esta o servidor, para medir a demora das chamadas
       return r;
     } catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
@@ -1238,7 +1238,7 @@ export default {
     if (ver && !/[?&]falhas/.test(req.url)) return resp({ banda: 'viva' });
     const t = ver ? '{"falhas":1}' : await req.text(); if (t.length > (t.startsWith('{"cp":') ? 51e4 : 14000)) return resp({ erro: 'grande' }, 413);
     const cop = /^\{"c[pr]":"([0-9a-f])/.exec(t); // as copias dos jogos vivem a parte da rua
-    try { return await env.BANDA.get(env.BANDA.idFromName(cop ? 'copias-' + cop[1] : 'luanda')).fetch('https://banda/', { method: 'POST', body: t, headers: t.includes('"jjo"') ? { 'x-lig': liga9(req.headers.get('cf-connecting-ip')) } : {} }) }
+    try { return await env.BANDA.get(env.BANDA.idFromName(cop ? 'copias-' + cop[1] : 'luanda')).fetch('https://banda/' + (cop ? '?copia' : ''), { method: 'POST', body: t, headers: t.includes('"jjo"') ? { 'x-lig': liga9(req.headers.get('cf-connecting-ip')) } : {} }) }
     catch (e) { console.error(e); return resp({ erro: 'servidor' }, 500) }
   }
 };
