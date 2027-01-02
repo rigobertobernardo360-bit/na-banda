@@ -1,9 +1,9 @@
 // O Silêncio: leitor do filme de abertura. Não toca no progresso do caso: recebe o que precisa em X e chama X.fim(visto) uma só vez.
 // Ficheiros em anuncios/: rua.webp (1.ª imagem), rua.mp4 (normal), rua-lv.mp4 (rede ou telefone fraco), rua-sv.mp4 (som suave)
 (() => {
-  const ESPERA = 6e3, FALAS = [[34.3, 36.6, 'Os mortos não falam...'], [36.6, 39.2, 'Os mortos não falam... mas os vivos mentem.']];
+  const ESPERA = 6e3, FALAS = [[34.3, 38.9, 'Quando o medo se calar… é porque eu cheguei.'], [39.7, 44.5, 'Reza para que o próximo silêncio não seja o teu.']];
   // efeitos suaves: um véu preto que sobe e desce devagar. Os apagões e o golpe do título chegam já cobertos
-  const VEU = [[0, .24], [6, .24], [7.5, .42], [11, .42], [13.5, .26], [21.5, .26], [23.3, .84], [26.5, .84], [29.5, .36], [33, .24], [38.8, .3], [39.6, .7], [41.2, .2], [44, .2]];
+  const VEU = [[0, .24], [6, .24], [7.5, .42], [11, .42], [13.5, .26], [21.5, .26], [23.3, .84], [26.5, .84], [29.5, .36], [33, .24], [44.3, .3], [45.1, .7], [46.7, .2], [50, .2]];
   const veu = t => { for (let i = 1; i < VEU.length; i++) if (t < VEU[i][0]) { const [a, x] = VEU[i - 1], [b, y] = VEU[i], k = (t - a) / (b - a); return x + (y - x) * k * k * (3 - 2 * k); } return .2; };
   const CSS = `#rff{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;font-family:Rubik,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .35s}
 #rff.sai{opacity:0}#rff>video,#rff>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none}
