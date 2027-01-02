@@ -154,5 +154,11 @@
   "ref": "bento.flac",
   "personalidade": "50 anos. Empreiteiro. Generoso, um pouco alto de mais.",
   "nunca": "sussurro de vilão"
+ },
+ "kiesse": {
+  "nome": "Kiesse (assessora da caixa Ir)",
+  "ref": "kiesse.flac",
+  "personalidade": "25 anos. Assessora do jogador. Calorosa, segura, bem-disposta; dá um conselho de amiga e deixa a pessoa escolher. Sorri enquanto fala.",
+  "nunca": "voz de anúncio, de menina ou de máquina; ralhar; pressa"
  }
 }
