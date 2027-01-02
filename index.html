@@ -10256,9 +10256,10 @@ function pvV(){const c=G?.cs,F=window.provaFilme;if(!F)return;if(!pvOk(c)||!c.in
 function pvX(){const g=G,c=g.cs;return{id:c,base:APB(),v:VERS,fraco:!GQ||(navigator.deviceMemory||4)<=2,suave:LS('bandaSuave')=='1',vivo:()=>G===g&&g.cs===c&&job('det'),
  provas:()=>c.c.map(q=>({...q,k:q.n,v:c.vi.has(q.n),...q.p=='corpo'?{n:'O cadeirão vazio',t:q.t.replace(/^Um lençol tapa (.+?)\. /,'Foi daqui que levaram $1. ')}:0})),
  gente:()=>c.s.map(z=>({n:z.n,v:c.vi.has(z.n),f:()=>interr(z)})),
- ve:q=>{c.vi.add(q.k);if(!c.nt.includes(q.o))c.nt.push(q.o);beep(740,.12,'triangle',.09);sbG()},
+ ve:q=>{c.vi.add(q.k);if(!c.nt.includes(q.o))c.nt.push(q.o);sbG()},
  desenho:()=>{const q=c.c.find(z=>z.bn),e=document.createElement('canvas');e.width=300;e.height=420;desenha(e.getContext('2d'),300,420,...q.bn,10);return e},
- passos:()=>passoS(5),caderno:()=>cadSK(),menu:()=>{mode='play';pause()},
+ som:{base:BASEN.replace(/nova\/$/,'sons/provas/'),ctx:()=>ac,saida:()=>VXB?.s||mg,mudo:()=>mute,cala:()=>!!(CH||calaZ.v||!$('tel').hidden||!$('cena').hidden&&$('cena').classList.contains('chv-on')),acorda:()=>{if(!calaZ.v)wake()}},
+ caderno:()=>cadSK(),menu:()=>{mode='play';pause()},
  falha:()=>{g.pvN=1;c.c.some(q=>c.vi.has(q.n))?volC():introC()},
  volta:()=>{if(g.su?.tel||c.c.filter(q=>c.vi.has(q.n)).length<2)return;setTimeout(()=>{if(G===g&&!g.su?.tel&&$('cena').hidden&&mode=='cena'&&window.provaFilme.estado?.est=='sala'){g.su??={t:5,i:0,T:0};telSK()}},1600)}}}
 // pequeno botao no cartaz do caso. Quem abre o cartaz fica logo com o leitor pronto
