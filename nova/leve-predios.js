@@ -67,6 +67,7 @@ return {
   quadro(sc, cm, dt, nova) {
     if (!X.on()) { if (MEU.size || novas) desfaz(); return; }
     if (nova) { adianta(sc); return; }
+    if (novas) { cedo = []; novas = null; } // a Cidade Nova já fechou: não a prender na memória
     const lv = X.v3()?.lv; if (!lv) return;
     if (ORD.lv !== lv) { ORD = NOMES.map(k => lv[k]); ORD.lv = lv; }
     for (const q of ORD) {

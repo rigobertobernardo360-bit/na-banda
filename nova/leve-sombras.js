@@ -69,6 +69,8 @@ window.nbSombraChunk = H => {
     }; sr.r0 = r0; sm.render = sr;
   };
   // das peças repetidas, o mapa só recebe as que tocam no quadrado do sol: vão numa cópia da lista, reenviada só quando muda
+  // quando o jogo larga a memória gráfica de uma peça (LGZ.sai), larga-se também a cópia
+  const ouve = new WeakSet(), larga = o => { if (ouve.has(o)) return; ouve.add(o); o.addEventListener('dispose', () => copias.delete(o)) };
   const aparta = L => {
     if (++refeitas % 300 == 0) pecas.clear(); // não guardar para sempre o que já saiu da cidade
     if (!pecas.size) return;
@@ -79,7 +81,7 @@ window.nbSombraChunk = H => {
       if (!o.castShadow || !n) continue;
       if (!g.boundingSphere) g.computeBoundingSphere();
       let c = copias.get(o);
-      if (!c || c.a.array.length !== de.array.length) copias.set(o, c = { a: new T.InstancedBufferAttribute(new Float32Array(de.array.length), 16), ix: new Int32Array(de.count), n: -1, v: -1 });
+      if (!c || c.a.array.length !== de.array.length) copias.set(o, c = { a: new T.InstancedBufferAttribute(new Float32Array(de.array.length), 16), ix: new Int32Array(de.count), n: -1, v: -1 }), larga(o);
       const A = de.array, E = o.matrixWorld.elements, S = g.boundingSphere, C = S.center, mar = folga(o), mundo = o.matrixWorld.getMaxScaleOnAxis();
       let k = 0, mudou = c.v !== de.version;
       for (let i = 0; i < n; i++) {

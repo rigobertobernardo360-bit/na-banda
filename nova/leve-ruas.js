@@ -10,14 +10,16 @@ const ficha = sc => { let e = EST.get(sc); if (!e) EST.set(sc, e = { ord: new Ma
 // céu da cidade: não escreve profundidade, por isso tudo o pintava por cima; em último, tem de ficar no fundo de tudo
 const poeCeu = (e, c) => {
   if (c.material.depthWrite) { e.ceu = { c, ro: c.renderOrder }; c.renderOrder = CEU; return }   // Cidade Nova: a cúpula escreve profundidade, basta a ordem
-  const m = c.material, f = m.onBeforeCompile, k = m.customProgramCacheKey;
-  m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.vertexShader = s.vertexShader.replace(/}\s*$/, 'gl_Position.z=gl_Position.w*.999999;}') };
+  const m = c.material, f = m.onBeforeCompile, k = m.customProgramCacheKey, br = c.onBeforeRender, u = { value: 1 }, raio = c.geometry.parameters?.radius || 0;
+  // só nas câmaras que alcançam o céu: no retrovisor e no ecrã do palco ele fica cortado pela distância, como sempre ficou
+  c.onBeforeRender = (r, s, cam) => { u.value = raio * c.matrixWorld.getMaxScaleOnAxis() < cam.far ? 1 : 0 };
+  m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.uniforms.nbCeu = u; s.vertexShader = 'uniform float nbCeu;\n' + s.vertexShader.replace(/}\s*$/, 'if(nbCeu>.5)gl_Position.z=gl_Position.w*.999999;}') };
   m.customProgramCacheKey = () => f.toString() + 'ceufim'; m.needsUpdate = true;
-  e.ceu = { c, ro: c.renderOrder, m, f, k }; c.renderOrder = CEU;
+  e.ceu = { c, ro: c.renderOrder, m, f, k, br }; c.renderOrder = CEU;
 };
-const tiraCeu = e => { const q = e.ceu; if (!q) return; e.ceu = null; q.c.renderOrder = q.ro; if (q.m) { q.m.onBeforeCompile = q.f; q.m.customProgramCacheKey = q.k; q.m.needsUpdate = true } };
+const tiraCeu = e => { const q = e.ceu; if (!q) return; e.ceu = null; q.c.renderOrder = q.ro; if (q.m) { q.c.onBeforeRender = q.br; q.m.onBeforeCompile = q.f; q.m.customProgramCacheKey = q.k; q.m.needsUpdate = true } };
 // peças que só diferem na cor, dentro de um grupo que nunca se mexe peça a peça
-const assina = g => g.children.length >= 10 && g.children.every(o => { const m = o.material; return o.isMesh && !o.isInstancedMesh && !o.children.length && (m.isMeshPhongMaterial || m.isMeshLambertMaterial) }) ? g.children.filter(o => !o.userData.junta) : null;
+const assina = g => g.children.length >= 10 && g.children.every(o => { const m = o.material; return o.isMesh && !o.isInstancedMesh && !o.children.length && m.isMeshPhongMaterial }) ? g.children.filter(o => !o.userData.junta) : null;
 const igual = (a, b) => { const m = a.material, n = b.material; return m.type == n.type && m.shininess === n.shininess && m.side == n.side && !m.map && !n.map && !m.transparent && !n.transparent && !m.vertexColors && !n.vertexColors && m.emissive.equals(n.emissive) && (!m.specular || m.specular.equals(n.specular)) && a.castShadow == b.castShadow && a.receiveShadow == b.receiveShadow && a.renderOrder == b.renderOrder };
 const funde = L => {
   const P = [], N = [], C = [], I = [], v = new THREE.Vector3(), nm = new THREE.Matrix3(); let base = 0;
@@ -33,8 +35,9 @@ const funde = L => {
 };
 const solta = (g, j) => { g.remove(j.q); j.q.geometry.dispose(); j.q.material.dispose(); for (const o of j.L) o.visible = true };
 const junta = (e, g) => {
-  const L = assina(g); if (!L) return; const j = e.juntas.get(g);
-  if (j) { if (j.mat === L[0].material) { j.q.castShadow = L[0].castShadow; return } solta(g, j); e.juntas.delete(g) }   // a qualidade mudou os materiais: refaz
+  const j = e.juntas.get(g);
+  if (j) { if (j.mat === j.L[0].material) { j.q.castShadow = j.L[0].castShadow; return } solta(g, j); e.juntas.delete(g) }   // a qualidade mudou os materiais: refaz
+  const L = assina(g); if (!L) return;
   if (L.length < 10 || !L.every(o => o.visible && igual(o, L[0]))) return;
   const q = funde(L); g.add(q); for (const o of L) o.visible = false; e.juntas.set(g, { q, L, mat: L[0].material });
 };
@@ -62,6 +65,7 @@ const desfaz = () => { for (const e of EST.values()) { tiraCeu(e); for (const [o
 return {
   quadro(sc, cm, dt, nova) {
     if (!X.on()) { if (EST.size) desfaz(); return }
+    if (!nova && EST.size > 1) for (const s of [...EST.keys()]) if (s !== sc) EST.delete(s);   // a Cidade Nova já fechou: não a prender na memória
     const e = ficha(sc); e.t += dt;
     // só percorre a cena quando entra ou sai alguma coisa (no máximo 2 vezes por segundo) e de 3 em 3 segundos
     if (e.n < 0 || e.t > 3 || e.t > .5 && e.n !== sc.children.length) { e.t = 0; ve(sc, e, nova); e.n = sc.children.length }

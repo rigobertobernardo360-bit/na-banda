@@ -24,7 +24,7 @@ return {
     const A = X.aps?.(); if (!A) return; if (!X.on()) return desfaz();
     const L = nova ? A.N : A.L; let c = null, p = null, r = null;
     for (const k in A.f) {
-      const q = A.f[k]; if (!q.on || !q.v) { q.lv = q.lt = 0; continue }
+      const q = A.f[k]; if (!q.on || !q.v || q.lv && !q.v.paused) { q.lv = q.lt = 0; continue }
       if (!c) { c = cm; esf ??= new WeakMap(); T3 ??= new window.THREE.Vector3(); c.updateMatrixWorld(); p = nova ? A.pn?.() : X.carro(); if (!nova && X.dentro()) r = espelho(p) }
       let visto = false, sabe = false;
       for (const l of L || []) {
