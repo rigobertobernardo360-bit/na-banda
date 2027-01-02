@@ -36,6 +36,8 @@ async function vida() {
   // segundo plano com um ecrã por cima
   const esc = v => j.p.evaluate(v => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')) }, v);
   await j.ev(() => ulAbre()); await espera(500); await esc(true); await espera(700); await j.ev(() => $('uld')?.remove()); await espera(300); await esc(false); await espera(600); await j.ev(() => { if (mode == 'pause') play() }); await espera(300); diz(await desenha(j) > 5 && !(await ve(j)).cima, 'segundo plano: volta a desenhar');
+  // trabalhos com ecrã próprio opaco: têm de andar ao ritmo normal
+  for (const k of ['banca', 'mina']) { await j.ev(k => begin(k), k); await espera(1200); const q = () => j.ev(() => ({ t: G.t, bt: $('bt').textContent, c: LGZ.estado.cima, l: LGZ.lento() })), a = await q(); await espera(2200); const b = await q(); diz(!b.c && !b.l && (k != 'banca' || a.bt != b.bt), k + ': não adormece' + (k == 'banca' ? ', relógio ' + a.bt + ' -> ' + b.bt : '')) } await j.ev(() => begin('rua')); await espera(600);
   // entrar num caso e voltar
   await j.ev(() => begin('det')); await espera(2500); const d = await ve(j); diz(d.g == 'det' && await desenha(j) > 3, `caso: abre e desenha (gráfica ${d.mb.toFixed(0)} MB)`); await j.ev(() => begin('rua')); await espera(1500); diz(await desenha(j) > 3, `sair do caso: a cidade volta (${(await ve(j)).mb.toFixed(0)} MB)`);
   diz(!j.erros.length, 'sem erros ' + j.erros.slice(0, 3)); await j.fecha();

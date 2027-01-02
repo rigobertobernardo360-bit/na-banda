@@ -23,7 +23,7 @@ const quanto = e => {
   if (+s.opacity < .999 || s.transform != 'none' || s.clipPath != 'none' || parseFloat(s.borderTopLeftRadius) > 0) return 0;
   return e.getAnimations().some(q => q.playState == 'running') ? 0 : 2 };
 const procura = () => { let v = null; const ja = new Set(); for (const q of D.elementsFromPoint(innerWidth / 2, innerHeight / 2)) { let e = q; while (e.parentElement && e.parentElement != D.body) e = e.parentElement; if (e.parentElement != D.body || ja.has(e)) continue; ja.add(e); const k = quanto(e); if (k == 2) return [e, null]; if (k) v ??= e } return [null, v] };
-const muda = e => { if (e == cima) return; cima = e; olho2?.disconnect(); H.classList.toggle('lgz', !!e); clearTimeout(sol); if (e && SAIR.includes(e.id)) sol = setTimeout(() => cima == e && !D.hidden && sai(), FICA); if (e) { (olho2 ??= new MutationObserver(ve)).observe(e, { attributes: true }) } else acorda() };
+const muda = e => { if (e == cima) return; cima = e; olho2?.disconnect(); H.classList.toggle('lgz', !!e); clearTimeout(sol); if (e && SAIR.includes(e.id)) sol = setTimeout(() => cima == e && !D.hidden && sai(), FICA); if (e) { X.dormiu?.(); (olho2 ??= new MutationObserver(ve)).observe(e, { attributes: true }) } else acorda() };
 // volta a ver o que está por cima. Com o jogo em segundo plano ou a mostrar o ecrã a outra pessoa, não se mexe
 function ve() { visto = performance.now(); if (D.hidden) return; try { const [a, v] = X.livre() ? procura() : [null, null]; vidro = v; parado = !a && X.parado?.(); muda(a) } catch (e) { vidro = null; muda(null); console.error(e) } }
 function acorda() { X.acordou?.(); if (pend) { clearTimeout(pend); pend = 0; if (volta && !raf) pedeJa() } }
