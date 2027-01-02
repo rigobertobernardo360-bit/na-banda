@@ -59,6 +59,21 @@ As cores vivem num só sítio do `index.html` (`:root`, no bloco "BLOCOS"). Usar
 
 Não desenhar botões à mão: `jgCaixa`, `cena` e `blqBt` já escolhem a forma e o ícone. Palavra nova sem ícone certo: juntar uma linha à tabela `BLQT`.
 
+## Lugares com alma própria guardam as suas cores
+O dono viu as discotecas em caixas brancas e pediu: "Nas discotecas, mais cor amarela como aquela, azul escuro, etc". Regra geral: a **disposição** é sempre a mesma (quadradinhos, tamanhos, × no canto), mas um lugar com ambiente forte muda as **cores**, e só enquanto se está lá. Uma classe na caixa troca as variáveis `--bx*`; a caixa seguinte, na rua, nasce branca e azul. Nunca mexer em `:root` nem no texto.
+
+**Noite** (`.noite`: Kuia Clube, Império da Noite, casas noturnas; `.vdq` do porto e da obra usa as mesmas variáveis)
+
+| Variável | Valor | Para quê |
+|---|---|---|
+| `--bxf` / `--bxt` | `#12203a` / `#f3f7ff` | caixa azul escura / texto |
+| `--bxq` / `--bxl` | `#2a4166` / `#fff` | quadradinho / letra |
+| `--bxs` / `--bxn` | `#c9d8ee` / `#1c2e4e` | legenda / neutro |
+| `--bxv` / `--bxw` | `#f0ad1c` / `#17120a` | acção principal amarela / letra por cima |
+| ícone · preço · perigo | `#ffc94d` · `#ffd166` · `#ffaba3` | pequenos pormenores |
+
+Amarelo cheio só numa acção por caixa. No cimo, um risco de 1,5px e um brilho leve (84px), parado com movimento reduzido. Na folha da rua a classe entra e sai sozinha (`onde=='disco'`); nas casas noturnas usar `nnCx(...)` em vez de `jgCaixa(...)`.
+
 ## Grelha ou linhas?
 - **Grelha com ícone:** escolher um sítio ou uma acção, nome de uma ou duas palavras, 3 ou mais opções. 5 por linha se os nomes forem curtos, 3 ou 4 se não.
 - **Blocos de 2 colunas:** dado com título e legenda, ou opção com preço. Números curtos: 3 colunas.
