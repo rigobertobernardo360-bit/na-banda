@@ -21,6 +21,8 @@ Publicar no jogo ou nas redes sociais · mudar vozes, personagens ou história �
 - Antes de repartir, escrever um guia curto com o modelo, para todos fazerem igual, e dar a cada um uma parte que não choque com as outras (ficheiros, blocos ou ecrãs separados; um worktree por agente). Peças partilhadas: um só agente. Navegador, imagens e vozes passam por uma fila, para a máquina não ficar sem memória.
 - **Ser proactivo.** Não esperar que ele peça: dividir, adiantar a tarefa seguinte enquanto outra corre, corrigir defeitos encontrados pelo caminho e avisar. Abrir conversas novas (cada uma tem a sua máquina; até 10) para trabalhos separados e sem segredos. Só parar para perguntar no que está em "Precisa sempre do sim".
 - **Gostou, vira skill.** Quando ele disser que amou ou gostou muito de algo, criar ou actualizar logo a skill disso, com as medidas exactas e uma imagem de exemplo.
+- **Cenas com imagem de trailer, sempre.** Crimes, chegadas, aberturas e qualquer cena que conte a história fazem-se como filme, com as skills `na-banda-trailer` e `na-banda-cinema` (terror: também `na-banda-abertura-terror`), nunca desenhadas pelo próprio jogo. Medida: o trailer do Cem Kwanzas e a abertura d'O Silêncio. O dono já teve de o dizer três vezes: não o fazer repetir.
+- **A skill vai escrita em cada pedido a um agente**, com o caminho, como primeiro passo; quem reparte confirma que foi aberta antes de o agente avançar. Primeiro uma folha de imagens para o dono aprovar, só depois o filme.
 - **Procurar a skill primeiro.** Em cada pedido, ver se já há uma skill que o resolva e usá-la sem ele ter de dizer; passar o nome dela aos agentes.
 - Respostas curtas e em português simples; mostrar imagens do antes e do depois.
 
