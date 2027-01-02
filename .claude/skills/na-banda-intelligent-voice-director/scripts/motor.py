@@ -39,6 +39,16 @@ def main():
     tarefas = [t for t in tarefas if not os.path.exists(t["saida"])]
     if not tarefas:
         return print("nada por gerar")
+    # abre o modelo ja em meia precisao: sem isto o arranque gasta 10 GB em vez de 5 e a maquina mata-o
+    import voxcpm.model.voxcpm2 as vm; C0 = vm.VoxCPM2Model.__init__; nn = torch.nn
+    def leve(self, *a, **k):
+        g = {c: c.__init__ for c in (nn.Linear, nn.Embedding)}
+        for c, i0 in g.items():
+            c.__init__ = lambda s, *x, _i=i0, **y: _i(s, *x, **{"dtype": torch.bfloat16, **y})
+        try: C0(self, *a, **k)
+        finally:
+            for c, i0 in g.items(): c.__init__ = i0
+    vm.VoxCPM2Model.__init__ = leve
     m = VoxCPM.from_pretrained(f"{RAIZ}/m/vox", load_denoiser=False, optimize=False,
                                device="cpu", local_files_only=True)
     # a cache original (8192 posições) é lida inteira em cada passo; uma fala usa menos de 400

@@ -1,0 +1,25 @@
+{
+"_LEIA": "Exemplo que funciona (Os 850 Milhões, já estreado). Copiar para /tmp/lab/tr-<filme>.json e trocar tudo. Os campos que começam por _ são notas: o programa ignora-os.",
+"_dir": "Parte do nome do ficheiro em na-banda-intelligent-voice-director/direcoes/ onde estão as falas já gravadas.",
+"dir": "30-mil",
+"_titulo": "Cartaz final, em maiúsculas. Encolhe sozinho se for comprido. sub: linha pequena por baixo.",
+"titulo": "OS 850 MILHÕES",
+"sub": "NOVELA INTERACTIVA",
+"_capa": "Segundo do vídeo que vira imagem de capa (o rosto ou o objecto, nunca preto nem o título).",
+"capa": 5,
+"_acto": "Opcional. Onde a música bate, em fracção do tempo antes do título. São 7, a começar em 0; cada um salta para o corte mais próximo. Estes são os do Cem.",
+"acto": [0, 0.175, 0.31, 0.44, 0.55, 0.69, 0.86],
+"_sem": "Opcional: outro número muda o acaso da música. Também há 'tom': 8 notas em hertz para outra melodia.",
+"sem": 11,
+"_q": "Os planos, por ordem. p: plano de filme/<filme>/. f: texto INTEIRO da fala, igual à direcção. i: que partes da fala se ouvem (0 é a primeira). a: segundos antes da voz. d: segundos depois. x: onde está a pessoa, 0 esquerda a 100 direita. Sem fala: s em vez de f, com a duração em segundos.",
+"q": [
+{"_b": "1 pergunta a quem vê", "p": "a2-2", "f": "Antes de responder, responda-me a uma coisa. Se encontrasse dinheiro de um homem morto, devolvia?", "i": [1], "a": 0.8, "d": 0.5, "x": 52},
+{"_b": "2 objecto", "p": "a1-2", "f": "Alguém pousou um papel no balcão. Quarenta milhões de kwanzas. Assinado: Valdemar Kissanga.", "i": [0], "a": 0.5, "d": 0.3, "x": 58},
+{"_b": "3 regra estranha", "p": "a1-4", "f": "O funcionário conferiu a assinatura. Estava perfeita. O dono dela é que estava morto há três anos.", "i": [1], "a": 0.4, "d": 0.6, "x": 50},
+{"_b": "4 rosto de quem sofre, a falar", "p": "b1-5", "f": "Então há três anos que eu ponho flores a um fato.", "a": 0.4, "d": 0.7, "x": 60},
+{"_b": "5 ameaça, a falar", "p": "e1-4", "f": "Vinte milhões. E esta conversa não aconteceu.", "a": 0.3, "d": 0.5, "x": 60},
+{"_b": "6 silêncio: só imagem e música", "p": "e2-0", "s": 1.2, "x": 50},
+{"_b": "7 reviravolta prometida", "p": "f1-0", "f": "Um homem morto assinou um papel. Quatro pessoas sabem porquê. E três estão a mentir.", "i": [1, 2], "a": 0.3, "d": 0.5, "x": 50},
+{"_b": "8 última frase, curta; o título entra logo a seguir", "p": "f2-6", "f": "Ele já sabe onde está o barco. Corram.", "i": [1], "a": 0.4, "d": 0.5, "x": 50}
+]
+}
