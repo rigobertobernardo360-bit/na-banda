@@ -463,10 +463,10 @@ const fpTop = async (st, ban, agora) => { const lim = dia(agora - 6 * DIA); retu
 // a banda apoia, reage e comenta quem se candidatou: um apoio e uma reacao por pessoa
 const fa0 = () => ({ l: {} }), FEM = /^(?=.*\p{Extended_Pictographic})[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200d\ufe0f]{1,12}$/u;
 const fpSoc = (A, i, id, ban, tudo) => { const z = A?.l[i] || {}, R = {}, m = (z.m || []).filter(q => !ban.includes(q.id)); for (const k in z.r || {}) if (!ban.includes(k)) R[z.r[k]] = (R[z.r[k]] || 0) + 1; return { ap: Object.keys(z.v || {}).filter(k => !ban.includes(k)).length, ma: z.v?.[id] ? 1 : 0, rx: Object.entries(R).sort((x, y) => y[1] - x[1]).slice(0, 12), mr: z.r?.[id] || '', nc: m.length, ...(tudo ? { cm: m.map(q => ({ ...q, k: q.pp == 'logo' ? 2 : q.id == i ? 1 : 0 })) } : {}) } };
-// cada apoio leva um codigo: repetido nao conta duas vezes, e um que foi anulado (o dinheiro ja voltou) nunca mais entra. Ficam os ultimos 8 de cada pessoa, 60 dias
-const fpCod = (D, id, cd, ok, agora) => { const F = D.df ??= {}; for (const i in F) if (agora - F[i].at(-1)[1] > 60 * DIA) delete F[i]; (F[id] = (F[id] || []).slice(-7)).push([cd, agora, ok]) };
+// cada apoio leva um codigo: repetido nao conta duas vezes, e um que foi anulado (o dinheiro ja voltou) nunca mais entra. Ficam os ultimos 8 de cada pessoa, 60 dias, ate 2000 pessoas
+const fpCod = (D, id, cd, ok, agora) => { const F = D.df ??= {}; for (const i in F) if (agora - F[i].at(-1)[1] > 60 * DIA) delete F[i]; (F[id] = (F[id] || []).slice(-7)).push([cd, agora, ok]); const K = Object.keys(F); if (K.length > 2000) K.sort((x, y) => F[x].at(-1)[1] - F[y].at(-1)[1]).slice(0, K.length - 2000).forEach(i => delete F[i]) };
 async function flay(st, id, m, eu, ban, chefe, agora) {
-  const cd = /^[a-z0-9]{8,20}$/.test(m?.cd) ? m.cd : '';
+  const cd = typeof m?.cd == 'string' && /^[a-z0-9]{8,20}$/.test(m.cd) ? m.cd : '';
   if (m?.a == 'doav') { let r = 'nao'; if (cd) { const w = await muda(st, 'flay', D => { const q = D.df?.[id]?.find(z => z[0] == cd); r = q?.[2] ? 'ok' : 'volta'; if (q) return false; fpCod(D, id, cd, 0, agora); return true }, fp0); if (!w.ok) r = 'nao' } return { id, r, s: [], m: [] } }
   const a = String(m?.a || ''), p = txt(m?.id, 12), v = num(m?.v, 0, FPM), limpo = eu?.n && !PROIB.test(eu.n) && !RESERV.test(eu.n), nome = chefe ? 'Apresentador' : limpo ? eu.n : 'Jogador', b = BAIRROS.includes(eu?.b) ? eu.b : '', pp = /^[a-z]{1,3}\d?$/.test(eu?.pp) ? eu.pp : 'eu';
   let r = 'nao', carta = null, diz = '', lid = false, CT = []; const fiel = a == 'doa' ? await fpFiel(st, agora) : null, esp = limpo ? eu.n : 'Convidado especial'; await fpPasso(st, ban, agora, chefe ? { id, n: esp, b, pp } : null); const top = chefe ? await fpTop(st, ban, agora) : [];
@@ -479,7 +479,7 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
       else { const q = z.m.find(q => q.c == txt(m.c, 8)); if (!q || !(chefe || q.id == id || p == id)) return false; z.m = z.m.filter(x => x != q) }
       A.l[p] = z; for (const k in A.l) if (!D.l[k] && !D.sel[k] && k != p) delete A.l[k]; r = 'ok'; return true
     }, fa0);
-  } else if (a == 'ver') r = 'ok'; else await muda(st, 'flay', D => {
+  } else if (a == 'ver') r = 'ok'; else { const w = await muda(st, 'flay', D => {
     r = 'nao'; carta = null; diz = ''; CT = []; fpVira(D, agora); const vivo = fpVivo(D, agora); lid = D.ld?.id == id && !!D.ld.ok;
     if (a == 'entra') { const h = txt(m.h, 200).trim(); if (chefe || h.length < 3 || LIGA.test(h)) return false; if (!D.l[id] && Object.keys(D.l).length >= 500) { r = 'cheio'; return false } D.l[id] = { n: nome, b, pp, h, t: D.l[id]?.t || agora, p: 1 }; if (D.sel[id]) Object.assign(D.sel[id], { n: nome, b, pp, h }); r = 'ok'; return true }
     if (a == 'sai') { fpSai(D, id); delete D.l[id]; delete D.sel[id]; r = 'ok'; return true }
@@ -498,7 +498,7 @@ async function flay(st, id, m, eu, ban, chefe, agora) {
     if (a == 'abre') { D.ab = agora + 36e5; D.fe = ''; D.fm = 0; delete D.rb; diz = '🎙️ O FLAY PodCast está no ar! Entrem no Menu e venham ver.'; r = 'ok'; return true }
     if (a == 'fecha') { if (vivo && !D.fm && D.au !== 0 && D.rb && D.rb.f < 8) { fpAdeus(D, agora); r = 'ok'; return true } fpCala(D); D.ab = 0; D.fe = fpT(agora).ed; r = 'ok'; return true }
     return false;
-  }, fp0);
+  }, fp0); if (!w.ok) { r = 'nao'; carta = null; CT = [] } }
   if (r == 'ok' && carta) await entrega(st, 'gestor', { n: 'Na Banda', b: '', pp: 'logo', erros: [], ca: [{ pa: p, x: carta, c: 'fp' + agora, g: 1 }] }, true, agora);
   if (r == 'ok') await fpCartas(st, CT, agora);
   if (a == 'sai' && r == 'ok') await muda(st, 'flapoio', A => A.l[id] ? delete A.l[id] : false, fa0);
