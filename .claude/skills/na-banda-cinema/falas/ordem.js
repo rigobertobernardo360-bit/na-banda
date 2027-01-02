@@ -1,0 +1,6 @@
+// ordem.js <filme>: poe a lista dos planos pela ordem do guiao, para o telefone pedir sempre os seguintes
+const fs=require('fs'),F=process.argv[2],J='/home/user/jogo/',p=J+`nova/o-${F}.js`;global.window={};global.document={getElementById:()=>null,head:{append(){}}};
+require(p);eval(fs.readFileSync(J+'nova/originals.js','utf8'));const X=new Proxy({h:()=>({}),T:()=>0,P:()=>({n:'Rosa'}),tx:()=>0,leve:()=>0,tem:()=>1,oa:(a,b)=>b},{get:(t,k)=>t[k]??(()=>{})}),O=window.novaOriginals(X,{M:()=>({or:{}})}),o=O._.le(F).C._o;
+let s=fs.readFileSync(p,'utf8');const u=JSON.parse(s.match(/,u:(\{[^}]*\})/)[1]);for(const k of fs.readdirSync(J+'filme/'+F).filter(f=>/^[a-z0-9]+-\d+\.webp$/.test(f)).map(f=>f.slice(0,-5)))if(!(k in u)){let v=.5;try{v=JSON.parse(fs.readFileSync(`/tmp/lab/o/${F}/${k}.json`)).u??.5}catch{}u[k]=v;console.log('novo',k,v)}
+const r={};Object.keys(u).sort((a,b)=>{const[x,i]=a.split('-'),[y,j]=b.split('-');return o.indexOf(x)-o.indexOf(y)||i-j}).forEach(k=>{r[k]=u[k];if(!fs.existsSync(J+`filme/${F}/${k}.webp`))console.log('SEM IMAGEM',k);if(!fs.existsSync(J+`filme/${F}/${k}.mp4`)&&!fs.existsSync(J+`filme/${F}/${k}-z.webp`))console.log('SEM -z',k)});
+fs.writeFileSync(p,s.replace(/,u:\{[^}]*\}/,()=>',u:'+JSON.stringify(r)));console.log(Object.keys(r).length,'planos;',Object.keys(r).slice(0,12).join(' '))

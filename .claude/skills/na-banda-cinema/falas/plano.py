@@ -37,6 +37,11 @@ def vira(me):  # faces para fora, senao a luz e a do lado de dentro
         m9=sum((f.calc_center_median() for f in I),Vector())/len(I);t=sorted(I,key=lambda f:-(f.calc_center_median()-m9).length)[:max(8,len(I)//6)]
         if sum((f.calc_center_median()-m9).normalized().dot(f.normal)*f.calc_area() for f in I if f.normal.length>0 and f.calc_center_median().z>=m9.z)<0: bmesh.ops.reverse_faces(b,faces=I)
     b.to_mesh(me);b.free();me.update()
+def vizinho(me,P,irr,cab):  # forro e dobras encostados por baixo da roupa: levam a luz do tecido de fora, senao aparecem pretos quando o corpo se mexe
+    from scipy.spatial import cKDTree
+    P=np.where(np.isfinite(P).all(1)[:,None],P,1e3);irr=np.nan_to_num(irr,nan=.2,posinf=1.);N=np.empty(len(P)*3);me.vertices.foreach_get('normal',N);N=N.reshape(-1,3);N=np.nan_to_num(N);l=irr.mean(1);D,K=cKDTree(P).query(P,k=40,distance_upper_bound=.045);ok=np.isfinite(D);K=np.where(ok,K,0);s=ok&((N[K]*N[:,None]).sum(-1)>.5);L=np.where(s,l[K],-1);L.sort(1);n=s.sum(1);j=np.clip((40-n*.3).astype(int),0,39);al=L[np.arange(len(P)),j]*.8
+    f=np.where((n>4)&~cab&(l<al),al/np.maximum(l,1e-4),1.);q=np.argmax(np.where(s,np.where(l[K]>=al[:,None],1.,0),-1),1);cor=irr[K[np.arange(len(P)),q]];cor=cor/np.maximum(cor.mean(1,keepdims=True),1e-5)*al[:,None];return np.where((f>1)[:,None],cor,irr)
+MESA={('mil','a2'),('mil','a3'),('duas','a2'),('duas','a3'),('duas','f1')}
 def filma(nome,P,su,t,C):
     import gc;gc.collect()
     for k9,g9 in P.items():  # o alisamento de cada corpo gasta 1 GB: so fica em quem nao vai ser animado
@@ -56,6 +61,8 @@ def filma(nome,P,su,t,C):
                 me9=min(me9,(pt-h).length);break
         if me9<d9-.02:
             n9=max(.75,me9-.14);CAM.matrix_world.translation=h+u9*n9;CAM.data.lens*=n9/d9;CAM.data.dof.focus_distance*=n9/d9;bpy.context.view_layer.update();print('CAMARA',nome,'chegada de',round(d9,2),'para',round(n9,2),flush=True)
+    if di.get('zo') and sj:  # mais perto da cara: tira os joelhos do enquadramento
+        ca=CAM.matrix_world.translation.copy();al9=sj.h-Vector((0,0,.15));CAM.data.lens*=di['zo'];M9=(al9-ca).to_track_quat('-Z','Y').to_matrix().to_4x4();M9.translation=ca;CAM.matrix_world=M9;bpy.context.view_layer.update()
     t0=time.time();w=t.get('w');A=t['A'];AT=[];iM=CAM.matrix_world.inverted();hw=18/CAM.data.lens
     def dentro(g):
         for z in(g.h,g.h-Vector((0,0,.45)),g.h-Vector((0,0,.9)),g.h-Vector((0,0,1.3))):
@@ -64,7 +71,7 @@ def filma(nome,P,su,t,C):
     for k,g in P.items():
         if not vivo(g) or EL[k] not in BO.QUEM or not dentro(g): continue
         preso=A[k]['f'] in('telefone','entrega','le','mao','tira','chapeu','abraca','levanta','carimba','corre','chora') or (bool(A[k].get('sent')) and A[k]['f'] in('senta','')) and 0 or k in ((t['E'].get('ob') or {}).values())
-        ext=[x for x in g.L if x is not g.o and x.type=='MESH'];a=Actor(g,EL[k],k==w and bo is not None,emocao(di) if k==w else 'calmo',preso,sum(map(ord,nome+k))+int(os.environ.get('SEM','0')),HOMEM(EL[k]));a.chap=ext;a.prep(N,bo,FPS);AT.append(a)
+        g.mesa=bool(A[k].get('sent')) and (FI,nome[:2]) in MESA;ext=[x for x in g.L if x is not g.o and x.type=='MESH'];a=Actor(g,EL[k],k==w and bo is not None,emocao(di) if k==w else 'calmo',preso,sum(map(ord,nome+k))+int(os.environ.get('SEM','0')),HOMEM(EL[k]));a.chap=ext;a.prep(N,bo,FPS);AT.append(a)
     todos=[o for a in AT for o in [a.o]+a.chap]
     for o in todos: o.visible_camera=False
     sm=S.cycles.samples;R.image_settings.file_format='JPEG';R.filepath=pa+'fundo.jpg';bpy.ops.render.render(write_still=True);t1=time.time()
@@ -86,7 +93,7 @@ def filma(nome,P,su,t,C):
         for nm in('Normal','Base Color','Alpha'):
             for l in list(bs.inputs[nm].links): nt.links.remove(l)
         bs.inputs['Base Color'].default_value=(.4,.4,.4,1);bs.inputs['Alpha'].default_value=1
-        bs.inputs['Subsurface Weight'].default_value=0;assa(a.o,'EMIT',set(),1);irr=a.liso(assa(a.o,'COMBINED',FF|{'DIFFUSE'},int(os.environ.get('SB',160)))/.4,3);hh=a.Su@(a.b.b['W'][:,a.b.cab]);med=np.median(irr[hh>.5],0);zz=co9[:,2];alto=zz>a.g.h.z-.75;mc9=np.median(irr[alto],0);irr=np.where((hh>.5)[:,None],np.maximum(irr,med*.22),np.maximum(irr,mc9*.7+irr*.3));esp=a.liso(assa(a.o,'GLOSSY',FF|{'COLOR'},int(os.environ.get('SB',160))//2),2);a.grava(pa+f'p{j}',N,bo,irr,esp);d=dict(n=a.nv,t=len(a.T2),tx=a.tx,k=a.g.k,d=(a.g.h-CAM.location).length,ch=[])
+        bs.inputs['Subsurface Weight'].default_value=0;assa(a.o,'EMIT',set(),1);irr=a.liso(assa(a.o,'COMBINED',FF|{'DIFFUSE'},int(os.environ.get('SB',160)))/.4,3);hh=a.Su@(a.b.b['W'][:,a.b.cab]);med=np.median(irr[hh>.5],0);zz=co9[:,2];alto=zz>a.g.h.z-.75;mc9=np.median(irr[alto],0);irr=np.where((hh>.5)[:,None],np.maximum(irr,med*.22),np.maximum(irr,mc9*.7+irr*.3));irr=vizinho(a.o.data,co9,irr,hh>.5);esp=a.liso(np.nan_to_num(assa(a.o,'GLOSSY',FF|{'COLOR'},int(os.environ.get('SB',160))//2),nan=0,posinf=0,neginf=0),2);a.grava(pa+f'p{j}',N,bo,irr,esp);d=dict(n=a.nv,t=len(a.T2),tx=a.tx,k=a.g.k,d=(a.g.h-CAM.location).length,ch=[])
         for c in a.chap:
             m=c.data.copy();c.data=m;me2=bpy.data.meshes.new_from_object(c.evaluated_get(bpy.context.evaluated_depsgraph_get()));c.modifiers.clear();c.data=me2;vira(me2);[setattr(q9,'material',mat('#1b1815' if FI=='duas' else '#ab8759',r=.85,bump=0)) for q9 in c.material_slots if q9.material and any(x.type=='TEX_BRICK' for x in q9.material.node_tree.nodes)];l=assa(c,'COMBINED',{'DIRECT','INDIRECT','DIFFUSE','GLOSSY','EMIT'},96);me2.calc_loop_triangles();v=np.empty(len(me2.vertices)*3);me2.vertices.foreach_get('co',v);v=v.reshape(-1,3)@np.array(c.matrix_world)[:3,:3].T+np.array(c.matrix_world)[:3,3];T=np.array([x.vertices for x in me2.loop_triangles],'u4');i=len(d['ch']);v.astype('f4').tofile(pa+f'p{j}c{i}v');l.astype('f4').tofile(pa+f'p{j}c{i}l');T.tofile(pa+f'p{j}c{i}t');d['ch'].append([len(v),len(T)])
         G.append(d);ts.append(time.time())

@@ -118,9 +118,19 @@ class Boneco:
         G=np.einsum('bij,bjk->bik',M,s.R);s.G0=G;s.l0=np.stack([G[k,:3,:3] if pai[k]<0 else G[pai[k],:3,:3].T@G[k,:3,:3] for k in range(nb)])
         s.t0=np.stack([G[k,:3,3] if pai[k]<0 else G[pai[k],:3,:3].T@(G[k,:3,3]-G[pai[k],:3,3]) for k in range(nb)]);s.iR=np.linalg.inv(s.R)
         if tq is not None: s.acerta(corpo,q,uvq,tq)
+    def sem_pernas(s):  # sentado a mesa: os joelhos ficam debaixo do tampo e nao se veem
+        b=s.b;W=b['W'];bn=b['bn'];I=lambda *k:[i for i,x in enumerate(bn) if any(y in x for y in k)];pz=s.R[s.i('Bip01 Pelvis')][2,3];f=(W[:,I('Calf','Foot','Toe')].sum(1)>.35)|((W[:,I('Thigh')].sum(1)>.5)&(s.B[:,2]<pz-.16))
+        m=~f[b['tri']].any(1);print('PERNAS fora',int((~m).sum()),'bacia',round(float(pz),2));b['tri']=b['tri'][m];b['tm']=b['tm'][m];s.uv=s.uv[m]
     def acerta(s,corpo,q,uvq,tq):  # tira o que a nossa personagem nao tem (pestanas, oculos) e junta o que ela tem a mais (trancas, brincos, fio)
         b=s.b;nv=len(s.B);tem=np.array([len(h)>0 for h in s.H]);fora=(b['tm']==2)&~tem[b['tri']].any(1)
         if fora.sum()>.3*(b['tm']==2).sum(): fora=(b['tm']==2)&~tem[b['tri']].all(1)
+        # por pecas inteiras: uma gola meio reconhecida fica inteira, uns oculos que a nossa personagem nao tem saem inteiros
+        j2=np.flatnonzero(b['tm']==2)
+        if len(j2):
+            import scipy.sparse as sp;from scipy.sparse.csgraph import connected_components as cc
+            _,ig=np.unique(np.round(b['v'],4),axis=0,return_inverse=True);ig=ig.ravel();T=ig[b['tri'][j2]];k=ig.max()+1;_,lb=cc(sp.coo_matrix((np.ones(2*len(T)),(np.r_[T[:,0],T[:,1]],np.r_[T[:,1],T[:,2]])),(k,k)),directed=False);c=lb[T[:,0]];f0=fora.copy()
+            for z in np.unique(c): q9=j2[c==z];fora[q9]=f0[q9].mean()>.6
+            print('PECAS',[(int((c==z).sum()),round(float(f0[j2[c==z]].mean()),2)) for z in np.unique(c) if (c==z).sum()>30][:14])
         from mathutils.kdtree import KDTree
         u=s.uv.reshape(-1,2);kd=KDTree(len(u));[kd.insert((x,y,0),i) for i,(x,y) in enumerate(u)];kd.balance();perto=np.array([kd.find((x,y,0))[2]<.0016 for x,y in uvq])
         ex=tq[~perto[tq].any(1)];print('ACERTA',corpo,'tirados',int(fora.sum()),'de',int((b['tm']==2).sum()),'juntos',len(ex),'erro',np.round(np.percentile(s.erro,[50,90,99,100]),3),flush=True)
