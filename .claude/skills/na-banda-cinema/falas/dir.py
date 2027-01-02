@@ -1,10 +1,10 @@
 import re,json,sys
-fi=sys.argv[1];s=open(f'/home/user/jogo/nova/o-{fi}.js').read();D=[]
+fi=sys.argv[1];import os;_p=f'/home/user/jogo/nova/o-{fi}.js';s=open(_p if os.path.exists(_p) else f'/tmp/lab/o-{fi}.js').read();D=[]
 for l in s.split('\n'):
     m=re.match(r'^(?:\[[^\]]*\]\s*)?([a-z]\d?|h\d|m\d|k9)\{([^}]*)\}: (.*)$',l.strip())
     if m: D.append(m.groups())
 lim=lambda t:re.sub(r'[^a-zà-ú]','',re.sub(r'\{[^}]*\}','',t.lower()))
-P='n' if fi=='cem' else 'nm';O={};import glob;fal=0
+P={'cem':'n','mil':'nm','duas':'nd'}[fi];O={};import glob;fal=0
 for f in sorted(glob.glob(f'/tmp/blen/{P}/[a-z]?.json')):
     for t in json.load(open(f)):
         if not t.get('w') or t['w']=='k': continue

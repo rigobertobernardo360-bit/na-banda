@@ -10,7 +10,7 @@ else: _t=open(f'/tmp/blen/{FI}.py').read();_i=_t.rindex("if __name__=='__main__'
 OUTD=OUT0
 _gi=Gente.__init__
 def gi(s,k,m,geo,ang):
-    _gi(s,k,m,geo,ang);u=np.frombuffer(base64.b64decode(geo[m['id']]['uv']),'f4').reshape(-1,2);s.uv=u/65535. if u.max()>2 else u.copy()
+    _gi(s,k,m,geo,ang);u=np.frombuffer(base64.b64decode(geo[m['id']]['uv']),'f4').reshape(-1,2);s.uv=u/65535. if u.max()>2 else u.copy();_b=base64.b64decode(geo[m['id']]['ix']);s.tq=np.frombuffer(_b,'u4' if np.frombuffer(_b,'u4').max()<len(u) else 'u2').reshape(-1,3).astype(int)
 Gente.__init__=gi
 HOMEM=lambda c:not c[0]in'm' and not c.startswith('o-')
 def vivo(g):

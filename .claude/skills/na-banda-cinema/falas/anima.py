@@ -20,7 +20,7 @@ def suavon(n,k):  # ruido lento e macio
     r=np.random.default_rng(k);p=np.arange(0,n+40,20);v=r.normal(0,1,len(p));return np.interp(np.arange(n),p,np.convolve(np.pad(v,1,'edge'),[.25,.5,.25],'valid'))
 class Actor:
     def __init__(s,g,corpo,fala,emo,preso,sem,homem):
-        s.g=g;s.b=BO.Boneco(corpo,g.q,g.uv);s.fala=fala;s.emo=emo;s.preso=preso;s.sem=sem;b=s.b
+        s.g=g;s.b=BO.Boneco(corpo,g.q,g.uv,g.tq);s.fala=fala;s.emo=emo;s.preso=preso;s.sem=sem;b=s.b
         L=CLI[emo] if fala else ('listen_neutral_01','listen_neutral_02');pre='m' if homem else 'f'
         nome=next((f'{pre}_gestic_{c}' for c in L if os.path.exists(f'{BO.AN}{pre}_gestic_{c}.max.fbx')),f'{pre}_gestic_talk_neutral_01')
         s.c=BO.clipe(nome,FPS);s.ci=[list(s.c['bn']).index(x) if x in s.c['bn'] else -1 for x in b.b['bn']];s.ini=int(np.random.default_rng(sem).integers(20,max(21,len(s.c['O'])-260)))

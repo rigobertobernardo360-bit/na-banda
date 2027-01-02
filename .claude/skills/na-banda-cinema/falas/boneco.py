@@ -71,7 +71,7 @@ def _filho(pai,k,a):
         k=pai[k]
     return False
 class Boneco:
-    def __init__(s,corpo,q,uvq):  # q: pontos da pessoa na imagem (ja no lugar), uvq: uv de cada ponto
+    def __init__(s,corpo,q,uvq,tq=None):  # q: pontos da pessoa na imagem (ja no lugar), uvq: uv de cada ponto
         av,lay=QUEM[corpo];ec=0
         if corpo in CORPO: b,ec=cruza(base(CORPO[corpo]),base(av),lay,q,uvq);s.b=b
         else: b=s.b=base(av)
@@ -90,6 +90,7 @@ class Boneco:
         s.H=H;s.q=q;B=b['v'];W=b['W'];W2=W@np.eye(W.shape[1]);R=b['R'];pai=b['pai'];nb=len(pai);cab=s.i('Bip01 Head')
         hd=ok&(W2[:,[i for i in range(nb) if s.desc(i,cab)]].sum(1)>.95);a,t=B[hd],T[hd];e=np.median(np.linalg.norm(t-np.median(t,0),axis=1))/np.median(np.linalg.norm(a-np.median(a,0),axis=1));s.e=e=float(ec or e);s.B=B*e;s.R=R.copy();s.R[:,:3,3]*=e;s.D=b['d']*e
         s.cab=cab;rosto=[i for i in range(nb) if i!=cab and s.desc(i,cab)]
+        corp=np.zeros(n,bool);corp[np.unique(b['tri'][b['tm']!=2])]=1
         for volta in range(5):
             M=np.tile(np.eye(4),(nb,1,1))
             for k in range(nb):
@@ -97,6 +98,7 @@ class Boneco:
                 if k in rosto: M[k]=M[cab];continue
                 w=np.where(ok,W[:,k],0) if k!=cab else np.where(hd,1.,0)
                 w=np.where(w>.5,w**2,0);j=w>0
+                if (j&corp).sum()>=6: w=np.where(corp,w,0);j=w>0  # cintos e cabelo nao mandam no encaixe
                 if j.sum()>=6:
                     ro,tr=kabsch(s.B[j],T[j],w[j])
                     for _ in range(3):
@@ -115,6 +117,33 @@ class Boneco:
         s.res[np.linalg.norm(s.res,axis=1)>.03]=0
         G=np.einsum('bij,bjk->bik',M,s.R);s.G0=G;s.l0=np.stack([G[k,:3,:3] if pai[k]<0 else G[pai[k],:3,:3].T@G[k,:3,:3] for k in range(nb)])
         s.t0=np.stack([G[k,:3,3] if pai[k]<0 else G[pai[k],:3,:3].T@(G[k,:3,3]-G[pai[k],:3,3]) for k in range(nb)]);s.iR=np.linalg.inv(s.R)
+        if tq is not None: s.acerta(corpo,q,uvq,tq)
+    def acerta(s,corpo,q,uvq,tq):  # tira o que a nossa personagem nao tem (pestanas, oculos) e junta o que ela tem a mais (trancas, brincos, fio)
+        b=s.b;nv=len(s.B);tem=np.array([len(h)>0 for h in s.H]);fora=(b['tm']==2)&~tem[b['tri']].any(1)
+        if fora.sum()>.3*(b['tm']==2).sum(): fora=(b['tm']==2)&~tem[b['tri']].all(1)
+        from mathutils.kdtree import KDTree
+        u=s.uv.reshape(-1,2);kd=KDTree(len(u));[kd.insert((x,y,0),i) for i,(x,y) in enumerate(u)];kd.balance();perto=np.array([kd.find((x,y,0))[2]<.0016 for x,y in uvq])
+        ex=tq[~perto[tq].any(1)];print('ACERTA',corpo,'tirados',int(fora.sum()),'de',int((b['tm']==2).sum()),'juntos',len(ex),'erro',np.round(np.percentile(s.erro,[50,90,99,100]),3),flush=True)
+        if os.environ.get('DIAG'):
+            e=np.zeros(nv);e[s.ok]=s.erro;w=b['W'].argmax(1)
+            for k in np.unique(w): print('   ',b['bn'][k],int((w==k).sum()),round(float(e[w==k].max()),3),round(float(np.median(e[w==k])),3))
+        m=~fora;b['tri']=b['tri'][m];b['tm']=b['tm'][m];s.uv=s.uv[m]
+        if not len(ex): return
+        iv,nt=np.unique(ex,return_inverse=True);P=q[iv];n=len(iv);ca=s.cab;pes=s.G0[ca][2,3];sp=[i for i,x in enumerate(b['bn']) if 'Spine2' in x or x=='Bip01 Spine1'][-1]
+        # cada pedaco solto segue um osso inteiro: cabeca se esta acima do queixo, tronco se nao
+        pa=np.arange(n);nt=nt.reshape(-1,3)
+        def raiz(x):
+            while pa[x]!=x: x=pa[x]
+            return x
+        # os pontos repetidos nas costuras contam como um so
+        _,ig=np.unique(np.round(P,4),axis=0,return_inverse=True);ig=ig.ravel();pr={}
+        for i,g in enumerate(ig): pa[raiz(i)]=raiz(pr.setdefault(g,i))
+        for a_,b_,c_ in nt: pa[raiz(b_)]=raiz(a_);pa[raiz(c_)]=raiz(a_)
+        R=np.array([raiz(i) for i in range(n)]);os_=np.empty(n,int)
+        for r in np.unique(R): z=P[R==r,2];os_[R==r]=ca if np.median(z)>pes else sp
+        iM=np.linalg.inv(s.M0);V=np.einsum('nij,nj->ni',iM[os_][:,:3],np.c_[P,np.ones(n)]);W=np.zeros((n,b['W'].shape[1]),b['W'].dtype);W[np.arange(n),os_]=1
+        s.B=np.r_[s.B,V];b['W']=np.r_[b['W'],W];b['v']=np.r_[b['v'],V];s.D=np.concatenate([s.D,np.zeros((len(s.D),n,3),s.D.dtype)],1);s.res=np.r_[s.res,np.zeros((n,3))];s.ok=np.r_[s.ok,np.ones(n,bool)];b['tri']=np.r_[b['tri'],nt+nv];b['tm']=np.r_[b['tm'],np.full(len(nt),3)];s.uv=np.r_[s.uv,uvq[ex]]
+        s.__dict__.pop('i4',None);s.__dict__.pop('w4',None)
     def i(s,n): return list(s.b['bn']).index(n)
     def desc(s,k,a):
         while k>=0:
