@@ -60,6 +60,7 @@ Precisa de python com numpy, opencv-python-headless e pillow, e de ffmpeg. Copia
 Nada de clarões rápidos nem gore; a cara nunca se vê. Nada de fora sem licença livre. Não publicar sem o "sim" do dono.
 
 ## Crime e chegada
+**O dono disse "Gostei bué" da versão de 2 de Janeiro: `anuncios/c11-1.mp4` (33,4 s) é a medida.** O que mudou em relação à tabela: sem chuva; um grito de criança ao longe no princípio, a diminuir aos poucos; aos 12 s o vidro racha em estrela, como batido por martelo, depois de a vítima se virar; entram com ele uns 10 ratos, uns de olhos brancos e outros azuis; ele entra curvado, endireita-se e enche a porta; contornos de luz finos, nunca um recorte liso; no fim um plano só dele, quase invisível no fumo, a dizer a frase com as letras a aparecer, e o capuz a saltar para a câmara antes do negro.
 Receita da noite 1 d'O Silêncio, para as outras noites e assassinos. Dois filmes mudos, 1080×1920, 25 imagens/s: `crime.mp4` (planos 1–7, 27 s) e `chegada.mp4` (planos 8–10, 12 s); se a vítima mudar, `crime-f.mp4` com os MESMOS tempos. Os sons seguem `tempos.json` (passos, relâmpagos, gritos, ratos, gato, porta).
 
 | Plano | O que se vê | O que mexe |
