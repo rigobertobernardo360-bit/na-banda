@@ -9,16 +9,16 @@ RUI='float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
 VS='varying vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
 // uH: posição do carro e força; uD: direcção; uB: sirene; uL: candeeiro; uE: detetive (faz sombra); uG: clarão da porta; uC: câmara
 FS='precision highp float;varying vec3 vP,vN;uniform vec4 uH[2],uB,uL,uG;uniform vec2 uD[2];uniform vec3 uE,uC;uniform float uT,uCh;'+RUI+`
-float sombra(vec2 a,vec2 p){vec2 d=p-a,e=uE.xz-a;float l=length(d);d/=l;float s=dot(e,d);if(s<4.||s>l)return 1.;float w=abs(e.x*d.y-e.y*d.x);float r=5.+(l-s)*.035;return 1.-uE.y*(1.-smoothstep(r*.55,r*1.25,w));}
+float sombra(vec2 a,vec2 p){vec2 d=p-a,e=uE.xz-a;float l=length(d);d/=l;float s=dot(e,d);if(s<4.||s>l)return 1.;float w=abs(e.x*d.y-e.y*d.x);float r=5.+(l-s)*.035;return 1.-uE.y*smoothstep(4.,18.,s)*(1.-smoothstep(r*.55,r*1.25,w));}
 void main(){vec3 c=vec3(0.);vec3 V=vP-uC;float vl=length(V);vec2 vx=normalize(V.xz);float ry=rn(vP.xz*.09)*.6+rn(vP.xz*.31)*.4,poca=uCh*smoothstep(.34,.66,rn(vP.xz*.021+3.));
 for(int i=0;i<2;i++){vec3 v=vP-uH[i].xyz;float d=length(v);vec3 u=v/d;vec3 D=normalize(vec3(uD[i].x,-.045,uD[i].y));float s=smoothstep(.80,.985,dot(u,D)),n=max(dot(-u,vN),0.);float q=uH[i].w*sombra(uH[i].xz,vP.xz);
  c+=vec3(1.,.9,.7)*q*s*mix(.16,1.,n)*(.62+.5*ry)*1.5/(1.+d*d/26000.);
  float a=max(dot(vx,normalize(uH[i].xz-vP.xz+vec2(ry-.5)*6.)),0.);c+=vec3(1.,.92,.76)*q*uCh*(.25+.75*poca)*pow(a,90.)*.5/(1.+d/190.)*smoothstep(-.25,.35,dot(normalize(uC.xz-uH[i].xz),uD[i]));}
-{vec3 v=vP-uB.xyz;float d=length(v);vec2 u=normalize(v.xz),r=vec2(cos(uT),sin(uT));float n=.3+.7*max(dot(-v/d,vN),0.);float R=pow(max(dot(u,r),0.),5.),Z=pow(max(dot(u,-r),0.),5.),a=pow(max(dot(vx,normalize(uB.xz-vP.xz+vec2(ry-.5)*9.)),0.),34.)*uCh*(.3+.7*poca);
+{vec3 v=vP-uB.xyz;float d=length(v);vec2 u=normalize(v.xz),r=vec2(cos(uT),sin(uT));float n=.3+.7*max(dot(-v/d,vN),0.);float R=pow(max(dot(u,r),0.),11.)*1.35,Z=pow(max(dot(u,-r),0.),11.)*1.35,a=pow(max(dot(vx,normalize(uB.xz-vP.xz+vec2(ry-.5)*9.)),0.),34.)*uCh*(.3+.7*poca);
  vec3 q=vec3(1.,.07,.05)*(R+.05)+vec3(.08,.24,1.)*(Z+.07);c+=q*uB.w*n*(.55+.5*ry)*1.05/(1.+d*d/17000.);c+=mix(vec3(1.,.08,.06),vec3(.1,.28,1.),.5-.5*sin(uT))*a*uB.w*.42/(1.+d/120.);}
 {vec3 v=vP-uL.xyz;float d=length(v),s=smoothstep(.45,.95,-v.y/d)+.16;c+=vec3(1.,.68,.34)*uL.w*s*(.6+.5*ry)*.95/(1.+d*d/5200.);float a=pow(max(dot(vx,normalize(uL.xz-vP.xz+vec2(ry-.5)*5.)),0.),150.);c+=vec3(1.,.66,.32)*a*uL.w*uCh*.4/(1.+d/130.);}
 {vec3 v=vP-uG.xyz;float d=length(v);c+=vec3(1.,.6,.28)*uG.w*.5/(1.+d*d/1500.);}
-c*=mix(1.,.72,smoothstep(0.,1.,vP.y/90.))*exp(-vl*.00085);gl_FragColor=vec4(c,1.);}`,
+c/=1.+.45*max(c.r,max(c.g,c.b));c*=mix(1.,.72,smoothstep(0.,1.,vP.y/90.))*exp(-vl*.00085);gl_FragColor=vec4(c,1.);}`,
 puff=()=>tela(128,128,(g,w)=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<46;i++){const a=r()*TAU,d=Math.sqrt(r())*34,q=13+r()*20,X=64+Math.cos(a)*d,Y=64+Math.sin(a)*d*.75,o=g.createRadialGradient(X,Y,0,X,Y,q);o.addColorStop(0,'rgba(255,255,255,.17)');o.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=o;g.fillRect(0,0,w,w)}g.globalCompositeOperation='destination-in';const o=g.createLinearGradient(0,64,0,128);o.addColorStop(0,'#000');o.addColorStop(.97,'rgba(0,0,0,0)');g.fillStyle=o;g.fillRect(0,0,w,w)}),
 halo=()=>tela(128,128,(g,w)=>{const o=g.createRadialGradient(64,64,0,64,64,64);o.addColorStop(0,'rgba(255,255,255,1)');o.addColorStop(.09,'rgba(255,255,255,.72)');o.addColorStop(.3,'rgba(255,255,255,.18)');o.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=o;g.fillRect(0,0,w,w)}),
 // alguém atrás da cortina, com a luz de casa nas costas
@@ -88,21 +88,21 @@ window.sbChegada=(n,A)=>{const H=Math.PI/2,ca=A.calm,NO={e:.5,s:.34,sc:'#7f9be0'
  // 2. trava: o carro pára em cima da câmara
  {d:3.4,cer:'detbairro',luz:NO,n:()=>{som('nota22',76,1,.15,'sawtooth',50);som('chia',1,.16,420);som('chia',.75,.2,2100,.35);som('nota22',700,.6,.035,'sawtooth',420,.45);setTimeout(()=>som('baque'),1100);som('nota22',48,1.5,.08,'sawtooth',30,1.15);som('nota22',820,2.3,.03,'triangle',210,1.1);som('chia',.06,.35,1500,2.3);som('nota22',130,.14,.35,'sine',70,2.32)},
   cam:k=>{const t=k*3.4,v=!ca&&t>1&&t<1.5?Math.sin(t*80)*1.1*(1.5-t)*2:0;return[lp(-3,2,sv(k))+v,lp(6,9,k)+v,lp(74,60,sv(k)),lp(-13,-20,sv(k)),lp(19,24,k),-64,50]},
-  at:(k,b,X)=>{const q=sai(seg(k,0,.36)),z=lp(D[1]-320,D[1],q),t=k*3.4-1.05,c={x:D[0],z,a:H,f:1.1,L:38,fe:.9,in:-(k<.36?.035*seg(k,.04,.3):t<1?.035*Math.cos(t*9)*Math.exp(-t*5):0)};carro(A,'det',c);viz(b);guarda(b);porta(X,D,k>.68?sv(seg(k,.68,.86)):0);cena(X,{h:[c],fu:[1,-340,-110]})}},
+  at:(k,b,X)=>{const q=sai(seg(k,0,.36)),z=lp(D[1]-320,D[1],q),t=k*3.4-1.05,c={x:D[0],z,a:H,f:1.1,L:38,fe:.34,hb:.62,in:-(k<.36?.035*seg(k,.04,.3):t<1?.035*Math.cos(t*9)*Math.exp(-t*5):0)};carro(A,'det',c);viz(b);guarda(b);porta(X,D,k>.68?sv(seg(k,.68,.86)):0);cena(X,{h:[c],fu:[1,-340,-110]})}},
  // 3. contraluz: o detetive sai e vem na nossa direcção, com a sombra à frente
  {d:5.2,cer:'detbairro',luz:{...NO,s:.2,h:.24},n:()=>{som('nota22',55,5.2,.16,'sine',52);for(let i=0;i<9;i++){const q=.75+i*.5;som('chia',.07,.2,700+i%2*160,q);som('nota22',78,.11,.24,'sine',44,q);som('chia',.1,.05,2600,q+.06)}},
   cam:k=>[lp(10,-2,sv(k)),lp(8,15,k),lp(122,138,sv(k)),lp(-12,-9,k),lp(31,36,k),-40,44],
   eu:k=>{const u=seg(k,.16,1);return[lp(-38,-10,sv(seg(k,.1,.5))),lp(-56,52,u),k<.16?0:lp(.9,H,seg(k,.16,.36)),k>.14?1:0,u*30]},eo:()=>({negro:1,chap:1}),
-  at:(k,b,X)=>{const c={x:D[0],z:D[1],a:H,f:1.1,hb:.5,L:37},u=seg(k,.16,1);carro(A,'det',c);porta(X,D,1-sv(seg(k,.22,.34)));cena(X,{h:[c],e:[lp(-38,-10,sv(seg(k,.1,.5))),lp(-56,52,u),1],fu:[1.1,-360,-84]})}},
+  at:(k,b,X)=>{const c={x:D[0],z:D[1],a:H,f:1.1,fe:.6,hb:.3,L:37},u=seg(k,.16,1);carro(A,'det',c);porta(X,D,1-sv(seg(k,.22,.34)));cena(X,{h:[c],e:[lp(-38,-10,sv(seg(k,.1,.5))),lp(-56,52,u),1],fu:[1.1,-360,-84]})}},
  // 4. passa a fita e entra na casa
- {d:4.6,cer:'detbairro',luz:{...NO,e:.5,s:.3,h:.34},n:()=>{for(let i=0;i<7;i++){const q=.1+i*.5;som('chia',.07,.17,760,q);som('nota22',78,.11,.22,'sine',44,q)}setTimeout(()=>som('tumT',3),900);som('nota22',196,1.9,.05,'sawtooth',150,3);som('chia',1.4,.05,500,3.1)},
+ {d:4.6,cer:'detbairro',luz:{...NO,e:.46,s:.2,h:.24},n:()=>{for(let i=0;i<7;i++){const q=.1+i*.5;som('chia',.07,.17,760,q);som('nota22',78,.11,.22,'sine',44,q)}setTimeout(()=>som('tumT',3),900);som('nota22',196,1.9,.05,'sawtooth',150,3);som('chia',1.4,.05,500,3.1)},
   cam:k=>[lp(-58,-26,sv(k)),lp(17,22,k),lp(88,66,sv(k)),62,lp(34,28,k),lp(30,36,k),48],
   eu:k=>{const u=seg(k,0,.82);return[lp(2,70,u),lp(40,32,sv(u)),-.1,k<.82?1:0,u*26]},eo:k=>{const a=lp(2,70,k/.82);return{chap:1,y:2.6*seg(a,39,43)*(1-seg(a,53,57))}},
-  at:(k,b,X)=>{const c={x:D[0],z:D[1],a:H,f:.34};carro(A,'det',c);b2(b,'pol',47,57,-2.3,0,0,{y:2.6});b2(b,'pol',47,2,1.9,0,0,{y:2.6});cena(X,{h:[c],e:[lp(2,70,k/.82),36,.8],fu:[.5,-240,-90],g:[56,18,32,.7],b:[...SI,1.05]})}},
+  at:(k,b,X)=>{const c={x:D[0],z:D[1],a:H,f:.34};carro(A,'det',c);b2(b,'pol',47,57,-2.3,0,0,{y:2.6});b2(b,'pol',47,2,1.9,0,0,{y:2.6});cena(X,{h:[c],e:[lp(2,70,k/.82),36,.8],fu:[.5,-240,-90],g:[56,16,32,.75],b:[...SI,1.5]})}},
  // 5. a rua fica vazia. Um candeeiro acende-se sozinho, e alguém está debaixo dele
- {d:5,cer:'detbairro',luz:{...NO,e:.46},tx:[],n:()=>{som('cala');som('estalo',1.25);som('nota22',100,.5,.03,'sawtooth',100,1.3);som('estalo',4.3)},
+ {d:5,mudo:1,cer:'detbairro',luz:{...NO,e:.46},tx:[],n:()=>{som('cala');som('estalo',1.25);som('nota22',100,.5,.03,'sawtooth',100,1.3);som('estalo',4.3)},
   cam:k=>[lp(-16,-9,k),lp(30,27,k),lp(-130,-190,sv(k)),lp(-12,-9,k),lp(42,43,k),-480,lp(44,27,sv(k))],
   at:(k,b,X)=>{const t=k*5,l=t<1.25?0:ca?(t<4.3?1:0):t<1.45?.9:t<1.6?.1:t<4.25?1-.06*Math.sin(t*31):t<4.34?.2:t<4.42?.8:0;quadro(A,X,{lu:'rua',b:[...SI,.5],l:[-42,92,-459,l*1.25],v:t>1.2&&t<4.5?[10+Math.sin(t*.9)*2,lp(-545,-600,(t-1.2)/3.3),86,1]:0,ja:i=>i==3||i==6,fu:[1,-760,-625,120,10]})}}]};
 // a porta do carro aberta (o modelo tem-na fechada)
-const porta=(X,[x,z],f)=>{if(f<.02)return;const a=f*1.05,hx=x-13.4,hz=z+9,l=18,cx=hx-Math.sin(a)*l/2,cz=hz-Math.cos(a)*l/2;X.box.add(cx,13.5,cz,l,13,1.5,'#14171b',Math.PI/2-a);for(const s of[0,1])X.cy.limb(hx-Math.sin(a)*l*s,19,hz-Math.cos(a)*l*s,hx-Math.sin(a)*(l*s*.8+2),27,hz-Math.cos(a)*(l*s*.8+2),.6,'#14171b')};
+const porta=(X,[x,z],f)=>{if(f<.02)return;const a=f*1.05,hx=x-13.4,hz=z+9,l=18,cx=hx-Math.sin(a)*l/2,cz=hz-Math.cos(a)*l/2;X.box.add(cx,13.5,cz,l,13,1.5,'#14171b',Math.PI/2-a);};
 })();
