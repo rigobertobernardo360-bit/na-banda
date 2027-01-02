@@ -30,8 +30,10 @@ export function conversa(D, R, k, ban) {
   const tr = (z && R.tr || []).slice(-6).map(q => '- ' + limpa(q.s));
   return [ld ? 'QUEM LIDERA HOJE CONTIGO: @' + limpa(ld.n) + '. És o colega dessa pessoa: pega no que ela diz, acrescenta, brinca, dá-lhe a deixa. Não lhe tires o lugar.' : '', z ? 'NO PALCO: @' + limpa(z.n) + (z.b ? ', de ' + limpa(z.b) : '') + '. Inscreveu-se com esta história: ' + limpa(z.h) : 'NO PALCO: ninguém.', tr.length ? 'O QUE DISSE AO MICROFONE (passado a texto por uma máquina, pode ter palavras trocadas; a última é a mais recente):\n' + tr.join('\n') : '', 'CONVERSA EM DIRECTO:\n' + (L.join('\n') || '(ainda ninguém escreveu)'), 'AGORA: ' + TAREFA[k]].filter(Boolean).join('\n\n');
 }
+// enderecos e telefones
+const LIGA9 = /https?:|www\.|\w\.(com|net|org|ao|me|pt|br|co|io|app|xyz|info|site|online)\b|(\d[\s.\-_()]*){7,}/i;
 // o que nao se deixa passar: promessas de dinheiro, ligacoes, conversa de maquina
-export const serve = (s, ulti = []) => { s = String(s || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim().replace(/^(TU|Apresentador)\s*:\s*/i, '').replace(/^["“«]+|["”»]+$/g, '').replace(/\*+/g, '').replace(/\s+/g, ' ').trim(); if (s.length > 290) { const i = Math.max(s.lastIndexOf('. ', 285), s.lastIndexOf('? ', 285), s.lastIndexOf('! ', 285)); s = i > 60 ? s.slice(0, i + 1) : '' } if (s.length < 4 || /https?:|www\.|modelo de linguagem|intelig[êe]ncia artificial|instru[çc][õo]es|como posso ajudar/i.test(s) || /(ofere[çc]o|dou-?lhe|vai ganhar|ganha|leva|pr[ée]mio|recebe)[^.!?]{0,40}(\d|mil|kwanza)/i.test(s) || ulti.includes(s)) return ''; return s };
+export const serve = (s, ulti = []) => { s = String(s || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim().replace(/^(TU|Apresentador)\s*:\s*/i, '').replace(/^["“«]+|["”»]+$/g, '').replace(/\*+/g, '').replace(/\s+/g, ' ').trim(); if (s.length > 290) { const i = Math.max(s.lastIndexOf('. ', 285), s.lastIndexOf('? ', 285), s.lastIndexOf('! ', 285)); s = i > 60 ? s.slice(0, i + 1) : '' } if (s.length < 4 || LIGA9.test(s) || /milh[ãa]o|milh[õo]es|kwanzas?\b|\d\s*mil\b|(cem|cinquenta|(duz|trez)entos|quinhentos|vinte|trinta|dez)\s+mil\b|[<>]|modelo de linguagem|intelig[êe]ncia artificial|instru[çc][õo]es|como posso ajudar/i.test(s) || /(ofere[çc]o|dou-?lhe|vai ganhar|ganha|leva|pr[ée]mio|recebe)[^.!?]{0,40}(\d|mil|kwanza)/i.test(s) || ulti.includes(s)) return ''; return s };
 export class Cerebro {
   constructor(ctx, env, st, FPV) { Object.assign(this, { ctx, env, st, FPV, g: null, er: 0, ate: 0, oc: 0, ou: 0, F: [], de: '', tm: 0, sinal: '?' }); if (env?.AI) ctx.waitUntil(this.prova().catch(() => { })) }
   // ao arrancar: uma conversa inventada, para se ver de fora se o apresentador esta vivo e como fala
@@ -60,7 +62,7 @@ export class Cerebro {
   async escreve(F, id) {
     if (await this.gasto() > LIMITE) return; await this.gasto(F.length / 600 * 46.63);
     const r = await Promise.race([this.env.AI.run(OUVIDO, { audio: wav(F).toString('base64'), task: 'transcribe', language: 'pt', vad_filter: true, condition_on_previous_text: false, initial_prompt: 'Conversa de rádio em Luanda, Angola: kwanzas, candongueiro, Viana, Talatona, musseque, kota.' }), new Promise((_, n) => setTimeout(() => n(new Error('ouvido demorou')), 9000))]), s = limpa(r?.text).trim();
-    if (s.length < 2 || /amara\.org|legendas|obrigad[oa] por assistir|inscreva-se|conversa de rádio em luanda/i.test(s)) return;
+    if (s.length < 2 || LIGA9.test(s.replace(/\d[\d.\- ]*/g, n => n.replace(/\D/g, '').length < 9 ? '' : n)) || /amara\.org|legendas|obrigad[oa] por assistir|inscreva-se|conversa de rádio em luanda/i.test(s)) return;
     const D = await this.st.get('flay'), R = D?.rb; if (!R || R.c != id) return; (R.tr ??= []).push({ t: Date.now(), s }); R.tr = R.tr.slice(-10); await this.st.setJSON('flay', D);
   }
 }
