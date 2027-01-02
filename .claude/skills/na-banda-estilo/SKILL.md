@@ -59,6 +59,25 @@ As cores vivem num só sítio do `index.html` (`:root`, no bloco "BLOCOS"). Usar
 
 Não desenhar botões à mão: `jgCaixa`, `cena` e `blqBt` já escolhem a forma e o ícone. Palavra nova sem ícone certo: juntar uma linha à tabela `BLQT`.
 
+## Amor: rosa e vermelho
+
+O dono viu estes ecrãs em azul e disse: "Nos namorar, encontros, etc mantém cores rosas e vermelhas, corações, n precisa seguir." A **disposição é a mesma** das outras caixas; só mudam as cores e os corações.
+
+- **Onde:** Namorar, contacto com quem se namora, pedidos (namoro, casamento, viver juntos, beijo, passear), encontros, visita a dois, conversa e avisos dessa pessoa. Amigos, família e listas de contactos ficam azuis.
+- **Como:** `amCx(jgCaixa(...))`, ou `amQ(id,jgCaixa(...))` se só for rosa quando há namoro; depois de `cena(...)`, `amCe(condição)`; aviso com `am:1`. A classe `.amor` vai na própria caixa, nunca no `body` nem em `:root`, para a caixa seguinte voltar a ser azul.
+- **Sério** (terminar, divórcio, sair a meio): segundo valor `1`, que junta `.ams`. Mesma cor, sem corações, e "Terminar" em vermelho sobre fundo claro, nunca cheio.
+
+| Peça | Valor |
+|---|---|
+| Fundo da caixa / opção / escolhida / neutra | `#fff8fa` / `#fde6ee` / `#f9cddc` / `#fbf1f4` |
+| Letra da opção e ícone (6,2) / título e texto / legenda | `#a8124e` / `#3d1226` / `#6b4555` |
+| Acção principal, letra branca (5,9) | `#c2185b`, uma só por caixa |
+| Corações do canto | 3, traço fino, 32px de largura ao todo, à direita do título; não há se o × da folha da rua lá estiver |
+| Coração que bate | 13px antes do nome (10px no canto do quadradinho), só na acção principal, 2,2s; parado com movimento reduzido |
+| Aviso em vidro | `rgba(82,12,42,.66)` |
+
+Nada de corações grandes, chuva de corações nem rosa-choque. Testar sempre uma caixa normal a seguir: tem de sair azul.
+
 ## Grelha ou linhas?
 - **Grelha com ícone:** escolher um sítio ou uma acção, nome de uma ou duas palavras, 3 ou mais opções. 5 por linha se os nomes forem curtos, 3 ou 4 se não.
 - **Blocos de 2 colunas:** dado com título e legenda, ou opção com preço. Números curtos: 3 colunas.
