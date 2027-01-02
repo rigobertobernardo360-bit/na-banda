@@ -49,7 +49,7 @@ async function mede(k, { seg = 6, mudo = true } = {}) {
     const a = await METR(c), m0 = await j.p.evaluate(() => ({ ...__m })); await espera(seg * 1000); const b = await METR(c), m1 = await j.p.evaluate(() => ({ ...__m })), s = b.Timestamp - a.Timestamp;
     const est = await j.ev(() => mode + (G?.dir ? '+carro' : '') + (G?.fi ? '+filme' : '') + (VDA ? '+sala' : '') + ' v' + Math.round(car.sp || 0));
     const mb = v => +(v / 1048576).toFixed(1), ps = q => +((m1[q] - m0[q]) / s).toFixed(1);
-    return { lugar: k, desenhos_s: ps('cena'), pecas_s: Math.round(ps('pecas')), trabalho_ms_s: Math.round((b.TaskDuration - a.TaskDuration) / s * 1000), rede_s: +ps('rede'), temporizadores_s: ps('tempos'), heap_MB: mb(a.JSHeapUsedSize), grafica_MB: mb(m1.buf + m1.tex + m1.rb), est, erros: [...new Set(j.erros)].slice(0, 3).join(' | ') };
+    return { lugar: k, desenhos_s: ps('cena'), pecas_s: Math.round(ps('pecas')), trabalho_ms_s: Math.round((b.TaskDuration - a.TaskDuration) / s * 1000), conta_ms_s: Math.round((b.ScriptDuration - a.ScriptDuration) / s * 1000), rede_s: +ps('rede'), temporizadores_s: ps('tempos'), heap_MB: mb(a.JSHeapUsedSize), grafica_MB: mb(m1.buf + m1.tex + m1.rb), est, erros: [...new Set(j.erros)].slice(0, 3).join(' | ') };
   } finally { await j.fecha() }
 }
 module.exports = { mede, LUG, CONTA, espera };

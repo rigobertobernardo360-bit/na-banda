@@ -30,6 +30,8 @@ function acorda() { X.acordou?.(); if (pend) { clearTimeout(pend); pend = 0; if 
 const pedeJa = () => { raf = requestAnimationFrame(n => { raf = 0; volta(n) }) };
 // no menu a cidade só se desenha de vez em quando: o motor anda devagar e acorda ao primeiro toque
 addEventListener('click', () => { if (!parado) return; parado = false; visto = performance.now(); if (pend) { clearTimeout(pend); pend = 0; if (!raf) pedeJa() } }, true);
+// uma folha só conta como tapada quando acaba de entrar
+for (const k of ['animationend', 'transitionend']) addEventListener(k, e => { if (!cima && e.target.parentElement == D.body) ve() }, true);
 new MutationObserver(L => { if (cima || L.some(q => q.addedNodes.length)) ve() }).observe(D.body, { childList: true });
 // larga a memória gráfica do que está na cena. As imagens e as formas ficam guardadas e voltam a subir quando forem precisas
 function larga(sc, re) {
