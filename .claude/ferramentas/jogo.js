@@ -34,9 +34,11 @@ const RELOGIO = () => {
   V.congela = () => { V.t = n0(); V.d = d0() - V.t; V.on = 1; };
   V.passo = ms => { const z = V.t + ms; for (const [i, l] of [...V.L]) if (l.q <= z) { l.r ? l.q += l.r : V.L.delete(i); try { l.f(...l.a); } catch (e) { console.error(e); } } V.t = z; corre(); };
 };
-async function abre({ w = 390, h = 844, dsf = 1, teste, relogio } = {}) {
+async function abre({ w = 390, h = 844, dsf = 1, teste, relogio, fraco, antes } = {}) {   // fraco: telemóvel de toque com o processador N vezes mais lento; antes: função a correr antes do jogo
   const sv = await serve(), nav = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const ctx = await nav.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, locale: 'pt-PT' }), p = await ctx.newPage();
+  const ctx = await nav.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, locale: 'pt-PT', ...(fraco ? { hasTouch: true, isMobile: true } : {}) }), p = await ctx.newPage();
+  if (fraco) await (await ctx.newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +fraco });
+  if (antes) await p.addInitScript(antes);
   const erros = [], faltas = [];
   p.on('pageerror', e => erros.push(e.message));
   p.on('response', r => r.status() >= 400 && r.url().startsWith(sv.url) && faltas.push(r.url().slice(sv.url.length)));
