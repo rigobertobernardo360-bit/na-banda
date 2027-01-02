@@ -59,9 +59,9 @@ Medida de qualidade: `videos/cem-trailer.mp4`. Ver primeiro `exemplos/cem-folha.
 "16:9" aqui é o deitado de cinema, 1280×536. Se pedirem 16:9 exacto: `-vf "pad=1280:720:0:92"`.
 
 ## 3. Passo a passo
-Precisa de: filme já feito (skill `na-banda-cinema`: `filme/<f>/*.webp` e `.mp4`), falas já gravadas (`/tmp/voz/obra`) e letras em `/tmp/blen/f`. `/tmp` apaga-se: se faltar, refazer com o `preparar.sh` de cada skill. **Atenção:** `trailer.py` lê sempre de `/home/user/jogo`, seja qual for a pasta onde se trabalha; a direcção de voz e as imagens têm de estar lá, e esta skill também.
+Precisa de: filme já feito (skill `na-banda-cinema`: `filme/<f>/*.webp` e `.mp4`), falas já gravadas (`/tmp/voz/obra`) e letras em `/tmp/blen/f`. `/tmp` apaga-se: se faltar, refazer com o `preparar.sh` de cada skill. `trailer.py` lê da pasta do jogo onde está: a direcção de voz e as imagens têm de estar nessa pasta.
 ```
-C=/home/user/jogo/.claude/skills; T=$C/na-banda-trailer; PY=/tmp/tr-py/bin/python
+C=$(git rev-parse --show-toplevel)/.claude/skills; T=$C/na-banda-trailer; PY=/tmp/tr-py/bin/python
 # uma vez por máquina
 python3 -m venv /tmp/tr-py && /tmp/tr-py/bin/pip -q install numpy soundfile opencv-python-headless pillow
 mkdir -p /tmp/lab/tr
