@@ -32,6 +32,7 @@ Publicar no jogo ou nas redes sociais · mudar vozes, personagens ou história �
 - **Vozes e narração:** skill `na-banda-intelligent-voice-director`. **Vídeos para publicar:** skill `na-banda-videos`. **Novelas e filmes com imagem de cinema:** skill `na-banda-cinema`. **Trailers:** skill `na-banda-trailer`. **ECC:** `.claude/ECC.md`.
 - **Aspecto de qualquer ecrã, janela, menu ou botão:** skill `na-banda-estilo` (o gosto aprovado pelo dono); para desenhar ou rever, agente `na-banda-designer`.
 - **Pessoa a guiar ou sugerir num ecrã (a Kiesse, a assessora da caixa "Ir"):** skill `na-banda-kiesse`; código em `nova/kiesse.js`.
+- **Recolha de provas, cena do crime ou sala onde se toca e a personagem vai até lá em filme:** skill `na-banda-provas-filme`; código em `nova/prova-filme.js`.
 - Testar sem internet: `.claude/ferramentas/jogo.js` abre uma cópia local e corta o acesso ao servidor. Nunca testar com jogadores falsos no jogo verdadeiro.
 
 ## Vozes: estado
