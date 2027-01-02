@@ -976,7 +976,7 @@ function aplica(E, id, b, chefe, agora) {
     if (m.k == "geral") {
       if (x) {
         E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: agora, ch: chefe ? 1 : 0 });
-        E.ge = E.ge.slice(-50);
+        E.ge = E.ge.slice(-15);
         eu.r.push(agora);
         mudou = true;
       }

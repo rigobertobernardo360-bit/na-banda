@@ -47,8 +47,10 @@ export async function muda(st, k, f, vazio) {
   return { d: null, ok: false };
 }
 
+// comentarios da rua: ficam so os ultimos 15 (a faixa de entrada nao conta); os mais antigos apagam-se, com as suas reacoes
+export const GEM = 15, ge15 = E => { const l = E.ge.filter(z => z.id != 'entr'); if (l.length <= GEM) return false; const f = new Set(l.slice(0, -GEM)); E.ge = E.ge.filter(z => !f.has(z)); if (E.gx) E.gx = E.gx.filter(w => w.x || E.ge.some(z => z.id + ':' + z.t == w.q)); return true };
 export function aplica(E, id, b, chefe, agora) {
-  let mudou = false; const erros = [], ca = [], ex = [], jt = [];
+  let mudou = ge15(E); const erros = [], ca = [], ex = [], jt = [];
   for (const k in E.on) if (agora - E.on[k].t > VIVO) { delete E.on[k]; mudou = true }
   const ms = E.ms.filter(m => agora - m.t < MSG); if (ms.length != E.ms.length) { E.ms = ms; mudou = true }
   if (E.ban.includes(id) && !chefe) return { mudou, ban: true, erros };
@@ -75,7 +77,7 @@ export function aplica(E, id, b, chefe, agora) {
     const c = txt(m.c, 24); if (!c || E.ms.some(z => z.de == id && z.c == c) || E.ge.some(z => z.id == id && z.c == c)) continue;
     eu.r = (eu.r || []).filter(t => agora - t < 60e3); if (eu.r.length >= (chefe ? 120 : 30)) { erros.push('calma'); break }
     const x = (m.k == 'carta' || m.k == 'geral' ? txtP : txt)(m.x, m.k == 'carta' ? 700 : 140); if (x && !b.dono && LIGA.test(x)) { erros.push('proibido'); continue }
-    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: chefe ? 1 : 0, ...(E.on[id]?.pa && E.on[id].pa != 'ao' ? { pa: E.on[id].pa } : {}), ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); E.ge = E.ge.slice(-50); if (chefe && /@todos(?![\p{L}\d])/iu.test(x)) E.td = { s: x, t: agora }; eu.r.push(agora); mudou = true } continue }
+    if (m.k == 'geral') { if (x) { E.ge.push({ id, c, n: eu.n, b: eu.b, s: x, t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: chefe ? 1 : 0, ...(E.on[id]?.pa && E.on[id].pa != 'ao' ? { pa: E.on[id].pa } : {}), ...(eu.hb?.includes('o') ? { o: 1 } : {}) }); ge15(E); if (chefe && /@todos(?![\p{L}\d])/iu.test(x)) E.td = { s: x, t: agora }; eu.r.push(agora); mudou = true } continue }
     if (m.k == 'gapaga' || m.k == 'greage') { // eliminar para todos, ou reagir a um comentario
       const [q, i] = x.split('|'), z = E.ge.find(z => z.id + ':' + z.t == q); if (!z) continue; const t = Math.max(agora, (E.gx?.at(-1)?.t || 0) + 1); let o = { t, q };
       if (m.k == 'gapaga') { if (z.id != id && !chefe) continue; E.ge = E.ge.filter(w => w != z); o.x = 1 }
@@ -122,7 +124,7 @@ export function animaR(E, nome, entrou, agora, vip) {
   // a Na Banda não comenta: a rua é só dos jogadores. Só fica a faixa de quem ganhou a entrada em grande
   const n = E.ge.length, B = E.bot ??= { o: 0, d: 0 }, V = B.v ??= {}; E.ge = E.ge.filter(z => z.id != 'banda' && (z.id != 'entr' || agora - z.t < 6e4)); for (const k in V) if (agora - V[k] > 36e5) delete V[k];
   if (!vip || V[vip] || E.ge.some(z => z.id == 'entr') || !nome || PROIB.test(nome) || RESERV.test(nome) || LIGA.test(nome)) return E.ge.length != n;
-  V[vip] = agora; E.ge.push({ id: 'entr', c: 'b' + agora, n: '🎺', b: '', s: varia(B, 'ua', ALAS).replace('{n}', '@' + nome), t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1, g: 1 }); E.ge = E.ge.slice(-50); return true;
+  V[vip] = agora; E.ge.push({ id: 'entr', c: 'b' + agora, n: '🎺', b: '', s: varia(B, 'ua', ALAS).replace('{n}', '@' + nome), t: Math.max(agora, (E.ge.at(-1)?.t || 0) + 1), ch: 1, g: 1 }); return true;
 }
 
 const DIA = 864e5, dia = t => new Date(t + 36e5).toISOString().slice(0, 10), LE = { type: 'json', consistency: 'strong' };
@@ -957,7 +959,7 @@ export async function trata(st, b, agora = Date.now()) {
   if (b.dir) Object.assign(sai, await gente(st, id, E.ban, agora));
   if (b.g || b.dm) { const D = await st.get('lid', LE) || {}; sai.ld = { ...D[id] }; if (chefe) for (const k in D.gestor || {}) sai.ld[k] = Math.max(sai.ld[k] || 0, D.gestor[k]) } // quem le o dono do jogo le-o em 'Dicas da Banda'
   if (b.g) sai.ge = E.ge.map(geV);
-  else if (Number.isFinite(b.gv)) { const l = E.ge.slice(-50).filter(m => m.t > b.gv).map(geV); if (l.length) sai.gv = l }
+  else if (Number.isFinite(b.gv)) { const l = E.ge.filter(m => m.t > b.gv).map(geV); if (l.length) sai.gv = l }
   if (Number.isFinite(b.gx)) { const l = (E.gx || []).filter(z => z.t > b.gx); if (l.length) sai.gx = l }
   if (!b.sair && !tn && (sai.rc || b.fh)) { const e = await estatuas(st, id, b, sai.rc, banL, LV, agora, sai.hr); if (e) sai.es = e }
   if ((b.s || b.r) && !tn) { const wk = txt(b.p?.wk, 10); if (/^\d{4}-\d\d-\d\d$/.test(wk)) { const { d } = await muda(st, 'placar', L => { if (L.wk && L.wk > wk) return false; if (L.wk != wk) { L.wk = wk; L.l = {} } const w = num(b.p?.wp, 0, 1e6), z = L.l[id]; if (z && z.wp == w && z.n == b.p.n && z.b == b.p.b) return false; if (!w && !z) return false; L.l[id] = { n: txt(b.p.n, 16), b: BAIRROS.includes(b.p.b) ? b.p.b : '', wp: w }; const ks = Object.keys(L.l); if (ks.length > 1500) ks.sort((x, y) => L.l[x].wp - L.l[y].wp).slice(0, 200).forEach(k => delete L.l[k]); return true }, () => ({ wk, l: {} })); if (d) { sai.wk = d.wk; sai.pl = Object.entries(d.l).filter(([i, v]) => !banL.includes(i) && !eRigo(v.n)).map(([i, v]) => ({ id: i, ...v })).sort((x, y) => y.wp - x.wp).slice(0, 200) } } }
