@@ -17,8 +17,9 @@
       sv: 1,
       leg: [[15.35, 20.0, [[15.35, "Quando"], [15.87, "o"], [16.03, "medo"], [16.4, "se"], [16.63, "calar…"], [18.25, "é", 1], [18.38, "porque"], [18.83, "eu"], [19.02, "cheguei."]]], [27.4, 32.2, [[27.45, "Reza"], [28.5, "para"], [28.79, "que"], [29.03, "o"], [29.15, "próximo"], [29.62, "silêncio"], [30.66, "não", 1], [30.93, "seja"], [31.27, "o"], [31.41, "teu."]]]]
     },
+    'h11-1': { sv: 1 },
   };
-  const ESPERA = 6e3, VEU0 = [[0, .3], [9999, .3]];
+  const ESPERA = 12e3, VEU0 = [[0, .3], [9999, .3]];
   const veu = (t, VEU) => { for (let i = 1; i < VEU.length; i++) if (t < VEU[i][0]) { const [a, x] = VEU[i - 1], [b, y] = VEU[i], k = (t - a) / (b - a); return x + (y - x) * k * k * (3 - 2 * k); } return .2; };
   const CSS = `#rff{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;font-family:Rubik,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .35s}
 #rff.sai{opacity:0}#rff.sem{background:#000000b0}#rff>video,#rff>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none}
@@ -117,9 +118,10 @@
       if (f && L.f != f) { L.f = f; L.replaceChildren(...f[2].flatMap(w => [...(w[2] ? [document.createElement('br')] : []), el('span', '', w[1]), ' '])); }
       if (f) f[2].forEach((w, k) => L.querySelectorAll('span')[k].classList.toggle('on', a >= w[0] - .05)); L.classList.toggle('on', !!f);
     };
-    // vigia: 6 s para arrancar, 8 s parado a meio. Nunca prende ninguém
-    const vigia = () => {
-      if (parado) return; const n = performance.now(); X.cala(true);
+    // vigia: 12 s para arrancar, 8 s parado a meio. Nunca prende ninguém. O tempo em que o telefone esteve preso a montar a cidade não conta
+    let vz = ini; const vigia = () => {
+      const n = performance.now(), g = n - vz - 400; vz = n; if (g > 400) { ini += g; ult += g; }
+      if (parado) return; X.cala(true);
       if (!comecou) { if (n - ini > ESPERA) return fim(0); if (!lv && !inteiro && n - ini > 2800 && v.readyState < 2) { const q = qual(); lv = true; if (qual() != q) { v.src = u(qual()); v.dataset.f = qual(); toca(v); } } if (qi && n - ini > 700) C.hidden = false; return; }
       acerta(v); if (v.currentTime != tp) { tp = v.currentTime; ult = n; } else if (n - ult > 8e3) quase() ? segue() : fim(0);
     };
