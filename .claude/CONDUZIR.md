@@ -67,4 +67,6 @@ Congela o jogo e alterna ligado/desligado no mesmo instante. Com as duas versõe
 | **predios** | peças repetidas `S,Cy,Sp,Co,Pr,Vd,Lz,Pt,Pf,Cp,Fl,Gr,Cn`, `corta`, `plPerto`, imbondeiros, fachadas (`FHM`), `renderOrder` e ordem dentro destas | 1987 a 2022, 2612 a 2616; em `cidade-nova.js`: prédios e árvores repetidos |
 | **letreiros** | painéis (`ap*`, `APS`), FLAY (`fy*`), palco (`qz*`), `ledTic`, ecrãs do carro (`pintaE`, `pintaD`, 3317 e 3318), imagens reenviadas (`needsUpdate`) e vídeos | 3317, 3318, 10540 a 10590 e 11040 a 11110 |
 
+| **volante** | interior do carro (`DENTRO`, cabine), espelho retrovisor (`espelhoT`), e não pintar a cidade por trás do tablier. Ao volante, por quadro: cidade 224 a 333 ms, cabine 190 ms (189 chamadas, 123 mil triângulos), retrovisor 26 a 36 ms | 2832, 2833, 3210 a 3340 e a chamada a `DENTRO.quadro` em 3197 |
+
 `castShadow` é só da parte sombras; `visible` de um grupo é só do dono do grupo. Quem encontrar poupança fora da sua parte escreve-a no relatório, não mexe.

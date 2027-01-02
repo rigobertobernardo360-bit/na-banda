@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Mede o preço de UM quadro da cidade, com o jogo congelado, e tira pares de imagens do mesmo instante com cada poupança ligada e desligada.
-// Uso: node .claude/ferramentas/mede-conduzir.js [--parte=ruas|sombras|predios|letreiros|tudo] [--sitios=bairro,marginal,cruzamento,predios,largo] [--horas=12,20] [--modos=pe,tras,dentro] [--fotos=pasta] [--anda=30] [--n=3]
+// Uso: node .claude/ferramentas/mede-conduzir.js [--parte=ruas|sombras|predios|letreiros|volante|tudo] [--sitios=bairro,marginal,cruzamento,predios,largo] [--horas=12,20] [--modos=pe,tras,dentro] [--fotos=pasta] [--anda=30] [--n=3]
 // Telefone simulado 360x740, desenho por software: os milissegundos só servem para comparar. Objectos e triângulos são certos.
 // Os interruptores vivem em window.nbLig (ver .claude/CONDUZIR.md): { ruas:0 } desliga a poupança das ruas; sem nada, está tudo ligado.
 const fs = require('fs'), path = require('path'), { abre } = require('./jogo.js');
@@ -24,7 +24,7 @@ async function fila() {
 const PAR = async ({ parte, n, foto }) => {
   const nova = mode == 'nova', re = V3.re, g = re.getContext(), px = new Uint8Array(4), r0 = re.render; let sc, cm, inf, somb = 0;
   const cena = () => { if (!nova) return [V3.sc, V3.cm]; let m = null; re.render = function (s, c) { if (s.isScene && (!m || s.children.length > m[0].children.length)) m = [s, c]; return r0.call(re, s, c) }; UQ = 0; __v.passo(0); re.render = r0; return m };
-  const lig = on => { window.nbLig = on == null ? {} : Object.fromEntries(['ruas', 'sombras', 'predios', 'letreiros'].map(k => [k, parte == 'tudo' || parte == k ? +on : 0])); window.nbLigN = (window.nbLigN | 0) + 1; for (let i = 0; i < 3; i++) { UQ = 0; __v.passo(0) } [sc, cm] = cena() };
+  const lig = on => { window.nbLig = on == null ? {} : Object.fromEntries(['ruas', 'sombras', 'predios', 'letreiros', 'volante'].map(k => [k, parte == 'tudo' || parte == k ? +on : 0])); window.nbLigN = (window.nbLigN | 0) + 1; for (let i = 0; i < 3; i++) { UQ = 0; __v.passo(0) } [sc, cm] = cena() };
   const um = s => { re.shadowMap.needsUpdate = !!s; re.info.autoReset = false; re.info.reset(); const t = __agora(); r0.call(re, sc, cm); const js = __agora() - t; g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); inf = { ms: __agora() - t, js, c: re.info.render.calls, t: re.info.render.triangles }; re.info.autoReset = true; return inf };
   const S = [{ q: [], s: [] }, { q: [], s: [] }], F = [];
   for (let i = 0; i < n; i++) for (const on of [0, 1]) { lig(on); um(1); S[on].q.push(um(0)); S[on].s.push(um(1)); if (foto && !i) { um(1); F[on] = re.domElement.toDataURL('image/png') } }
@@ -34,7 +34,7 @@ const PAR = async ({ parte, n, foto }) => {
 };
 // a andar: conta tudo o que se desenha em n passos de 33 ms, com as sombras ao ritmo do jogo
 const ANDA = ({ parte, n }) => {
-  window.nbLig = Object.fromEntries(['ruas', 'sombras', 'predios', 'letreiros'].map(k => [k, parte == 'nada' ? 0 : parte == 'tudo' || parte == k ? 1 : 0])); const re = V3.re, g = re.getContext(), px = new Uint8Array(4), r0 = re.render, sr = re.shadowMap.render; let ms = 0, c = 0, t = 0, so = 0, q = 0; const x0 = car.x, y0 = car.y;
+  window.nbLig = Object.fromEntries(['ruas', 'sombras', 'predios', 'letreiros', 'volante'].map(k => [k, parte == 'nada' ? 0 : parte == 'tudo' || parte == k ? 1 : 0])); const re = V3.re, g = re.getContext(), px = new Uint8Array(4), r0 = re.render, sr = re.shadowMap.render; let ms = 0, c = 0, t = 0, so = 0, q = 0; const x0 = car.x, y0 = car.y;
   re.shadowMap.render = function (...a) { if (re.shadowMap.needsUpdate) so++; return sr.apply(this, a) };
   re.render = function (...a) { const b = __agora(); re.info.autoReset = false; re.info.reset(); const r = r0.apply(re, a); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); ms += __agora() - b; c += re.info.render.calls; t += re.info.render.triangles; re.info.autoReset = true; return r };
   try { for (let i = 0; i < n; i++) { keys.u = 1; __v.passo(33); q++ } } finally { re.render = r0; re.shadowMap.render = sr; keys.u = 0 }
