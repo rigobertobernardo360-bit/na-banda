@@ -4,6 +4,7 @@ const SIL = { dados: () => window.nbSil, st: 'sil', chv: 'o-silencio-', cam: 's'
   tg: 'A cidade inteira procura um assassino. Mas será que está a procurar a pessoa certa?', pal: ['QUEM', 'OUVIU', 'E', 'CALOU', 'NÃO', 'DORME'], vit: 5, lista: 'As noites do Silêncio', depois: 'Nova mensagem do Silêncio',
   fu: { capa: 's-vulto', quadro: 's-quadro', sic: 's-sic', fim: 's-mar', jornal: 's-quadro' }, vazio: 'Ninguém. Por enquanto, a cidade dorme mal.',
   pa: 'A prova de que esteve com as vítimas antes de toda a gente', pb: 'A prova que liga essa pessoa ao Kianda', perg: 'Quem é O Silêncio?', cedoT: 'O procurador só aceita uma acusação a partir da quarta noite: ' };
+const FON = document.currentScript?.src || '';
 window.novaSilencio = (X, C = SIL) => {
 const { clean, toast, save, foto, nota, chia, vibra, beep, kz } = X, P = () => X.P(), D = C.dados(), G = D.G, te = new TextEncoder(),
  // o jogo põe no feminino os textos quando joga uma mulher; aqui falam-se de outras pessoas, e fica como está
@@ -185,7 +186,16 @@ async function pede(o) { try { const d = await X.pede({ [C.srv]: o }); if (d?.v)
 
 // ======== um acto ========
 const MSG = a => 'Gravação n.º ' + a.n + ' · recebida no SIC';
-function entra(a) { const s = S(); if (!s.a[a.n]) { s.a[a.n] = { v: [] }; save(); return cena(a.ab, () => recado(a.ms, () => vitima(a), MSG(a)), { pula: 1 }) } noite(a) }
+// as noites jogadas (D.F) vivem em silencio-noite.js. Sem rede para ele, a noite abre como dantes
+let NF = null; const FL = {};
+const pecas = () => NF ? Promise.resolve(NF) : new Promise((ok, no) => { const f = () => ok(NF = window.novaNoite({ X, S, G, tx, h, IMG, calmo, leve, ganha, visto, poe, capa, ligado, agora, P0, dispensa: () => { S().gx = 1; save() } })); if (window.novaNoite) return f(); const e = h('script', { src: FON.replace('silencio.js', 'silencio-noite.js') }); e.onload = f; e.onerror = () => { e.remove(); no(Error('rede')) }; document.head.append(e) });
+async function filme(a) {
+  const k0 = ++vz; await indice(); FL[a.n] ??= await abreC(await sha(C.chv + a.n), D.F[a.n - 1]); const Q = await pecas(); if (k0 != vz || !R) return; fundo(C.fu.capa); R.raios = 0;
+  await Q.joga(a, FL[a.n], v => { const p = a.n < N ? quando(a.n + 1) : 0, ab = p && agora() >= p, d = Math.floor((p + 36e5) / 864e5) - Math.floor((agora() + 36e5) / 864e5); Q.cartao(v, [['small', 'Noite ' + (a.n + 1)], ['h2', ab ? 'Já começou.' : d == 0 ? 'Hoje, às 19h' : d == 1 ? 'Amanhã, às 19h' : horaL(p)], ['p', ab ? 'Alguém está à sua espera.' : 'Durma, se conseguir.']], [...(ab ? [['Abrir a noite ' + (a.n + 1), async () => entra(await acto(a.n + 1)), 'v']] : []), ['Voltar ao processo', capa]]) });
+}
+// a noite seguinte lembra-se de quem disse que era de confianca
+const lembra = a => { const k = S().cf?.[a.n - 1]; return k && G[k] ? [[a.ab[0][0], ['Ontem, disse que confiava em ' + G[k][0].replace(/^(Dra\.|Dona) /, '') + '. Não se esqueça.']], ...a.ab] : a.ab };
+function entra(a) { if (D.F?.[a.n - 1] && !a.sf) return filme(a).catch(e => { console.error(e); a.sf = 1; if (R) entra(a) }); const s = S(); if (!s.a[a.n]) { s.a[a.n] = { v: [] }; save(); return cena(lembra(a), () => recado(a.ms, () => vitima(a), MSG(a)), { pula: 1 }) } noite(a) }
 function vitima(a) { const v = a.v; fundo(a.ab.at(-1)[0]); R.raios = 1; poe(h('header', { class: 'slhd' }, volta('Processo', capa), h('span', {}, 'Noite ' + a.n)), h('div', { class: 'slvi' }, h('small', { class: 'pro' }, ['', 'SOBREVIVEU', 'EM PARTE INCERTA', 'O PRÓXIMO SUSPEITO', 'A PRIMEIRA VÍTIMA'][+v.vivo || 0] || 'VÍTIMA N.º ' + (C.dia ? a.n - (a.n > 5 ? 2 : 0) : a.n)), h('h2', {}, tx(v.n)), h('p', { class: 'tg' }, (v.i ? v.i + ' anos. ' : '') + v.p + '. ' + v.o + '.'), v.w ? h('div', { class: 'slcd' }, v.w) : null, h('p', {}, v.h), h('p', {}, v.r)), botao('Começar a investigar', () => noite(a), 'p')); guia(() => ({ a: 'Leia e toque em Começar a investigar.', r: va('vit', ['Quem era, onde estava e a que horas: é daqui que tudo parte.', 'Conhecer ' + tx(v.n) + ' é meio caminho. Um pormenor daqui costuma voltar noutro sítio.', 'Leia devagar. Quem tem pressa é a ambulância, não o detetive.']), m: 'Isto é o resumo do que se sabe sobre ' + tx(v.n) + '. Repare no trabalho, nos conhecidos e nas horas. Se esquecer, não faz mal: dentro da noite há um botão "A vítima" para voltar a ler.', e: R.cx.querySelector('.slg.p') })) }
 function noite(a) {
   const s = S(), [c, t] = falta(a), z = s.a[a.n]; fundo(a.lo[0].im); R.raios = 1; const tud = [...a.lo.map(l => 'l' + l.id), ...a.fa.map(f => 'f' + f.w)].every(k => viu(a.n, k));
