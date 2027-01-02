@@ -8,7 +8,7 @@
 // Se este ficheiro não carregar, o jogo funciona como dantes.
 window.novosLugares = X => {
 const D = document, H = D.documentElement, TAPA = 90, VER = 250, CEN = ['g', 'c', 'hud'], SAIR = ['ortv', 'bbd'], FICA = 2500; // SAIR: lugares que também soltam a memória, se a pessoa lá ficar mais de 2,5 segundos
-let cima = null, vidro = null, visto = 0, pend = 0, raf = 0, volta = null, libertos = 0, sol = 0, olho2 = null;
+let cima = null, vidro = null, parado = false, visto = 0, pend = 0, raf = 0, volta = null, libertos = 0, sol = 0, olho2 = null;
 const est = D.createElement('style');
 // escondido com "visibility": não muda medidas nem posições, só deixa de ser pintado e animado
 est.textContent = 'html.lgz :is(#g,#c),html.lgz #hud,html.lgz #hud *{visibility:hidden!important}html.lgz #hud *{animation-play-state:paused!important}'; D.head.append(est);
@@ -25,9 +25,11 @@ const quanto = e => {
 const procura = () => { let v = null; const ja = new Set(); for (const q of D.elementsFromPoint(innerWidth / 2, innerHeight / 2)) { let e = q; while (e.parentElement && e.parentElement != D.body) e = e.parentElement; if (e.parentElement != D.body || ja.has(e)) continue; ja.add(e); const k = quanto(e); if (k == 2) return [e, null]; if (k) v ??= e } return [null, v] };
 const muda = e => { if (e == cima) return; cima = e; olho2?.disconnect(); H.classList.toggle('lgz', !!e); clearTimeout(sol); if (e && SAIR.includes(e.id)) sol = setTimeout(() => cima == e && !D.hidden && sai(), FICA); if (e) { (olho2 ??= new MutationObserver(ve)).observe(e, { attributes: true }) } else acorda() };
 // volta a ver o que está por cima. Com o jogo em segundo plano ou a mostrar o ecrã a outra pessoa, não se mexe
-function ve() { visto = performance.now(); if (D.hidden) return; try { const [a, v] = X.livre() ? procura() : [null, null]; vidro = v; muda(a) } catch (e) { vidro = null; muda(null); console.error(e) } }
+function ve() { visto = performance.now(); if (D.hidden) return; try { const [a, v] = X.livre() ? procura() : [null, null]; vidro = v; parado = !a && X.parado?.(); muda(a) } catch (e) { vidro = null; muda(null); console.error(e) } }
 function acorda() { X.acordou?.(); if (pend) { clearTimeout(pend); pend = 0; if (volta && !raf) pedeJa() } }
 const pedeJa = () => { raf = requestAnimationFrame(n => { raf = 0; volta(n) }) };
+// no menu a cidade só se desenha de vez em quando: o motor anda devagar e acorda ao primeiro toque
+addEventListener('click', () => { if (!parado) return; parado = false; visto = performance.now(); if (pend) { clearTimeout(pend); pend = 0; if (!raf) pedeJa() } }, true);
 new MutationObserver(L => { if (cima || L.some(q => q.addedNodes.length)) ve() }).observe(D.body, { childList: true });
 // larga a memória gráfica do que está na cena. As imagens e as formas ficam guardadas e voltam a subir quando forem precisas
 function larga(sc, re) {
@@ -36,9 +38,9 @@ function larga(sc, re) {
   poe(sc.background); G.forEach(g => g.dispose()); Tx.forEach(t => t.dispose()); re.shadowMap.needsUpdate = true; libertos++; return [G.size, Tx.size] }
 function sai() { const v = X.v3(); if (!v?.re) return 0; try { return larga(v.sc, v.re) } catch (e) { console.error(e); return 0 } }
 return {
-  tapado: () => !!cima, meio: () => !!vidro, ve,
+  tapado: () => !!cima, lento: () => !!cima || parado, meio: () => !!vidro, ve,
   // pede a próxima volta do motor: ao ritmo do ecrã, ou devagar quando a cidade está tapada
-  pede(f) { volta = f; if (performance.now() - visto > VER) ve(); if (pend || raf) return; if (!cima) return pedeJa(); pend = setTimeout(() => { pend = 0; pedeJa() }, TAPA) },
+  pede(f) { volta = f; if (performance.now() - visto > VER) ve(); if (pend || raf) return; if (!cima && !parado) return pedeJa(); pend = setTimeout(() => { pend = 0; pedeJa() }, TAPA) },
   sai,
   get estado() { return { cima: cima?.id || cima?.className || '', vidro: vidro?.id || vidro?.className || '', libertos } } };
 };
