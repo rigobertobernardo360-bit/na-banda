@@ -1,0 +1,37 @@
+# Conduzir leve: guia das quatro partes
+
+Objectivo: o telefone aquecer menos a conduzir. **O aspecto não pode mudar**: nem cores, nem luz, nem nitidez, nem o que se vê ao longe.
+
+## O que pesa (telefone simulado, rua, 12h, atrás do carro; desenho por software)
+| Sítio | quadro | com sombras refeitas | sem pontos (só triângulos e chamadas) | metade da resolução | sem malhas soltas | sem peças repetidas | sem céu | chamadas | triângulos | triângulos a fazer sombra |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bairro | 364 ms | 374 | 29 | 130 | 191 | 221 | 336 | 197 | 190 mil | 74 mil |
+| marginal | 332 | 369 | 26 | 123 | 215 | 196 | 327 | 139 | 164 mil | 113 mil |
+| prédios | 332 | 368 | 32 | 126 | 192 | 206 | 322 | 132 | 253 mil | 57 mil |
+| largo | 276 | 289 | 22 | 100 | 103 | 220 | 258 | 130 | 120 mil | 37 mil |
+| cruzamento | 262 | 286 | 26 | 130 | 130 | 191 | 246 | 119 | 133 mil | 103 mil |
+
+A andar no bairro: cerca de 340 a 370 ms por quadro, sombras refeitas 6 vezes em 24 quadros.
+**Cerca de 90% é preço por ponto pintado**: pintar a mesma zona várias vezes, e materiais e sombras caros em cada ponto. Refazer as sombras custa 10 a 40 ms. Chamadas quase não contam aqui, mas contam num telefone verdadeiro (processador), e os triângulos também. Por isso conta tudo: pontos primeiro, depois sombra, chamadas e triângulos.
+
+## Ferramenta
+`node .claude/ferramentas/mede-conduzir.js --parte=ruas --sitios=bairro,marginal --horas=12,20 --modos=tras,dentro,pe --fotos=PASTA --anda=24`
+Congela o jogo e alterna ligado/desligado no mesmo instante. Com as duas versões iguais, a diferença de imagem é exactamente 0. Os ms têm barulho (até 30%) quando há dois navegadores: confiar em chamadas, triângulos e `sem_pontos`, e repetir com `--n=5`. Fila própria de 2 navegadores: não abrir outros por fora dela (usar `fila()`). Um sítio demora cerca de 25 s: dividir em comandos pequenos. Sítio `nova` = Cidade Nova.
+
+## Regras iguais para todos
+1. Cada parte vive em `nova/leve-<parte>.js`: `quadro(sc,cm,dt,nova)` corre antes de cada desenho (`nova`=true na Cidade Nova, que é outra cena); `desfaz()` repõe tudo. Barato: nada de percorrer a cena inteira em cada quadro; cada parte tem o seu ritmo.
+2. Interruptor `X.on()` (`window.nbLig={parte:0}`), lido em cada quadro: desligado tem de ficar **exactamente** como dantes (diferença 0), e poder voltar a ligar.
+3. Só se mexe no `index.html` nas linhas da sua parte (abaixo), com trocas pequenas feitas por script; nunca reformatar linhas. Precisa de uma variável de dentro do 3D? Acrescentar ao objecto `lv:{...}` e dizer no relatório.
+4. Imagens: diferença 0 é o alvo. Acima de 0,3% dos pontos, abrir o par e olhar; se se nota a olho, rejeitar. Nada de baixar resolução, mudar cores, luz, nevoeiro ou distância a que se vê.
+5. Cada truque só fica se a medida o provar. O que não ajuda sai.
+6. Nada de `VERS`, `versao.txt`, `nova/rua-filme.js`, `nova/sombra-*.js`, `anuncios/`, nem funções `sb*`/`sl*` d'O Silêncio (excepto `sbN`, `sbX`, `sbZ`, sombras da cidade). `nova/lugares.js` já adormece a cidade tapada e larga a memória gráfica: não o repetir, e aguentar que a memória seja largada.
+
+## Fronteiras
+| Parte | Dono de | Linhas do `index.html` |
+|---|---|---|
+| **ruas** | chão, ruas, passeios, marcos (`marcosF`, `MKC`), céu (`cupula`), carros e o seu LOD, `renderOrder` de tudo o que não é peça repetida | 2398 a 2500, carros `vt*` (cerca de 2240 a 2300); em `cidade-nova.js`: chão e malhas soltas |
+| **sombras** | `sun.shadow`, `re.shadowMap`, `castShadow` de todos, `receiveShadow` e o preço de receber sombra por ponto | 2608 a 2611, 2815 (só `sbN`), 2823 (só o bloco `sun.castShadow`); em `cidade-nova.js`: `sombra()` |
+| **predios** | peças repetidas `S,Cy,Sp,Co,Pr,Vd,Lz,Pt,Pf,Cp,Fl,Gr,Cn`, `corta`, `plPerto`, imbondeiros, fachadas (`FHM`), `renderOrder` e ordem dentro destas | 1987 a 2022, 2612 a 2616; em `cidade-nova.js`: prédios e árvores repetidos |
+| **letreiros** | painéis (`ap*`, `APS`), FLAY (`fy*`), palco (`qz*`), `ledTic`, ecrãs do carro (`pintaE`, `pintaD`, 3317 e 3318), imagens reenviadas (`needsUpdate`) e vídeos | 3317, 3318, 10540 a 10590 e 11040 a 11110 |
+
+`castShadow` é só da parte sombras; `visible` de um grupo é só do dono do grupo. Quem encontrar poupança fora da sua parte escreve-a no relatório, não mexe.
