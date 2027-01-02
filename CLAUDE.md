@@ -42,3 +42,6 @@ Rever com o agente `code-reviewer` o que mexeu no código do jogo (e com o `secu
 
 ## A seguir, pedido pelo dono (2 de Janeiro), depois de publicar o crime d'O Silêncio
 **Cada coisa no seu lugar, para os telefones não aquecerem.** Quem está no cinema só tem o cinema ligado; nas mensagens ou no menu, só o menu; num caso, só a investigação; a conduzir, só a cidade e a condução. O resto pára e sai da memória, e volta onde estava. Medir antes e depois num telefone fraco, um lugar de cada vez.
+
+## Não esperar que o dono fale (2 de Janeiro)
+O dono disse: "Estás sempre a esperar eu falar". Quando o passo seguinte já se adivinha pelo que ele pediu, arrancar logo com um agente e só depois contar. Perguntar apenas o que custa dinheiro, apaga dados ou publica fora do jogo. Ao acabar uma parte, a seguinte já tem de estar a andar. Investigação dos assassinos: o jogador toca na prova e vê o detetive a caminhar até lá, com imagem de trailer.
