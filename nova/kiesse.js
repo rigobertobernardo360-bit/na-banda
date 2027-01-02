@@ -51,7 +51,7 @@ const FR = [
 ['pr1','tr','trab',3,'Ir dar aula','A sua turma está à espera. Uma boa aula muda o dia de alguém.',o=>turno(o,'prof')],
 ['pr2','mt','esc',3,'Ir à escola','Dá aulas, mas ainda não escolheu a sua disciplina. Vamos à escola?',o=>o.e=='prof'&&!o.p.mat],
 ['am1','tr','trab',3,'Ir trabalhar','Na ambulância, cada minuto conta. Vamos a mais um turno?',o=>turno(o,'amb')],
-['ob1','tr','trab',3,'Ir à obra','A Cidade Nova cresce com as suas mãos. Vamos à obra?',o=>turno(o,'obra')],
+['ob1','tr','trab',3,'Ir à obra','A Cidade Nova cresce com as suas mãos. Vamos à obra?',o=>!o.can&&turno(o,'obra')],
 ['ad1','tr','trab',3,'Ir ao tribunal','Alguém precisa de uma boa defesa. O tribunal espera por si.',o=>turno(o,'adv')],
 ['tx1','tr','trab',3,'Ir conduzir','Os passageiros contam consigo. Fazemos mais umas corridas?',o=>turno(o,'taxi')],
 ['mo1','tr','trab',3,'Fazer entregas','As entregas contam com a sua mota. Fazemos mais umas?',o=>turno(o,'moto')],
@@ -67,7 +67,7 @@ const FR = [
 // estudos
 ['es1','es','esc',3,'Ir à escola','Já tem dinheiro para o próximo curso. Estudar abre vagas melhores.',o=>o.p.st<3&&o.kz>=o.curso&&!o.pres,o=>o.est[o.p.st+1]+' · '+din(o.curso)],
 ['es2','es','esc',3,'Ir à escola','Já dá aulas aos outros. Com mais um curso, vai ainda mais longe.',o=>o.e=='prof'&&o.p.st<3],
-['es3','en','cemp',2,'Ver vagas','Com a sua licenciatura e a sua experiência, já pode trabalhar em engenharia.',o=>o.p.st==3&&o.p.xp>=8&&o.e!='obra'&&!o.pres&&!(o.p.cad>0)&&o.T<2e7],
+['es3','en','cemp',2,'Ver vagas','Com a sua licenciatura e a sua experiência, já pode trabalhar em engenharia.',o=>o.p.st==3&&o.p.xp>=8&&!o.can&&!['obra','pil'].includes(o.e)&&!o.pres&&!(o.p.cad>0)&&o.T<2e7],
 // dinheiro e negócios
 ['bc1','bc','banco',3,'Abrir conta','Anda com dinheiro na mão e ainda não tem conta. No banco fica seguro.',o=>o.banco<0&&o.kz>=5e4,o=>'Na mão: '+din(o.kz)],
 ['mk1','mk','banco',3,'Guardar','Tem muito dinheiro no bolso. No banco, ele rende todos os dias.',o=>o.banco>=0&&o.kz>=3e5,o=>'Na mão: '+din(o.kz)],
@@ -90,7 +90,7 @@ const FR = [
 ['cr2','cv','cid',2,'Ir passear','Tem carro na garagem. Que tal uma volta pela Cidade Nova?',o=>!o.can&&o.carro],
 ['cr3','cv','gar',2,'Abrir a garagem','O seu carro está pronto para sair. Vamos dar uma volta?',o=>o.carro],
 // as pessoas
-['nm1','nm','fam',3,'Ver a dois','Há alguém especial na sua vida. Já pensaram no próximo passo?',o=>o.nam&&!o.nam.cas&&!o.gra],
+['nm1','nm','fam',3,'Ver a dois','Há alguém especial na sua vida. Já pensaram no próximo passo?',o=>o.nam&&!o.p.nam.some(q=>q.cas)&&!o.gra],
 ['nm2','nm','fam',2,'Ver a família','Um casamento também se cuida. Um tempo a dois faz sempre bem.',o=>o.nam?.cas],
 ['nm3','kd','casa',2,'Ir para casa','As crianças gostam de companhia. Vamos passar por casa?',o=>o.kids>0],
 ['gr1','gr','fam',3,'Ver a família','Vem aí um bebé. Vamos ver como está a família?',o=>o.gra&&!o.bebe],
@@ -168,7 +168,7 @@ function mede() {
   if (!faz() && m == 'a') { m = 'm'; faz() } }
 function diz(s, B) {
   S.t.forEach(clearTimeout); S.t = []; X.para(); cx.classList.remove('voz');
-  const w = s.x.split(' '); px.replaceChildren(...w.flatMap((q, i) => [i ? ' ' : '', h('span', {}, q)])); lx.textContent = s.l || ''; lx.hidden = !s.l; ir.hidden = !s.k; ir.textContent = s.bt || ''; ir.onclick = () => { foi(s.k); X.vai(s.k) }; somV(B);
+  const w = s.x.split(' '); px.replaceChildren(...w.flatMap((q, i) => [i ? ' ' : '', h('span', {}, q)])); lx.textContent = s.l || ''; lx.hidden = !s.l; ir.hidden = !s.k; ir.textContent = s.bt || ''; ir.onclick = () => { foi(s.k); X.vai(s.k) }; somV(B); som.hidden = !X.temVoz(s.x);   // sem gravação não há botão de voz
   ba.hidden = false; cx.classList.add('fala'); mede(); ba.style.animation = 'none'; void ba.offsetWidth; ba.style.animation = ''; X.som();
   // a frase nasce ao ritmo da voz. Sem gravação, ou com a voz calada, aparece inteira
   const q = [...px.children], esc = o => q.forEach(e => { e.style.opacity = o }); if (!B.s && X.fala(s.x, d => {
@@ -191,7 +191,7 @@ document.head.append(h('style', {}, `#bnk{display:none;position:absolute;inset:0
 #hud #bnk .bnb{position:absolute;box-sizing:border-box;padding:8px 11px 10px;border-radius:16px;background:linear-gradient(#f4f9ff,#e1eefd);color:#10243d;box-shadow:0 8px 22px #0b2b5740,inset 0 0 0 1px #ffffffb3;pointer-events:auto;transform-origin:100% 85%;text-align:left}#hud #bnk .bnb[hidden]{display:none}#bnk .bnb:after{content:'';position:absolute;right:-7px;bottom:18px;border:6px solid transparent;border-left:8px solid #e4f0fd;border-right:0}
 #bnk .bnb b{display:block;font:600 11px/14px Rubik,sans-serif;color:#1259c0;margin-bottom:2px}#bnk .bnb p{margin:0;font:500 13px/1.32 Rubik,sans-serif;color:#10243d;text-wrap:pretty;overflow-wrap:break-word}#bnk .bnb p span{transition:opacity .16s}#bnk .bnb small{display:block;margin-top:3px;font:500 11px/1.3 Rubik,sans-serif;color:#45597a}#bnk .bnb small[hidden]{display:none}
 #hud #bnk .bnir{position:relative;display:block;min-height:32px;margin-top:7px;padding:0 13px;border:0;border-radius:11px;background:#1259c0;color:#fff;font:600 12.5px Rubik,sans-serif;white-space:nowrap;box-shadow:none}#bnk .bnir:after{content:'';position:absolute;inset:-5px}#hud #bnk .bnir[hidden]{display:none}#hud #bnk .bnir:active{background:#0e4797}
-#hud #bnk :is(.bnx,.bns){position:absolute;top:0;width:28px;height:28px;min-height:0;padding:0;margin:0;border:0;background:none;box-shadow:none;color:#45597a;display:grid;place-items:center}#hud #bnk .bnx{right:2px;font:500 18px/1 Rubik,sans-serif}#hud #bnk .bns{right:32px;color:#2f6fc4}#bnk .bns span{display:flex}#bnk :is(.bnx,.bns):after{content:'';position:absolute;inset:-7px -1px -3px}
+#hud #bnk :is(.bnx,.bns){position:absolute;top:0;width:28px;height:28px;min-height:0;padding:0;margin:0;border:0;background:none;box-shadow:none;color:#45597a;display:grid;place-items:center}#hud #bnk .bnx{right:2px;font:500 18px/1 Rubik,sans-serif}#hud #bnk .bns{right:32px;color:#2f6fc4}#bnk .bns span{display:flex}#hud #bnk .bns[hidden]{display:none}#bnk :is(.bnx,.bns):after{content:'';position:absolute;inset:-7px -1px -3px}
 #bnk.m .bnb p{font-size:12.5px;line-height:1.25}#hud #bnk.q .bnb{padding:5px 9px 7px}#bnk.q .bnb p{font-size:12px;line-height:1.2}#hud #bnk.q .bnir{min-height:27px;margin-top:5px;font-size:12px}#hud #bnk.q .bnb small{display:none}
 #hud #bnk.b .bnb{display:flex;align-items:center;gap:9px;padding:4px 64px 4px 12px;min-height:38px;border-radius:13px}#hud #bnk.b .bnb[hidden]{display:none}#bnk.b .bnb b{margin:0}#bnk.b .bnb p{flex:1;font-size:12px;line-height:1.2}#bnk.b .bnb small{display:none}#hud #bnk.b .bnir{margin:0;min-height:30px;padding:0 11px}#hud #bnk.b :is(.bnx,.bns){height:100%}#bnk.b .bnb:after{bottom:calc(50% - 6px)}
 @media(prefers-reduced-motion:no-preference){#bnk .bnv{animation:bnvive 5.6s ease-in-out infinite}#bnk .sobe .bnv{animation:bnsobe .5s cubic-bezier(.2,.8,.3,1),bnvive 5.6s ease-in-out .5s infinite}#bnk .bnb{animation:bnfala .2s ease-out}}@media(prefers-reduced-motion:reduce){#bnk *{animation:none!important;transition:none!important}}
