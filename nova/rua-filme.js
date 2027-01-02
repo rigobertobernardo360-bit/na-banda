@@ -55,6 +55,7 @@
     // segunda tentativa: se o telefone não conseguir ler aos bocados, descarrega o ficheiro leve inteiro
     const erro = async () => {
       if (acabou) return; if (comecou || inteiro++) return fim(comecou && v.currentTime > 30);
+      ini = performance.now() + 12e3; // iPhone: o servidor não dá o vídeo aos bocados; 18 s para o ficheiro leve, com Saltar à mão
       try { const r = await fetch(u(suave ? 'rua-sv.mp4' : 'rua-lv.mp4'), { signal: ctl.signal }); if (!r.ok) throw 0; const b = URL.createObjectURL(await r.blob()); blobs.push(b); if (acabou) return; v.src = b; if (!parado) toca(v); } catch { fim(0); }
     };
     const liga = q => { q.onerror = erro; q.onended = () => fim(1); };
