@@ -21,7 +21,7 @@
   };
   const ESPERA = 12e3, VEU0 = [[0, .3], [9999, .3]];
   const veu = (t, VEU) => { for (let i = 1; i < VEU.length; i++) if (t < VEU[i][0]) { const [a, x] = VEU[i - 1], [b, y] = VEU[i], k = (t - a) / (b - a); return x + (y - x) * k * k * (3 - 2 * k); } return .2; };
-  const CSS = `#rff{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;font-family:Rubik,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .35s}
+  const CSS = `#rff .rfs[hidden]{display:none!important}#rff .rft button:last-child{margin-left:auto}#rff{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;font-family:Rubik,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .35s}
 #rff.sai{opacity:0}#rff.sem{background:#000000b0}#rff>video,#rff>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none}
 @media(min-aspect-ratio:3/4){#rff>video,#rff>img{object-fit:contain}}
 #rff>video{opacity:0}#rff>video.on{opacity:1}#rff .rfv{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
@@ -56,7 +56,7 @@
     const st = el('style'); st.textContent = CSS;
     img.alt = ''; img.onerror = () => img.remove(); img.onload = () => D.classList.remove('sem'); img.src = u(F + '.webp'); L.setAttribute('aria-live', 'polite');
     S.append(el('i'), 'Efeitos suaves'); S.setAttribute('aria-pressed', suave); P.hidden = true;
-    T.append(S, J); D.append(st, img, V, L, C, P, T);
+    S.hidden = true; T.append(S, J); D.append(st, img, V, L, C, P, T);
 
     // no iPhone o volume não se muda por aqui: com o som baixo usa-se a versão de som suave
     const pv = document.createElement('video'); pv.volume = .5; const fixo = pv.volume !== .5;

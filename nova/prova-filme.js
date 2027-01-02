@@ -4,7 +4,7 @@
 (() => {
   if (window.provaFilme) return;
   // A LISTA. Só se usa o que estiver aqui. Sem 'p11-sala' isto fica todo desligado.
-  const TEM = new Set(['p11-sala', 'p11-cadeirao']); // 'p11-sala','p11-cadeirao','p11-janela','p11-radio','p11-porta','p11-chao','p11-o-cadeirao','p11-o-fuligem',...
+  const TEM = new Set(['p11-sala', 'p11-cadeirao', 'p11-janela']); // 'p11-sala','p11-cadeirao','p11-janela','p11-radio','p11-porta','p11-chao','p11-o-cadeirao','p11-o-fuligem',...
   // centro e raio de cada sítio, em fracções do filme ao alto (provas/sitios.json). fuligem: centro e largura do vulto dentro de p11-o-fuligem
   const SIT = { cadeirao: [.441, .576, .161], janela: [.369, .352, .146], radio: [.718, .518, .106], porta: [.853, .457, .122], chao: [.737, .692, .147], fuligem: [.5, .36, .46] };
   // rasto -> [sítios que servem, filme de perto, escurecer]
@@ -15,7 +15,7 @@
   const tipo = q => TIPO[q.tp ? q.tp[0] + ':' + q.tp[1] : q.p] || TIPO[q.tp?.[0]] || [CH, ''];
   // um sítio para cada prova, nunca dois no mesmo. Se duas usam o mesmo filme de perto, a segunda vai ao espelho (vira)
   const arruma = l => { const t = l.map(tipo), anda = (i, u) => { if (i == l.length) return []; for (const s of t[i][0]) if (!u.includes(s)) { const r = anda(i + 1, [...u, s]); if (r) return [s, ...r]; } return null; }, r = anda(0, []) || l.map((_, i) => ['cadeirao', 'janela', 'chao', 'porta', 'radio'][i % 5]); return l.map((q, i) => ({ q, s: r[i], vira: t.findIndex(z => z[1] == t[i][1]) < i, f: t[i][1] && 'p11-o-' + t[i][1], esc: t[i][2], dese: q.p == 'desenho' })); };
-  const CSS = `#pvf{position:fixed;inset:0;background:#000;overflow:hidden;font-family:Rubik,sans-serif;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}#pvf[hidden]{display:none}
+  const CSS = `body:has(#pvf) #aviso{display:none!important}#pvf{position:fixed;inset:0;background:#000;overflow:hidden;font-family:Rubik,sans-serif;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}#pvf[hidden]{display:none}
 #pvf .pvq{position:absolute;inset:0;pointer-events:none}#pvf .pvq>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(min-aspect-ratio:3/4){#pvf .pvq>*{object-fit:contain}}
 #pvf video{opacity:0;transition:opacity .35s}#pvf video.on{opacity:1}#pvf video.vira{transform:scaleX(-1)}#pvf video.esc{filter:brightness(.55) grayscale(.6)}
 #pvf .pvs{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,#000000a8);pointer-events:none}#pvf .pvu{position:absolute;inset:0;background:#000;opacity:.3;pointer-events:none}
